@@ -577,3 +577,38 @@ def test_committed_decisions_file_is_well_formed():
     data = json.loads((ROOT / "experiments/manual_decisions/c3_finding_matching.json").read_text())
     assert data["date"] == "2026-11-29" and len(data["decisions"]) == 6
     assert {d["decision"] for d in data["decisions"]} == {"persisted", "kept"}
+
+
+# --------------------------------------------------------------------------- verifier re-run diagnostic
+
+def test_rerun_verifier_diagnostic(fake_data):
+    import rerun_verifier
+    plans = {q: accepted_plan(q) for q in range(3)}
+    plans[0]["verification"] = [verifier_json(("p1", "applicability", "x", "revise_relation"),
+                                              ("o3", "answer_consistency", "y", "revise_answer_link")),
+                                verifier_json(("p1", "applicability", "x", "revise_relation"),
+                                              ("o2", "applicability", "w", "remove_element"))]
+    plans[0]["reasoning"] = [json.dumps(reasoning_output(0))] * 2
+    source, _, _, _ = _run_c3(fake_data, plans)  # 2 -> 2 findings: no_progress after round 1
+    source_before = {p: p.read_text() for p in source.rglob("*.json")}
+
+    rerun_plans = {0: {"verification": [verifier_json(("p1", "applicability", "x", "revise_relation"),
+                                                      ("o2", "relation_semantics", "z", "revise_relation"))]},
+                   1: {"verification": [verifier_json()]}, 2: {"verification": [verifier_json()]}}
+    script = Script(rerun_plans)
+    runs = fake_data / "reruns"
+    code = rerun_verifier.main([str(source), "--allow-dirty", "--runs-dir", str(runs)],
+                               client_factory=lambda: FakeClient(script))
+    assert code == 0
+    [run_dir] = list(runs.iterdir())
+    assert "_C3-verifier-rerun_pilot_" in run_dir.name
+    analysis = json.loads((run_dir / "analysis.json").read_text())
+    assert analysis["questions_with_identical_input"] == 3  # rebuilt prompts hash-identical to the originals
+    assert analysis["totals"]["identical"] == 1 and analysis["totals"]["only_original"] == 1
+    assert analysis["totals"]["only_rerun"] == 1
+    assert analysis["only_rerun_by_check"] == {"relation_semantics": 1}
+    assert len(list((run_dir / "calls").glob("*.json"))) == 3
+    assert {p: p.read_text() for p in source.rglob("*.json")} == source_before  # source run untouched
+    assert script.seen[(0, "evidence")] == 0 and script.seen[(0, "reasoning")] == 0  # verifier only
+    for path in run_dir.rglob("*.json"):
+        assert SECRET_PASSAGE_TEXT not in path.read_text()

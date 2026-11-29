@@ -85,7 +85,8 @@ def test_runner_and_agent_sources_never_mention_evaluator_only():
     sources = [ROOT / "scripts/run_condition.py", ROOT / "scripts/check_model_params.py",
                *sorted((ROOT / "src/agents").glob("*.py")), *sorted((ROOT / "src/llm").glob("*.py")),
                *sorted((ROOT / "src/experiment").glob("*.py")), *sorted((ROOT / "src/evidence_graph").glob("*.py")),
-               ROOT / "scripts/render_graph.py", *sorted((ROOT / "prompts").rglob("*"))]
+               ROOT / "scripts/render_graph.py", ROOT / "scripts/rerun_verifier.py",
+               *sorted((ROOT / "prompts").rglob("*"))]
     offenders = [str(p.relative_to(ROOT)) for p in sources if p.is_file() and "evaluator_only" in p.read_text()]
     assert len(sources) > 5
     assert offenders == []
