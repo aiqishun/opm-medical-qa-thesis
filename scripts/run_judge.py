@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Run the LLM judge on frozen run outputs (blind, deduplicated, shuffled).
+
+    python3 scripts/run_judge.py --run C1=experiments/runs/<C1 run> \
+        --run C2=experiments/runs/<C2 run> --run C3=experiments/runs/<C3 run>:fewest \
+        --run C4=experiments/runs/<C3 run>:round0 --key-findings data/judge/key_findings/<v>/key_findings.json \
+        [--dry-run] [--confirm-cost]
+
+Views: ``final`` (stored prediction; default), ``fewest`` / ``last`` (C3 selection rule),
+``round0`` (C4). The labels before ``=`` are kept only in the evaluator's
+records, never in the judge input.
+
+Before any call, the number of tasks and an estimated cost are printed. If the
+estimate exceeds the configured limit (configs/judge.json), the script stops
+unless ``--confirm-cost`` is given. ``--dry-run`` stops after the estimate.
+
+Output (write-once): ``experiments/judge/<UTC time>_judge_<split>_<commit>/``
+
+    manifest.json   judged runs (ids, views, manifest sha256), model, prices, prompt/schema hashes per task,
+                    seed, key-findings file and its sha256
+    items.json      every occurrence (condition, question, unit, locator, grounding, item text, passage ids,
+                    task, input hash). No passage text.
+    calls/<nnnn>_<task>_<hash12>.json   one record per judge call (input hash, raw output, tokens, cost, latency)
+    complete.json   counts and total cost
+
+Pilot only: runs on the test split are refused.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Callable
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
+
+from experiment import inputs as data  # noqa: E402
+from experiment.records import git_info, sha256_file, write_once_json  # noqa: E402
+from judge.caller import TASKS, JudgeConfig, JudgeTask  # noqa: E402
+from judge.items import VIEWS, RunSpec, collect, shuffled_hashes  # noqa: E402
+from llm.client import LLMClient, OpenAIResponsesClient  # noqa: E402
+
+OUT_DIR = ROOT / "experiments/judge"
+CHARS_PER_TOKEN = 4.0
+
+
+def parse_run(text: str) -> RunSpec:
+    label, _, rest = text.partition("=")
+    if not label or not rest:
+        raise argparse.ArgumentTypeError(f"expected LABEL=RUN_DIR[:view], got {text!r}")
+    path, _, view = rest.partition(":")
+    view = view or "final"
+    if view not in VIEWS:
+        raise argparse.ArgumentTypeError(f"unknown view {view!r}; choose from {VIEWS}")
+    return RunSpec(label=label, run_dir=Path(path), view=view)
+
+
+def load_key_findings(path: Path | None) -> tuple[dict[str, list[dict[str, Any]]] | None, dict[str, Any] | None]:
+    if path is None:
+        return None, None
+    content = json.loads(path.read_text(encoding="utf-8"))
+    findings = {qid: q["findings"] for qid, q in content["questions"].items() if q.get("valid", True)}
+    return findings, {"path": str(path), "sha256": sha256_file(path), "status": content.get("status")}
+
+
+def estimate(tasks: dict[str, dict[str, Any]], judge_tasks: dict[str, JudgeTask], config: JudgeConfig,
+             output_tokens: int) -> dict[str, Any]:
+    per_task: dict[str, dict[str, float]] = {}
+    for item in tasks.values():
+        request = judge_tasks[item["task"]].request(item["values"])
+        tokens_in = (len(request.system_prompt) + len(request.user_prompt)) / CHARS_PER_TOKEN
+        entry = per_task.setdefault(item["task"], {"tasks": 0, "input_tokens": 0.0})
+        entry["tasks"] += 1
+        entry["input_tokens"] += tokens_in
+    total = 0.0
+    for task, entry in per_task.items():
+        entry["output_tokens"] = entry["tasks"] * output_tokens
+        entry["cost_usd"] = round(config.cost(int(entry["input_tokens"]), 0, int(entry["output_tokens"])), 2)
+        entry["input_tokens"] = int(entry["input_tokens"])
+        total += entry["cost_usd"]
+    return {"per_task": per_task, "total_usd": round(total, 2),
+            "assumptions": f"input = prompt characters / {CHARS_PER_TOKEN}; output (incl. reasoning) = "
+                           f"{output_tokens} tokens per call"}
+
+
+def main(argv: list[str] | None = None, client_factory: Callable[[], LLMClient] = OpenAIResponsesClient,
+         root: Path = ROOT) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--run", dest="runs", action="append", type=parse_run, required=True)
+    parser.add_argument("--key-findings", type=Path)
+    parser.add_argument("--config", type=Path, default=ROOT / "configs/judge.json")
+    parser.add_argument("--estimate-output-tokens", type=int, default=400)
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--confirm-cost", action="store_true")
+    parser.add_argument("--limit-tasks", type=int, help="judge only the first N shuffled tasks (development)")
+    parser.add_argument("--out-dir", type=Path, default=OUT_DIR)
+    parser.add_argument("--allow-dirty", action="store_true")
+    args = parser.parse_args(argv)
+
+    manifests = {spec.label: json.loads((spec.run_dir / "manifest.json").read_text()) for spec in args.runs}
+    splits = {m["split"] for m in manifests.values()}
+    if splits != {"pilot"}:
+        print(f"error: the judge may only be run on the pilot split (got {sorted(splits)})", file=sys.stderr)
+        return 2
+    git = git_info(root)
+    if git["dirty"] and not args.allow_dirty and not args.dry_run:
+        print("error: working tree is dirty; commit first", file=sys.stderr)
+        return 2
+
+    config = JudgeConfig.load(args.config)
+    judge_tasks = {t: JudgeTask(t, config) for t in TASKS if t != "key_findings"}
+    questions = {q.id: q for q in data.load_questions(data.question_file("pilot"))}
+    wanted = {pid for m in manifests.values() for ids in m["passage_ids"].values() for pid in ids}
+    passage_texts = data.load_passage_texts(data.CORPUS_PASSAGES, wanted)
+    key_findings, kf_meta = load_key_findings(args.key_findings)
+
+    collected = collect(args.runs, questions, passage_texts, key_findings, judge_tasks)
+    order = shuffled_hashes(collected.tasks, config.shuffle_seed)
+    if args.limit_tasks:
+        order = order[:args.limit_tasks]
+    occ_tasks = Counter(o["task"] for o in collected.occurrences if o.get("task"))
+    unique_tasks = Counter(collected.tasks[h]["task"] for h in collected.tasks)
+    est = estimate({h: collected.tasks[h] for h in order}, judge_tasks, config, args.estimate_output_tokens)
+    print(f"occurrences by task: {dict(occ_tasks)}; unique tasks: {dict(unique_tasks)}; to judge now: {len(order)}")
+    print(f"estimated cost ${est['total_usd']:.2f} ({est['assumptions']})")
+    for task, entry in est["per_task"].items():
+        print(f"  {task:<12} {entry['tasks']:>4} calls, ~{entry['input_tokens']} input tokens, ~${entry['cost_usd']}")
+    if args.dry_run:
+        return 0
+    if est["total_usd"] > config.max_cost and not args.confirm_cost:
+        print(f"error: estimate exceeds ${config.max_cost:.2f}; rerun with --confirm-cost after approval",
+              file=sys.stderr)
+        return 3
+
+    client = client_factory()
+    started = datetime.now(timezone.utc)
+    run_id = f"{started.strftime('%Y%m%dT%H%M%SZ')}_judge_pilot_{git['short']}"
+    run_dir = args.out_dir / run_id
+    run_dir.mkdir(parents=True, exist_ok=False)
+    write_once_json(run_dir / "manifest.json", {
+        "run_id": run_id, "started_at": started.isoformat(),
+        "judged_runs": [{"label": s.label, "run_id": manifests[s.label]["run_id"], "view": s.view,
+                         "manifest_sha256": sha256_file(s.run_dir / "manifest.json")} for s in args.runs],
+        "model": config.model, "reasoning_effort": config.reasoning_effort,
+        "max_output_tokens": config.max_output_tokens, "prices_usd_per_million": config.prices,
+        "pricing_source": config.pricing_source, "shuffle_seed": config.shuffle_seed,
+        "tasks": {t: jt.provenance() for t, jt in judge_tasks.items()},
+        "key_findings": kf_meta, "estimate": est, "limit_tasks": args.limit_tasks, "git": git,
+        "blinding": "judge input contains only question, options, item content and cited passage text; "
+                    "no condition label, run id, reasoning trace or reference answer",
+    })
+    write_once_json(run_dir / "items.json", {
+        "occurrences": collected.occurrences,
+        "tasks": {h: {"task": t["task"], "question_id": t["question_id"]} for h, t in collected.tasks.items()},
+        "order": order,
+    })
+
+    total = 0.0
+    invalid = 0
+    for index, digest in enumerate(order, 1):
+        item = collected.tasks[digest]
+        record = judge_tasks[item["task"]].call(client, item["values"], {
+            "run_id": run_id, "call_index": index, "question_id": item["question_id"]})
+        assert record["input_sha256"] == digest
+        write_once_json(run_dir / "calls" / f"{index:04d}_{item['task']}_{digest[:12]}.json", record)
+        total += record["cost_usd"]
+        invalid += not record["parse"]["valid"]
+        if index % 25 == 0 or index == len(order):
+            print(f"[{index}/{len(order)}] cost so far ${total:.4f}, invalid {invalid}", flush=True)
+    write_once_json(run_dir / "complete.json", {"run_id": run_id, "finished_at": datetime.now(timezone.utc).isoformat(),
+                                                "calls": len(order), "invalid": invalid, "cost_usd": round(total, 4)})
+    print(f"written to {run_dir}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

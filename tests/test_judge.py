@@ -1,0 +1,236 @@
+"""LLM judge: blinding, deduplication, reproducible order, no evaluator_only access, scoring — offline."""
+
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+
+import pytest
+
+import judge_key_findings
+import run_condition
+import run_judge
+import score_judge
+from experiment import inputs as data
+from judge.caller import JudgeConfig, JudgeTask
+from judge.items import RunSpec, collect, shuffled_hashes
+from judge.render import RELATION_READINGS, GraphText, explanation_text
+from tests.fakes import FakeClient, make_response
+from tests.test_c1_condition import SECRET_PASSAGE_TEXT, fake_data  # noqa: F401  (fixture)
+from tests.test_c2_condition import _c2_responder, good_graph
+from tests.test_c3_condition import Script, accepted_plan
+
+ROOT = Path(__file__).resolve().parents[1]
+GOLD_SENTINEL = "GOLD-ANSWER-SENTINEL"
+
+
+# --------------------------------------------------------------------------- helpers
+
+def _judge_responder(request):
+    name = request.schema_name
+    if name == "judge_support":
+        body = {"label": "supported", "reason": "The passage states it."}
+    elif name == "judge_restatement":
+        body = {"label": "correct", "reason": "Faithful."}
+    elif name == "judge_path":
+        body = {"best_supported_option": "A", "supports_selected_option": True, "reason": "Leads to A."}
+    elif name == "judge_coverage":
+        body = {"label": "covered", "reason": "Mentioned."}
+    elif name == "judge_key_findings":
+        stem_no = request.user_prompt.split("Stem ")[1].split(" ")[0]
+        body = {"findings": [{"id": "k1", "finding": "a stem", "question_quote": f"Stem {stem_no} with"},
+                             {"id": "k2", "finding": "invented", "question_quote": "not in the stem"}]}
+    else:
+        raise AssertionError(name)
+    return make_response(json.dumps(body))
+
+
+@pytest.fixture
+def judged_runs(fake_data, monkeypatch):  # noqa: F811
+    """A C2 run and a C3 run (all accepted at round 0, so C3 fewest == C4) on the fake pilot data."""
+    gold = fake_data / "dataset/evaluator_only/pilot_gold.jsonl"
+    gold.write_text("".join(json.dumps({"id": f"q{i}", "answer_idx": "A", "answer": GOLD_SENTINEL}) + "\n"
+                            for i in range(3)))
+    c2_runs, c3_runs = fake_data / "runs_c2", fake_data / "runs_c3"
+    assert run_condition.main(["--condition", "C2", "--split", "pilot", "--allow-dirty", "--runs-dir", str(c2_runs)],
+                              client_factory=lambda: FakeClient(_c2_responder)) == 0
+    script = Script({q: accepted_plan(q) for q in range(3)})
+    assert run_condition.main(["--condition", "C3", "--split", "pilot", "--allow-dirty", "--runs-dir", str(c3_runs)],
+                              client_factory=lambda: FakeClient(script)) == 0
+    [c2] = list(c2_runs.iterdir())
+    [c3] = list(c3_runs.iterdir())
+    key_findings = fake_data / "key_findings.json"
+    key_findings.write_text(json.dumps({"status": "frozen", "questions": {
+        f"q{i}": {"valid": True, "findings": [{"id": "k1", "finding": "a stem", "question_quote": f"Stem {i} with"}]}
+        for i in range(3)}}))
+    return {"c2": c2, "c3": c3, "key_findings": key_findings, "root": fake_data}
+
+
+def _run_judge(judged_runs, extra=(), config=None):
+    client = FakeClient(_judge_responder)
+    out = judged_runs["root"] / "judge_runs"
+    args = ["--run", f"COND-ALPHA={judged_runs['c2']}", "--run", f"COND-BETA={judged_runs['c3']}:fewest",
+            "--run", f"COND-GAMMA={judged_runs['c3']}:round0", "--key-findings", str(judged_runs["key_findings"]),
+            "--allow-dirty", "--confirm-cost", "--out-dir", str(out), *extra]
+    if config:
+        args += ["--config", str(config)]
+    code = run_judge.main(args, client_factory=lambda: client)
+    runs = list(out.iterdir()) if out.exists() else []
+    return code, client, runs
+
+
+# --------------------------------------------------------------------------- blinding
+
+def test_judge_inputs_are_blind(judged_runs):
+    code, client, [run_dir] = _run_judge(judged_runs)
+    assert code == 0 and client.requests
+    run_ids = [json.loads((judged_runs[k] / "manifest.json").read_text())["run_id"] for k in ("c2", "c3")]
+    forbidden = ["COND-ALPHA", "COND-BETA", "COND-GAMMA", "C2", "C3", "C4", "condition", GOLD_SENTINEL,
+                 "evaluator_only", "answer_idx", *run_ids, run_dir.name]
+    for request in client.requests:
+        text = request.system_prompt + "\n" + request.user_prompt
+        for word in forbidden:
+            assert word not in text, (word, request.schema_name)
+    # judge records never store passage text; items.json has no passage text either
+    for path in run_dir.rglob("*.json"):
+        assert SECRET_PASSAGE_TEXT not in path.read_text()
+    # but the judge did see the cited passage text
+    assert any(SECRET_PASSAGE_TEXT in r.user_prompt for r in client.requests if r.schema_name == "judge_support")
+
+
+def test_judge_sources_never_mention_evaluator_only():
+    sources = [*sorted((ROOT / "src/judge").glob("*.py")), ROOT / "scripts/run_judge.py",
+               ROOT / "scripts/judge_key_findings.py", ROOT / "scripts/score_judge.py",
+               *sorted((ROOT / "prompts/judge").rglob("*.md"))]
+    offenders = [str(p.relative_to(ROOT)) for p in sources if "evaluator_only" in p.read_text()]
+    assert len(sources) > 10 and offenders == []
+
+
+# --------------------------------------------------------------------------- deduplication and order
+
+def test_identical_items_are_judged_once(judged_runs):
+    code, client, [run_dir] = _run_judge(judged_runs)
+    items = json.loads((run_dir / "items.json").read_text())
+    beta = [o for o in items["occurrences"] if o["condition"] == "COND-BETA" and o.get("input_hash")]
+    gamma = [o for o in items["occurrences"] if o["condition"] == "COND-GAMMA" and o.get("input_hash")]
+    assert beta and {o["input_hash"] for o in beta} == {o["input_hash"] for o in gamma}  # C3 fewest == C4 here
+    all_hashes = {o["input_hash"] for o in items["occurrences"] if o.get("input_hash")}
+    assert len(client.requests) == len(all_hashes) == len(items["tasks"]) == len(items["order"])
+    assert len(list((run_dir / "calls").glob("*.json"))) == len(all_hashes)
+
+
+def test_shuffled_order_is_reproducible():
+    tasks = {f"{i:064x}": {} for i in range(50)}
+    first, second = shuffled_hashes(tasks, 7), shuffled_hashes(dict(reversed(list(tasks.items()))), 7)
+    assert first == second  # independent of collection order
+    assert first != sorted(tasks) and shuffled_hashes(tasks, 8) != first
+
+
+def test_judge_order_is_reproducible_across_runs(judged_runs):
+    _, _, [first] = _run_judge(judged_runs)
+    order1 = json.loads((first / "items.json").read_text())["order"]
+    out2 = judged_runs["root"] / "judge_runs_2"
+    client = FakeClient(_judge_responder)
+    run_judge.main(["--run", f"X={judged_runs['c3']}:round0", "--run", f"Y={judged_runs['c2']}",
+                    "--run", f"Z={judged_runs['c3']}:fewest", "--key-findings", str(judged_runs["key_findings"]),
+                    "--allow-dirty", "--confirm-cost", "--out-dir", str(out2)], client_factory=lambda: client)
+    [second] = list(out2.iterdir())
+    assert json.loads((second / "items.json").read_text())["order"] == order1  # labels and run order do not matter
+
+
+# --------------------------------------------------------------------------- guards
+
+def test_cost_guard_and_dry_run(judged_runs, tmp_path):
+    config = json.loads((ROOT / "configs/judge.json").read_text())
+    config["max_cost_usd_without_confirmation"] = 0.0001
+    path = tmp_path / "judge.json"
+    path.write_text(json.dumps(config))
+    client = FakeClient(_judge_responder)
+    out = tmp_path / "out"
+    code = run_judge.main(["--run", f"A={judged_runs['c2']}", "--allow-dirty", "--config", str(path),
+                           "--out-dir", str(out)], client_factory=lambda: client)
+    assert code == 3 and client.requests == [] and not out.exists()
+    code = run_judge.main(["--run", f"A={judged_runs['c2']}", "--dry-run", "--out-dir", str(out)],
+                          client_factory=lambda: client)
+    assert code == 0 and client.requests == [] and not out.exists()
+
+
+def test_refuses_test_split(judged_runs, tmp_path):
+    fake = tmp_path / "run"
+    (fake / "predictions").mkdir(parents=True)
+    manifest = json.loads((judged_runs["c2"] / "manifest.json").read_text())
+    (fake / "manifest.json").write_text(json.dumps({**manifest, "split": "test"}))
+    assert run_judge.main(["--run", f"A={fake}", "--dry-run"], client_factory=lambda: None) == 2
+
+
+# --------------------------------------------------------------------------- rendering
+
+def test_relation_readings_cover_every_type():
+    graph = good_graph()
+    text = GraphText(graph)
+    assert set(RELATION_READINGS) == {"consumption", "result", "effect", "instrument", "input_state", "output_state",
+                                      "invocation", "aggregation", "exhibition", "generalization"}
+    r1 = next(r for r in graph["relations"] if r["id"] == "r1")  # input_state s1 -> p1
+    assert text.relation_reading(r1) == ("The process “valve calcification” takes “aortic valve” "
+                                         "out of the state “normal”.")
+    item = text.relation_item(r1)
+    assert item.startswith("Relation: “normal” (a state of “aortic valve”) —input_state→")
+    assert text.element_item("s2") == "State “stenotic” of the object “aortic valve”"
+    path = text.path(graph["support_path"], graph["answer_element_id"])
+    assert path.splitlines()[0] == "Start: “systolic murmur”."
+    assert "1. The process “valve calcification” creates “systolic murmur”." in path
+    assert path.splitlines()[-1].startswith("End (the element that stands for the selected option): “aortic")
+    full = explanation_text({"explanation": [{"sentence": "S."}], "graph": graph})
+    assert "Sentences:\n- S." in full and "Relations:" in full
+
+
+# --------------------------------------------------------------------------- key findings
+
+def test_key_findings_extraction(fake_data, monkeypatch):  # noqa: F811
+    gold_dir = fake_data / "dataset/evaluator_only"
+    (gold_dir / "test_answers.jsonl").write_text(json.dumps({"id": "q0", "answer_idx": "A",
+                                                             "answer": GOLD_SENTINEL}) + "\n")
+    client = FakeClient(_judge_responder)
+    out = fake_data / "kf"
+    assert judge_key_findings.main(["--allow-dirty", "--out-dir", str(out)], client_factory=lambda: client) == 0
+    [run_dir] = list(out.iterdir())
+    result = json.loads((run_dir / "key_findings.json").read_text())
+    assert result["status"].startswith("draft")
+    assert len(result["questions"]) == 3  # pilot and test share ids in the fake data; one entry per id
+    q0 = result["questions"]["q0"]["findings"]
+    assert [f["quote_verbatim"] for f in q0] == [True, False]
+    assert len(client.requests) == 6  # 3 pilot + 3 test stems
+    for request in client.requests:
+        assert GOLD_SENTINEL not in request.user_prompt and "answer" not in request.user_prompt.lower()
+        assert "## Question stem" in request.user_prompt and "D. d" in request.user_prompt
+    manifest = json.loads((run_dir / "manifest.json").read_text())
+    assert set(manifest["question_files"]) == {"pilot", "test"}
+
+
+# --------------------------------------------------------------------------- scoring
+
+def test_score_judge(judged_runs):
+    _, _, [run_dir] = _run_judge(judged_runs)
+    score = score_judge.score_judge(run_dir, examples=2, seed=1)
+    alpha = score["conditions"]["COND-ALPHA"]  # C2 fake run: q2 is invalid, q0/q1 have graphs
+    rel = alpha["units"]["relation"]
+    # fake C2 graphs cite "Made:up" on r3 -> auto not_supported, without a judge call
+    assert rel["counts"]["not_supported"] == 2
+    assert rel["counts"]["none"] == 6 and rel["counts"]["supported"] == 0
+    elements = alpha["units"]["element"]
+    assert elements["counts"]["supported"] == 4 and elements["counts"]["question_correct"] == 2
+    assert elements["supported_element_rate"] == pytest.approx(6 / 12)
+    assert alpha["path"]["paths"] == 2 and alpha["coverage"]["pairs"] == 2 and alpha["coverage"]["coverage_rate"] == 1
+    assert score["conditions"]["COND-BETA"]["units"] == score["conditions"]["COND-GAMMA"]["units"]
+    assert score["judge"]["calls"] > 0 and "supported" in score["examples"]
+    text = score_judge.format_summary(score)
+    assert "supported-element rate" in text and "COND-ALPHA" in text
+
+
+def test_question_items_need_verbatim_quote():
+    occ = {"grounding": "question", "quote_verbatim": False}
+    assert score_judge.item_class(occ, {"label": "correct"}) == "question_incorrect"
+    assert score_judge.item_class({**occ, "quote_verbatim": True}, {"label": "correct"}) == "question_correct"
+    assert score_judge.item_class({"grounding": "none"}, None) == "none"
+    assert score_judge.item_class({"grounding": "passages"}, None) == "judge_invalid"
