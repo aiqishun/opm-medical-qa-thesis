@@ -23,6 +23,16 @@ Output (write-once): ``experiments/judge/<UTC time>_judge_<split>_<commit>/``
     calls/<nnnn>_<task>_<hash12>.json   one record per judge call (input hash, raw output, tokens, cost, latency)
     complete.json   counts and total cost
 
+Question sample: ``--sample-questions N`` judges only N pilot questions, drawn
+with ``--sample-seed`` (default: the config's shuffle seed). The seed and the
+sampled ids are recorded in the manifest.
+
+Cost cap: ``--max-cost-usd`` (default: the config's limit). Without
+``--confirm-cost``, the run is refused if the estimate exceeds the cap. With it,
+the run starts, but it stops before the next call once the spent cost plus
+the mean cost per call so far would exceed the cap; complete.json then records
+``stopped_at_cost_cap``.
+
 Pilot only: runs on the test split are refused.
 """
 
@@ -43,7 +53,7 @@ if str(ROOT / "src") not in sys.path:
 from experiment import inputs as data  # noqa: E402
 from experiment.records import git_info, sha256_file, write_once_json  # noqa: E402
 from judge.caller import TASKS, JudgeConfig, JudgeTask  # noqa: E402
-from judge.items import VIEWS, RunSpec, collect, shuffled_hashes  # noqa: E402
+from judge.items import VIEWS, RunSpec, collect, sample_questions, shuffled_hashes  # noqa: E402
 from llm.client import LLMClient, OpenAIResponsesClient  # noqa: E402
 
 OUT_DIR = ROOT / "experiments/judge"
@@ -99,6 +109,9 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], LLMClient] 
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--confirm-cost", action="store_true")
     parser.add_argument("--limit-tasks", type=int, help="judge only the first N shuffled tasks (development)")
+    parser.add_argument("--sample-questions", type=int, help="judge only N pilot questions (seeded sample)")
+    parser.add_argument("--sample-seed", type=int, help="seed for --sample-questions (default: config shuffle seed)")
+    parser.add_argument("--max-cost-usd", type=float, help="hard cost cap (default: config limit)")
     parser.add_argument("--out-dir", type=Path, default=OUT_DIR)
     parser.add_argument("--allow-dirty", action="store_true")
     args = parser.parse_args(argv)
@@ -120,7 +133,16 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], LLMClient] 
     passage_texts = data.load_passage_texts(data.CORPUS_PASSAGES, wanted)
     key_findings, kf_meta = load_key_findings(args.key_findings)
 
-    collected = collect(args.runs, questions, passage_texts, key_findings, judge_tasks)
+    cap = args.max_cost_usd if args.max_cost_usd is not None else config.max_cost
+    sample_seed = args.sample_seed if args.sample_seed is not None else config.shuffle_seed
+    run_questions = sorted({qid for m in manifests.values() for qid in m["question_ids"]})
+    sampled = (sample_questions(run_questions, args.sample_questions, sample_seed)
+               if args.sample_questions else None)
+    if sampled:
+        print(f"question sample (seed {sample_seed}): {len(sampled)} of {len(run_questions)}: "
+              + ", ".join(q[:15] for q in sampled))
+    collected = collect(args.runs, questions, passage_texts, key_findings, judge_tasks,
+                        set(sampled) if sampled else None)
     order = shuffled_hashes(collected.tasks, config.shuffle_seed)
     if args.limit_tasks:
         order = order[:args.limit_tasks]
@@ -133,9 +155,8 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], LLMClient] 
         print(f"  {task:<12} {entry['tasks']:>4} calls, ~{entry['input_tokens']} input tokens, ~${entry['cost_usd']}")
     if args.dry_run:
         return 0
-    if est["total_usd"] > config.max_cost and not args.confirm_cost:
-        print(f"error: estimate exceeds ${config.max_cost:.2f}; rerun with --confirm-cost after approval",
-              file=sys.stderr)
+    if est["total_usd"] > cap and not args.confirm_cost:
+        print(f"error: estimate exceeds ${cap:.2f}; rerun with --confirm-cost after approval", file=sys.stderr)
         return 3
 
     client = client_factory()
@@ -152,6 +173,9 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], LLMClient] 
         "pricing_source": config.pricing_source, "shuffle_seed": config.shuffle_seed,
         "tasks": {t: jt.provenance() for t, jt in judge_tasks.items()},
         "key_findings": kf_meta, "estimate": est, "limit_tasks": args.limit_tasks, "git": git,
+        "question_sample": ({"n": args.sample_questions, "seed": sample_seed, "question_ids": sampled}
+                            if sampled else None),
+        "cost_cap_usd": cap,
         "blinding": "judge input contains only question, options, item content and cited passage text; "
                     "no condition label, run id, reasoning trace or reference answer",
     })
@@ -163,18 +187,27 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], LLMClient] 
 
     total = 0.0
     invalid = 0
+    stopped = False
+    done = 0
     for index, digest in enumerate(order, 1):
+        if done and total + total / done > cap:
+            stopped = True
+            print(f"stopping at the cost cap: spent ${total:.4f} of ${cap:.2f} after {done} calls", flush=True)
+            break
         item = collected.tasks[digest]
         record = judge_tasks[item["task"]].call(client, item["values"], {
             "run_id": run_id, "call_index": index, "question_id": item["question_id"]})
         assert record["input_sha256"] == digest
         write_once_json(run_dir / "calls" / f"{index:04d}_{item['task']}_{digest[:12]}.json", record)
         total += record["cost_usd"]
+        done += 1
         invalid += not record["parse"]["valid"]
         if index % 25 == 0 or index == len(order):
             print(f"[{index}/{len(order)}] cost so far ${total:.4f}, invalid {invalid}", flush=True)
     write_once_json(run_dir / "complete.json", {"run_id": run_id, "finished_at": datetime.now(timezone.utc).isoformat(),
-                                                "calls": len(order), "invalid": invalid, "cost_usd": round(total, 4)})
+                                                "calls": done, "planned_calls": len(order), "invalid": invalid,
+                                                "cost_usd": round(total, 4), "cost_cap_usd": cap,
+                                                "stopped_at_cost_cap": stopped})
     print(f"written to {run_dir}")
     return 0
 

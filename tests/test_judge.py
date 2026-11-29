@@ -206,6 +206,16 @@ def test_key_findings_extraction(fake_data, monkeypatch):  # noqa: F811
         assert "## Question stem" in request.user_prompt and "D. d" in request.user_prompt
     manifest = json.loads((run_dir / "manifest.json").read_text())
     assert set(manifest["question_files"]) == {"pilot", "test"}
+    review = (run_dir / "review.md").read_text()
+    assert "draft, not frozen" in review and "quotes not verbatim: 3" in review and "| k1 | a stem |" in review
+    assert result["questions"]["q0"]["over_limit"] is False
+
+
+def test_key_finding_prompt_states_the_rules():
+    text = (ROOT / "prompts/judge/key_findings/system.md").read_text()
+    for rule in ("exactly one clinical observation", "a group of normal results reported together in the same sentence",
+                 "only if it helps to distinguish between the options", "at most 10 findings", "copied verbatim"):
+        assert rule in text
 
 
 # --------------------------------------------------------------------------- scoring
@@ -234,3 +244,28 @@ def test_question_items_need_verbatim_quote():
     assert score_judge.item_class({**occ, "quote_verbatim": True}, {"label": "correct"}) == "question_correct"
     assert score_judge.item_class({"grounding": "none"}, None) == "none"
     assert score_judge.item_class({"grounding": "passages"}, None) == "judge_invalid"
+
+
+# --------------------------------------------------------------------------- question sample and cost cap
+
+def test_question_sample_is_seeded_and_recorded(judged_runs):
+    from judge.items import sample_questions
+    ids = [f"q{i:02d}" for i in range(20)]
+    first = sample_questions(ids, 10, 5)
+    assert first == sample_questions(list(reversed(ids)), 10, 5) and len(first) == 10
+    assert first != sample_questions(ids, 10, 6)
+    code, client, [run_dir] = _run_judge(judged_runs, extra=["--sample-questions", "2", "--sample-seed", "3"])
+    manifest = json.loads((run_dir / "manifest.json").read_text())
+    sample = manifest["question_sample"]
+    assert sample["seed"] == 3 and len(sample["question_ids"]) == 2
+    items = json.loads((run_dir / "items.json").read_text())
+    assert {o["question_id"] for o in items["occurrences"]} <= set(sample["question_ids"])
+
+
+def test_cost_cap_stops_the_run(judged_runs):
+    # each fake call costs 1000 x $8/M + 300 x $40/M = $0.02
+    code, client, [run_dir] = _run_judge(judged_runs, extra=["--max-cost-usd", "0.05"])
+    complete = json.loads((run_dir / "complete.json").read_text())
+    assert code == 0 and complete["stopped_at_cost_cap"] is True
+    assert complete["calls"] == 2 and len(client.requests) == 2 and complete["cost_usd"] <= 0.05
+    assert complete["planned_calls"] > 2

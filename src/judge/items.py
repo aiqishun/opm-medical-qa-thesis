@@ -71,8 +71,16 @@ def _sentence_text(sentence: dict[str, Any]) -> str:
     return f"Sentence: “{sentence['sentence']}”"
 
 
+def sample_questions(question_ids: list[str], n: int, seed: int) -> list[str]:
+    """A reproducible sample of question ids (independent of input order), returned sorted."""
+    if n >= len(question_ids):
+        return sorted(question_ids)
+    return sorted(random.Random(seed).sample(sorted(question_ids), n))
+
+
 def collect(specs: list[RunSpec], questions: dict[str, Question], passage_texts: dict[str, str],
-            key_findings: dict[str, list[dict[str, Any]]] | None, tasks: dict[str, JudgeTask]) -> Collected:
+            key_findings: dict[str, list[dict[str, Any]]] | None, tasks: dict[str, JudgeTask],
+            only_questions: set[str] | None = None) -> Collected:
     out = Collected()
 
     def add_task(task: str, values: dict[str, str], qid: str) -> str:
@@ -86,6 +94,8 @@ def collect(specs: list[RunSpec], questions: dict[str, Question], passage_texts:
         for path in sorted((spec.run_dir / "predictions").glob("*.json")):
             prediction = _read(path)
             qid = prediction["question_id"]
+            if only_questions is not None and qid not in only_questions:
+                continue
             output = output_for_view(prediction, spec.view)
             base = {"condition": spec.label, "question_id": qid}
             if output is None:

@@ -11,11 +11,19 @@ written once to ``data/judge/key_findings/<UTC time>_draft_<commit>/``:
     manifest.json        model, prompt/schema hashes, question files and their sha256
     calls/<nnn>_<qid>.json  one record per call (input hash, raw output, tokens, cost)
     key_findings.json    per question: split, findings, and whether each quote is verbatim in the stem
+    review.md            every question with its stem and findings, for the author's review
+
+Extraction rules (in the prompt; checked where possible): one clinical
+observation per finding (a group of normal results reported together in one
+sentence may be one finding); negative or normal results only if they help to
+distinguish the options; at most 10 findings per question (checked); quotes
+verbatim in the stem (checked).
 """
 
 from __future__ import annotations
 
 import argparse
+import statistics
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -33,6 +41,36 @@ from judge.caller import JudgeConfig, JudgeTask  # noqa: E402
 from llm.client import LLMClient, OpenAIResponsesClient  # noqa: E402
 
 OUT_DIR = ROOT / "data/judge/key_findings"
+MAX_FINDINGS = 10
+
+
+def review_markdown(run_id: str, results: dict[str, Any], stems: dict[str, str]) -> str:
+    counts = [len(v["findings"]) for v in results.values()]
+    not_verbatim = sum(1 for v in results.values() for f in v["findings"] if not f["quote_verbatim"])
+    over = [qid for qid, v in results.items() if len(v["findings"]) > MAX_FINDINGS]
+    invalid = [qid for qid, v in results.items() if not v["valid"]]
+    lines = ["# Key findings — draft for review", "",
+             f"Run `{run_id}` · input: question stem and options only (no answer). Status: **draft, not frozen**.", "",
+             f"{len(results)} questions, {sum(counts)} findings (per question {min(counts, default=0)}–"
+             f"{max(counts, default=0)}, median {statistics.median(counts) if counts else 0}); quotes not verbatim: "
+             f"{not_verbatim}; questions over {MAX_FINDINGS} findings: {len(over)}; invalid outputs: {len(invalid)}.",
+             ""]
+    for split in sorted({v["split"] for v in results.values()}, key=lambda s: (s != "pilot", s)):
+        lines += [f"## {split}", ""]
+        for qid, v in results.items():
+            if v["split"] != split:
+                continue
+            lines += [f"### {qid[:15]}", "", f"> {stems[qid]}", ""]
+            if not v["valid"]:
+                lines += [f"Invalid output: {v['invalid_reason']}", ""]
+                continue
+            lines += ["| id | finding | quote | verbatim |", "|---|---|---|---|"]
+            lines += [f"| {f['id']} | {f['finding']} | \u201c{f['question_quote']}\u201d | "
+                      f"{'✓' if f['quote_verbatim'] else '✗'} |" for f in v["findings"]]
+            if len(v["findings"]) > MAX_FINDINGS:
+                lines.append(f"\n**{len(v['findings'])} findings: over the limit of {MAX_FINDINGS}.**")
+            lines.append("")
+    return "\n".join(lines) + "\n"
 
 
 def main(argv: list[str] | None = None, client_factory: Callable[[], LLMClient] = OpenAIResponsesClient,
@@ -89,6 +127,7 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], LLMClient] 
             "invalid_reason": record["parse"]["reason"],
             "findings": [{**f, "quote_verbatim": quote_in_stem(f["question_quote"], q.question)}
                          for f in findings or []],
+            "over_limit": len(findings or []) > MAX_FINDINGS,
         }
         n = len(findings or [])
         bad = sum(1 for f in results[q.id]["findings"] if not f["quote_verbatim"])
@@ -101,6 +140,9 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], LLMClient] 
         "finished_at": datetime.now(timezone.utc).isoformat(), "cost_usd": round(total_cost, 4),
         "questions": results,
     })
+    review = run_dir / "review.md"
+    with review.open("x", encoding="utf-8") as handle:
+        handle.write(review_markdown(run_id, results, {q.id: q.question for _, q in questions}))
     print(f"cost ${total_cost:.4f}; written to {run_dir}")
     return 0
 
