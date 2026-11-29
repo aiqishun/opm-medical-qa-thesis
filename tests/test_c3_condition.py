@@ -538,3 +538,41 @@ def test_controller_returns_fewest_findings_round(fake_data):
     assert q1["extra"]["selection_rule"] == "fewest_findings_earliest_on_tie_verified_first"
     default = score_run.score_run(run_dir, dataset_dir=fake_data / "dataset")
     assert default["selection_rule"].startswith("fewest:") and default["answers"]["correct"] == 2
+
+
+def test_manual_decisions_resolve_pending_pairs(fake_data, tmp_path):
+    plans = {q: accepted_plan(q) for q in range(3)}
+    reworded = reasoning_output(0)
+    reworded["graph"]["processes"][0]["label"] = "valve calcification process"  # near p1 -> pending pair
+    plans[0] = {"evidence": [evidence_json(0)], "reasoning": [json.dumps(reasoning_output(0)), json.dumps(reworded)],
+                "verification": [verifier_json(("p1", "applicability", "x", "revise_relation"),
+                                               ("o3", "applicability", "y", "remove_element")),
+                                 verifier_json(("p1", "applicability", "x", "revise_relation"))]}
+    run_dir, _, _, _ = _run_c3(fake_data, plans)
+    without = score_run.score_run(run_dir, dataset_dir=fake_data / "dataset", decisions_path=None)
+    [pair] = without["repair"]["finding_changes"]["pending_review"]
+    assert without["repair"]["finding_changes"]["totals"]["graph"] == {"persisted": 0, "resolved": 1, "new": 0,
+                                                                      "pending": 1}
+    decision = {"type": "finding_match", "run_id": without["run_id"], "question_id": "q0", "from_round": 0,
+                "to_round": 1, "check": pair["previous"]["check"], "previous_target": pair["previous"]["target"],
+                "next_target": pair["next"]["target"], "decision": "persisted"}
+    path = tmp_path / "decisions.json"
+    path.write_text(json.dumps({"decided_by": "author", "date": "2026-11-29", "decisions": [decision]}))
+    with_ = score_run.score_run(run_dir, dataset_dir=fake_data / "dataset", decisions_path=path)
+    assert with_["repair"]["finding_changes"]["totals"]["graph"] == {"persisted": 1, "resolved": 1, "new": 0,
+                                                                    "pending": 0}
+    assert with_["repair"]["manual_decisions"]["n_for_this_run"] == 1
+    assert len(with_["repair"]["manual_decisions"]["sha256"]) == 64
+    path.write_text(json.dumps({"decisions": [{**decision, "decision": "different"}]}))
+    diff = score_run.score_run(run_dir, dataset_dir=fake_data / "dataset", decisions_path=path)
+    assert diff["repair"]["finding_changes"]["totals"]["graph"] == {"persisted": 0, "resolved": 2, "new": 1,
+                                                                   "pending": 0}
+    path.write_text(json.dumps({"decisions": [{**decision, "run_id": "another run"}]}))  # other runs are ignored
+    other = score_run.score_run(run_dir, dataset_dir=fake_data / "dataset", decisions_path=path)
+    assert other["repair"]["finding_changes"]["totals"]["graph"]["pending"] == 1
+
+
+def test_committed_decisions_file_is_well_formed():
+    data = json.loads((ROOT / "experiments/manual_decisions/c3_finding_matching.json").read_text())
+    assert data["date"] == "2026-11-29" and len(data["decisions"]) == 6
+    assert {d["decision"] for d in data["decisions"]} == {"persisted", "kept"}

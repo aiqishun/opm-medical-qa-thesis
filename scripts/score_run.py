@@ -54,6 +54,7 @@ def validator_fingerprint() -> dict[str, str]:
     return {path: sha256_file(ROOT / path) for path in VALIDATOR_FILES}
 
 DATASET_DIR = ROOT / "data/versions/thesis-v0.2"
+DECISIONS_FILE = ROOT / "experiments/manual_decisions/c3_finding_matching.json"
 GOLD_FILES = {"pilot": "evaluator_only/pilot_gold.jsonl", "test": "evaluator_only/test_answers.jsonl"}
 PRICE_INPUT_PER_M = 2.0
 PRICE_OUTPUT_PER_M = 10.0
@@ -207,8 +208,22 @@ def round_view(pred: dict[str, Any], round_: int | None, select: str = "last") -
             "output": chosen["output"], "runtime_validation": chosen.get("validation")}
 
 
+def load_decisions(path: Path | None, run_id: str) -> dict[str, Any]:
+    """Manual decisions on pending matcher pairs for this run (see experiments/manual_decisions/)."""
+    if path is None or not path.exists():
+        return {"file": None, "sha256": None, "decisions": []}
+    data = read_json(path)
+    rel = str(path.resolve().relative_to(ROOT)) if ROOT in path.resolve().parents else str(path)
+    return {"file": rel, "sha256": sha256_file(path), "decided_by": data.get("decided_by"), "date": data.get("date"),
+            "decisions": [d for d in data["decisions"] if d["run_id"] == run_id]}
+
+
+def _canon(value: Any) -> str:
+    return json.dumps(value, sort_keys=True)
+
+
 def score_run(run_dir: Path, dataset_dir: Path = DATASET_DIR, round_: int | None = None,
-              select: str = "fewest") -> dict[str, Any]:
+              select: str = "fewest", decisions_path: Path | None = DECISIONS_FILE) -> dict[str, Any]:
     manifest = read_json(run_dir / "manifest.json")
     split = manifest["split"]
     gold = load_gold(split, dataset_dir)
@@ -358,7 +373,10 @@ def score_run(run_dir: Path, dataset_dir: Path = DATASET_DIR, round_: int | None
     score["cost"]["per_question_calls"] = _distribution(_count_by_question(calls))
     score["cost"]["per_question_cost_usd"] = _cost_distribution(calls)
     if manifest["condition"] == "C3" and round_ is None:
-        score["repair"] = repair_summary(predictions, question_ids, gold, all_calls, select)
+        decisions = load_decisions(decisions_path, manifest["run_id"])
+        score["repair"] = repair_summary(predictions, question_ids, gold, all_calls, select, decisions["decisions"])
+        score["repair"]["manual_decisions"] = {k: v for k, v in decisions.items() if k != "decisions"} | {
+            "n_for_this_run": len(decisions["decisions"])}
     if graphs:
         score["graph"] = _graph_summary(graphs, elements_tally, relations_tally)
         score["graph"]["validator_sha256"] = validator_fingerprint()
@@ -442,7 +460,8 @@ def _none_share(output: dict[str, Any], key: str) -> tuple[int, int]:
 
 
 def repair_summary(predictions: dict[str, Any], question_ids: list[str], gold: dict[str, str],
-                   calls: list[dict[str, Any]], select: str = "last") -> dict[str, Any]:
+                   calls: list[dict[str, Any]], select: str = "last",
+                   decisions: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     """Bounded-repair statistics for C3 (round 0 = C4 vs the round chosen by ``select``)."""
     transitions: list[dict[str, Any]] = []
     selected_rounds: list[int] = []
@@ -500,8 +519,20 @@ def repair_summary(predictions: dict[str, Any], question_ids: list[str], gold: d
             rel_none[label][0] += none
             rel_none[label][1] += total
         lost = lost_question_findings(first["output"], final["output"])
-        if lost["removed"] or lost["pending_review"]:
-            removed_findings.append({"question_id": qid, **lost})
+        decided_removals = {d["finding"]: d["decision"] for d in decisions or []
+                            if d["type"] == "question_finding_removal" and d["question_id"] == qid}
+        still_pending, manual = [], []
+        for item in lost["pending_review"]:
+            key = item.split(" ~ ")[0]
+            if key in decided_removals:
+                manual.append({"finding": key, "decision": decided_removals[key]})
+                if decided_removals[key] == "removed":
+                    lost["removed"].append(key)
+            else:
+                still_pending.append(item)
+        lost["pending_review"] = still_pending
+        if lost["removed"] or lost["pending_review"] or manual:
+            removed_findings.append({"question_id": qid, **lost, "manual_decisions": manual})
         before, after, truth = first["answer"], final["answer"], gold[qid]
         if before == truth:
             kind = "correct_to_correct" if after == truth else "correct_to_wrong"
@@ -534,11 +565,42 @@ def repair_summary(predictions: dict[str, Any], question_ids: list[str], gold: d
         "verifier_candidate_ids_not_in_Eq": candidates_outside,
         "question_findings_removed_by_repair": removed_findings,
         "selected_round": {str(k): selected_rounds.count(k) for k in sorted(set(selected_rounds))},
-        "finding_changes": _summarize_transitions(transitions),
+        "finding_changes": _summarize_transitions(transitions, decisions or []),
     }
 
 
-def _summarize_transitions(transitions: list[dict[str, Any]]) -> dict[str, Any]:
+def _apply_match_decisions(transitions: list[dict[str, Any]], decisions: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Resolve pending pairs with the author's decisions: 'persisted', or 'different' (= resolved + new)."""
+    table = {(d["question_id"], d["from_round"], d["to_round"], d["check"], _canon(d["previous_target"]),
+              _canon(d["next_target"])): d for d in decisions if d["type"] == "finding_match"}
+    applied = []
+    for t in transitions:
+        remaining = []
+        for pair in t["pending_review"]:
+            key = (t["question_id"], t["from_round"], t["to_round"], pair["previous"]["check"],
+                   _canon(pair["previous"]["target"]), _canon(pair["next"]["target"]))
+            decision = table.get(key)
+            if decision is None:
+                remaining.append(pair)
+                continue
+            cat = "explanation" if pair["previous"]["target"][0] == "explanation" else "graph"
+            t["counts"][cat]["pending"] -= 1
+            if decision["decision"] == "persisted":
+                t["counts"][cat]["persisted"] += 1
+            elif decision["decision"] == "different":
+                t["counts"][cat]["resolved"] += 1
+                t["counts"][cat]["new"] += 1
+                t["new_by_check"][pair["next"]["check"]] = t["new_by_check"].get(pair["next"]["check"], 0) + 1
+            else:
+                raise ValueError(f"unknown decision {decision['decision']!r}")
+            applied.append({"question_id": t["question_id"], "from_round": t["from_round"], "to_round": t["to_round"],
+                            "check": pair["previous"]["check"], "decision": decision["decision"]})
+        t["pending_review"] = remaining
+    return applied
+
+
+def _summarize_transitions(transitions: list[dict[str, Any]], decisions: list[dict[str, Any]]) -> dict[str, Any]:
+    applied = _apply_match_decisions(transitions, decisions)
     totals = {cat: {"persisted": 0, "resolved": 0, "new": 0, "pending": 0} for cat in ("graph", "explanation")}
     by_step: dict[str, dict[str, dict[str, int]]] = {}
     new_by_check: dict[str, int] = {}
@@ -554,6 +616,7 @@ def _summarize_transitions(transitions: list[dict[str, Any]]) -> dict[str, Any]:
             new_by_check[check] = new_by_check.get(check, 0) + value
     return {
         "matching_rules": MATCH_RULES,
+        "manual_decisions_applied": applied,
         "totals": totals,
         "by_step": by_step,
         "new_by_check": dict(sorted(new_by_check.items(), key=lambda kv: -kv[1])),
@@ -701,7 +764,10 @@ def format_summary(score: dict[str, Any]) -> str:
         for step, cats in fc["by_step"].items():
             lines.append(f"    {step}: graph {cats['graph']}; explanation {cats['explanation']}")
         lines.append(f"  new findings by check: {fc['new_by_check']}")
-        lines.append(f"  pending manual review: {len(fc['pending_review'])} pair(s)")
+        md = r.get("manual_decisions", {})
+        lines.append(f"  pending manual review: {len(fc['pending_review'])} pair(s); manual decisions applied: "
+                     f"{len(fc['manual_decisions_applied'])} ({md.get('file')}, {md.get('date')}, "
+                     f"sha256 {(md.get('sha256') or '')[:12]})")
         lines.append(f"  invalid agent outputs {r['invalid_agent_outputs']}; verifier accept inconsistent "
                      f"{r['verifier_accept_inconsistent']}; verifier unknown targets "
                      f"{r['verifier_findings_with_unknown_target']}; evidence copy flags {r['evidence_copy_flags']}")
@@ -711,7 +777,8 @@ def format_summary(score: dict[str, Any]) -> str:
                      f"question(s); pending review "
                      f"{sum(1 for i in r['question_findings_removed_by_repair'] if i['pending_review'])}")
         for item in r["question_findings_removed_by_repair"]:
-            lines.append(f"    {item['question_id'][:15]}: removed {item['removed']}; review {item['pending_review']}")
+            lines.append(f"    {item['question_id'][:15]}: removed {item['removed']}; review {item['pending_review']}"
+                         + (f"; manual {item['manual_decisions']}" if item.get("manual_decisions") else ""))
     lines += [
         f"Calls: {k['calls']} (api errors {k['api_errors']}, retries {k['retries']})",
         f"Tokens: input {k['input_tokens']}, output {k['output_tokens_incl_reasoning']} "
@@ -738,6 +805,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("run_dir", type=Path)
     parser.add_argument("--out", type=Path, help="also write the full score as JSON (must not be inside the run dir)")
     parser.add_argument("--dataset-dir", type=Path, default=DATASET_DIR)
+    parser.add_argument("--decisions", type=Path, default=DECISIONS_FILE,
+                        help="manual decisions on pending matcher pairs (default: %(default)s)")
+    parser.add_argument("--no-decisions", action="store_true", help="ignore manual decisions")
     parser.add_argument("--select", choices=sorted(SELECTION_RULES), default="fewest",
                         help="C3 only: which stored round is the final output (default: fewest, the controller's "
                              "rule since 2026-11-29; 'last' reproduces runs made before that)")
@@ -745,7 +815,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="C3 only: score the output of this round instead of the final one (0 = C4); "
                              "cost counts only calls up to this round")
     args = parser.parse_args(argv)
-    score = score_run(args.run_dir, args.dataset_dir, args.round_, args.select)
+    score = score_run(args.run_dir, args.dataset_dir, args.round_, args.select,
+                      None if args.no_decisions else args.decisions)
     print(format_summary(score))
     if args.out:
         if args.run_dir.resolve() in args.out.resolve().parents:
