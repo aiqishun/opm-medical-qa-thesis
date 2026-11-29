@@ -2,13 +2,88 @@
 \label{chap:results}
 \updateheader{Chapter 6. Results}
 
-\todo{Progress draft: experiments are in progress. This chapter will report the results of the comparisons planned in Chapter~\ref{chap:setup}.}
+\todo{Progress draft: the evaluation set has not been run. Section~\ref{sec:pilot_results} reports development-pilot results of all conditions. The remaining sections will report the comparisons on the evaluation set planned in Chapter~\ref{chap:setup}.}
 
 %==============================================================================
 % 写作时间：Day 4。只写"是什么"，解释"为什么"放到 Ch7。
 % 所有数字必须来自冻结后的实验输出；每张表/图都要在正文中引用并解释。
 % 负面或不显著的结果也要如实报告。
 %==============================================================================
+
+\section{Development Pilot}
+\label{sec:pilot_results}
+
+The 20 pilot questions were used to develop the prompts and to test the pipeline. They are not a held-out sample, and the results below are reported only to document the development; they are not evidence for the research questions. Table~\ref{tab:pilot} summarizes the final pilot runs of all conditions, computed from the stored outputs with the evaluation scripts. For C3, the final output is selected by the rule of Section~\ref{sec:controller}; C4 is the round-0 output of the same run.
+
+\begin{table}[H]
+\centering
+\caption{Development-pilot results (20 questions, final prompt versions). Grounding shares are question / passages / none and may not sum to 100 because of rounding. Cost is estimated from token counts.}
+\label{tab:pilot}
+\small
+\begin{tabular}{l c c c c}
+\toprule
+ & C1 & C2 & C4 & C3 \\
+\midrule
+Correct answers & 19 / 20 & 19 / 20 & 19 / 20 & 19 / 20 \\
+Abstentions / invalid outputs & 0 / 0 & 0 / 0 & 0 / 0 & 0 / 0 \\
+Explanation sentences & 80 & 88 & 95 & 101 \\
+\quad grounding (\%) & 31 / 31 / 38 & 28 / 32 / 40 & 32 / 31 / 38 & 30 / 30 / 41 \\
+Graph elements & -- & 202 & 226 & 234 \\
+\quad grounding (\%) & -- & 50 / 25 / 26 & 48 / 26 / 27 & 47 / 26 / 28 \\
+Graph relations & -- & 131 & 144 & 152 \\
+\quad grounding (\%) & -- & 3 / 38 / 59 & 1 / 36 / 63 & 3 / 38 / 59 \\
+Graphs passing all structural checks & -- & 20 / 20 & 20 / 20 & 20 / 20 \\
+Valid support paths & -- & 20 / 20 & 20 / 20 & 20 / 20 \\
+Model calls per question & 1 & 1 & 3 & 5.4 \\
+Mean output tokens per question & 304 & 1{,}609 & 3{,}245 & 6{,}788 \\
+Mean latency per question (s) & 4.7 & 19.3 & 41.3 & 85.4 \\
+Estimated cost per question (USD) & 0.010 & 0.029 & 0.066 & 0.138 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All four conditions answered the same 19 questions correctly, so answer accuracy did not separate them on the pilot. Every cited passage belonged to $E_q$, and every question span was found verbatim in the stem. The grounding profiles of the explanations were similar across conditions. In the graphs, question findings were mostly grounded in the question, whereas most relations were grounded as \emph{none}: the mechanism linking the findings to the answer was largely stated from the model's own knowledge rather than from a cited passage. This share was 58.8\% in C2, 62.5\% in C4, and 59.2\% in C3; role separation therefore did not reduce it, and repair lowered it by about three percentage points. All graphs passed every structural check and had a valid support path, so the structural checks did not distinguish the conditions either. Differences between the conditions, if any, lie in whether the cited passages actually support the elements and whether the path supports the answer, which the evaluation judge measures (Section~\ref{sec:metrics}).
+
+Two graphs of C2 failed the first version of the state-ownership check; both were valid models, and the check was relaxed as described in Section~\ref{sec:graph_contract}. The prompt of C2 was revised twice during the pilot, because the first graphs modeled the clinician's decision rather than the disease mechanism and used exhibition links to express causation; in the final version of C2 and in round 0 of C3, no exhibition link was used.
+
+\paragraph{Verification and repair.} Table~\ref{tab:pilot_repair} summarizes the behavior of the repair loop. All 55 findings of round 0 came from the Verification Agent; the validators found no problem in any graph. Seventeen questions entered repair. No answer changed in any round, and no question finding was removed. The repair loop stopped mostly because a round did not reduce the number of findings (14 questions).
+
+\begin{table}[H]
+\centering
+\caption{Verification and repair in the C3 pilot run (20 questions). Findings are matched between consecutive rounds by content (Section~\ref{sec:metrics}).}
+\label{tab:pilot_repair}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.52\linewidth} >{\raggedright\arraybackslash}X}
+\toprule
+Item & Result \\
+\midrule
+Stopping reason & accepted 3, no progress 14, budget exhausted 3 \\
+Repair rounds used (0 / 1 / 2) & 3 / 10 / 7 \\
+Findings in round 0 / 1 / 2 & 55 (20 questions) / 50 (17) / 15 (7) \\
+Round 0 $\to$ 1: persisting / resolved / new & 12 / 43 / 38 \\
+Round 1 $\to$ 2: persisting / resolved / new & 5 / 12 / 10 \\
+New findings by check & evidence support 24, relation semantics 17, answer consistency 7 \\
+Findings on explanation sentences & 0 \\
+Selected round, fewest-findings rule (0 / 1 / 2) & 13 / 4 / 3 \\
+Selected round, last-round rule (0 / 1 / 2) & 3 / 10 / 7 \\
+Answer changes (correct $\to$ incorrect / incorrect $\to$ correct) & 0 / 0 \\
+Question findings removed by repair & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Repair resolved most of the findings it addressed (55 of 72 over both transitions), but it produced almost as many new ones (48). In the question examined in detail (Section~\ref{sec:pilot_revisions}), the new findings concerned parts of the graph that the repair had rewritten, not the elements named in the original findings. In some repaired graphs, exhibition links reappeared although the instructions exclude them.
+
+New findings could also arise because the Verification Agent does not judge the same graph the same way twice. To estimate this, the Verification Agent was run a second time on the identical round-0 inputs of all 20 questions (\$0.37). Of the 55 original findings, 46 recurred, 9 appeared only in the original run, and 5 only in the second run; on identical input, about one finding in ten was therefore new. After repair, 38 of the 50 findings of round 1 were new. Variation of the verifier thus explains only a small part of the new findings; most of them reflect changes that the repair made to the graph. Because the last round often had more findings than an earlier round, the last-round rule would have returned a graph with more findings than an earlier round for 9 of the 20 questions; with the fewest-findings rule, 13 of the 20 final outputs are the unchanged round-0 output. Under the last-round rule, the share of \emph{none} relations was 60.6\% rather than 59.2\%, with the same accuracy.
+
+The full system cost \$2.75 for the 20 questions, \$0.053 to \$0.221 per question (median \$0.142): 4.8 times the cost of C2 and 13 times that of C1. Of this, round 0 (C4) accounts for less than half.
+
+% 数字来源：scripts/score_run.py（c3-full-system 分支，648007d / 801ec3d）对
+% 20261128T150205Z_C1_pilot_97b571a、20261128T145539Z_C2_pilot_97b571a、
+% 20261129T075234Z_C3_pilot_9a3e258（--select fewest / last，--round 0 = C4）的打分输出。
+% 待确认的 5 对（92d7、d0db、aede、a113、47ed）已由作者判定为「仍存在」：
+% experiments/manual_decisions/c3_finding_matching.json（2026-11-29）。
+% 验证器稳定性：run 20261129T083555Z_C3-verifier-rerun_pilot_04a5fc5。
 
 \section{Main Comparison}
 \label{sec:main_results}

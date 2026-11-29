@@ -3,12 +3,12 @@
 \updateheader{Chapter 4. Proposed Method}
 
 %==============================================================================
-% 进度稿版本（2026-11-28）：本章是设计，不是已实现的系统。
-% 实现完成后：删除 4.0 的状态说明，把 "is designed to" 改成实际实现的描述，
-% 并在 4.8 填入真实的模型、参数和代码版本。不要把没实现的部分写成已实现。
+% 进度稿版本（2026-11-29）：C1、C2、C3 均已实现；C3 的设计在 pilot 中修订过一次
+% （见 4.6.1），本章描述的是修订后的版本，与 docs/conditions/C3.md 一致（9a3e258、801ec3d）。
+% 冻结配置后：删除下面的状态说明，并在 4.8 填入 git tag 和 prompt hash。
 %==============================================================================
 
-\todo{Progress draft: the representation (Section~\ref{sec:graph_contract}) and the deterministic validators (Section~\ref{sec:verification}) are implemented and used in conditions C1 and C2. The three agents and the controller of the full system (Sections~\ref{sec:evidence_agent}--\ref{sec:controller}) are being implemented; their description is the design and will be updated to match the implementation.}
+\todo{Progress draft: all components described in this chapter are implemented and were run on the development pilot. The full system was revised once during the pilot (Section~\ref{sec:pilot_revisions}). The configuration is not yet frozen.}
 
 This chapter presents the proposed framework for evidence-grounded cardiology question answering. Section~\ref{sec:architecture} gives an overview. Section~\ref{sec:graph_contract} defines the evidence-linked OPM representation, which is the core of the method. Sections~\ref{sec:evidence_agent} to~\ref{sec:controller} describe the three agents and the controller that coordinates them. Section~\ref{sec:opcloud} describes how selected outputs are turned into reviewed OPM figures, and Section~\ref{sec:implementation} gives implementation details.
 
@@ -23,7 +23,7 @@ The design follows three principles.
 \section{Overall Architecture}
 \label{sec:architecture}
 
-Figure~\ref{fig:architecture} shows the processing flow for one question. A fixed retrieval step first returns a set of candidate passages from the evidence corpus. The Evidence Agent selects the passages and question spans that are relevant to the tested concept. The OPM Reasoning Agent selects an answer and builds an evidence-linked graph. Deterministic validators and the Verification Agent then check the graph. If problems are found and the repair budget is not exhausted, the controller sends a localized repair request either to the Evidence Agent (for missing evidence) or to the Reasoning Agent (for a problem in the graph). The final output and the full trace are stored unchanged and are evaluated separately.
+Figure~\ref{fig:architecture} shows the processing flow for one question. A fixed retrieval step first returns a set of candidate passages from the evidence corpus. The Evidence Agent identifies the tested concept and the key findings and marks the passages that are relevant to them. The OPM Reasoning Agent, which sees all retrieved passages together with these notes, selects an answer and builds an evidence-linked graph. Deterministic validators and the Verification Agent then check the graph. If problems are found and the repair budget is not exhausted, the controller returns the findings to the Reasoning Agent as localized repair requests. Every round is stored unchanged, and the outputs are evaluated separately.
 
 \begin{figure}[H]
 \centering
@@ -41,23 +41,23 @@ Figure~\ref{fig:architecture} shows the processing flow for one question. A fixe
 \node[agent, below=of ev] (re) {OPM Reasoning Agent};
 \node[agent, below=of re] (ve) {Verification Agent\\+ deterministic validators};
 \node[box, right=of ve] (ctl) {Controller\\(at most 2 repair rounds)};
-\node[store, below=of ve] (out) {Final answer, graph, trace\\(stored unchanged)};
+\node[store, below=of ve] (out) {All rounds, final answer, graph\\(stored unchanged)};
 
 \draw[arr] (q) -- (ev);
 \draw[arr] (q) -- (ret);
 \draw[arr] (ret) |- (ev);
-\draw[arr] (ev) -- node[right, font=\scriptsize]{selected evidence} (re);
+\draw[arr] ([xshift=7mm]ret.south) |- node[pos=0.3, right, font=\scriptsize]{all of $E_q$} ([yshift=2mm]re.east);
+\draw[arr] (ev) -- node[right, font=\scriptsize]{concept, findings, recommended passages} (re);
 \draw[arr] (re) -- node[right, font=\scriptsize]{answer + graph} (ve);
 \draw[arr] (ve) -- node[above, font=\scriptsize]{findings} (ctl);
-\draw[arr] (ve) -- node[right, font=\scriptsize]{accepted / budget exhausted} (out);
-\draw[back] (ctl.north) |- node[pos=0.25, right, font=\scriptsize]{graph issue} (re.east);
-\draw[back] (ctl.east) -- ++(6mm,0) |- node[pos=0.25, right, font=\scriptsize]{evidence gap} (ev.east);
+\draw[arr] (ve) -- node[right, font=\scriptsize]{accepted / no progress / budget exhausted} (out);
+\draw[back] ([xshift=-7mm]ctl.north) |- node[pos=0.3, right, font=\scriptsize]{repair requests} ([yshift=-2mm]re.east);
 \end{tikzpicture}
 \caption{Processing flow of the proposed framework. Dashed arrows are repair routes. \todo{Replace with a reviewed OPCloud system diagram.}}
 \label{fig:architecture}
 \end{figure}
 
-For the controlled comparisons in this thesis, the retrieved passage set $E_q$ is computed once per question and shared by all system variants. The Evidence Agent therefore selects from $E_q$ but does not issue new searches. This isolates the effect of the representation and the agents from the effect of retrieval.
+For the controlled comparisons in this thesis, the retrieved passage set $E_q$ is computed once per question and shared by all system variants. The agents therefore work within $E_q$ and do not issue new searches. In particular, the Reasoning Agent of the full system receives the same ten passages as the single-call conditions, so that a comparison between them is not confounded by a difference in the available evidence. This isolates the effect of the representation and the agents from the effect of retrieval.
 
 %==============================================================================
 \section{Evidence-Linked OPM Representation}
@@ -138,15 +138,15 @@ The Evidence Agent receives the question, the options, and the retrieved passage
 \end{itemize}
 The agent does not select an answer. Separating evidence selection from answer selection is intended to reduce the tendency to choose evidence that fits an answer already chosen.
 
-During repair, the Evidence Agent receives the list of gaps identified by the verifier and may select additional passages from $E_q$, or confirm that no passage in $E_q$ supports the requested step.
+Each contribution is limited to 300 characters and must not copy the passage; a contribution that shares a run of eight or more consecutive words with its passage is flagged in the trace. The Evidence Agent runs once per question, before the first graph is built. Its selection is a recommendation, not a filter: the Reasoning Agent still receives all passages of $E_q$. In a first version, the Evidence Agent was also called during repair to search $E_q$ for passages that the verifier had requested; this was removed after the development pilot (Section~\ref{sec:pilot_revisions}).
 
 %==============================================================================
 \section{OPM Reasoning Agent}
 \label{sec:reasoning_agent}
 
-The OPM Reasoning Agent receives the question, the options, and the evidence selected by the Evidence Agent. It returns the selected option (or an explicit abstention), a short explanation, and a graph according to Definition~\ref{def:graph}. The agent is instructed to cite, for each element, the passage identifiers that support it, and to leave the citation set empty rather than cite a passage that does not support the element. The output is requested in a fixed JSON schema.
+The OPM Reasoning Agent receives the question, the options, all passages of $E_q$, and the output of the Evidence Agent: the tested concept, the key findings, the evidence gaps, and the selected passages with their contributions, which are marked as recommended. The agent may cite any passage of $E_q$. It returns the selected option (or an explicit abstention), a short explanation, and a graph according to Definition~\ref{def:graph}. The agent is instructed to cite, for each element, the passage identifiers that support it, and to mark an element as \emph{none} rather than cite a passage that does not support it. The output is requested in a fixed JSON schema.
 
-During repair, the agent receives its previous graph and a list of repair requests, each of which names an element and an issue. It is asked to change only the named elements unless the change makes other elements inconsistent.
+During repair, the agent receives its complete previous output and the list of findings of that round, each of which names an element, a check, and an action. It is instructed to change only the named elements unless the change makes other elements inconsistent; not to remove question findings from the graph; not to move the finding that distinguishes the selected option from its main alternative off the support path unless a finding explicitly requires it; to state mechanisms in the labels directly, without qualifiers such as \emph{possible}, expressing uncertainty through the grounding instead; and to change the answer only if the findings show that it is unsupported. Findings of type \emph{add evidence} name the passages of $E_q$ that could support the element (Section~\ref{sec:verification}); the agent cites such a passage only if its text supports the element. The agent returns a complete new output, not a list of changes.
 
 %==============================================================================
 \section{Verification Agent and Deterministic Validators}
@@ -169,17 +169,22 @@ Endpoint types & Each relation connects element types allowed by Table~\ref{tab:
 State ownership & Every state has one owner; an object with an input state of a process also has an output state of it & Program \\
 Connectivity & No isolated elements; the support path is connected, starts at a question finding and ends at the answer element & Program \\
 Citation validity & Every cited passage identifier exists in $E_q$ & Program \\
-Provided passages & In the full system, every cited passage was provided to the Reasoning Agent in that round & Program \\
+Provided passages & Every passage cited in the explanation or the graph was given to the Reasoning Agent & Program \\
 Question spans & Every question span occurs verbatim in the stem (after normalization) & Program \\
 Grounding rules & Each grounding has the required span or citations, and \emph{none} cites nothing & Program \\
-Evidence support & Each cited passage actually supports the element & Verification Agent \\
-Applicability & The element applies to this patient, not only to the disease in general & Verification Agent \\
-Answer consistency & The answer path supports the selected option rather than another option & Verification Agent \\
+Evidence support & The cited passages state the general fact or mechanism that the element expresses & Verification Agent \\
+Applicability & The element is not contradicted by the case and is relevant to it & Verification Agent \\
+Relation semantics & Each relation is used with its OPM meaning (e.g., no exhibition for causation) & Verification Agent \\
+Answer consistency & The support path supports the selected option rather than another option & Verification Agent \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-The Verification Agent receives the question, the options, the complete output of the Reasoning Agent, the text of the cited passages, the notes of the Evidence Agent, the identifiers of the passages in $E_q$ that were not selected, and the findings of the validators. Each finding names the element concerned, the check that failed, and a suggested action: \emph{add evidence}, \emph{revise grounding}, \emph{revise relation}, \emph{reattach state}, \emph{remove element}, or \emph{revise answer link}. Findings of type \emph{add evidence} are routed to the Evidence Agent; all others are routed to the Reasoning Agent. Validator findings are converted into the same form: a citation problem becomes \emph{add evidence}, an endpoint problem \emph{revise relation}, an ownership problem \emph{reattach state}, an isolated element \emph{remove element}, and a support-path problem \emph{revise answer link}.
+The Verification Agent receives the question, the options, the complete output of the Reasoning Agent, the text of all passages of $E_q$, the notes of the Evidence Agent, and the findings of the validators. Each finding names the element concerned, the check that failed, and a suggested action: \emph{add evidence}, \emph{revise grounding}, \emph{revise relation}, \emph{reattach state}, \emph{remove element}, or \emph{revise answer link}. All findings are routed to the Reasoning Agent.
+
+The criteria of the Verification Agent are deliberately limited to what the evidence can provide. A textbook passage describes diseases and mechanisms in general and cannot confirm a fact about a particular patient. A cited passage therefore counts as support if it states the general fact or mechanism that the element expresses, and an applicability finding is raised only if the case contradicts the element or the element is irrelevant to the case. A finding of type \emph{add evidence} must name at least one passage of $E_q$ that could support the element; content that no passage covers may remain grounded as \emph{none}, which is not itself a finding. Every finding must be resolvable by changing the graph, so the agent may not request information that is absent from both the question and $E_q$.
+
+Validator findings are converted into the same form. A citation of a passage outside $E_q$ or outside the passages given to the Reasoning Agent, and an element grounded in passages without any citation, become \emph{add evidence}; an endpoint problem or a duplicate identifier becomes \emph{revise relation}; an ownership problem \emph{reattach state}; an isolated element \emph{remove element}; a missing or broken support path or a missing answer element \emph{revise answer link}; and a question span that is not found in the stem or any other violated grounding rule \emph{revise grounding}. An \emph{add evidence} finding of the Verification Agent without candidate passages, or with candidates outside $E_q$, is kept but flagged, and such findings are counted in the evaluation.
 
 A passed check does not establish medical correctness. The validators confirm structure, and the Verification Agent judges support with respect to the cited passages. The Verification Agent is part of the system and is therefore not used as the independent evaluator in Chapter~\ref{chap:setup}.
 
@@ -187,34 +192,46 @@ A passed check does not establish medical correctness. The validators confirm st
 \section{Bounded Repair Controller}
 \label{sec:controller}
 
-A deterministic controller coordinates the agents (Algorithm~\ref{alg:controller}). It allows at most $B = 2$ repair rounds. After every round it checks the findings, and it stops when no finding remains (\emph{accepted}), when a round produces the same findings as the previous one (\emph{no progress}), or when the budget is exhausted. Two findings are the same if they agree in element, check, and action. Every round is stored, and the output of round 0 (before any repair) is kept so that the effect of repair can be measured without running the system twice.
+A deterministic controller coordinates the agents (Algorithm~\ref{alg:controller}). It allows at most $B = 2$ repair rounds, so a question uses at most seven calls: three in round 0 and two (Reasoning and Verification) in each repair round. After every round it checks the findings, and it stops when no finding remains (\emph{accepted}), when a round does not reduce the number of findings (\emph{no progress}), or when the budget is exhausted. Progress is measured by the number of findings rather than by their identity, because the Reasoning Agent assigns new element identifiers when it rebuilds a graph, so that the same problem rarely carries the same identifier in two rounds.
+
+Every round is stored. The final output is the stored round with the fewest findings; if several rounds have the same number, the earliest is chosen. Rounds whose verification succeeded are preferred, so that a round without findings only because the Verification Agent's output was invalid is not chosen. A repair is thus adopted only if it reduces the number of findings, and a round that makes the graph worse is kept in the trace but not returned. This rule was introduced after the pilot showed that the last round often had more findings than an earlier one (Section~\ref{sec:pilot_results}); runs are also scored with the last round as output, so the effect of the rule is reported. The output of round 0 is the output of condition C4 (Chapter~\ref{chap:setup}), so the effect of repair is measured without running the system twice.
 
 \begin{algorithm}[H]
 \caption{Bounded verification and repair for one question.}
 \label{alg:controller}
 \begin{algorithmic}[1]
 \Require question $q$, options $\mathcal{O}$, passages $E_q$, budget $B$
-\State $\mathcal{E} \gets \textsc{EvidenceAgent}(q, \mathcal{O}, E_q)$
-\State $(\hat{a}, G) \gets \textsc{ReasoningAgent}(q, \mathcal{O}, \mathcal{E})$
-\State $F \gets \textsc{Validate}(G, E_q) \cup \textsc{Verify}(q, \hat{a}, G, \mathcal{E})$
-\State store $(\hat{a}, G, F)$ as round 0
-\If{$F = \emptyset$} \State \Return round 0 (accepted) \EndIf
+\State $\mathcal{E} \gets \textsc{EvidenceAgent}(q, \mathcal{O}, E_q)$ \Comment{round 0 only}
+\State $(\hat{a}_0, G_0) \gets \textsc{ReasoningAgent}(q, \mathcal{O}, E_q, \mathcal{E})$
+\State $F_0 \gets \textsc{Validate}(G_0, E_q) \cup \textsc{Verify}(q, \mathcal{O}, \hat{a}_0, G_0, E_q, \mathcal{E})$
+\State store round 0; $\textit{reason} \gets$ budget exhausted
 \For{$b = 1$ \textbf{to} $B$}
-  \If{$F$ contains \emph{add evidence} findings}
-     \State $\mathcal{E} \gets \textsc{EvidenceAgent}(q, \mathcal{O}, E_q, \mathcal{E}, F)$
-  \EndIf
-  \State $(\hat{a}, G) \gets \textsc{ReasoningAgent}(q, \mathcal{O}, \mathcal{E}, G, F)$
-  \State $F' \gets \textsc{Validate}(G, E_q) \cup \textsc{Verify}(q, \hat{a}, G, \mathcal{E})$
-  \State store $(\hat{a}, G, F')$ as round $b$
-  \If{$F' = \emptyset$} \State \Return round $b$ (accepted) \EndIf
-  \If{$F' = F$} \State \Return round $b$ (no progress) \EndIf
-  \State $F \gets F'$
+  \If{$F_{b-1} = \emptyset$} \State $\textit{reason} \gets$ accepted; \textbf{break} \EndIf
+  \State $(\hat{a}_b, G_b) \gets \textsc{ReasoningAgent}(q, \mathcal{O}, E_q, \mathcal{E}, \hat{a}_{b-1}, G_{b-1}, F_{b-1})$
+  \State $F_b \gets \textsc{Validate}(G_b, E_q) \cup \textsc{Verify}(q, \mathcal{O}, \hat{a}_b, G_b, E_q, \mathcal{E})$
+  \State store round $b$
+  \If{$F_b = \emptyset$} \State $\textit{reason} \gets$ accepted; \textbf{break} \EndIf
+  \If{$|F_b| \geq |F_{b-1}|$} \State $\textit{reason} \gets$ no progress; \textbf{break} \EndIf
 \EndFor
-\State \Return round $B$ (budget exhausted) and the trace of all rounds
+\State $r^{*} \gets$ the stored round with the fewest findings (earliest on ties)
+\State \Return $(\hat{a}_{r^{*}}, G_{r^{*}})$, \textit{reason}, and the trace of all rounds
 \end{algorithmic}
 \end{algorithm}
 
-If findings remain after the last round, the output is returned with its unresolved findings rather than discarded. Two failure cases are handled explicitly. If the Reasoning Agent returns an invalid output in a repair round, the controller stops and returns the last valid round. If the Verification Agent returns an invalid output, the round's findings consist of the validator findings only; when these are empty, the question stops with the separate outcome \emph{verifier invalid}, so that \emph{accepted} always means that a verification took place. The controller records, for every call, the agent, the round, the number of input, output, and reasoning tokens, and the latency.
+If findings remain after the last round, the output is returned with its unresolved findings rather than discarded. Invalid outputs are handled explicitly. If the Evidence Agent or the Reasoning Agent returns an invalid output in round 0, the question has no valid output and is counted as invalid, which the evaluation treats as an incorrect answer. If the Reasoning Agent returns an invalid output in a repair round, the controller stops and selects among the valid rounds. If the Verification Agent returns an invalid output, the round's findings consist of the validator findings only; when these are empty, the question stops with the separate outcome \emph{verifier invalid}, so that \emph{accepted} always means that a verification took place. The controller records, for every call, the agent, the round, the number of input, output, and reasoning tokens, and the latency.
+
+\subsection{Revisions during the Development Pilot}
+\label{sec:pilot_revisions}
+
+The full system was revised once, on the basis of a run on two pilot questions; the evaluation set was not used. In the first version, the Reasoning Agent received only the passages selected by the Evidence Agent, the Evidence Agent was called again whenever the verifier requested evidence, the verifier judged whether a passage established the element for the particular patient, and \emph{no progress} required identical findings in two consecutive rounds. Both questions were answered correctly, but neither converged: both used the full budget of nine calls per question. Four problems were observed.
+\begin{enumerate}[label=(\roman*)]
+  \item The verifier requested patient-specific proof, such as a passage showing that a given degree of stenosis limited blood flow in this patient, which no textbook passage can provide. The Evidence Agent therefore reported the same gaps in every round.
+  \item Only one of the repair calls of the Evidence Agent selected a new passage.
+  \item Repair degraded one graph: it removed question findings, moved the distinguishing finding off the support path, and added hedged labels.
+  \item Because element identifiers changed between rounds, identical problems never produced identical findings, and the \emph{no progress} rule never applied.
+\end{enumerate}
+In addition, the Reasoning Agent saw fewer passages than the single-call conditions, and the share of relations grounded as \emph{none} in round 0 was higher than in C2. A comparison with C2 would thus have mixed the effect of role separation with the effect of less evidence. The revisions described in this chapter (all of $E_q$ for the Reasoning and Verification Agents, the general-mechanism criterion, mandatory candidate passages for \emph{add evidence}, the Evidence Agent in round 0 only, the repair instructions, and the count-based stopping rule) address these problems. On the same two questions, the revised system used five calls per question instead of nine, at about \$0.13 instead of \$0.22 per question, and both questions stopped after one repair round. The repair of one question, however, resolved five of its six findings while introducing six new ones. The full pilot run with the revised system confirmed this pattern (Section~\ref{sec:pilot_results}); no further changes were made to the agents.
+% 数字来源：C3 2 题 pilot（v1: 0deb257，v2: 9a3e258），ecad 6 → 7（按内容对应：1 仍存在、5 已解决、6 新出现）。
 
 %==============================================================================
 \section{Semi-Automated OPCloud Modeling Workflow}
@@ -240,4 +257,4 @@ A call is retried at most once, and only after a network or rate-limit error; an
 \section{Chapter Summary}
 \label{sec:ch4_summary}
 
-This chapter defined an evidence-linked OPM representation with explicit state ownership, a constrained relation vocabulary, element-level evidence references, and an explicit link from the graph to the selected answer. It described three agents that select evidence, build the graph, and verify it, and a controller that performs at most two rounds of localized repair while recording cost. The next chapter describes how the contribution of each component is measured.
+This chapter defined an evidence-linked OPM representation with explicit state ownership, a constrained relation vocabulary, element-level evidence references, and an explicit link from the graph to the selected answer. It described three agents that recommend evidence, build the graph, and verify it, and a controller that performs at most two rounds of localized repair, adopts a repair only if it reduces the number of findings, and records the cost of every call. The next chapter describes how the contribution of each component is measured.
