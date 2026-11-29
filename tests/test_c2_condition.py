@@ -114,12 +114,66 @@ def test_state_owner_must_exist_and_be_an_object():
     assert set(problems(run(graph), "state_ownership")) >= {("s1", "owner_not_object"), ("s2", "unknown_owner")}
 
 
-def test_input_and_output_states_of_a_process_must_share_owner():
+def test_input_state_owner_must_also_have_output_state():
     graph = good_graph()
-    graph["states"][1]["owner_object_id"] = "o3"  # p1 now turns a state of o2 into a state of o3
+    graph["states"][1]["owner_object_id"] = "o3"  # p1 takes o2 out of s1 but puts no state of o2 out
     result = run(graph)
-    assert problems(result, "state_ownership") == [("p1", "input_output_state_owner_mismatch")]
-    assert result["checks"]["state_ownership"]["issues"][0]["relations"] == ["r1", "r2"]
+    assert problems(result, "state_ownership") == [("p1", "input_state_owner_without_output_state")]
+    issue = result["checks"]["state_ownership"]["issues"][0]
+    assert issue["owner"] == "o2" and issue["relations"] == ["r1"]
+
+
+def test_process_with_only_input_state_fails():
+    graph = good_graph()
+    graph["relations"] = [r for r in graph["relations"] if r["id"] != "r2"]
+    graph["states"][1]["is_question_finding"] = False
+    assert problems(run(graph), "state_ownership") == [("p1", "input_state_owner_without_output_state")]
+
+
+def _pilot_structure(objects, processes, states, relations, path, answer):
+    """A graph skeleton with neutral grounding, for structures observed in pilot runs."""
+    return {
+        "objects": [{"id": i, "label": i, "is_question_finding": i in path[:1], **g()} for i in objects],
+        "processes": [{"id": i, "label": i, **g()} for i in processes],
+        "states": [{"id": i, "label": i, "owner_object_id": o, "is_question_finding": i in path[:1], **g()}
+                   for i, o in states],
+        "relations": [{"id": i, "type": t, "source_id": a, "target_id": b, **g()} for i, t, a, b in relations],
+        "answer_element_id": answer, "support_path": path,
+    }
+
+
+# The two C2 pilot graphs (run 20261128T145539Z_C2_pilot_97b571a) that the first,
+# stricter rule rejected; both are valid OPM under the relaxed rule of Chapter 4.
+PILOT_THROMBOEMBOLISM = _pilot_structure(  # mq_97be471f: thrombus moves; cardiopulmonary status gets a state
+    objects=["o1", "o2", "o3", "o4"], processes=["p1", "p2", "p3"],
+    states=[("s1", "o1"), ("s3", "o3"), ("s4", "o3"), ("s5", "o4"), ("s6", "o4")],
+    relations=[("r1", "output_state", "p1", "s1"), ("r2", "invocation", "p1", "p2"), ("r3", "effect", "p2", "o2"),
+               ("r4", "output_state", "p2", "s3"), ("r5", "input_state", "s3", "p3"),
+               ("r6", "output_state", "p3", "s4"), ("r7", "output_state", "p3", "s5"),
+               ("r8", "output_state", "p3", "s6")],
+    path=["s5", "r7", "p3"], answer="p3")
+PILOT_SQUATTING = _pilot_structure(  # mq_4c5d7f4e: squatting changes cyanosis and also makes the murmur louder
+    objects=["o1", "o2", "o3", "o5"], processes=["p2", "p3", "p4"],
+    states=[("s1", "o1"), ("s2", "o2"), ("s3", "o2"), ("s4", "o1"), ("s5", "o3")],
+    relations=[("r4", "output_state", "p2", "s1"), ("r5", "output_state", "p2", "s2"),
+               ("r6", "input_state", "s2", "p3"), ("r7", "output_state", "p3", "s3"),
+               ("r8", "output_state", "p3", "s5"), ("r9", "input_state", "s1", "p4"),
+               ("r10", "output_state", "p4", "s4"), ("r11", "instrument", "o5", "p4")],
+    path=["s1", "r9", "p4"], answer="p4")
+
+
+@pytest.mark.parametrize("graph", [PILOT_THROMBOEMBOLISM, PILOT_SQUATTING], ids=["thromboembolism", "squatting"])
+def test_pilot_graphs_rejected_by_first_rule_now_pass(graph):
+    result = run(copy.deepcopy(graph))
+    assert result["checks"]["state_ownership"]["passed"], result["checks"]["state_ownership"]["issues"]
+    assert result["all_passed"], {n: c["issues"] for n, c in result["checks"].items() if c["issues"]}
+
+
+def test_pilot_thromboembolism_still_fails_if_thrombus_has_no_output_state():
+    graph = copy.deepcopy(PILOT_THROMBOEMBOLISM)
+    graph["relations"] = [r for r in graph["relations"] if r["id"] != "r6"]
+    graph["states"] = [s for s in graph["states"] if s["id"] != "s4"]
+    assert problems(run(graph), "state_ownership") == [("p3", "input_state_owner_without_output_state")]
 
 
 def test_process_with_only_output_state_passes():
@@ -159,6 +213,18 @@ def test_support_path_may_start_at_finding_state_and_runs_undirected():
     graph["states"][1]["is_question_finding"] = True
     graph["support_path"] = ["s2", "r2", "p1", "r4", "o3"]  # r2 is p1 -> s2, walked backwards
     assert run(graph)["support_path_valid"] is True
+
+
+def test_ownership_is_not_a_path_step():
+    graph = good_graph()
+    graph["objects"][0]["is_question_finding"] = False
+    graph["states"][1]["is_question_finding"] = True
+    # s2 -> its owner o2 has no relation; listing them as neighbours is not a valid step
+    graph["support_path"] = ["s2", "o2"]
+    graph["answer_element_id"] = "o2"
+    assert ("o2", "support_path_expected_relation") in problems(run(graph), "connectivity")
+    graph["support_path"] = ["s2", "r2", "o2"]  # r2 links p1 and s2, not s2 and o2
+    assert ("r2", "support_path_relation_does_not_connect_neighbours") in problems(run(graph), "connectivity")
 
 
 def test_answer_element_must_be_an_element():
@@ -325,6 +391,29 @@ def test_score_c2(fake_data):
     assert graph["relation_types"]["result"] == 2
     text = score_run.format_summary(score)
     assert "check citation_validity" in text and "Element grounding" in text
+
+
+def test_score_recomputes_validation_and_keeps_runtime_record(fake_data, monkeypatch):
+    run_dir, _ = _run_c2(fake_data)
+    pred_path = run_dir / "predictions/q0.json"
+    runtime_before = pred_path.read_text()
+    # simulate a validator change after the run: citation check no longer fails
+    import evidence_graph.validate as validate_module
+    real = validate_module.validate_graph
+
+    def lenient(graph, *, answer, stem, allowed_passages):
+        return real(graph, answer=answer, stem=stem, allowed_passages=allowed_passages | {"Made:up"})
+
+    monkeypatch.setattr(score_run, "validate_graph", lenient)
+    score = score_run.score_run(run_dir, dataset_dir=fake_data / "dataset")
+    assert pred_path.read_text() == runtime_before  # run directory untouched
+    graph = score["graph"]
+    assert graph["checks"]["citation_validity"]["rate"] == 1.0
+    assert [c["question_id"] for c in graph["validation_changed_vs_runtime"]] == ["q0", "q1"]
+    assert graph["validation_changed_vs_runtime"][0]["checks"]["citation_validity"] == {"runtime": False,
+                                                                                       "current": True}
+    assert set(graph["validator_sha256"]) == {"src/evidence_graph/validate.py", "src/evidence_graph/grounding.py"}
+    assert all(len(h) == 64 for h in graph["validator_sha256"].values())
 
 
 def test_render_graph(fake_data, tmp_path):

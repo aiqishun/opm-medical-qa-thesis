@@ -1,0 +1,1459 @@
+{
+  "answer": "D",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 2,
+    "repair_rounds_used": 2,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "D",
+        "evidence": {
+          "copy_flags": [],
+          "selected": [
+            "Neurology_Adams:002191",
+            "Surgery_Schwartz:003597"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "check": "relation_semantics",
+            "problem": "The instrument relation treats the three alternative diagnoses as a single enabling object rather than representing how each can precipitate cardiogenic shock.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "check": "evidence_support",
+            "problem": "The cited passages support reduced output in infarction and aortic stenosis and elevated exercise wedge pressure in mitral stenosis, but they do not establish that all three listed conditions can precipitate cardiogenic shock, particularly atrial fibrillation.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "check": "evidence_support",
+            "problem": "The link between cardiogenic shock and high wedge pressure in this left-sided hemodynamic profile lacks a supporting citation; the mitral stenosis passage discusses exercise wedge pressure, not shock.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "check": "evidence_support",
+            "problem": "The uncited link from cardiogenic shock to decreased cardiac output is part of the diagnostic inference that distinguishes this presentation from other shock profiles.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "check": "answer_consistency",
+            "problem": "The support path starts from high wedge pressure alone and omits the decreased cardiac output and clinical evidence of shock needed to infer the cardiogenic shock profile before linking it to option D.",
+            "source": "verifier",
+            "target_id": "o4",
+            "target_known": true
+          }
+        ],
+        "n_findings": 5,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "decreased cardiac output and high pulmonary capillary wedge pressure",
+              "sentence": "The patient has profound hypotension and cold, clammy skin, with decreased cardiac output and high pulmonary capillary wedge pressure."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Low cardiac output despite elevated left-sided filling pressure points to cardiogenic shock."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Neurology_Adams:002191",
+                "Surgery_Schwartz:003597"
+              ],
+              "question_quote": null,
+              "sentence": "Acute myocardial infarction can reduce cardiac output, and significant left-sided valvular stenosis can impede forward flow or raise upstream filling pressure."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Atrial fibrillation can also precipitate cardiogenic shock when a rapid ventricular rate and loss of coordinated atrial contraction severely impair ventricular filling."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Hemorrhage causes hypovolemic shock, sepsis classically causes distributive shock, and massive pulmonary embolism causes obstructive shock with a usually normal or low wedge pressure."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Therefore, the best answer is D: I, II, and IV."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o4",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Pulmonary capillary wedge pressure",
+                "passage_ids": [],
+                "question_quote": "pulmonary capillary wedge pressure"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Cardiac output",
+                "passage_ids": [],
+                "question_quote": "cardiac output"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Arterial blood pressure",
+                "passage_ids": [],
+                "question_quote": "hypotensive to 70/42 mm Hg"
+              },
+              {
+                "grounding": "none",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Alternative cardiac causes: acute myocardial infarction, atrial fibrillation, or valvular stenosis (I, II, IV)",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Skin",
+                "passage_ids": [],
+                "question_quote": "skin"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Cardiogenic shock: failure of effective forward flow with elevated left-sided filling pressure",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Compensatory cutaneous vasoconstriction and sweating",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o4",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s4",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "High wedge pressure",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "high pulmonary capillary wedge pressure"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Decreased cardiac output",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "decreased cardiac output"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Hypotensive at 70/42 mm Hg",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "hypotensive to 70/42 mm Hg"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Cold and clammy",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": "skin is cold and clammy"
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r2",
+              "p1",
+              "r1",
+              "o4"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "provided_passages": [
+          "Neurology_Adams:002191",
+          "Surgery_Schwartz:003597"
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "D",
+        "evidence": {
+          "added": [],
+          "copy_flags": [],
+          "gap_responses": [
+            {
+              "note": "The syncope passage links infarction and aortic stenosis to low output, not specifically to cardiogenic shock. The mitral stenosis passage discusses coexisting atrial fibrillation but does not show that it precipitates shock.",
+              "outcome": "no_support_in_passages",
+              "passage_ids": [],
+              "target_id": "r1"
+            },
+            {
+              "note": "The elevated wedge pressure in the mitral stenosis passage is measured during exercise. No passage links elevated wedge pressure to left-sided cardiogenic shock.",
+              "outcome": "no_support_in_passages",
+              "passage_ids": [],
+              "target_id": "r2"
+            },
+            {
+              "note": "The syncope passage identifies conditions that can lower cardiac output, but no passage describes low output as a feature of cardiogenic shock or uses it to distinguish shock profiles.",
+              "outcome": "no_support_in_passages",
+              "passage_ids": [],
+              "target_id": "r3"
+            }
+          ],
+          "selected": [
+            "Neurology_Adams:002191",
+            "Surgery_Schwartz:003597"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "add_evidence",
+            "check": "evidence_support",
+            "problem": "The diagnostic link between cardiogenic shock and the combined finding of low cardiac output, profound hypotension, and elevated wedge pressure has no supporting citation.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "check": "evidence_support",
+            "problem": "Neither cited passage establishes that each of the three proposed causes can precipitate cardiogenic shock with the hemodynamic profile in the stem.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "check": "evidence_support",
+            "problem": "The infarction passage links myocardial infarction to reduced cardiac output but does not establish the asserted progression from loss of contractility to acute cardiac decompensation.",
+            "source": "verifier",
+            "target_id": "r7",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "check": "evidence_support",
+            "problem": "The passages mention tachyarrhythmias generally and atrial fibrillation in mitral stenosis, but neither shows that rapid atrial fibrillation can impair ventricular filling enough to precipitate acute cardiac decompensation.",
+            "source": "verifier",
+            "target_id": "r8",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "check": "evidence_support",
+            "problem": "The cited findings of aortic outflow obstruction and elevated exercise wedge pressure in mitral stenosis do not establish that severe left-sided valvular stenosis can precipitate acute cardiac decompensation.",
+            "source": "verifier",
+            "target_id": "r9",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "check": "answer_consistency",
+            "problem": "The support path reaches a process already labeled with D but does not distinguish D from C by explaining why pulmonary embolism can lower cardiac output without typically producing the elevated wedge pressure in the stem.",
+            "source": "verifier",
+            "target_id": "p6",
+            "target_known": true
+          }
+        ],
+        "n_findings": 6,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "decreased cardiac output and high pulmonary capillary wedge pressure",
+              "sentence": "The patient has profound hypotension and cold, clammy skin, with decreased cardiac output and high pulmonary capillary wedge pressure."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Low cardiac output despite elevated left-sided filling pressure points to cardiogenic shock."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Neurology_Adams:002191",
+                "Surgery_Schwartz:003597"
+              ],
+              "question_quote": null,
+              "sentence": "Acute myocardial infarction can reduce cardiac output, and significant left-sided valvular stenosis can impede forward flow or raise upstream filling pressure."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Atrial fibrillation can also precipitate cardiogenic shock when a rapid ventricular rate and loss of coordinated atrial contraction severely impair ventricular filling."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Hemorrhage causes hypovolemic shock, sepsis classically causes distributive shock, and massive pulmonary embolism causes obstructive shock with a usually normal or low wedge pressure."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Therefore, the best answer is D: I, II, and IV."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p6",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Circulatory hemodynamics",
+                "passage_ids": [],
+                "question_quote": "inadequate circulation of blood, with decreased cardiac output and high pulmonary capillary wedge pressure"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Cardiac output",
+                "passage_ids": [],
+                "question_quote": "cardiac output"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Arterial blood pressure",
+                "passage_ids": [],
+                "question_quote": "hypotensive to 70/42 mm Hg"
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Skin",
+                "passage_ids": [],
+                "question_quote": "skin"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Cardiogenic shock: failure of effective forward flow with elevated left-sided filling pressure",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Compensatory cutaneous vasoconstriction and sweating",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Loss of myocardial contractility during acute infarction (I)",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Impaired ventricular filling during rapid atrial fibrillation (II)",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p5",
+                "label": "Restriction of forward flow by severe left-sided valvular stenosis (IV), such as aortic stenosis",
+                "passage_ids": [
+                  "Neurology_Adams:002191"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p6",
+                "label": "Acute cardiac decompensation from infarction, atrial fibrillation, or valvular stenosis (D: I, II, IV)",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p6",
+                "target_id": "p1",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p6",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "p6",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "p6",
+                "type": "invocation"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Inadequate circulation with profound hypotension, decreased cardiac output, and high wedge pressure",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "inadequate circulation of blood, with decreased cardiac output and high pulmonary capillary wedge pressure"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Decreased cardiac output",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "decreased cardiac output"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Hypotensive at 70/42 mm Hg",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "hypotensive to 70/42 mm Hg"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Cold and clammy",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": "skin is cold and clammy"
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r2",
+              "p1",
+              "r1",
+              "p6"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "provided_passages": [
+          "Neurology_Adams:002191",
+          "Surgery_Schwartz:003597"
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "D",
+        "evidence": {
+          "added": [],
+          "copy_flags": [],
+          "gap_responses": [
+            {
+              "note": "No passage combines low output, profound hypotension, and elevated wedge pressure into a diagnostic profile for cardiogenic shock. The mitral stenosis passage reports wedge pressure during exercise, not shock.",
+              "outcome": "no_support_in_passages",
+              "passage_ids": [],
+              "target_id": "r2"
+            },
+            {
+              "note": "The passages cover individual findings such as low output or elevated exercise wedge pressure, but do not establish that each of the proposed causes can produce the full shock profile.",
+              "outcome": "no_support_in_passages",
+              "passage_ids": [],
+              "target_id": "r1"
+            },
+            {
+              "note": "The syncope passage associates infarction with low output but does not explain how impaired contractility after infarction progresses to acute decompensation.",
+              "outcome": "no_support_in_passages",
+              "passage_ids": [],
+              "target_id": "r7"
+            },
+            {
+              "note": "The passages discuss tachyarrhythmias generally or mention atrial fibrillation in patients with mitral stenosis. Neither describes rapid atrial fibrillation impairing ventricular filling enough to cause acute decompensation.",
+              "outcome": "no_support_in_passages",
+              "passage_ids": [],
+              "target_id": "r8"
+            },
+            {
+              "note": "One passage connects aortic stenosis to outflow obstruction, and another discusses elevated exercise wedge pressure in mitral stenosis. Neither directly links severe left-sided stenosis to acute decompensation.",
+              "outcome": "no_support_in_passages",
+              "passage_ids": [],
+              "target_id": "r9"
+            }
+          ],
+          "selected": [
+            "Neurology_Adams:002191",
+            "Surgery_Schwartz:003597"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "check": "relation_semantics",
+            "problem": "The invocation treats the answer node's description of low-output cardiac decompensation with elevated filling pressure as a trigger for the same shock process it already describes.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "check": "evidence_support",
+            "problem": "The support path relies on elevated wedge pressure as a feature of left-sided cardiogenic shock, but neither cited passage establishes that hemodynamic link.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "check": "evidence_support",
+            "problem": "The link between cardiogenic shock and decreased cardiac output is ungrounded, even though low output is part of the hemodynamic pattern used to identify the patient's shock.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "check": "evidence_support",
+            "problem": "The cited syncope passage associates infarction with low output but does not establish that infarct-related pump failure can cause the elevated-filling-pressure shock represented by the answer node.",
+            "source": "verifier",
+            "target_id": "r7",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "check": "evidence_support",
+            "problem": "Neither cited passage establishes that rapid atrial fibrillation can precipitate the cardiogenic shock phenotype represented by the answer node.",
+            "source": "verifier",
+            "target_id": "r8",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "check": "evidence_support",
+            "problem": "The passages describe outflow obstruction in aortic stenosis and elevated exercise wedge pressure in mitral stenosis, but neither establishes that severe left-sided valvular stenosis can precipitate the acute shock represented by the answer node.",
+            "source": "verifier",
+            "target_id": "r9",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "check": "evidence_support",
+            "problem": "The normal or low wedge pressure attributed to pulmonary embolism is central to distinguishing D from C, but the cited pulmonary embolism passage supports pulmonary flow obstruction and low output, not the wedge-pressure response.",
+            "source": "verifier",
+            "target_id": "r11",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "check": "answer_consistency",
+            "problem": "The support path goes from elevated wedge pressure through cardiogenic shock to a node that already lists D, without tracing the low-output finding, establishing the three included causes, or distinguishing D from the pulmonary embolism option.",
+            "source": "verifier",
+            "target_id": "p6",
+            "target_known": true
+          }
+        ],
+        "n_findings": 8,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "decreased cardiac output and high pulmonary capillary wedge pressure",
+              "sentence": "The patient has profound hypotension and cold, clammy skin, with decreased cardiac output and high pulmonary capillary wedge pressure."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Low cardiac output despite elevated left-sided filling pressure points to cardiogenic shock."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Neurology_Adams:002191",
+                "Surgery_Schwartz:003597"
+              ],
+              "question_quote": null,
+              "sentence": "Acute myocardial infarction can reduce cardiac output, and significant left-sided valvular stenosis can impede forward flow or raise upstream filling pressure."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Atrial fibrillation can also precipitate cardiogenic shock when a rapid ventricular rate and loss of coordinated atrial contraction severely impair ventricular filling."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Hemorrhage causes hypovolemic shock, sepsis classically causes distributive shock, and massive pulmonary embolism causes obstructive shock with a usually normal or low wedge pressure."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Therefore, the best answer is D: I, II, and IV."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p6",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Pulmonary capillary wedge pressure",
+                "passage_ids": [],
+                "question_quote": "pulmonary capillary wedge pressure"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Cardiac output",
+                "passage_ids": [],
+                "question_quote": "cardiac output"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Arterial blood pressure",
+                "passage_ids": [],
+                "question_quote": "hypotensive to 70/42 mm Hg"
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Skin",
+                "passage_ids": [],
+                "question_quote": "skin"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Cardiogenic shock: failure of effective forward flow with elevated left-sided filling pressure",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Compensatory cutaneous vasoconstriction and sweating",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Loss of myocardial contractility during acute infarction (I)",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Impaired ventricular filling during rapid atrial fibrillation (II)",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p5",
+                "label": "Restriction of forward flow by severe left-sided valvular stenosis (IV), such as aortic stenosis",
+                "passage_ids": [
+                  "Neurology_Adams:002191"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p6",
+                "label": "Acute cardiac decompensation with impaired forward flow and upstream pressure elevation from infarction, atrial fibrillation, or left-sided valvular stenosis (D: I, II, IV)",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p7",
+                "label": "Pulmonary embolism (V): obstruction of pulmonary blood flow",
+                "passage_ids": [
+                  "Neurology_Adams:002191"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p6",
+                "target_id": "p1",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p6",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "p6",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "p6",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r10",
+                "passage_ids": [
+                  "Neurology_Adams:002191"
+                ],
+                "question_quote": null,
+                "source_id": "p7",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r11",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p7",
+                "target_id": "s5",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "High pulmonary capillary wedge pressure",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "high pulmonary capillary wedge pressure"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Decreased cardiac output",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "decreased cardiac output"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Hypotensive at 70/42 mm Hg",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "hypotensive to 70/42 mm Hg"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Cold and clammy",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": "skin is cold and clammy"
+              },
+              {
+                "grounding": "none",
+                "id": "s5",
+                "is_question_finding": false,
+                "label": "Usually normal or low wedge pressure because pulmonary obstruction limits left-heart filling",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r2",
+              "p1",
+              "r1",
+              "p6"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "provided_passages": [
+          "Neurology_Adams:002191",
+          "Surgery_Schwartz:003597"
+        ],
+        "reasoning_valid": true,
+        "round": 2,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "stop_reason": "budget_exhausted"
+  },
+  "invalid_reason": null,
+  "n_calls": 9,
+  "output": {
+    "answer": "D",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "decreased cardiac output and high pulmonary capillary wedge pressure",
+        "sentence": "The patient has profound hypotension and cold, clammy skin, with decreased cardiac output and high pulmonary capillary wedge pressure."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Low cardiac output despite elevated left-sided filling pressure points to cardiogenic shock."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Neurology_Adams:002191",
+          "Surgery_Schwartz:003597"
+        ],
+        "question_quote": null,
+        "sentence": "Acute myocardial infarction can reduce cardiac output, and significant left-sided valvular stenosis can impede forward flow or raise upstream filling pressure."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Atrial fibrillation can also precipitate cardiogenic shock when a rapid ventricular rate and loss of coordinated atrial contraction severely impair ventricular filling."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Hemorrhage causes hypovolemic shock, sepsis classically causes distributive shock, and massive pulmonary embolism causes obstructive shock with a usually normal or low wedge pressure."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Therefore, the best answer is D: I, II, and IV."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p6",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Pulmonary capillary wedge pressure",
+          "passage_ids": [],
+          "question_quote": "pulmonary capillary wedge pressure"
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Cardiac output",
+          "passage_ids": [],
+          "question_quote": "cardiac output"
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Arterial blood pressure",
+          "passage_ids": [],
+          "question_quote": "hypotensive to 70/42 mm Hg"
+        },
+        {
+          "grounding": "question",
+          "id": "o5",
+          "is_question_finding": false,
+          "label": "Skin",
+          "passage_ids": [],
+          "question_quote": "skin"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Cardiogenic shock: failure of effective forward flow with elevated left-sided filling pressure",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Compensatory cutaneous vasoconstriction and sweating",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p3",
+          "label": "Loss of myocardial contractility during acute infarction (I)",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p4",
+          "label": "Impaired ventricular filling during rapid atrial fibrillation (II)",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p5",
+          "label": "Restriction of forward flow by severe left-sided valvular stenosis (IV), such as aortic stenosis",
+          "passage_ids": [
+            "Neurology_Adams:002191"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p6",
+          "label": "Acute cardiac decompensation with impaired forward flow and upstream pressure elevation from infarction, atrial fibrillation, or left-sided valvular stenosis (D: I, II, IV)",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p7",
+          "label": "Pulmonary embolism (V): obstruction of pulmonary blood flow",
+          "passage_ids": [
+            "Neurology_Adams:002191"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p6",
+          "target_id": "p1",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "p6",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r8",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "p6",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r9",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p5",
+          "target_id": "p6",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r10",
+          "passage_ids": [
+            "Neurology_Adams:002191"
+          ],
+          "question_quote": null,
+          "source_id": "p7",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r11",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p7",
+          "target_id": "s5",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "High pulmonary capillary wedge pressure",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "high pulmonary capillary wedge pressure"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Decreased cardiac output",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "decreased cardiac output"
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Hypotensive at 70/42 mm Hg",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "hypotensive to 70/42 mm Hg"
+        },
+        {
+          "grounding": "question",
+          "id": "s4",
+          "is_question_finding": true,
+          "label": "Cold and clammy",
+          "owner_object_id": "o5",
+          "passage_ids": [],
+          "question_quote": "skin is cold and clammy"
+        },
+        {
+          "grounding": "none",
+          "id": "s5",
+          "is_question_finding": false,
+          "label": "Usually normal or low wedge pressure because pulmonary obstruction limits left-heart filling",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r2",
+        "p1",
+        "r1",
+        "p6"
+      ]
+    }
+  },
+  "question_id": "mq_bc1defbfe9631047b557ef5e3b96edfbe24805d776189eb3ed4c6448cf03cf88",
+  "run_id": "20261129T073537Z_C3_pilot_0deb257",
+  "validity": "valid"
+}

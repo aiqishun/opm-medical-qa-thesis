@@ -169,6 +169,7 @@ Endpoint types & Each relation connects element types allowed by Table~\ref{tab:
 State ownership & Every state has one owner; an object with an input state of a process also has an output state of it & Program \\
 Connectivity & No isolated elements; the support path is connected, starts at a question finding and ends at the answer element & Program \\
 Citation validity & Every cited passage identifier exists in $E_q$ & Program \\
+Provided passages & In the full system, every cited passage was provided to the Reasoning Agent in that round & Program \\
 Question spans & Every question span occurs verbatim in the stem (after normalization) & Program \\
 Grounding rules & Each grounding has the required span or citations, and \emph{none} cites nothing & Program \\
 Evidence support & Each cited passage actually supports the element & Verification Agent \\
@@ -178,7 +179,7 @@ Answer consistency & The answer path supports the selected option rather than an
 \end{tabularx}
 \end{table}
 
-Each finding names the element concerned, the check that failed, and a suggested action: \emph{add evidence}, \emph{revise relation}, \emph{reattach state}, or \emph{remove element}. Findings of type \emph{add evidence} are routed to the Evidence Agent; all others are routed to the Reasoning Agent.
+The Verification Agent receives the question, the options, the complete output of the Reasoning Agent, the text of the cited passages, the notes of the Evidence Agent, the identifiers of the passages in $E_q$ that were not selected, and the findings of the validators. Each finding names the element concerned, the check that failed, and a suggested action: \emph{add evidence}, \emph{revise grounding}, \emph{revise relation}, \emph{reattach state}, \emph{remove element}, or \emph{revise answer link}. Findings of type \emph{add evidence} are routed to the Evidence Agent; all others are routed to the Reasoning Agent. Validator findings are converted into the same form: a citation problem becomes \emph{add evidence}, an endpoint problem \emph{revise relation}, an ownership problem \emph{reattach state}, an isolated element \emph{remove element}, and a support-path problem \emph{revise answer link}.
 
 A passed check does not establish medical correctness. The validators confirm structure, and the Verification Agent judges support with respect to the cited passages. The Verification Agent is part of the system and is therefore not used as the independent evaluator in Chapter~\ref{chap:setup}.
 
@@ -186,7 +187,7 @@ A passed check does not establish medical correctness. The validators confirm st
 \section{Bounded Repair Controller}
 \label{sec:controller}
 
-A deterministic controller coordinates the agents (Algorithm~\ref{alg:controller}). It allows at most $B = 2$ repair rounds. It stops when all checks pass, when the budget is exhausted, or when a round produces the same findings as the previous round. The output of the first round (before any repair) is stored together with the final output, so that the effect of repair can be measured without running the system twice.
+A deterministic controller coordinates the agents (Algorithm~\ref{alg:controller}). It allows at most $B = 2$ repair rounds. After every round it checks the findings, and it stops when no finding remains (\emph{accepted}), when a round produces the same findings as the previous one (\emph{no progress}), or when the budget is exhausted. Two findings are the same if they agree in element, check, and action. Every round is stored, and the output of round 0 (before any repair) is kept so that the effect of repair can be measured without running the system twice.
 
 \begin{algorithm}[H]
 \caption{Bounded verification and repair for one question.}
@@ -197,21 +198,23 @@ A deterministic controller coordinates the agents (Algorithm~\ref{alg:controller
 \State $(\hat{a}, G) \gets \textsc{ReasoningAgent}(q, \mathcal{O}, \mathcal{E})$
 \State $F \gets \textsc{Validate}(G, E_q) \cup \textsc{Verify}(q, \hat{a}, G, \mathcal{E})$
 \State store $(\hat{a}, G, F)$ as round 0
+\If{$F = \emptyset$} \State \Return round 0 (accepted) \EndIf
 \For{$b = 1$ \textbf{to} $B$}
-  \If{$F = \emptyset$} \State \textbf{stop} (accepted) \EndIf
   \If{$F$ contains \emph{add evidence} findings}
      \State $\mathcal{E} \gets \textsc{EvidenceAgent}(q, \mathcal{O}, E_q, \mathcal{E}, F)$
   \EndIf
   \State $(\hat{a}, G) \gets \textsc{ReasoningAgent}(q, \mathcal{O}, \mathcal{E}, G, F)$
   \State $F' \gets \textsc{Validate}(G, E_q) \cup \textsc{Verify}(q, \hat{a}, G, \mathcal{E})$
-  \If{$F' = F$} \State \textbf{stop} (no progress) \EndIf
-  \State $F \gets F'$; store round $b$
+  \State store $(\hat{a}, G, F')$ as round $b$
+  \If{$F' = \emptyset$} \State \Return round $b$ (accepted) \EndIf
+  \If{$F' = F$} \State \Return round $b$ (no progress) \EndIf
+  \State $F \gets F'$
 \EndFor
-\State \Return $(\hat{a}, G, F)$ and the trace of all rounds
+\State \Return round $B$ (budget exhausted) and the trace of all rounds
 \end{algorithmic}
 \end{algorithm}
 
-If findings remain after the last round, the output is returned with its unresolved findings rather than discarded. The controller records, for every call, the agent, the round, the number of input and output tokens, and the latency.
+If findings remain after the last round, the output is returned with its unresolved findings rather than discarded. Two failure cases are handled explicitly. If the Reasoning Agent returns an invalid output in a repair round, the controller stops and returns the last valid round. If the Verification Agent returns an invalid output, the round's findings consist of the validator findings only; when these are empty, the question stops with the separate outcome \emph{verifier invalid}, so that \emph{accepted} always means that a verification took place. The controller records, for every call, the agent, the round, the number of input, output, and reasoning tokens, and the latency.
 
 %==============================================================================
 \section{Semi-Automated OPCloud Modeling Workflow}

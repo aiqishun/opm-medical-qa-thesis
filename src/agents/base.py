@@ -50,6 +50,7 @@ class ModelConfig:
     model: str
     reasoning_effort: str
     max_output_tokens: int
+    options: dict[str, Any] = field(default_factory=dict)  # condition-specific settings, e.g. repair_budget
 
 
 @dataclass

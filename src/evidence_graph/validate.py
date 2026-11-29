@@ -22,9 +22,13 @@ Interpretation decisions (confirmed with the author, 2026-11-28):
   the endpoint-type check; the path check only asks whether the cited links
   connect the steps;
 * ownership counts as a connection for the isolated-element check;
-* when a process has both input and output states, the owners of its input
-  states must equal the owners of its output states; a process with only input
-  states or only output states passes;
+* state change (Chapter 4, relaxed 2026-11-29): every object that has an input
+  state of a process must also have an output state of that process. A process
+  may in addition place other objects in output states (e.g. thromboembolism
+  moves the thrombus from a deep vein to the pulmonary circulation and also
+  leaves cardiopulmonary status in a state of dyspnea). The first version
+  required the owner sets of input and output states to be equal; it rejected
+  such valid models in the pilot and was replaced;
 * for an abstention, ``answer_element_id`` is null and ``support_path`` is empty,
   and the answer-path check is not applicable.
 
@@ -115,12 +119,11 @@ def validate_graph(graph: dict[str, Any], *, answer: str, stem: str, allowed_pas
             in_owners.setdefault(rel["target_id"], {}).setdefault(states[rel["source_id"]]["owner_object_id"], []).append(rel["id"])
         if rel["type"] == "output_state" and rel["target_id"] in states:
             out_owners.setdefault(rel["source_id"], {}).setdefault(states[rel["target_id"]]["owner_object_id"], []).append(rel["id"])
-    for process in sorted(set(in_owners) & set(out_owners)):
-        if set(in_owners[process]) != set(out_owners[process]):
+    for process in sorted(in_owners):
+        for owner in sorted(set(in_owners[process]) - set(out_owners.get(process, {}))):
             issues["state_ownership"].append(_issue(
-                process, "input_output_state_owner_mismatch",
-                input_state_owners=sorted(in_owners[process]), output_state_owners=sorted(out_owners[process]),
-                relations=sorted(r for d in (in_owners[process], out_owners[process]) for rs in d.values() for r in rs)))
+                process, "input_state_owner_without_output_state", owner=owner,
+                relations=sorted(in_owners[process][owner])))
 
     # connectivity: isolated elements ---------------------------------------------
     degree = {element: 0 for element in elements}

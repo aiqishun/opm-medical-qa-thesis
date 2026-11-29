@@ -85,23 +85,50 @@ def element_table(graph: dict[str, Any]) -> str:
     return "\n".join(rows)
 
 
-def render_prediction(pred: dict[str, Any]) -> str | None:
-    output = pred.get("output")
-    if pred.get("validity") != "valid" or not output or "graph" not in output:
-        return None
-    graph, validation = output["graph"], pred.get("extra", {}).get("validation")
-    parts = [f"# {pred['question_id']}", "",
-             f"Run `{pred['run_id']}` · condition {pred['condition']} · selected answer **{output['answer']}** · "
-             f"answer element `{graph.get('answer_element_id')}`", "",
+def _graph_section(title: str, output: dict[str, Any], validation: dict[str, Any] | None,
+                   findings: list[dict[str, Any]] | None = None) -> list[str]:
+    graph = output["graph"]
+    parts = [f"## {title}", "",
+             f"Selected answer **{output['answer']}** · answer element `{graph.get('answer_element_id')}`", "",
              f"Support path: `{' → '.join(graph.get('support_path', [])) or '(empty)'}`", "",
-             "```mermaid", to_mermaid(graph), "```", "", "## Elements and relations", "", element_table(graph), ""]
+             "```mermaid", to_mermaid(graph), "```", "", "### Elements and relations", "", element_table(graph), ""]
     if validation:
-        parts += ["## Validator results", ""]
+        parts += ["### Validator results", ""]
         for name, check in validation["checks"].items():
             status = "pass" if check["passed"] else "FAIL"
             detail = "; ".join(f"{i.get('id')}: {i['problem']}" for i in check["issues"])
             parts.append(f"- {name}: {status}" + (f" — {detail}" if detail else ""))
         parts.append("")
+    if findings is not None:
+        parts += ["### Findings (validators and Verification Agent)", ""]
+        parts += [f"- `{f['target_id']}` · {f['source']} · {f['check']} · {f['action']}: {f['problem']}"
+                  for f in findings] or ["- none"]
+        parts.append("")
+    return parts
+
+
+def render_prediction(pred: dict[str, Any]) -> str | None:
+    output = pred.get("output")
+    if pred.get("validity") != "valid" or not output or "graph" not in output:
+        return None
+    extra = pred.get("extra", {})
+    header = [f"# {pred['question_id']}", "", f"Run `{pred['run_id']}` · condition {pred['condition']}", ""]
+    rounds = extra.get("rounds")
+    if not rounds:  # C2: a single graph
+        return "\n".join(header + _graph_section("Graph", output, extra.get("validation")))
+    valid = [r for r in rounds if r.get("reasoning_valid")]
+    first = valid[0]
+    final = next(r for r in valid if r["round"] == extra["final_round"])
+    header += [f"Stop reason **{extra['stop_reason']}** · repair rounds used {extra['repair_rounds_used']} "
+               f"of {extra['budget']} · findings per round: "
+               + ", ".join(f"r{r['round']}={r.get('n_findings', 'invalid')}" for r in rounds), ""]
+    parts = header + _graph_section("Round 0 (before repair = C4)", first["output"], first.get("validation"),
+                                    first["findings"])
+    if final is not first:
+        parts += _graph_section(f"Final (round {final['round']})", final["output"], final.get("validation"),
+                                final["findings"])
+    else:
+        parts += ["## Final", "", "The final output is the round-0 output (no repair round).", ""]
     return "\n".join(parts)
 
 

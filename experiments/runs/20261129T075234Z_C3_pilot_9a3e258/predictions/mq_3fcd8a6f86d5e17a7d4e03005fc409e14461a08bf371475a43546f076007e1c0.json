@@ -1,0 +1,982 @@
+{
+  "answer": "D",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 1,
+    "repair_rounds_used": 1,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "D",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "Surgery_Schwartz:003699",
+            "InternalMed_Harrison:013341",
+            "First_Aid_Step2:000746",
+            "InternalMed_Harrison:012159"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The prior infarction is an antecedent trigger for the delayed immune response, not an instrument that enables the process without being changed.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage mentions an autoimmune complication 2–4 weeks after MI but does not identify it as Dressler’s syndrome or state the mechanism asserted by this link.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path uses only the timing of the prior infarction and omits the rub, positional pain, and ECG findings that establish pericarditis and make Dressler’s syndrome the best answer.",
+            "source": "verifier",
+            "target_id": "p1",
+            "target_known": true
+          }
+        ],
+        "n_findings": 3,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "Approximately 3 weeks ago, he had an anterior ST-elevation myocardial infarction",
+              "sentence": "The patient had an anterior STEMI about three weeks before presenting with fever and sharp chest pain that worsens when he lies down."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Surgery_Schwartz:003699"
+              ],
+              "question_quote": null,
+              "sentence": "Sharp, positional chest pain and a scratchy friction rub at the left sternal border are characteristic of pericarditis."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Widespread concave ST elevation with PR depression further supports pericarditis rather than persistent ST elevation from a ventricular aneurysm."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step2:000746"
+              ],
+              "question_quote": null,
+              "sentence": "An autoimmune complication can develop two to four weeks after myocardial infarction."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Pericarditis appearing in that window is most consistent with Dressler’s syndrome, the delayed immune-mediated form of postinfarction pericarditis."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p1",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Anterior myocardial infarct from about three weeks earlier",
+                "passage_ids": [],
+                "question_quote": "Approximately 3 weeks ago, he had an anterior ST-elevation myocardial infarction"
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Pericardium",
+                "passage_ids": [
+                  "Surgery_Schwartz:003699"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": true,
+                "label": "Left sternal scratching sound",
+                "passage_ids": [],
+                "question_quote": "a scratching sound is heard on the left sternal border"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": true,
+                "label": "Chest pain",
+                "passage_ids": [],
+                "question_quote": "sharp chest pain"
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "ECG",
+                "passage_ids": [],
+                "question_quote": "ECG reveals"
+              },
+              {
+                "grounding": "question",
+                "id": "o6",
+                "is_question_finding": false,
+                "label": "Body temperature",
+                "passage_ids": [],
+                "question_quote": "a temperature of 38.1 (100.5°F)"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Dressler’s syndrome (delayed immune-mediated postinfarction pericarditis)",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Inflamed pericardial surfaces rubbing during cardiac motion",
+                "passage_ids": [
+                  "Surgery_Schwartz:003699"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "First_Aid_Step2:000746"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "Surgery_Schwartz:003699"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Surgery_Schwartz:003699"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "o3",
+                "type": "result"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "Surgery_Schwartz:003699"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s4",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Inflamed",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "Surgery_Schwartz:003699"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Worse when supine and radiating to the scapular ridge",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "The chest pain increases in intensity with lying down, and it radiates to the scapular ridge."
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Widespread concave precordial ST elevation with PR depression in V2–V6",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": "widespread concave ST elevations in the precordial leads and PR depressions in leads V2-V6"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Elevated to 38.1 °C",
+                "owner_object_id": "o6",
+                "passage_ids": [],
+                "question_quote": "a temperature of 38.1 (100.5°F)"
+              }
+            ],
+            "support_path": [
+              "o1",
+              "r1",
+              "p1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Anterior myocardial infarct from about three weeks earlier",
+            "question_quote": "Approximately 3 weeks ago, he had an anterior ST-elevation myocardial infarction"
+          },
+          {
+            "id": "o3",
+            "label": "Left sternal scratching sound",
+            "question_quote": "a scratching sound is heard on the left sternal border"
+          },
+          {
+            "id": "o4",
+            "label": "Chest pain",
+            "question_quote": "sharp chest pain"
+          },
+          {
+            "id": "s2",
+            "label": "Worse when supine and radiating to the scapular ridge",
+            "question_quote": "The chest pain increases in intensity with lying down, and it radiates to the scapular ridge."
+          },
+          {
+            "id": "s3",
+            "label": "Widespread concave precordial ST elevation with PR depression in V2–V6",
+            "question_quote": "widespread concave ST elevations in the precordial leads and PR depressions in leads V2-V6"
+          },
+          {
+            "id": "s4",
+            "label": "Elevated to 38.1 °C",
+            "question_quote": "a temperature of 38.1 (100.5°F)"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "D",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage describes a friction rub whose cadence tracks cardiac motion, but it does not explicitly describe inflamed pericardial surfaces rubbing against each other.",
+            "source": "verifier",
+            "target_id": "p2",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "First_Aid_Step2:000746"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The link from myocardial infarction to a delayed autoimmune complication is uncited even though First Aid describes that complication occurring two to four weeks after infarction.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path uses the friction rub alone, which supports pericarditis but does not distinguish Dressler’s syndrome without the three-week interval after myocardial infarction.",
+            "source": "verifier",
+            "target_id": "p1",
+            "target_known": true
+          }
+        ],
+        "n_findings": 3,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "Approximately 3 weeks ago, he had an anterior ST-elevation myocardial infarction",
+              "sentence": "The patient had an anterior STEMI about three weeks before presenting with fever and sharp chest pain that worsens when he lies down."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Surgery_Schwartz:003699"
+              ],
+              "question_quote": null,
+              "sentence": "Sharp, positional chest pain and a scratchy friction rub at the left sternal border are characteristic of pericarditis."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Widespread concave ST elevation with PR depression further supports pericarditis rather than persistent ST elevation from a ventricular aneurysm."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step2:000746"
+              ],
+              "question_quote": null,
+              "sentence": "An autoimmune complication can develop two to four weeks after myocardial infarction."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Pericarditis appearing in that window is most consistent with Dressler’s syndrome, the delayed immune-mediated form of postinfarction pericarditis."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p1",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Anterior myocardial infarct from about three weeks earlier",
+                "passage_ids": [],
+                "question_quote": "Approximately 3 weeks ago, he had an anterior ST-elevation myocardial infarction"
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Pericardium",
+                "passage_ids": [
+                  "Surgery_Schwartz:003699"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": true,
+                "label": "Left sternal scratching sound",
+                "passage_ids": [],
+                "question_quote": "a scratching sound is heard on the left sternal border"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": true,
+                "label": "Chest pain",
+                "passage_ids": [],
+                "question_quote": "sharp chest pain"
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "ECG",
+                "passage_ids": [],
+                "question_quote": "ECG reveals"
+              },
+              {
+                "grounding": "question",
+                "id": "o6",
+                "is_question_finding": false,
+                "label": "Body temperature",
+                "passage_ids": [],
+                "question_quote": "a temperature of 38.1 (100.5°F)"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Dressler’s syndrome (delayed immune-mediated postinfarction pericarditis)",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Inflamed pericardial surfaces rubbing during cardiac motion",
+                "passage_ids": [
+                  "Surgery_Schwartz:003699"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "p3",
+                "label": "Anterior ST-elevation myocardial infarction",
+                "passage_ids": [],
+                "question_quote": "an anterior ST-elevation myocardial infarction"
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p1",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "Surgery_Schwartz:003699"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Surgery_Schwartz:003699"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "o3",
+                "type": "result"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "Surgery_Schwartz:003699"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "o1",
+                "type": "result"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Inflamed",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "Surgery_Schwartz:003699"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Worse when supine and radiating to the scapular ridge",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "The chest pain increases in intensity with lying down, and it radiates to the scapular ridge."
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Widespread concave precordial ST elevation with PR depression in V2–V6",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": "widespread concave ST elevations in the precordial leads and PR depressions in leads V2-V6"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Elevated to 38.1 °C",
+                "owner_object_id": "o6",
+                "passage_ids": [],
+                "question_quote": "a temperature of 38.1 (100.5°F)"
+              }
+            ],
+            "support_path": [
+              "o3",
+              "r4",
+              "p2",
+              "r3",
+              "p1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Anterior myocardial infarct from about three weeks earlier",
+            "question_quote": "Approximately 3 weeks ago, he had an anterior ST-elevation myocardial infarction"
+          },
+          {
+            "id": "o3",
+            "label": "Left sternal scratching sound",
+            "question_quote": "a scratching sound is heard on the left sternal border"
+          },
+          {
+            "id": "o4",
+            "label": "Chest pain",
+            "question_quote": "sharp chest pain"
+          },
+          {
+            "id": "s2",
+            "label": "Worse when supine and radiating to the scapular ridge",
+            "question_quote": "The chest pain increases in intensity with lying down, and it radiates to the scapular ridge."
+          },
+          {
+            "id": "s3",
+            "label": "Widespread concave precordial ST elevation with PR depression in V2–V6",
+            "question_quote": "widespread concave ST elevations in the precordial leads and PR depressions in leads V2-V6"
+          },
+          {
+            "id": "s4",
+            "label": "Elevated to 38.1 °C",
+            "question_quote": "a temperature of 38.1 (100.5°F)"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 5,
+  "output": {
+    "answer": "D",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "Approximately 3 weeks ago, he had an anterior ST-elevation myocardial infarction",
+        "sentence": "The patient had an anterior STEMI about three weeks before presenting with fever and sharp chest pain that worsens when he lies down."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Surgery_Schwartz:003699"
+        ],
+        "question_quote": null,
+        "sentence": "Sharp, positional chest pain and a scratchy friction rub at the left sternal border are characteristic of pericarditis."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Widespread concave ST elevation with PR depression further supports pericarditis rather than persistent ST elevation from a ventricular aneurysm."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step2:000746"
+        ],
+        "question_quote": null,
+        "sentence": "An autoimmune complication can develop two to four weeks after myocardial infarction."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Pericarditis appearing in that window is most consistent with Dressler’s syndrome, the delayed immune-mediated form of postinfarction pericarditis."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p1",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Anterior myocardial infarct from about three weeks earlier",
+          "passage_ids": [],
+          "question_quote": "Approximately 3 weeks ago, he had an anterior ST-elevation myocardial infarction"
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Pericardium",
+          "passage_ids": [
+            "Surgery_Schwartz:003699"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": true,
+          "label": "Left sternal scratching sound",
+          "passage_ids": [],
+          "question_quote": "a scratching sound is heard on the left sternal border"
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": true,
+          "label": "Chest pain",
+          "passage_ids": [],
+          "question_quote": "sharp chest pain"
+        },
+        {
+          "grounding": "question",
+          "id": "o5",
+          "is_question_finding": false,
+          "label": "ECG",
+          "passage_ids": [],
+          "question_quote": "ECG reveals"
+        },
+        {
+          "grounding": "question",
+          "id": "o6",
+          "is_question_finding": false,
+          "label": "Body temperature",
+          "passage_ids": [],
+          "question_quote": "a temperature of 38.1 (100.5°F)"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Dressler’s syndrome (delayed immune-mediated postinfarction pericarditis)",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Inflamed pericardial surfaces rubbing during cardiac motion",
+          "passage_ids": [
+            "Surgery_Schwartz:003699"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "p3",
+          "label": "Anterior ST-elevation myocardial infarction",
+          "passage_ids": [],
+          "question_quote": "an anterior ST-elevation myocardial infarction"
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "p1",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "Surgery_Schwartz:003699"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "Surgery_Schwartz:003699"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "o3",
+          "type": "result"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "Surgery_Schwartz:003699"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r8",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "o1",
+          "type": "result"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Inflamed",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "Surgery_Schwartz:003699"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Worse when supine and radiating to the scapular ridge",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "The chest pain increases in intensity with lying down, and it radiates to the scapular ridge."
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Widespread concave precordial ST elevation with PR depression in V2–V6",
+          "owner_object_id": "o5",
+          "passage_ids": [],
+          "question_quote": "widespread concave ST elevations in the precordial leads and PR depressions in leads V2-V6"
+        },
+        {
+          "grounding": "question",
+          "id": "s4",
+          "is_question_finding": true,
+          "label": "Elevated to 38.1 °C",
+          "owner_object_id": "o6",
+          "passage_ids": [],
+          "question_quote": "a temperature of 38.1 (100.5°F)"
+        }
+      ],
+      "support_path": [
+        "o3",
+        "r4",
+        "p2",
+        "r3",
+        "p1"
+      ]
+    }
+  },
+  "question_id": "mq_3fcd8a6f86d5e17a7d4e03005fc409e14461a08bf371475a43546f076007e1c0",
+  "run_id": "20261129T075234Z_C3_pilot_9a3e258",
+  "validity": "valid"
+}

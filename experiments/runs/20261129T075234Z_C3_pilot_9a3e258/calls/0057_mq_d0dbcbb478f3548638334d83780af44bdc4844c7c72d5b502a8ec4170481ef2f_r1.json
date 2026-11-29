@@ -1,0 +1,59 @@
+{
+  "agent": "verification",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 57,
+  "condition": "C3",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 12.341,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c3_verification",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c3_verification/system.md",
+      "sha256": "3aa1817d39fc3cbd48735a5c72871da3c17212ecc63617bd024f10be8102c689"
+    },
+    "user": {
+      "path": "prompts/c3_verification/user.md",
+      "sha256": "a539f59fcabe515940c6afd6917d575fccfb8d18daa9e43d48207576b67c8ed7"
+    }
+  },
+  "question_id": "mq_d0dbcbb478f3548638334d83780af44bdc4844c7c72d5b502a8ec4170481ef2f",
+  "raw_text": "{\n  \"findings\": [\n    {\n      \"target_id\": \"r5\",\n      \"check\": \"evidence_support\",\n      \"problem\": \"InternalMed_Harrison:002001 describes compensation for low output but does not support impaired ventricular pumping as its cause; retain the citations that support that causal step.\",\n      \"action\": \"add_evidence\",\n      \"candidate_passage_ids\": [\n        \"InternalMed_Harrison:001220\",\n        \"Pediatrics_Nelson:000562\"\n      ]\n    },\n    {\n      \"target_id\": \"r6\",\n      \"check\": \"relation_semantics\",\n      \"problem\": \"The input-state link treats low cardiac output as the state that vasoconstriction changes, rather than distinguishing the trigger of the reflex (reduced effective arterial filling) from its effect (increased vascular resistance).\",\n      \"action\": \"revise_relation\",\n      \"candidate_passage_ids\": []\n    },\n    {\n      \"target_id\": \"s4\",\n      \"check\": \"answer_consistency\",\n      \"problem\": \"The support path infers STEMI from ST elevations alone, whereas the diagnostic inference rests on the ECG together with the ischemic symptoms and elevated cardiac enzymes.\",\n      \"action\": \"revise_answer_link\",\n      \"candidate_passage_ids\": []\n    },\n    {\n      \"target_id\": \"s4\",\n      \"check\": \"answer_consistency\",\n      \"problem\": \"The word “persistently” adds a claim about the duration of reduced cardiac output that neither the stem nor option C requires.\",\n      \"action\": \"revise_answer_link\",\n      \"candidate_passage_ids\": []\n    }\n  ],\n  \"accept\": false\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "3aa1817d39fc3cbd48735a5c72871da3c17212ecc63617bd024f10be8102c689",
+    "user": "5ed137a4fc0e76608318e446b7176b93841bb9bf0836b44826b6628a4be8bd76"
+  },
+  "response_id": "resp_0fe227c9fa5fb82a016b0bdd43da8087d088493f0f4c9948ba",
+  "round": 1,
+  "run_id": "20261129T075234Z_C3_pilot_9a3e258",
+  "schema_sha256": "4fefd408406f0225ec7908f0bac5ee1f49dd89ce08dd38bd659d0f6fee1c0ec9",
+  "status": "completed",
+  "total_latency_s": 12.341,
+  "usage": {
+    "cached_input_tokens": 1195,
+    "input_tokens": 5446,
+    "output_tokens": 842,
+    "reasoning_tokens": 481
+  }
+}

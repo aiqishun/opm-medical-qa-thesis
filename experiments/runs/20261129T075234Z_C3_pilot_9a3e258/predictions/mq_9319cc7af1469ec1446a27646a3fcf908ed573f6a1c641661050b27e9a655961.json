@@ -1,0 +1,1070 @@
+{
+  "answer": "B",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 1,
+    "repair_rounds_used": 1,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "B",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "InternalMed_Harrison:013101",
+            "Anatomy_Gray:000356",
+            "InternalMed_Harrison:013099",
+            "InternalMed_Harrison:013096",
+            "InternalMed_Harrison:013042",
+            "InternalMed_Harrison:002282",
+            "Pharmacology_Katzung:000835",
+            "InternalMed_Harrison:013079"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The invocation implies that constriction triggers rapid early ventricular filling, whereas the rigid pericardium allows early filling and then abruptly limits further expansion.",
+            "source": "verifier",
+            "target_id": "r6",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The relation attributes the tubular ventricular shape to restricted filling itself rather than to the external constraint imposed by the rigid pericardium.",
+            "source": "verifier",
+            "target_id": "r4",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path goes from calcification to active filling restriction without incorporating a functional clue from the stem, even though pericardial calcification alone does not establish constrictive physiology.",
+            "source": "verifier",
+            "target_id": "p2",
+            "target_known": true
+          }
+        ],
+        "n_findings": 3,
+        "output": {
+          "answer": "B",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "fatigue and progressive dyspnea despite receiving optimal treatment for heart failure",
+              "sentence": "The patient has fatigue and progressive dyspnea despite optimal heart failure treatment."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "pericardial calcifications and small tubular-shaped ventricles",
+              "sentence": "Her jugular venous distention does not subside on inspiration, and ultrasound shows pericardial calcifications and small, tubular ventricles."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Anatomy_Gray:000356",
+                "InternalMed_Harrison:013096"
+              ],
+              "question_quote": null,
+              "sentence": "In chronic constrictive pericarditis, a scarred, calcified pericardium restricts diastolic filling and can produce the abnormal inspiratory jugular venous response known as Kussmaul’s sign."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The prominent y descent reflects rapid early ventricular filling before the rigid pericardium abruptly halts further expansion."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Anatomy_Gray:000356"
+              ],
+              "question_quote": null,
+              "sentence": "The pericardial calcification is the key clue that localizes the filling problem to the pericardium rather than to the myocardium or the cardiac rhythm."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p2",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Pericardium",
+                "passage_ids": [
+                  "Anatomy_Gray:000356"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Ventricles",
+                "passage_ids": [
+                  "InternalMed_Harrison:013099"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Jugular venous pulse",
+                "passage_ids": [
+                  "Physiology_Levy:001104"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Chronic pericardial scarring and calcification",
+                "passage_ids": [
+                  "Anatomy_Gray:000356"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Constrictive pericarditis: mechanical restriction of ventricular filling",
+                "passage_ids": [
+                  "Anatomy_Gray:000356"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Rapid early ventricular filling followed by abrupt cessation",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "Anatomy_Gray:000356"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "Anatomy_Gray:000356"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "Anatomy_Gray:000356"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "Anatomy_Gray:000356",
+                  "InternalMed_Harrison:013096"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s5",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Calcified",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "pericardial calcifications"
+              },
+              {
+                "grounding": "passages",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Restricted diastolic filling",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "Anatomy_Gray:000356",
+                  "InternalMed_Harrison:013099"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Small and tubular-shaped",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "small tubular-shaped ventricles"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Jugular distention does not subside on inspiration",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "a jugular venous distention that fails to subside on inspiration"
+              },
+              {
+                "grounding": "question",
+                "id": "s5",
+                "is_question_finding": true,
+                "label": "Prominent y descent",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "a prominent y descent in her jugular venous pulse"
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r1",
+              "p1",
+              "r2",
+              "p2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Calcified",
+            "question_quote": "pericardial calcifications"
+          },
+          {
+            "id": "s3",
+            "label": "Small and tubular-shaped",
+            "question_quote": "small tubular-shaped ventricles"
+          },
+          {
+            "id": "s4",
+            "label": "Jugular distention does not subside on inspiration",
+            "question_quote": "a jugular venous distention that fails to subside on inspiration"
+          },
+          {
+            "id": "s5",
+            "label": "Prominent y descent",
+            "question_quote": "a prominent y descent in her jugular venous pulse"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "B",
+        "findings": [
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:013096"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "Anatomy_Gray:000356 describes severe restriction of diastolic filling but does not describe its abrupt cessation, which is supported by InternalMed_Harrison:013096.",
+            "source": "verifier",
+            "target_id": "p3",
+            "target_known": true
+          },
+          {
+            "action": "remove_element",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passages describe pericardial compression and abrupt cessation of filling, respectively, but neither states the specific trigger relationship asserted by this edge.",
+            "source": "verifier",
+            "target_id": "r6",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The invocation edge treats rapid atrial emptying as the trigger for filling arrest, whereas filling stops when ventricular expansion reaches the rigid pericardial limit.",
+            "source": "verifier",
+            "target_id": "r10",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path uses the nonspecific inspiratory jugular sign as its final diagnostic bridge instead of following the direct link from pericardial scarring and calcification to constriction and treating the jugular sign as corroboration.",
+            "source": "verifier",
+            "target_id": "p2",
+            "target_known": true
+          }
+        ],
+        "n_findings": 4,
+        "output": {
+          "answer": "B",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "fatigue and progressive dyspnea despite receiving optimal treatment for heart failure",
+              "sentence": "The patient has fatigue and progressive dyspnea despite optimal heart failure treatment."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "pericardial calcifications and small tubular-shaped ventricles",
+              "sentence": "Her jugular venous distention does not subside on inspiration, and ultrasound shows pericardial calcifications and small, tubular ventricles."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Anatomy_Gray:000356",
+                "InternalMed_Harrison:013096"
+              ],
+              "question_quote": null,
+              "sentence": "In chronic constrictive pericarditis, a scarred, calcified pericardium restricts diastolic filling and can produce the abnormal inspiratory jugular venous response known as Kussmaul’s sign."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The prominent y descent reflects rapid early ventricular filling before the rigid pericardium abruptly halts further expansion."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Anatomy_Gray:000356",
+                "InternalMed_Harrison:013096"
+              ],
+              "question_quote": null,
+              "sentence": "Pericardial calcification identifies a structural clue, and the abnormal jugular venous response provides functional evidence that the calcified pericardium is constricting the heart."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p2",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Pericardium",
+                "passage_ids": [
+                  "Anatomy_Gray:000356"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Ventricles",
+                "passage_ids": [
+                  "InternalMed_Harrison:013099"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Jugular venous pulse",
+                "passage_ids": [
+                  "Physiology_Levy:001104"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Chronic pericardial scarring and calcification",
+                "passage_ids": [
+                  "Anatomy_Gray:000356"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Constrictive pericarditis: mechanical restriction of ventricular filling",
+                "passage_ids": [
+                  "Anatomy_Gray:000356"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Abrupt arrest of ventricular filling at the pericardial limit",
+                "passage_ids": [
+                  "InternalMed_Harrison:013096",
+                  "Anatomy_Gray:000356"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p4",
+                "label": "External compression of the ventricles by the rigid pericardium",
+                "passage_ids": [
+                  "Anatomy_Gray:000356"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p5",
+                "label": "Rapid early diastolic emptying of the right atrium into the right ventricle",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "Anatomy_Gray:000356"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "Anatomy_Gray:000356"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "Anatomy_Gray:000356"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "Anatomy_Gray:000356",
+                  "InternalMed_Harrison:013096"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "Anatomy_Gray:000356",
+                  "InternalMed_Harrison:013096"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r8",
+                "passage_ids": [
+                  "Anatomy_Gray:000356"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r9",
+                "passage_ids": [
+                  "Anatomy_Gray:000356"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r10",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "p3",
+                "type": "invocation"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Calcified",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "pericardial calcifications"
+              },
+              {
+                "grounding": "passages",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Restricted diastolic filling",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "Anatomy_Gray:000356",
+                  "InternalMed_Harrison:013099"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Small and tubular-shaped",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "small tubular-shaped ventricles"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Jugular distention does not subside on inspiration",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "a jugular venous distention that fails to subside on inspiration"
+              },
+              {
+                "grounding": "question",
+                "id": "s5",
+                "is_question_finding": true,
+                "label": "Prominent y descent",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "a prominent y descent in her jugular venous pulse"
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r1",
+              "p1",
+              "r8",
+              "p4",
+              "r9",
+              "s4",
+              "r5",
+              "p2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Calcified",
+            "question_quote": "pericardial calcifications"
+          },
+          {
+            "id": "s3",
+            "label": "Small and tubular-shaped",
+            "question_quote": "small tubular-shaped ventricles"
+          },
+          {
+            "id": "s4",
+            "label": "Jugular distention does not subside on inspiration",
+            "question_quote": "a jugular venous distention that fails to subside on inspiration"
+          },
+          {
+            "id": "s5",
+            "label": "Prominent y descent",
+            "question_quote": "a prominent y descent in her jugular venous pulse"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 5,
+  "output": {
+    "answer": "B",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "fatigue and progressive dyspnea despite receiving optimal treatment for heart failure",
+        "sentence": "The patient has fatigue and progressive dyspnea despite optimal heart failure treatment."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "pericardial calcifications and small tubular-shaped ventricles",
+        "sentence": "Her jugular venous distention does not subside on inspiration, and ultrasound shows pericardial calcifications and small, tubular ventricles."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Anatomy_Gray:000356",
+          "InternalMed_Harrison:013096"
+        ],
+        "question_quote": null,
+        "sentence": "In chronic constrictive pericarditis, a scarred, calcified pericardium restricts diastolic filling and can produce the abnormal inspiratory jugular venous response known as Kussmaul’s sign."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The prominent y descent reflects rapid early ventricular filling before the rigid pericardium abruptly halts further expansion."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Anatomy_Gray:000356",
+          "InternalMed_Harrison:013096"
+        ],
+        "question_quote": null,
+        "sentence": "Pericardial calcification identifies a structural clue, and the abnormal jugular venous response provides functional evidence that the calcified pericardium is constricting the heart."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p2",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Pericardium",
+          "passage_ids": [
+            "Anatomy_Gray:000356"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Ventricles",
+          "passage_ids": [
+            "InternalMed_Harrison:013099"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Jugular venous pulse",
+          "passage_ids": [
+            "Physiology_Levy:001104"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Chronic pericardial scarring and calcification",
+          "passage_ids": [
+            "Anatomy_Gray:000356"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Constrictive pericarditis: mechanical restriction of ventricular filling",
+          "passage_ids": [
+            "Anatomy_Gray:000356"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Abrupt arrest of ventricular filling at the pericardial limit",
+          "passage_ids": [
+            "InternalMed_Harrison:013096",
+            "Anatomy_Gray:000356"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p4",
+          "label": "External compression of the ventricles by the rigid pericardium",
+          "passage_ids": [
+            "Anatomy_Gray:000356"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p5",
+          "label": "Rapid early diastolic emptying of the right atrium into the right ventricle",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "Anatomy_Gray:000356"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "Anatomy_Gray:000356"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "Anatomy_Gray:000356"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "Anatomy_Gray:000356",
+            "InternalMed_Harrison:013096"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r6",
+          "passage_ids": [
+            "Anatomy_Gray:000356",
+            "InternalMed_Harrison:013096"
+          ],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p5",
+          "target_id": "s5",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r8",
+          "passage_ids": [
+            "Anatomy_Gray:000356"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p4",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r9",
+          "passage_ids": [
+            "Anatomy_Gray:000356"
+          ],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r10",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p5",
+          "target_id": "p3",
+          "type": "invocation"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Calcified",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "pericardial calcifications"
+        },
+        {
+          "grounding": "passages",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "Restricted diastolic filling",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "Anatomy_Gray:000356",
+            "InternalMed_Harrison:013099"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Small and tubular-shaped",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "small tubular-shaped ventricles"
+        },
+        {
+          "grounding": "question",
+          "id": "s4",
+          "is_question_finding": true,
+          "label": "Jugular distention does not subside on inspiration",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "a jugular venous distention that fails to subside on inspiration"
+        },
+        {
+          "grounding": "question",
+          "id": "s5",
+          "is_question_finding": true,
+          "label": "Prominent y descent",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "a prominent y descent in her jugular venous pulse"
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r1",
+        "p1",
+        "r8",
+        "p4",
+        "r9",
+        "s4",
+        "r5",
+        "p2"
+      ]
+    }
+  },
+  "question_id": "mq_9319cc7af1469ec1446a27646a3fcf908ed573f6a1c641661050b27e9a655961",
+  "run_id": "20261129T075234Z_C3_pilot_9a3e258",
+  "validity": "valid"
+}
