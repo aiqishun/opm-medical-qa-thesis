@@ -1,0 +1,956 @@
+{
+  "answer": "C",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 1,
+    "repair_rounds_used": 1,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "C",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "InternalMed_Harrison:014497",
+            "Pediatrics_Nelson:000562",
+            "InternalMed_Harrison:012352",
+            "InternalMed_Harrison:001220",
+            "InternalMed_Harrison:014434",
+            "InternalMed_Harrison:002001"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "Pediatrics_Nelson:000562"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "InternalMed_Harrison:001220 links myocardial dysfunction to impaired cardiac output but does not identify reduced contractility as the mechanism, so the more specific claim should rely on the Nelson passage.",
+            "source": "verifier",
+            "target_id": "p2",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The output-state link makes sympathetic arteriolar constriction produce both decreased cardiac output and increased vascular resistance, although decreased output precedes the reflex and increased resistance is its compensatory effect.",
+            "source": "verifier",
+            "target_id": "r7",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path bypasses the explicit decreased-output state s3 and reaches the combined answer through the vasoconstriction branch alone, rather than showing how the pump defect and the reflex account for the two parts of option C.",
+            "source": "verifier",
+            "target_id": "s4",
+            "target_known": true
+          }
+        ],
+        "n_findings": 3,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "sudden onset \"vice-like\" chest pain, diaphoresis, and pain radiating to his left shoulder",
+              "sentence": "The patient has sudden, vice-like chest pain radiating to the left shoulder, with diaphoresis."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "ST elevations on his EKG and elevated cardiac enzymes",
+              "sentence": "His ECG shows ST elevations, and his cardiac enzymes are elevated."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Together, these findings indicate an acute ST-elevation myocardial infarction."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:001220",
+                "Pediatrics_Nelson:000562"
+              ],
+              "question_quote": null,
+              "sentence": "Myocardial dysfunction can reduce cardiac output because impaired contractility lowers stroke volume."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:002001"
+              ],
+              "question_quote": null,
+              "sentence": "When reduced output threatens arterial pressure, reflex sympathetic arteriolar constriction increases systemic vascular resistance."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The expected pattern is therefore decreased cardiac output with increased systemic vascular resistance, although the stem does not establish cardiogenic shock."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s4",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Electrocardiogram",
+                "passage_ids": [],
+                "question_quote": "EKG"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Cardiac enzyme levels",
+                "passage_ids": [],
+                "question_quote": "cardiac enzymes"
+              },
+              {
+                "grounding": "none",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Systemic hemodynamics",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Cardiac output",
+                "passage_ids": [
+                  "Pediatrics_Nelson:000562"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": true,
+                "label": "Acute chest pain radiating to the left shoulder with diaphoresis",
+                "passage_ids": [],
+                "question_quote": "sudden onset \"vice-like\" chest pain, diaphoresis, and pain radiating to his left shoulder"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Acute ST-elevation myocardial infarction",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Impaired ventricular pumping from loss of contractility",
+                "passage_ids": [
+                  "Pediatrics_Nelson:000562",
+                  "InternalMed_Harrison:001220"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Compensatory sympathetic arteriolar constriction",
+                "passage_ids": [
+                  "InternalMed_Harrison:002001"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o5",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:001220",
+                  "Pediatrics_Nelson:000562"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "InternalMed_Harrison:002001"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s4",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "ST elevations",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "ST elevations on his EKG"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Elevated",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "elevated cardiac enzymes"
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Decreased",
+                "owner_object_id": "o4",
+                "passage_ids": [
+                  "InternalMed_Harrison:001220"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Decreased cardiac output and increased systemic vascular resistance",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r1",
+              "p1",
+              "r4",
+              "p2",
+              "r6",
+              "p3",
+              "r7",
+              "s4"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o5",
+            "label": "Acute chest pain radiating to the left shoulder with diaphoresis",
+            "question_quote": "sudden onset \"vice-like\" chest pain, diaphoresis, and pain radiating to his left shoulder"
+          },
+          {
+            "id": "s1",
+            "label": "ST elevations",
+            "question_quote": "ST elevations on his EKG"
+          },
+          {
+            "id": "s2",
+            "label": "Elevated",
+            "question_quote": "elevated cardiac enzymes"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "C",
+        "findings": [
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:001220",
+              "Pediatrics_Nelson:000562"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "InternalMed_Harrison:002001 describes compensation for low output but does not support impaired ventricular pumping as its cause; retain the citations that support that causal step.",
+            "source": "verifier",
+            "target_id": "r5",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The input-state link treats low cardiac output as the state that vasoconstriction changes, rather than distinguishing the trigger of the reflex (reduced effective arterial filling) from its effect (increased vascular resistance).",
+            "source": "verifier",
+            "target_id": "r6",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path infers STEMI from ST elevations alone, whereas the diagnostic inference rests on the ECG together with the ischemic symptoms and elevated cardiac enzymes.",
+            "source": "verifier",
+            "target_id": "s4",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The word “persistently” adds a claim about the duration of reduced cardiac output that neither the stem nor option C requires.",
+            "source": "verifier",
+            "target_id": "s4",
+            "target_known": true
+          }
+        ],
+        "n_findings": 4,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "sudden onset \"vice-like\" chest pain, diaphoresis, and pain radiating to his left shoulder",
+              "sentence": "The patient has sudden, vice-like chest pain radiating to the left shoulder, with diaphoresis."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "ST elevations on his EKG and elevated cardiac enzymes",
+              "sentence": "His ECG shows ST elevations, and his cardiac enzymes are elevated."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Together, these findings indicate an acute ST-elevation myocardial infarction."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:001220",
+                "Pediatrics_Nelson:000562"
+              ],
+              "question_quote": null,
+              "sentence": "Myocardial dysfunction can reduce cardiac output because impaired contractility lowers stroke volume."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:002001"
+              ],
+              "question_quote": null,
+              "sentence": "When reduced output threatens arterial pressure, reflex sympathetic arteriolar constriction increases systemic vascular resistance."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The expected pattern is therefore decreased cardiac output with increased systemic vascular resistance, although the stem does not establish cardiogenic shock."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s4",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Electrocardiogram",
+                "passage_ids": [],
+                "question_quote": "EKG"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Cardiac enzyme levels",
+                "passage_ids": [],
+                "question_quote": "cardiac enzymes"
+              },
+              {
+                "grounding": "none",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Systemic hemodynamics",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": true,
+                "label": "Acute chest pain radiating to the left shoulder with diaphoresis",
+                "passage_ids": [],
+                "question_quote": "sudden onset \"vice-like\" chest pain, diaphoresis, and pain radiating to his left shoulder"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Acute ST-elevation myocardial infarction",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Impaired ventricular pumping from loss of contractility",
+                "passage_ids": [
+                  "Pediatrics_Nelson:000562"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Compensatory sympathetic arteriolar constriction",
+                "passage_ids": [
+                  "InternalMed_Harrison:002001"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o5",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:001220",
+                  "Pediatrics_Nelson:000562",
+                  "InternalMed_Harrison:002001"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "InternalMed_Harrison:002001"
+                ],
+                "question_quote": null,
+                "source_id": "s3",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s4",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "ST elevations",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "ST elevations on his EKG"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Elevated",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "elevated cardiac enzymes"
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Decreased cardiac output before reflex vasoconstriction",
+                "owner_object_id": "o3",
+                "passage_ids": [
+                  "InternalMed_Harrison:002001"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Persistently decreased cardiac output with increased systemic vascular resistance",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r1",
+              "p1",
+              "r4",
+              "p2",
+              "r5",
+              "s3",
+              "r6",
+              "p3",
+              "r7",
+              "s4"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o5",
+            "label": "Acute chest pain radiating to the left shoulder with diaphoresis",
+            "question_quote": "sudden onset \"vice-like\" chest pain, diaphoresis, and pain radiating to his left shoulder"
+          },
+          {
+            "id": "s1",
+            "label": "ST elevations",
+            "question_quote": "ST elevations on his EKG"
+          },
+          {
+            "id": "s2",
+            "label": "Elevated",
+            "question_quote": "elevated cardiac enzymes"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 5,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "sudden onset \"vice-like\" chest pain, diaphoresis, and pain radiating to his left shoulder",
+        "sentence": "The patient has sudden, vice-like chest pain radiating to the left shoulder, with diaphoresis."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "ST elevations on his EKG and elevated cardiac enzymes",
+        "sentence": "His ECG shows ST elevations, and his cardiac enzymes are elevated."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Together, these findings indicate an acute ST-elevation myocardial infarction."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:001220",
+          "Pediatrics_Nelson:000562"
+        ],
+        "question_quote": null,
+        "sentence": "Myocardial dysfunction can reduce cardiac output because impaired contractility lowers stroke volume."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:002001"
+        ],
+        "question_quote": null,
+        "sentence": "When reduced output threatens arterial pressure, reflex sympathetic arteriolar constriction increases systemic vascular resistance."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The expected pattern is therefore decreased cardiac output with increased systemic vascular resistance, although the stem does not establish cardiogenic shock."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "s4",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Electrocardiogram",
+          "passage_ids": [],
+          "question_quote": "EKG"
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Cardiac enzyme levels",
+          "passage_ids": [],
+          "question_quote": "cardiac enzymes"
+        },
+        {
+          "grounding": "none",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Systemic hemodynamics",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o5",
+          "is_question_finding": true,
+          "label": "Acute chest pain radiating to the left shoulder with diaphoresis",
+          "passage_ids": [],
+          "question_quote": "sudden onset \"vice-like\" chest pain, diaphoresis, and pain radiating to his left shoulder"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Acute ST-elevation myocardial infarction",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Impaired ventricular pumping from loss of contractility",
+          "passage_ids": [
+            "Pediatrics_Nelson:000562"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Compensatory sympathetic arteriolar constriction",
+          "passage_ids": [
+            "InternalMed_Harrison:002001"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "o5",
+          "type": "result"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "InternalMed_Harrison:001220",
+            "Pediatrics_Nelson:000562",
+            "InternalMed_Harrison:002001"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r6",
+          "passage_ids": [
+            "InternalMed_Harrison:002001"
+          ],
+          "question_quote": null,
+          "source_id": "s3",
+          "target_id": "p3",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s4",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "ST elevations",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "ST elevations on his EKG"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Elevated",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "elevated cardiac enzymes"
+        },
+        {
+          "grounding": "passages",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Decreased cardiac output before reflex vasoconstriction",
+          "owner_object_id": "o3",
+          "passage_ids": [
+            "InternalMed_Harrison:002001"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "s4",
+          "is_question_finding": false,
+          "label": "Persistently decreased cardiac output with increased systemic vascular resistance",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r1",
+        "p1",
+        "r4",
+        "p2",
+        "r5",
+        "s3",
+        "r6",
+        "p3",
+        "r7",
+        "s4"
+      ]
+    }
+  },
+  "question_id": "mq_d0dbcbb478f3548638334d83780af44bdc4844c7c72d5b502a8ec4170481ef2f",
+  "run_id": "20261129T075234Z_C3_pilot_9a3e258",
+  "validity": "valid"
+}

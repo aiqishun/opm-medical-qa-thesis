@@ -1,0 +1,1319 @@
+{
+  "answer": "A",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 2,
+    "repair_rounds_used": 2,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "A",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "InternalMed_Harrison:008162",
+            "InternalMed_Harrison:010011",
+            "Pediatrics_Nelson:001478",
+            "Pediatrics_Nelson:001448",
+            "Surgery_Schwartz:002784",
+            "Surgery_Schwartz:002783",
+            "InternalMed_Harrison:010154",
+            "InternalMed_Harrison:001148"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "reattach_state",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Soreness is a state of the throat, whereas the three-day duration describes how long that state has persisted, not a state of the symptom itself.",
+            "source": "verifier",
+            "target_id": "s3",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "Pediatrics_Nelson:001478"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage describes pharyngeal swelling and exudate over the tonsillar pillars, whereas Nelson directly describes enlarged, exudate-covered tonsils in streptococcal pharyngitis.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:008162",
+              "Pediatrics_Nelson:001478"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The relation is uncited even though the passages identify sore throat as a manifestation of GAS pharyngitis, with the exact three-day duration supplied by the stem.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The invocation makes progression itself the trigger for toxic shock, whereas the cited passage describes toxic shock as a possible complication once severe GAS infection is present.",
+            "source": "verifier",
+            "target_id": "r5",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path uses sore throat alone to infer GAS and then relies on a possible invasive progression that does not establish toxic shock as a likely outcome of untreated pharyngitis, so the reasoning needs the full presentation and a qualified comparison of the listed options.",
+            "source": "verifier",
+            "target_id": "p3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 5,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "3-day history of a sore throat and fever",
+              "sentence": "She has three days of sore throat and fever, with purulent tonsillar exudate and tender cervical lymphadenopathy."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:008162",
+                "Pediatrics_Nelson:001478"
+              ],
+              "question_quote": null,
+              "sentence": "This acute presentation favors group A streptococcal pharyngitis, although examination alone cannot confirm the cause."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:001148"
+              ],
+              "question_quote": null,
+              "sentence": "Toxic shock syndrome is the best listed answer because it can complicate severe group A streptococcal infection, although it is not a usual outcome of uncomplicated pharyngitis."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:010011"
+              ],
+              "question_quote": null,
+              "sentence": "Erythema multiforme has been described in infectious mononucleosis, which can also cause exudative pharyngitis but often has a longer prodrome and predominantly posterior cervical adenopathy."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p3",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Tonsils",
+                "passage_ids": [],
+                "question_quote": "tonsils"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Cervical lymph nodes",
+                "passage_ids": [],
+                "question_quote": "cervical lymphadenopathy"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Throat symptoms",
+                "passage_ids": [],
+                "question_quote": "sore throat"
+              },
+              {
+                "grounding": "none",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Systemic circulation",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Acute group A streptococcal pharyngitis",
+                "passage_ids": [
+                  "InternalMed_Harrison:008162"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Possible progression to severe invasive streptococcal infection",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Streptococcal toxic shock syndrome",
+                "passage_ids": [
+                  "InternalMed_Harrison:001148"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:008162"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:008162"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:001148"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "InternalMed_Harrison:001148"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s4",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Enlarged with purulent exudate",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "enlarged tonsils with purulent exudate"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Enlarged and tender",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "tender cervical lymphadenopathy"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Sore throat for three days",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "3-day history of a sore throat"
+              },
+              {
+                "grounding": "passages",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Hypotensive",
+                "owner_object_id": "o4",
+                "passage_ids": [
+                  "InternalMed_Harrison:001148"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s3",
+              "r3",
+              "p1",
+              "r4",
+              "p2",
+              "r5",
+              "p3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Enlarged with purulent exudate",
+            "question_quote": "enlarged tonsils with purulent exudate"
+          },
+          {
+            "id": "s2",
+            "label": "Enlarged and tender",
+            "question_quote": "tender cervical lymphadenopathy"
+          },
+          {
+            "id": "s3",
+            "label": "Sore throat for three days",
+            "question_quote": "3-day history of a sore throat"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "A",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "Both cited passages support sore throat as a manifestation of streptococcal pharyngitis, but neither supports a three-day duration as an outcome of that process.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Invasive streptococcal infection is a setting in which toxic shock can develop, not an instrument used by the toxic shock process.",
+            "source": "verifier",
+            "target_id": "r5",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path presents suspected localized pharyngitis as triggering invasive spread on the way to toxic shock, although the cited evidence links shock to severe streptococcal infection and does not establish that progression from uncomplicated pharyngitis.",
+            "source": "verifier",
+            "target_id": "p3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 3,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "3-day history of a sore throat and fever",
+              "sentence": "She has three days of sore throat and fever, with purulent tonsillar exudate and tender cervical lymphadenopathy."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:008162",
+                "Pediatrics_Nelson:001478"
+              ],
+              "question_quote": null,
+              "sentence": "The rapid onset, fever, tonsillar exudate, and tender cervical nodes favor group A streptococcal pharyngitis, although examination alone cannot confirm the cause."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:001148"
+              ],
+              "question_quote": null,
+              "sentence": "Streptococcal toxic shock syndrome can complicate severe group A streptococcal infection, such as bacteremia."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Toxic shock syndrome is therefore the best listed answer, not an expected progression of uncomplicated untreated pharyngitis."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:010011"
+              ],
+              "question_quote": null,
+              "sentence": "Erythema multiforme has been described in infectious mononucleosis, which can also cause exudative pharyngitis but often has a prodrome and predominantly posterior cervical adenopathy."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The classic delayed cardiac complication of untreated streptococcal pharyngitis is rheumatic carditis, not primary dilated cardiomyopathy."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p3",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Tonsils",
+                "passage_ids": [],
+                "question_quote": "tonsils"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Cervical lymph nodes",
+                "passage_ids": [],
+                "question_quote": "cervical lymphadenopathy"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Throat",
+                "passage_ids": [],
+                "question_quote": "throat"
+              },
+              {
+                "grounding": "none",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Systemic circulation",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Invasive group A streptococcal infection",
+                "passage_ids": [
+                  "InternalMed_Harrison:001148"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Acute group A streptococcal pharyngitis",
+                "passage_ids": [
+                  "InternalMed_Harrison:008162"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Streptococcal spread beyond the pharynx",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Streptococcal toxic shock syndrome",
+                "passage_ids": [
+                  "InternalMed_Harrison:001148"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "Pediatrics_Nelson:001478"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:008162"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "InternalMed_Harrison:008162",
+                  "Pediatrics_Nelson:001478"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:001148"
+                ],
+                "question_quote": null,
+                "source_id": "o5",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "InternalMed_Harrison:001148"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "o5",
+                "type": "result"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Enlarged with purulent exudate",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "enlarged tonsils with purulent exudate"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Enlarged and tender",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "tender cervical lymphadenopathy"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Sore for three days",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "3-day history of a sore throat"
+              },
+              {
+                "grounding": "passages",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Hypotensive",
+                "owner_object_id": "o4",
+                "passage_ids": [
+                  "InternalMed_Harrison:001148"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r1",
+              "p1",
+              "r4",
+              "p2",
+              "r7",
+              "o5",
+              "r5",
+              "p3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Enlarged with purulent exudate",
+            "question_quote": "enlarged tonsils with purulent exudate"
+          },
+          {
+            "id": "s2",
+            "label": "Enlarged and tender",
+            "question_quote": "tender cervical lymphadenopathy"
+          },
+          {
+            "id": "s3",
+            "label": "Sore for three days",
+            "question_quote": "3-day history of a sore throat"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "A",
+        "findings": [
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:008162",
+              "Pediatrics_Nelson:001478"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The supplied passages identify sore throat as a manifestation of acute group A streptococcal pharyngitis; the three-day duration comes from the stem.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path uses a shared pathogen to jump from suspected localized pharyngitis to severe invasive infection, which establishes neither progression to toxic shock nor that toxic shock is the most likely untreated outcome.",
+            "source": "verifier",
+            "target_id": "p3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 2,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "3-day history of a sore throat and fever",
+              "sentence": "She has three days of sore throat and fever, with purulent tonsillar exudate and tender cervical lymphadenopathy."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:008162",
+                "Pediatrics_Nelson:001478"
+              ],
+              "question_quote": null,
+              "sentence": "The rapid onset, fever, tonsillar exudate, and tender cervical nodes favor group A streptococcal pharyngitis, although examination alone cannot confirm the cause."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:001148"
+              ],
+              "question_quote": null,
+              "sentence": "Streptococcal toxic shock syndrome can complicate severe group A streptococcal infection, such as bacteremia."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Toxic shock syndrome is the best listed answer, but it is not an expected progression of uncomplicated untreated pharyngitis."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:010011"
+              ],
+              "question_quote": null,
+              "sentence": "Erythema multiforme has been described in infectious mononucleosis, which can also cause exudative pharyngitis but often has a prodrome and predominantly posterior cervical adenopathy."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The classic delayed cardiac complication of untreated streptococcal pharyngitis is rheumatic carditis, not primary dilated cardiomyopathy."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p3",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Tonsils",
+                "passage_ids": [],
+                "question_quote": "tonsils"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Cervical lymph nodes",
+                "passage_ids": [],
+                "question_quote": "cervical lymphadenopathy"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Throat",
+                "passage_ids": [],
+                "question_quote": "throat"
+              },
+              {
+                "grounding": "none",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Systemic circulation",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Group A streptococci",
+                "passage_ids": [
+                  "InternalMed_Harrison:008162",
+                  "InternalMed_Harrison:001148"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Acute group A streptococcal pharyngitis",
+                "passage_ids": [
+                  "InternalMed_Harrison:008162"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Severe invasive group A streptococcal infection",
+                "passage_ids": [
+                  "InternalMed_Harrison:001148"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Streptococcal toxic shock syndrome",
+                "passage_ids": [
+                  "InternalMed_Harrison:001148"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "Pediatrics_Nelson:001478"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:008162"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "InternalMed_Harrison:008162"
+                ],
+                "question_quote": null,
+                "source_id": "o5",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:001148"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "InternalMed_Harrison:001148"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "InternalMed_Harrison:001148"
+                ],
+                "question_quote": null,
+                "source_id": "o5",
+                "target_id": "p2",
+                "type": "instrument"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Enlarged with purulent exudate",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "enlarged tonsils with purulent exudate"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Enlarged and tender",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "tender cervical lymphadenopathy"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Sore for three days",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "3-day history of a sore throat"
+              },
+              {
+                "grounding": "passages",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Hypotensive",
+                "owner_object_id": "o4",
+                "passage_ids": [
+                  "InternalMed_Harrison:001148"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r1",
+              "p1",
+              "r4",
+              "o5",
+              "r7",
+              "p2",
+              "r5",
+              "p3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Enlarged with purulent exudate",
+            "question_quote": "enlarged tonsils with purulent exudate"
+          },
+          {
+            "id": "s2",
+            "label": "Enlarged and tender",
+            "question_quote": "tender cervical lymphadenopathy"
+          },
+          {
+            "id": "s3",
+            "label": "Sore for three days",
+            "question_quote": "3-day history of a sore throat"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 2,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "stop_reason": "budget_exhausted"
+  },
+  "invalid_reason": null,
+  "n_calls": 7,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "3-day history of a sore throat and fever",
+        "sentence": "She has three days of sore throat and fever, with purulent tonsillar exudate and tender cervical lymphadenopathy."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:008162",
+          "Pediatrics_Nelson:001478"
+        ],
+        "question_quote": null,
+        "sentence": "The rapid onset, fever, tonsillar exudate, and tender cervical nodes favor group A streptococcal pharyngitis, although examination alone cannot confirm the cause."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:001148"
+        ],
+        "question_quote": null,
+        "sentence": "Streptococcal toxic shock syndrome can complicate severe group A streptococcal infection, such as bacteremia."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Toxic shock syndrome is the best listed answer, but it is not an expected progression of uncomplicated untreated pharyngitis."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:010011"
+        ],
+        "question_quote": null,
+        "sentence": "Erythema multiforme has been described in infectious mononucleosis, which can also cause exudative pharyngitis but often has a prodrome and predominantly posterior cervical adenopathy."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The classic delayed cardiac complication of untreated streptococcal pharyngitis is rheumatic carditis, not primary dilated cardiomyopathy."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p3",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Tonsils",
+          "passage_ids": [],
+          "question_quote": "tonsils"
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Cervical lymph nodes",
+          "passage_ids": [],
+          "question_quote": "cervical lymphadenopathy"
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Throat",
+          "passage_ids": [],
+          "question_quote": "throat"
+        },
+        {
+          "grounding": "none",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Systemic circulation",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "o5",
+          "is_question_finding": false,
+          "label": "Group A streptococci",
+          "passage_ids": [
+            "InternalMed_Harrison:008162",
+            "InternalMed_Harrison:001148"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Acute group A streptococcal pharyngitis",
+          "passage_ids": [
+            "InternalMed_Harrison:008162"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Severe invasive group A streptococcal infection",
+          "passage_ids": [
+            "InternalMed_Harrison:001148"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Streptococcal toxic shock syndrome",
+          "passage_ids": [
+            "InternalMed_Harrison:001148"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "Pediatrics_Nelson:001478"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:008162"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "InternalMed_Harrison:008162"
+          ],
+          "question_quote": null,
+          "source_id": "o5",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "InternalMed_Harrison:001148"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r6",
+          "passage_ids": [
+            "InternalMed_Harrison:001148"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r7",
+          "passage_ids": [
+            "InternalMed_Harrison:001148"
+          ],
+          "question_quote": null,
+          "source_id": "o5",
+          "target_id": "p2",
+          "type": "instrument"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Enlarged with purulent exudate",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "enlarged tonsils with purulent exudate"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Enlarged and tender",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "tender cervical lymphadenopathy"
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Sore for three days",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "3-day history of a sore throat"
+        },
+        {
+          "grounding": "passages",
+          "id": "s4",
+          "is_question_finding": false,
+          "label": "Hypotensive",
+          "owner_object_id": "o4",
+          "passage_ids": [
+            "InternalMed_Harrison:001148"
+          ],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r1",
+        "p1",
+        "r4",
+        "o5",
+        "r7",
+        "p2",
+        "r5",
+        "p3"
+      ]
+    }
+  },
+  "question_id": "mq_92d7e0deff35732b723ccb1cd7fb77e7f88d9c2ea5752247710e0d86711407d2",
+  "run_id": "20261129T075234Z_C3_pilot_9a3e258",
+  "validity": "valid"
+}

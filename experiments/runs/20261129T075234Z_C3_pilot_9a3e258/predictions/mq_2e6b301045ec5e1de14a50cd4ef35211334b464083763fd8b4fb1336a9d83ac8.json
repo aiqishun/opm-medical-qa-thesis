@@ -1,0 +1,896 @@
+{
+  "answer": "C",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 1,
+    "repair_rounds_used": 1,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "C",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "First_Aid_Step2:000022",
+            "First_Aid_Step2:000023",
+            "InternalMed_Harrison:013258",
+            "InternalMed_Harrison:013250"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The instrument relation treats the LAD itself as enabling ischemia, but the causal factor is the severe obstruction that limits blood flow.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path shows that hypokinesis resolved but omits the severe LAD obstruction and its revascularization, which are what make the recovery evidence for hibernating myocardium.",
+            "source": "verifier",
+            "target_id": "p2",
+            "target_known": true
+          }
+        ],
+        "n_findings": 2,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "96% occlusion of the left anterior descending artery",
+              "sentence": "The patient had six months of exertional dyspnea relieved by rest, with septal and apical hypokinesis and 96% occlusion of the left anterior descending (LAD) artery."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:013250"
+              ],
+              "question_quote": null,
+              "sentence": "Myocardial ischemia can cause reversible regional wall-motion abnormalities on echocardiography."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "follow-up echocardiography one week later shows normal regional contractile function",
+              "sentence": "Regional contractile function was normal one week after angioplasty and stenting."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The severe LAD lesion and recovery after revascularization indicate hibernating myocardium: viable muscle with chronically reduced contraction that recovers when blood flow is restored."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p2",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Left anterior descending artery",
+                "passage_ids": [],
+                "question_quote": "left anterior descending artery"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Left ventricular septal and apical myocardium",
+                "passage_ids": [],
+                "question_quote": "left ventricular septal and apical hypokinesis"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Chronic ischemia in the LAD territory",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Myocardial hibernation (reduced contraction of viable myocardium)",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "p3",
+                "label": "Angioplasty and stent placement",
+                "passage_ids": [],
+                "question_quote": "angioplasty and placement of a stent"
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Recovery of regional contraction after restoration of coronary flow",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s3",
+                "target_id": "p4",
+                "type": "input_state"
+              },
+              {
+                "grounding": "question",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": "follow-up echocardiography one week later shows normal regional contractile function",
+                "source_id": "p4",
+                "target_id": "s4",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "96% occluded",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "96% occlusion of the left anterior descending artery"
+              },
+              {
+                "grounding": "none",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Revascularized",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Hypokinetic",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "left ventricular septal and apical hypokinesis"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Normal regional contraction at one week",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "follow-up echocardiography one week later shows normal regional contractile function"
+              }
+            ],
+            "support_path": [
+              "s4",
+              "r8",
+              "p4",
+              "r7",
+              "s3",
+              "r3",
+              "p2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "96% occluded",
+            "question_quote": "96% occlusion of the left anterior descending artery"
+          },
+          {
+            "id": "s3",
+            "label": "Hypokinetic",
+            "question_quote": "left ventricular septal and apical hypokinesis"
+          },
+          {
+            "id": "s4",
+            "label": "Normal regional contraction at one week",
+            "question_quote": "follow-up echocardiography one week later shows normal regional contractile function"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "C",
+        "findings": [
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:013258"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The relation between coronary narrowing and myocardial ischemia is uncited even though the passage links worsening stenosis to worsening ischemia.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:013250"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The relation between ischemia and regional hypokinesis is uncited even though the passage describes ischemia-induced regional wall-motion abnormalities.",
+            "source": "verifier",
+            "target_id": "r10",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path reaches hibernation through hypokinesis alone after detouring through the LAD lesion, rather than showing that recovery of the same hypokinetic region after revascularization is the key evidence for hibernation.",
+            "source": "verifier",
+            "target_id": "p2",
+            "target_known": true
+          }
+        ],
+        "n_findings": 3,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "96% occlusion of the left anterior descending artery",
+              "sentence": "The patient had six months of exertional dyspnea relieved by rest, with septal and apical hypokinesis and 96% occlusion of the left anterior descending (LAD) artery."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:013250"
+              ],
+              "question_quote": null,
+              "sentence": "Myocardial ischemia can cause reversible regional wall-motion abnormalities on echocardiography."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "follow-up echocardiography one week later shows normal regional contractile function",
+              "sentence": "Regional contractile function was normal one week after angioplasty and stenting."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The severe LAD lesion and recovery after revascularization indicate hibernating myocardium: viable muscle with chronically reduced contraction that recovers when blood flow is restored."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p2",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Left anterior descending artery",
+                "passage_ids": [],
+                "question_quote": "left anterior descending artery"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Left ventricular septal and apical myocardium",
+                "passage_ids": [],
+                "question_quote": "left ventricular septal and apical hypokinesis"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Chronic ischemia in the LAD territory",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Myocardial hibernation (reduced contraction of viable myocardium)",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "p3",
+                "label": "Angioplasty and stent placement",
+                "passage_ids": [],
+                "question_quote": "angioplasty and placement of a stent"
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Recovery of regional contraction after restoration of coronary flow",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p5",
+                "label": "Severe narrowing of the LAD lumen",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "p1",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s3",
+                "target_id": "p4",
+                "type": "input_state"
+              },
+              {
+                "grounding": "question",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": "follow-up echocardiography one week later shows normal regional contractile function",
+                "source_id": "p4",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r10",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "96% occluded",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "96% occlusion of the left anterior descending artery"
+              },
+              {
+                "grounding": "none",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Revascularized",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Hypokinetic",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "left ventricular septal and apical hypokinesis"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Normal regional contraction at one week",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "follow-up echocardiography one week later shows normal regional contractile function"
+              }
+            ],
+            "support_path": [
+              "s4",
+              "r8",
+              "p4",
+              "r6",
+              "p3",
+              "r4",
+              "s1",
+              "r9",
+              "p5",
+              "r1",
+              "p1",
+              "r10",
+              "s3",
+              "r3",
+              "p2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "96% occluded",
+            "question_quote": "96% occlusion of the left anterior descending artery"
+          },
+          {
+            "id": "s3",
+            "label": "Hypokinetic",
+            "question_quote": "left ventricular septal and apical hypokinesis"
+          },
+          {
+            "id": "s4",
+            "label": "Normal regional contraction at one week",
+            "question_quote": "follow-up echocardiography one week later shows normal regional contractile function"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 5,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "96% occlusion of the left anterior descending artery",
+        "sentence": "The patient had six months of exertional dyspnea relieved by rest, with septal and apical hypokinesis and 96% occlusion of the left anterior descending (LAD) artery."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:013250"
+        ],
+        "question_quote": null,
+        "sentence": "Myocardial ischemia can cause reversible regional wall-motion abnormalities on echocardiography."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "follow-up echocardiography one week later shows normal regional contractile function",
+        "sentence": "Regional contractile function was normal one week after angioplasty and stenting."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The severe LAD lesion and recovery after revascularization indicate hibernating myocardium: viable muscle with chronically reduced contraction that recovers when blood flow is restored."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p2",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Left anterior descending artery",
+          "passage_ids": [],
+          "question_quote": "left anterior descending artery"
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Left ventricular septal and apical myocardium",
+          "passage_ids": [],
+          "question_quote": "left ventricular septal and apical hypokinesis"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Chronic ischemia in the LAD territory",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Myocardial hibernation (reduced contraction of viable myocardium)",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "p3",
+          "label": "Angioplasty and stent placement",
+          "passage_ids": [],
+          "question_quote": "angioplasty and placement of a stent"
+        },
+        {
+          "grounding": "none",
+          "id": "p4",
+          "label": "Recovery of regional contraction after restoration of coronary flow",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p5",
+          "label": "Severe narrowing of the LAD lumen",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p5",
+          "target_id": "p1",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p3",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "p4",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s3",
+          "target_id": "p4",
+          "type": "input_state"
+        },
+        {
+          "grounding": "question",
+          "id": "r8",
+          "passage_ids": [],
+          "question_quote": "follow-up echocardiography one week later shows normal regional contractile function",
+          "source_id": "p4",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r9",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p5",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r10",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s3",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "96% occluded",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "96% occlusion of the left anterior descending artery"
+        },
+        {
+          "grounding": "none",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "Revascularized",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Hypokinetic",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "left ventricular septal and apical hypokinesis"
+        },
+        {
+          "grounding": "question",
+          "id": "s4",
+          "is_question_finding": true,
+          "label": "Normal regional contraction at one week",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "follow-up echocardiography one week later shows normal regional contractile function"
+        }
+      ],
+      "support_path": [
+        "s4",
+        "r8",
+        "p4",
+        "r6",
+        "p3",
+        "r4",
+        "s1",
+        "r9",
+        "p5",
+        "r1",
+        "p1",
+        "r10",
+        "s3",
+        "r3",
+        "p2"
+      ]
+    }
+  },
+  "question_id": "mq_2e6b301045ec5e1de14a50cd4ef35211334b464083763fd8b4fb1336a9d83ac8",
+  "run_id": "20261129T075234Z_C3_pilot_9a3e258",
+  "validity": "valid"
+}

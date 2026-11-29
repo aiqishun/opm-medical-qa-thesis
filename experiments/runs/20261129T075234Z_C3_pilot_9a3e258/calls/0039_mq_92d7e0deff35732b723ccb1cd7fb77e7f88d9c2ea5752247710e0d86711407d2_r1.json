@@ -1,0 +1,59 @@
+{
+  "agent": "reasoning_repair",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 39,
+  "condition": "C3",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 26.514,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c3_reasoning_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c3_reasoning/system.md",
+      "sha256": "7937167caeb6e787786c1135854176b8eef81fa0b5aa675dea9dc67a4490d874"
+    },
+    "user": {
+      "path": "prompts/c3_reasoning/user_repair.md",
+      "sha256": "a8c5ee22aef4d8c3002d2743bd6a4696191f0d1a776b5104e93a46a238359d8a"
+    }
+  },
+  "question_id": "mq_92d7e0deff35732b723ccb1cd7fb77e7f88d9c2ea5752247710e0d86711407d2",
+  "raw_text": "{\n  \"answer\": \"A\",\n  \"explanation\": [\n    {\n      \"sentence\": \"She has three days of sore throat and fever, with purulent tonsillar exudate and tender cervical lymphadenopathy.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"3-day history of a sore throat and fever\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"The rapid onset, fever, tonsillar exudate, and tender cervical nodes favor group A streptococcal pharyngitis, although examination alone cannot confirm the cause.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\n        \"InternalMed_Harrison:008162\",\n        \"Pediatrics_Nelson:001478\"\n      ]\n    },\n    {\n      \"sentence\": \"Streptococcal toxic shock syndrome can complicate severe group A streptococcal infection, such as bacteremia.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\n        \"InternalMed_Harrison:001148\"\n      ]\n    },\n    {\n      \"sentence\": \"Toxic shock syndrome is therefore the best listed answer, not an expected progression of uncomplicated untreated pharyngitis.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Erythema multiforme has been described in infectious mononucleosis, which can also cause exudative pharyngitis but often has a prodrome and predominantly posterior cervical adenopathy.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\n        \"InternalMed_Harrison:010011\"\n      ]\n    },\n    {\n      \"sentence\": \"The classic delayed cardiac complication of untreated streptococcal pharyngitis is rheumatic carditis, not primary dilated cardiomyopathy.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Tonsils\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"tonsils\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Cervical lymph nodes\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"cervical lymphadenopathy\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Throat\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"throat\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Systemic circulation\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o5\",\n        \"label\": \"Invasive group A streptococcal infection\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\n          \"InternalMed_Harrison:001148\"\n        ]\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Acute group A streptococcal pharyngitis\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\n          \"InternalMed_Harrison:008162\"\n        ]\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Streptococcal spread beyond the pharynx\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Streptococcal toxic shock syndrome\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\n          \"InternalMed_Harrison:001148\"\n        ]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Enlarged with purulent exudate\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"enlarged tonsils with purulent exudate\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Enlarged and tender\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"tender cervical lymphadenopathy\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s3\",\n        \"label\": \"Sore for three days\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"3-day history of a sore throat\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s4\",\n        \"label\": \"Hypotensive\",\n        \"owner_object_id\": \"o4\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\n          \"InternalMed_Harrison:001148\"\n        ]\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\n          \"Pediatrics_Nelson:001478\"\n        ]\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\n          \"InternalMed_Harrison:008162\"\n        ]\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\n          \"InternalMed_Harrison:008162\",\n          \"Pediatrics_Nelson:001478\"\n        ]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o5\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\n          \"InternalMed_Harrison:001148\"\n        ]\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"s4\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\n          \"InternalMed_Harrison:001148\"\n        ]\n      },\n      {\n        \"id\": \"r7\",\n        \"type\": \"result\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"o5\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"answer_element_id\": \"p3\",\n    \"support_path\": [\n      \"s1\",\n      \"r1\",\n      \"p1\",\n      \"r4\",\n      \"p2\",\n      \"r7\",\n      \"o5\",\n      \"r5\",\n      \"p3\"\n    ]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "7937167caeb6e787786c1135854176b8eef81fa0b5aa675dea9dc67a4490d874",
+    "user": "b396dde13a7c7635785be8ea921f6af58ff85807d908807f14c009566191f13b"
+  },
+  "response_id": "resp_0d2cb3609053f126016b0bdc0e5ab887d083781ca25a0ae268",
+  "round": 1,
+  "run_id": "20261129T075234Z_C3_pilot_9a3e258",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 26.514,
+  "usage": {
+    "cached_input_tokens": 3480,
+    "input_tokens": 9164,
+    "output_tokens": 2242,
+    "reasoning_tokens": 418
+  }
+}

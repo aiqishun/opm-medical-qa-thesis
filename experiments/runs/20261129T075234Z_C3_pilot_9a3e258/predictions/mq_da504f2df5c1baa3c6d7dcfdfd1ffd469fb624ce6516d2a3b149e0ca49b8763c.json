@@ -1,0 +1,1275 @@
+{
+  "answer": "D",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 2,
+    "repair_rounds_used": 2,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "D",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "Pathology_Robbins:001469",
+            "Pathoma_Husain:000106",
+            "Pharmacology_Katzung:000758",
+            "InternalMed_Harrison:013162",
+            "InternalMed_Harrison:000933",
+            "Pathology_Robbins:001460",
+            "Surgery_Schwartz:003520",
+            "Pathology_Robbins:001468"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "Pathology_Robbins:001460"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "Harrison supports gradual atherosclerotic narrowing but does not state the greater-than-70% threshold in this state; Robbins does.",
+            "source": "verifier",
+            "target_id": "s1",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "Pathology_Robbins:001460"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "Harrison supports gradual coronary narrowing but does not establish that the resulting stenosis exceeds the 70% threshold specified by this relation's target state.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The invocation makes ongoing plaque narrowing the trigger for the mismatch, whereas exertion raises oxygen demand and the already fixed stenosis limits the increase in supply.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "Option D is correct, but the support path reaches it through an erroneous trigger and should instead connect the exertional pain to the fixed flow limitation that explains it.",
+            "source": "verifier",
+            "target_id": "s1",
+            "target_known": true
+          }
+        ],
+        "n_findings": 4,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "The chest pain occurs after climbing more than 2 flight of stairs or walking for more than 10 minutes and resolves with rest.",
+              "sentence": "For three weeks, the patient has had chest pain at a reproducible level of exertion that resolves with rest."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathology_Robbins:001460",
+                "InternalMed_Harrison:000933"
+              ],
+              "question_quote": null,
+              "sentence": "This is the pattern of stable effort angina: fixed atherosclerotic narrowing of more than 70% limits coronary blood flow, so it cannot meet the rise in myocardial oxygen demand during exertion."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:000933",
+                "Pathology_Robbins:001460"
+              ],
+              "question_quote": null,
+              "sentence": "Rest lowers oxygen demand and relieves the ischemia without any change in the fixed narrowing."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathoma_Husain:000106",
+                "InternalMed_Harrison:000933"
+              ],
+              "question_quote": null,
+              "sentence": "Vasospastic angina is typically unrelated to exertion, whereas acute atherothrombosis more often causes rest or crescendo symptoms when partially obstructive and myocardial infarction when fully occlusive."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s1",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Coronary artery",
+                "passage_ids": [
+                  "Pathology_Robbins:001460"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": true,
+                "label": "Chest pain",
+                "passage_ids": [],
+                "question_quote": "chest pain"
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Myocardium",
+                "passage_ids": [
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Progressive atherosclerotic narrowing",
+                "passage_ids": [
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Exertional oxygen supply–demand mismatch",
+                "passage_ids": [
+                  "Pathology_Robbins:001460",
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Rest-induced fall in myocardial oxygen demand",
+                "passage_ids": [
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "Pathology_Robbins:001460",
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "Pathology_Robbins:001460",
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Pathology_Robbins:001460"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null,
+                "source_id": "s2",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Fixed atherosclerotic stenosis greater than 70%",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "Pathology_Robbins:001460",
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Pain predictably present after climbing stairs or prolonged walking",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "The chest pain occurs after climbing more than 2 flight of stairs or walking for more than 10 minutes"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Pain relieved by rest",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "resolves with rest"
+              },
+              {
+                "grounding": "passages",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Transiently ischemic during exertion",
+                "owner_object_id": "o3",
+                "passage_ids": [
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r4",
+              "p2",
+              "r2",
+              "p1",
+              "r1",
+              "s1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o2",
+            "label": "Chest pain",
+            "question_quote": "chest pain"
+          },
+          {
+            "id": "s2",
+            "label": "Pain predictably present after climbing stairs or prolonged walking",
+            "question_quote": "The chest pain occurs after climbing more than 2 flight of stairs or walking for more than 10 minutes"
+          },
+          {
+            "id": "s3",
+            "label": "Pain relieved by rest",
+            "question_quote": "resolves with rest"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "D",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The result relation incorrectly says that progressive coronary narrowing creates the plaque, whereas plaque buildup produces the narrowing.",
+            "source": "verifier",
+            "target_id": "r7",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "The chest pain occurs after climbing more than 2 flight of stairs or walking for more than 10 minutes and resolves with rest.",
+              "sentence": "For three weeks, the patient has had chest pain at a reproducible level of exertion that resolves with rest."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathology_Robbins:001460",
+                "InternalMed_Harrison:000933"
+              ],
+              "question_quote": null,
+              "sentence": "This is the pattern of stable effort angina: fixed atherosclerotic narrowing of more than 70% limits the increase in coronary blood flow needed to meet the rise in myocardial oxygen demand during exertion."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:000933",
+                "Pathology_Robbins:001460"
+              ],
+              "question_quote": null,
+              "sentence": "Rest lowers oxygen demand and relieves the ischemia without any change in the fixed narrowing."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathoma_Husain:000106",
+                "InternalMed_Harrison:000933"
+              ],
+              "question_quote": null,
+              "sentence": "Vasospastic angina is typically unrelated to exertion, whereas acute atherothrombosis more often causes rest or crescendo symptoms when partially obstructive and myocardial infarction when fully occlusive."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s1",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Coronary artery",
+                "passage_ids": [
+                  "Pathology_Robbins:001460"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": true,
+                "label": "Chest pain",
+                "passage_ids": [],
+                "question_quote": "chest pain"
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Myocardium",
+                "passage_ids": [
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Fixed flow-limiting coronary plaque",
+                "passage_ids": [
+                  "Pathology_Robbins:001460",
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Progressive atherosclerotic narrowing",
+                "passage_ids": [
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Exertional oxygen supply–demand mismatch",
+                "passage_ids": [
+                  "Pathology_Robbins:001460",
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Rest-induced fall in myocardial oxygen demand",
+                "passage_ids": [
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "Pathology_Robbins:001460"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "Pathology_Robbins:001460",
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null,
+                "source_id": "o4",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Pathology_Robbins:001460"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null,
+                "source_id": "s2",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "Pathology_Robbins:001460",
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o4",
+                "type": "result"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Fixed atherosclerotic stenosis greater than 70%",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "Pathology_Robbins:001460"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Pain predictably present after climbing stairs or prolonged walking",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "The chest pain occurs after climbing more than 2 flight of stairs or walking for more than 10 minutes"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Pain relieved by rest",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "resolves with rest"
+              },
+              {
+                "grounding": "passages",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Transiently ischemic during exertion",
+                "owner_object_id": "o3",
+                "passage_ids": [
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r4",
+              "p2",
+              "r2",
+              "o4",
+              "r7",
+              "p1",
+              "r1",
+              "s1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o2",
+            "label": "Chest pain",
+            "question_quote": "chest pain"
+          },
+          {
+            "id": "s2",
+            "label": "Pain predictably present after climbing stairs or prolonged walking",
+            "question_quote": "The chest pain occurs after climbing more than 2 flight of stairs or walking for more than 10 minutes"
+          },
+          {
+            "id": "s3",
+            "label": "Pain relieved by rest",
+            "question_quote": "resolves with rest"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "D",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The fixed flow-limiting plaque is not an unchanged instrument of progressive atherosclerotic narrowing; plaque progression is what narrows the artery.",
+            "source": "verifier",
+            "target_id": "r7",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The selected option is correct, but the support path reaches it through the erroneous plaque-to-narrowing link rather than tracing the exertional mismatch to the fixed stenosis that limits coronary flow.",
+            "source": "verifier",
+            "target_id": "s1",
+            "target_known": true
+          }
+        ],
+        "n_findings": 2,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "The chest pain occurs after climbing more than 2 flight of stairs or walking for more than 10 minutes and resolves with rest.",
+              "sentence": "For three weeks, the patient has had chest pain at a reproducible level of exertion that resolves with rest."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathology_Robbins:001460",
+                "InternalMed_Harrison:000933"
+              ],
+              "question_quote": null,
+              "sentence": "This is the pattern of stable effort angina: fixed atherosclerotic narrowing of more than 70% limits the increase in coronary blood flow needed to meet the rise in myocardial oxygen demand during exertion."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:000933",
+                "Pathology_Robbins:001460"
+              ],
+              "question_quote": null,
+              "sentence": "Rest lowers oxygen demand and relieves the ischemia without any change in the fixed narrowing."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathoma_Husain:000106",
+                "InternalMed_Harrison:000933"
+              ],
+              "question_quote": null,
+              "sentence": "Vasospastic angina is typically unrelated to exertion, whereas acute atherothrombosis more often causes rest or crescendo symptoms when partially obstructive and myocardial infarction when fully occlusive."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s1",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Coronary artery",
+                "passage_ids": [
+                  "Pathology_Robbins:001460"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": true,
+                "label": "Chest pain",
+                "passage_ids": [],
+                "question_quote": "chest pain"
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Myocardium",
+                "passage_ids": [
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Fixed flow-limiting coronary plaque",
+                "passage_ids": [
+                  "Pathology_Robbins:001460",
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Progressive atherosclerotic narrowing",
+                "passage_ids": [
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Exertional oxygen supply–demand mismatch",
+                "passage_ids": [
+                  "Pathology_Robbins:001460",
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Rest-induced fall in myocardial oxygen demand",
+                "passage_ids": [
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "Pathology_Robbins:001460"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "Pathology_Robbins:001460",
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null,
+                "source_id": "o4",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Pathology_Robbins:001460"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null,
+                "source_id": "s2",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "Pathology_Robbins:001460",
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null,
+                "source_id": "o4",
+                "target_id": "p1",
+                "type": "instrument"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Fixed atherosclerotic stenosis greater than 70%",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "Pathology_Robbins:001460"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Pain predictably present after climbing stairs or prolonged walking",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "The chest pain occurs after climbing more than 2 flight of stairs or walking for more than 10 minutes"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Pain relieved by rest",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "resolves with rest"
+              },
+              {
+                "grounding": "passages",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Transiently ischemic during exertion",
+                "owner_object_id": "o3",
+                "passage_ids": [
+                  "InternalMed_Harrison:000933"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r4",
+              "p2",
+              "r2",
+              "o4",
+              "r7",
+              "p1",
+              "r1",
+              "s1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o2",
+            "label": "Chest pain",
+            "question_quote": "chest pain"
+          },
+          {
+            "id": "s2",
+            "label": "Pain predictably present after climbing stairs or prolonged walking",
+            "question_quote": "The chest pain occurs after climbing more than 2 flight of stairs or walking for more than 10 minutes"
+          },
+          {
+            "id": "s3",
+            "label": "Pain relieved by rest",
+            "question_quote": "resolves with rest"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 2,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 7,
+  "output": {
+    "answer": "D",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "The chest pain occurs after climbing more than 2 flight of stairs or walking for more than 10 minutes and resolves with rest.",
+        "sentence": "For three weeks, the patient has had chest pain at a reproducible level of exertion that resolves with rest."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pathology_Robbins:001460",
+          "InternalMed_Harrison:000933"
+        ],
+        "question_quote": null,
+        "sentence": "This is the pattern of stable effort angina: fixed atherosclerotic narrowing of more than 70% limits the increase in coronary blood flow needed to meet the rise in myocardial oxygen demand during exertion."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:000933",
+          "Pathology_Robbins:001460"
+        ],
+        "question_quote": null,
+        "sentence": "Rest lowers oxygen demand and relieves the ischemia without any change in the fixed narrowing."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pathoma_Husain:000106",
+          "InternalMed_Harrison:000933"
+        ],
+        "question_quote": null,
+        "sentence": "Vasospastic angina is typically unrelated to exertion, whereas acute atherothrombosis more often causes rest or crescendo symptoms when partially obstructive and myocardial infarction when fully occlusive."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "s1",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Coronary artery",
+          "passage_ids": [
+            "Pathology_Robbins:001460"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": true,
+          "label": "Chest pain",
+          "passage_ids": [],
+          "question_quote": "chest pain"
+        },
+        {
+          "grounding": "passages",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Myocardium",
+          "passage_ids": [
+            "InternalMed_Harrison:000933"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Fixed flow-limiting coronary plaque",
+          "passage_ids": [
+            "Pathology_Robbins:001460",
+            "InternalMed_Harrison:000933"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Progressive atherosclerotic narrowing",
+          "passage_ids": [
+            "InternalMed_Harrison:000933"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Exertional oxygen supply–demand mismatch",
+          "passage_ids": [
+            "Pathology_Robbins:001460",
+            "InternalMed_Harrison:000933"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Rest-induced fall in myocardial oxygen demand",
+          "passage_ids": [
+            "InternalMed_Harrison:000933"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "Pathology_Robbins:001460"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "Pathology_Robbins:001460",
+            "InternalMed_Harrison:000933"
+          ],
+          "question_quote": null,
+          "source_id": "o4",
+          "target_id": "p2",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:000933"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "Pathology_Robbins:001460"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "InternalMed_Harrison:000933"
+          ],
+          "question_quote": null,
+          "source_id": "s2",
+          "target_id": "p3",
+          "type": "input_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r6",
+          "passage_ids": [
+            "InternalMed_Harrison:000933"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r7",
+          "passage_ids": [
+            "Pathology_Robbins:001460",
+            "InternalMed_Harrison:000933"
+          ],
+          "question_quote": null,
+          "source_id": "o4",
+          "target_id": "p1",
+          "type": "instrument"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Fixed atherosclerotic stenosis greater than 70%",
+          "owner_object_id": "o1",
+          "passage_ids": [
+            "Pathology_Robbins:001460"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Pain predictably present after climbing stairs or prolonged walking",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "The chest pain occurs after climbing more than 2 flight of stairs or walking for more than 10 minutes"
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Pain relieved by rest",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "resolves with rest"
+        },
+        {
+          "grounding": "passages",
+          "id": "s4",
+          "is_question_finding": false,
+          "label": "Transiently ischemic during exertion",
+          "owner_object_id": "o3",
+          "passage_ids": [
+            "InternalMed_Harrison:000933"
+          ],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s2",
+        "r4",
+        "p2",
+        "r2",
+        "o4",
+        "r7",
+        "p1",
+        "r1",
+        "s1"
+      ]
+    }
+  },
+  "question_id": "mq_da504f2df5c1baa3c6d7dcfdfd1ffd469fb624ce6516d2a3b149e0ca49b8763c",
+  "run_id": "20261129T075234Z_C3_pilot_9a3e258",
+  "validity": "valid"
+}

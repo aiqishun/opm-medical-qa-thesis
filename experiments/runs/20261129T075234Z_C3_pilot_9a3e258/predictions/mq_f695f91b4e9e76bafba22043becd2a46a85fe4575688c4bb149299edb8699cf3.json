@@ -1,0 +1,1177 @@
+{
+  "answer": "B",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 2,
+    "repair_rounds_used": 2,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "B",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "Anatomy_Gray:000379",
+            "Pathoma_Husain:000107",
+            "First_Aid_Step2:000028",
+            "InternalMed_Harrison:000967",
+            "InternalMed_Harrison:013443",
+            "InternalMed_Harrison:013308",
+            "Biochemistry_Lippincott:000166",
+            "InternalMed_Harrison:013349"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The output_state relation treats suspected ischemia as producing the observed recurrence of chest pain, when the recurrence is what raises suspicion for ischemia.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The invocation relation treats suspicion of recurrent ischemia as triggering myocardial necrosis, rather than distinguishing clinical suspicion from an actual ischemic process that can cause necrosis.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited Pathoma passage supports continued or severe ischemia causing necrosis, not suspected ischemia causing necrosis as the relation is written.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "CK-MB release increases the amount of CK-MB in circulation rather than creating the CK-MB represented by the existing biomarker object.",
+            "source": "verifier",
+            "target_id": "r4",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path reaches CK-MB through its release after myocardial injury but omits its expected decline after the first infarct and the diagnostic value of a new rise on serial testing, so it does not explain why CK-MB is the best listed option at 56 hours.",
+            "source": "verifier",
+            "target_id": "o2",
+            "target_known": true
+          }
+        ],
+        "n_findings": 5,
+        "output": {
+          "answer": "B",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "An electrocardiogram shows an ST-segment elevation myocardial infarction.",
+              "sentence": "The patient had a STEMI treated with angioplasty and stenting."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "recurrent chest pain in the ICU 56 hours post-angioplasty",
+              "sentence": "Chest pain recurred 56 hours after angioplasty, raising concern for reinfarction."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Biochemistry_Lippincott:000166",
+                "Pathoma_Husain:000107"
+              ],
+              "question_quote": null,
+              "sentence": "CK-MB typically returns to baseline within 48–72 hours of an infarction, so a new rise on serial testing can help detect reinfarction."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathoma_Husain:000107"
+              ],
+              "question_quote": null,
+              "sentence": "Troponin I can remain elevated for 7–10 days, so a single elevated value at this point could still reflect the original infarction."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o2",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Chest pain",
+                "passage_ids": [],
+                "question_quote": "recurrent chest pain"
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Circulating CK-MB",
+                "passage_ids": [
+                  "Biochemistry_Lippincott:000166"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Suspected recurrent myocardial ischemia",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "New myocardial necrosis if reinfarction occurs",
+                "passage_ids": [
+                  "Pathoma_Husain:000107"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "CK-MB release from newly injured myocardium",
+                "passage_ids": [
+                  "Anatomy_Gray:000379",
+                  "InternalMed_Harrison:013349"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p4",
+                "label": "Decline of CK-MB after the initial infarction",
+                "passage_ids": [
+                  "Biochemistry_Lippincott:000166"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "Pathoma_Husain:000107"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "InternalMed_Harrison:013349"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Biochemistry_Lippincott:000166"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "o2",
+                "type": "result"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "Biochemistry_Lippincott:000166"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "Pathoma_Husain:000107",
+                  "InternalMed_Harrison:013349"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Recurrent 56 hours after angioplasty",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "recurrent chest pain in the ICU 56 hours post-angioplasty"
+              },
+              {
+                "grounding": "passages",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Typically back to baseline by 48–72 hours after infarction",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "Biochemistry_Lippincott:000166"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "New rise with reinfarction",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "Pathoma_Husain:000107"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r1",
+              "p1",
+              "r2",
+              "p2",
+              "r3",
+              "p3",
+              "r4",
+              "o2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Recurrent 56 hours after angioplasty",
+            "question_quote": "recurrent chest pain in the ICU 56 hours post-angioplasty"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "B",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage supports necrosis after continued or severe ischemia, not an unqualified transition from recurrent ischemia to necrosis.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "Pathoma_Husain:000107"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "InternalMed_Harrison:013349 describes biomarker release and an initial rise after necrosis, but does not support interpreting a second CK-MB rise on serial measurements as evidence of reinfarction.",
+            "source": "verifier",
+            "target_id": "r6",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "Pathoma_Husain:000107"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "Biochemistry_Lippincott:000166 supports the initial CK-MB decline but does not support its reversal by renewed CK-MB release after reinfarction.",
+            "source": "verifier",
+            "target_id": "r7",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path treats recurrent pain as evidence of established recurrent ischemia and necrosis and bypasses the key diagnostic rationale: a new CK-MB rise on serial testing after the expected initial decline would support suspected reinfarction.",
+            "source": "verifier",
+            "target_id": "o2",
+            "target_known": true
+          }
+        ],
+        "n_findings": 4,
+        "output": {
+          "answer": "B",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "An electrocardiogram shows an ST-segment elevation myocardial infarction.",
+              "sentence": "The patient had a STEMI treated with angioplasty and stenting."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "recurrent chest pain in the ICU 56 hours post-angioplasty",
+              "sentence": "Chest pain recurred 56 hours after angioplasty."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The recurrent pain raises concern for reinfarction."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Biochemistry_Lippincott:000166",
+                "Pathoma_Husain:000107"
+              ],
+              "question_quote": null,
+              "sentence": "CK-MB typically returns to baseline within 48–72 hours of an infarction, so a new rise on serial testing can help detect reinfarction."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathoma_Husain:000107"
+              ],
+              "question_quote": null,
+              "sentence": "Troponin I typically returns to normal after 7–10 days, so a single elevated value at this point could still reflect the original infarction."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o2",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Chest pain",
+                "passage_ids": [],
+                "question_quote": "chest pain"
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Circulating CK-MB",
+                "passage_ids": [
+                  "Biochemistry_Lippincott:000166"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Recurrent myocardial ischemia",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Recurrent myocardial necrosis",
+                "passage_ids": [
+                  "Pathoma_Husain:000107"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Renewed CK-MB release and rise after the initial decline",
+                "passage_ids": [
+                  "Pathoma_Husain:000107",
+                  "InternalMed_Harrison:013349"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p4",
+                "label": "CK-MB decline toward baseline after the initial infarction",
+                "passage_ids": [
+                  "Biochemistry_Lippincott:000166"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "Pathoma_Husain:000107"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "InternalMed_Harrison:013349"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Biochemistry_Lippincott:000166",
+                  "Pathoma_Husain:000107"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "o2",
+                "type": "effect"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "Biochemistry_Lippincott:000166"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "Pathoma_Husain:000107",
+                  "InternalMed_Harrison:013349"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "Biochemistry_Lippincott:000166",
+                  "Pathoma_Husain:000107"
+                ],
+                "question_quote": null,
+                "source_id": "s2",
+                "target_id": "p3",
+                "type": "input_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Recurrent 56 hours after angioplasty",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "recurrent chest pain in the ICU 56 hours post-angioplasty"
+              },
+              {
+                "grounding": "passages",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Declining toward baseline, typically reached by 48–72 hours after infarction",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "Biochemistry_Lippincott:000166"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Rising again on serial measurements with reinfarction",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "Pathoma_Husain:000107"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r1",
+              "p1",
+              "r2",
+              "p2",
+              "r3",
+              "p3",
+              "r4",
+              "o2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Recurrent 56 hours after angioplasty",
+            "question_quote": "recurrent chest pain in the ICU 56 hours post-angioplasty"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "B",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "InternalMed_Harrison:013349 supports CK-MB release from necrosing myocardium but does not support the timing claim that renewed release follows the initial CK-MB decline.",
+            "source": "verifier",
+            "target_id": "p3",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path works backward from nonspecific recurrent pain to suspected ischemia and ends at an unobserved CK-MB rise rather than at CK-MB itself, without using the expected decline that explains why CK-MB is informative at this time.",
+            "source": "verifier",
+            "target_id": "s3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 2,
+        "output": {
+          "answer": "B",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "An electrocardiogram shows an ST-segment elevation myocardial infarction.",
+              "sentence": "The patient had a STEMI treated with angioplasty and stenting."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "recurrent chest pain in the ICU 56 hours post-angioplasty",
+              "sentence": "Chest pain recurred 56 hours after angioplasty."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The recurrent pain raises concern for reinfarction but does not establish it."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Biochemistry_Lippincott:000166",
+                "Pathoma_Husain:000107"
+              ],
+              "question_quote": null,
+              "sentence": "CK-MB typically returns to baseline within 48–72 hours of an infarction, so a new rise after the expected decline on serial testing would support reinfarction."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathoma_Husain:000107"
+              ],
+              "question_quote": null,
+              "sentence": "Troponin I typically returns to normal after 7–10 days, so a single elevated value at this point could still reflect the original infarction."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s3",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Chest pain",
+                "passage_ids": [],
+                "question_quote": "chest pain"
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Circulating CK-MB",
+                "passage_ids": [
+                  "Biochemistry_Lippincott:000166"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Severe recurrent myocardial ischemia",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Recurrent myocardial necrosis",
+                "passage_ids": [
+                  "Pathoma_Husain:000107"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Renewed CK-MB release after the initial decline",
+                "passage_ids": [
+                  "Pathoma_Husain:000107",
+                  "InternalMed_Harrison:013349"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p4",
+                "label": "CK-MB decline toward baseline after the initial infarction",
+                "passage_ids": [
+                  "Biochemistry_Lippincott:000166"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "Pathoma_Husain:000107"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "InternalMed_Harrison:013349"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "Biochemistry_Lippincott:000166"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "Pathoma_Husain:000107"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "Pathoma_Husain:000107"
+                ],
+                "question_quote": null,
+                "source_id": "s2",
+                "target_id": "p3",
+                "type": "input_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Recurrent 56 hours after angioplasty",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "recurrent chest pain in the ICU 56 hours post-angioplasty"
+              },
+              {
+                "grounding": "passages",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Declining toward baseline, typically reached by 48–72 hours after infarction",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "Biochemistry_Lippincott:000166"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "CK-MB rising again on serial measurements after the initial decline",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "Pathoma_Husain:000107"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r1",
+              "p1",
+              "r2",
+              "p2",
+              "r3",
+              "p3",
+              "r6",
+              "s3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Recurrent 56 hours after angioplasty",
+            "question_quote": "recurrent chest pain in the ICU 56 hours post-angioplasty"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 2,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "stop_reason": "budget_exhausted"
+  },
+  "invalid_reason": null,
+  "n_calls": 7,
+  "output": {
+    "answer": "B",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "An electrocardiogram shows an ST-segment elevation myocardial infarction.",
+        "sentence": "The patient had a STEMI treated with angioplasty and stenting."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "recurrent chest pain in the ICU 56 hours post-angioplasty",
+        "sentence": "Chest pain recurred 56 hours after angioplasty."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The recurrent pain raises concern for reinfarction but does not establish it."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Biochemistry_Lippincott:000166",
+          "Pathoma_Husain:000107"
+        ],
+        "question_quote": null,
+        "sentence": "CK-MB typically returns to baseline within 48–72 hours of an infarction, so a new rise after the expected decline on serial testing would support reinfarction."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pathoma_Husain:000107"
+        ],
+        "question_quote": null,
+        "sentence": "Troponin I typically returns to normal after 7–10 days, so a single elevated value at this point could still reflect the original infarction."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "s3",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Chest pain",
+          "passage_ids": [],
+          "question_quote": "chest pain"
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Circulating CK-MB",
+          "passage_ids": [
+            "Biochemistry_Lippincott:000166"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Severe recurrent myocardial ischemia",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Recurrent myocardial necrosis",
+          "passage_ids": [
+            "Pathoma_Husain:000107"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Renewed CK-MB release after the initial decline",
+          "passage_ids": [
+            "Pathoma_Husain:000107",
+            "InternalMed_Harrison:013349"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p4",
+          "label": "CK-MB decline toward baseline after the initial infarction",
+          "passage_ids": [
+            "Biochemistry_Lippincott:000166"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "Pathoma_Husain:000107"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:013349"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "Biochemistry_Lippincott:000166"
+          ],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r6",
+          "passage_ids": [
+            "Pathoma_Husain:000107"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r7",
+          "passage_ids": [
+            "Pathoma_Husain:000107"
+          ],
+          "question_quote": null,
+          "source_id": "s2",
+          "target_id": "p3",
+          "type": "input_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Recurrent 56 hours after angioplasty",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "recurrent chest pain in the ICU 56 hours post-angioplasty"
+        },
+        {
+          "grounding": "passages",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "Declining toward baseline, typically reached by 48–72 hours after infarction",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "Biochemistry_Lippincott:000166"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "CK-MB rising again on serial measurements after the initial decline",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "Pathoma_Husain:000107"
+          ],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r1",
+        "p1",
+        "r2",
+        "p2",
+        "r3",
+        "p3",
+        "r6",
+        "s3"
+      ]
+    }
+  },
+  "question_id": "mq_f695f91b4e9e76bafba22043becd2a46a85fe4575688c4bb149299edb8699cf3",
+  "run_id": "20261129T075234Z_C3_pilot_9a3e258",
+  "validity": "valid"
+}

@@ -1,0 +1,901 @@
+{
+  "answer": "C",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 1,
+    "repair_rounds_used": 1,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "C",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "Pharmacology_Katzung:003329",
+            "Biochemistry_Lippincott:001306",
+            "Pharmacology_Katzung:002520",
+            "Anatomy_Gray:000380"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Hip replacement puts the patient into a postoperative state, but it does not itself put him three weeks past surgery.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Postoperative status is a risk factor for venous clot formation, not a state that clot formation takes the patient out of.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Pulmonary embolization can occur when part of a deep venous clot detaches, so it does not necessarily take the patient out of the state of having a deep venous clot.",
+            "source": "verifier",
+            "target_id": "r4",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path treats recent surgery as leading through a new DVT to pulmonary thromboembolism rather than showing how the acute symptoms and thrombotic risk factors together support pulmonary thromboembolism as the most likely diagnosis.",
+            "source": "verifier",
+            "target_id": "p3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 4,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "3 weeks ago he had surgery for a total hip replacement with a prosthesis.",
+              "sentence": "The patient developed acute dyspnea and chest pain three weeks after total hip replacement and has a history of right-leg deep vein thrombosis (DVT)."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Recent hip replacement and prior DVT increase the risk of a new venous clot, and heparin prophylaxis given only until discharge does not exclude postoperative thromboembolism."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pharmacology_Katzung:002520",
+                "Anatomy_Gray:000380"
+              ],
+              "question_quote": null,
+              "sentence": "The passages describe CT-confirmed pulmonary emboli presenting with acute dyspnea and chest pain, including one case with a concurrent leg DVT and another with tachypnea and clear lungs."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The absence of fever and sputum and the normal chest radiograph make pneumonia less likely without ruling out pulmonary embolism."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Myocardial infarction can also cause chest pain and dyspnea, but the recent hip replacement and prior DVT make pulmonary thromboembolism the best fit."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p3",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Patient",
+                "passage_ids": [],
+                "question_quote": "A 78-year-old man"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Chest radiograph",
+                "passage_ids": [],
+                "question_quote": "Chest radiography"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "question",
+                "id": "p1",
+                "label": "Total hip replacement",
+                "passage_ids": [],
+                "question_quote": "surgery for a total hip replacement"
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Postoperative deep venous clot formation",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Pulmonary thromboembolism",
+                "passage_ids": [
+                  "Pharmacology_Katzung:002520",
+                  "Anatomy_Gray:000380"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "question",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": "3 weeks ago he had surgery for a total hip replacement",
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s3",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "Pharmacology_Katzung:002520",
+                  "Anatomy_Gray:000380"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "Anatomy_Gray:000380"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s5",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Three weeks after total hip replacement",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "3 weeks ago he had surgery for a total hip replacement"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "History of right-leg DVT",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "a history of right leg deep vein thrombosis"
+              },
+              {
+                "grounding": "none",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "New deep venous clot",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Acute dyspnea and chest pain",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "shortness of breath and chest pain that started a few hours ago"
+              },
+              {
+                "grounding": "question",
+                "id": "s5",
+                "is_question_finding": true,
+                "label": "Tachypnea",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "respiratory rate 22/min"
+              },
+              {
+                "grounding": "question",
+                "id": "s6",
+                "is_question_finding": true,
+                "label": "Within normal limits",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "Chest radiography was within normal limits"
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r2",
+              "p2",
+              "r3",
+              "s3",
+              "r4",
+              "p3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Three weeks after total hip replacement",
+            "question_quote": "3 weeks ago he had surgery for a total hip replacement"
+          },
+          {
+            "id": "s2",
+            "label": "History of right-leg DVT",
+            "question_quote": "a history of right leg deep vein thrombosis"
+          },
+          {
+            "id": "s4",
+            "label": "Acute dyspnea and chest pain",
+            "question_quote": "shortness of breath and chest pain that started a few hours ago"
+          },
+          {
+            "id": "s5",
+            "label": "Tachypnea",
+            "question_quote": "respiratory rate 22/min"
+          },
+          {
+            "id": "s6",
+            "label": "Within normal limits",
+            "question_quote": "Chest radiography was within normal limits"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "C",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The invocation link treats hip replacement as triggering new deep venous clot formation, whereas surgery increases the risk of clot formation.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Deep venous clot formation provides a potential source of pulmonary embolism but does not itself trigger it; the clot must embolize.",
+            "source": "verifier",
+            "target_id": "r4",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage documents clots in the pulmonary arteries but does not state that they obstructed pulmonary arterial flow.",
+            "source": "verifier",
+            "target_id": "p3",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path reaches the correct option by treating a new postoperative DVT as an established intermediate event rather than linking the acute symptoms and thromboembolic risk factors to the most likely diagnosis.",
+            "source": "verifier",
+            "target_id": "p3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 4,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "3 weeks ago he had surgery for a total hip replacement with a prosthesis.",
+              "sentence": "The patient developed acute dyspnea and chest pain three weeks after total hip replacement and has a history of right-leg deep vein thrombosis (DVT)."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Recent hip replacement and prior DVT increase the risk of a new venous clot, and heparin prophylaxis given only until discharge does not exclude postoperative thromboembolism."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pharmacology_Katzung:002520",
+                "Anatomy_Gray:000380"
+              ],
+              "question_quote": null,
+              "sentence": "The passages describe CT-confirmed pulmonary emboli presenting with acute dyspnea and chest pain, including one case with a concurrent leg DVT and another with tachypnea and clear lungs."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The absence of fever and sputum and the normal chest radiograph make pneumonia less likely without ruling out pulmonary embolism."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Myocardial infarction can also cause chest pain and dyspnea, but the recent hip replacement and prior DVT make pulmonary thromboembolism the best fit."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p3",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Patient",
+                "passage_ids": [],
+                "question_quote": "A 78-year-old man"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Chest radiograph",
+                "passage_ids": [],
+                "question_quote": "Chest radiography"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "question",
+                "id": "p1",
+                "label": "Total hip replacement three weeks earlier",
+                "passage_ids": [],
+                "question_quote": "3 weeks ago he had surgery for a total hip replacement"
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Postoperative deep venous clot formation",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Pulmonary thromboembolism: an embolized clot obstructs pulmonary arterial flow",
+                "passage_ids": [
+                  "Anatomy_Gray:000380"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "question",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": "3 weeks ago he had surgery for a total hip replacement",
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "Pharmacology_Katzung:002520",
+                  "Anatomy_Gray:000380"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "Anatomy_Gray:000380"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s5",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Postoperative after total hip replacement",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "3 weeks ago he had surgery for a total hip replacement"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "History of right-leg DVT",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "a history of right leg deep vein thrombosis"
+              },
+              {
+                "grounding": "none",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "New deep venous clot",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Acute dyspnea and chest pain",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "shortness of breath and chest pain that started a few hours ago"
+              },
+              {
+                "grounding": "question",
+                "id": "s5",
+                "is_question_finding": true,
+                "label": "Tachypnea",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "respiratory rate 22/min"
+              },
+              {
+                "grounding": "question",
+                "id": "s6",
+                "is_question_finding": true,
+                "label": "Within normal limits",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "Chest radiography was within normal limits"
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r1",
+              "p1",
+              "r2",
+              "p2",
+              "r4",
+              "p3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Postoperative after total hip replacement",
+            "question_quote": "3 weeks ago he had surgery for a total hip replacement"
+          },
+          {
+            "id": "s2",
+            "label": "History of right-leg DVT",
+            "question_quote": "a history of right leg deep vein thrombosis"
+          },
+          {
+            "id": "s4",
+            "label": "Acute dyspnea and chest pain",
+            "question_quote": "shortness of breath and chest pain that started a few hours ago"
+          },
+          {
+            "id": "s5",
+            "label": "Tachypnea",
+            "question_quote": "respiratory rate 22/min"
+          },
+          {
+            "id": "s6",
+            "label": "Within normal limits",
+            "question_quote": "Chest radiography was within normal limits"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 5,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "3 weeks ago he had surgery for a total hip replacement with a prosthesis.",
+        "sentence": "The patient developed acute dyspnea and chest pain three weeks after total hip replacement and has a history of right-leg deep vein thrombosis (DVT)."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Recent hip replacement and prior DVT increase the risk of a new venous clot, and heparin prophylaxis given only until discharge does not exclude postoperative thromboembolism."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pharmacology_Katzung:002520",
+          "Anatomy_Gray:000380"
+        ],
+        "question_quote": null,
+        "sentence": "The passages describe CT-confirmed pulmonary emboli presenting with acute dyspnea and chest pain, including one case with a concurrent leg DVT and another with tachypnea and clear lungs."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The absence of fever and sputum and the normal chest radiograph make pneumonia less likely without ruling out pulmonary embolism."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Myocardial infarction can also cause chest pain and dyspnea, but the recent hip replacement and prior DVT make pulmonary thromboembolism the best fit."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p3",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Patient",
+          "passage_ids": [],
+          "question_quote": "A 78-year-old man"
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Chest radiograph",
+          "passage_ids": [],
+          "question_quote": "Chest radiography"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "question",
+          "id": "p1",
+          "label": "Total hip replacement three weeks earlier",
+          "passage_ids": [],
+          "question_quote": "3 weeks ago he had surgery for a total hip replacement"
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Postoperative deep venous clot formation",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Pulmonary thromboembolism: an embolized clot obstructs pulmonary arterial flow",
+          "passage_ids": [
+            "Anatomy_Gray:000380"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "question",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": "3 weeks ago he had surgery for a total hip replacement",
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "Pharmacology_Katzung:002520",
+            "Anatomy_Gray:000380"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r6",
+          "passage_ids": [
+            "Anatomy_Gray:000380"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s5",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Postoperative after total hip replacement",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "3 weeks ago he had surgery for a total hip replacement"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "History of right-leg DVT",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "a history of right leg deep vein thrombosis"
+        },
+        {
+          "grounding": "none",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "New deep venous clot",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s4",
+          "is_question_finding": true,
+          "label": "Acute dyspnea and chest pain",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "shortness of breath and chest pain that started a few hours ago"
+        },
+        {
+          "grounding": "question",
+          "id": "s5",
+          "is_question_finding": true,
+          "label": "Tachypnea",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "respiratory rate 22/min"
+        },
+        {
+          "grounding": "question",
+          "id": "s6",
+          "is_question_finding": true,
+          "label": "Within normal limits",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "Chest radiography was within normal limits"
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r1",
+        "p1",
+        "r2",
+        "p2",
+        "r4",
+        "p3"
+      ]
+    }
+  },
+  "question_id": "mq_97be471ffc66d9164e1887916c0e12fc74490ca7271daf4a5dd4c87f8939b405",
+  "run_id": "20261129T075234Z_C3_pilot_9a3e258",
+  "validity": "valid"
+}

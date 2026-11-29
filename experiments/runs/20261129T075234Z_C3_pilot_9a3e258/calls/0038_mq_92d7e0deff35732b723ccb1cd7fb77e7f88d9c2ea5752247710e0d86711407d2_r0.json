@@ -1,0 +1,59 @@
+{
+  "agent": "verification",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 38,
+  "condition": "C3",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 10.344,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c3_verification",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c3_verification/system.md",
+      "sha256": "3aa1817d39fc3cbd48735a5c72871da3c17212ecc63617bd024f10be8102c689"
+    },
+    "user": {
+      "path": "prompts/c3_verification/user.md",
+      "sha256": "a539f59fcabe515940c6afd6917d575fccfb8d18daa9e43d48207576b67c8ed7"
+    }
+  },
+  "question_id": "mq_92d7e0deff35732b723ccb1cd7fb77e7f88d9c2ea5752247710e0d86711407d2",
+  "raw_text": "{\n  \"findings\": [\n    {\n      \"target_id\": \"s3\",\n      \"check\": \"relation_semantics\",\n      \"problem\": \"Soreness is a state of the throat, whereas the three-day duration describes how long that state has persisted, not a state of the symptom itself.\",\n      \"action\": \"reattach_state\",\n      \"candidate_passage_ids\": []\n    },\n    {\n      \"target_id\": \"r1\",\n      \"check\": \"evidence_support\",\n      \"problem\": \"The cited passage describes pharyngeal swelling and exudate over the tonsillar pillars, whereas Nelson directly describes enlarged, exudate-covered tonsils in streptococcal pharyngitis.\",\n      \"action\": \"add_evidence\",\n      \"candidate_passage_ids\": [\"Pediatrics_Nelson:001478\"]\n    },\n    {\n      \"target_id\": \"r3\",\n      \"check\": \"evidence_support\",\n      \"problem\": \"The relation is uncited even though the passages identify sore throat as a manifestation of GAS pharyngitis, with the exact three-day duration supplied by the stem.\",\n      \"action\": \"add_evidence\",\n      \"candidate_passage_ids\": [\"InternalMed_Harrison:008162\", \"Pediatrics_Nelson:001478\"]\n    },\n    {\n      \"target_id\": \"r5\",\n      \"check\": \"relation_semantics\",\n      \"problem\": \"The invocation makes progression itself the trigger for toxic shock, whereas the cited passage describes toxic shock as a possible complication once severe GAS infection is present.\",\n      \"action\": \"revise_relation\",\n      \"candidate_passage_ids\": []\n    },\n    {\n      \"target_id\": \"p3\",\n      \"check\": \"answer_consistency\",\n      \"problem\": \"The support path uses sore throat alone to infer GAS and then relies on a possible invasive progression that does not establish toxic shock as a likely outcome of untreated pharyngitis, so the reasoning needs the full presentation and a qualified comparison of the listed options.\",\n      \"action\": \"revise_answer_link\",\n      \"candidate_passage_ids\": []\n    }\n  ],\n  \"accept\": false\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "3aa1817d39fc3cbd48735a5c72871da3c17212ecc63617bd024f10be8102c689",
+    "user": "8e408fc7ce7ef29543a36c763053cd1769c652a4879341e0f202b9d8dca29935"
+  },
+  "response_id": "resp_0af7628fa7ab1acf016b0bdc03c36887d0958c34f66d30722a",
+  "round": 0,
+  "run_id": "20261129T075234Z_C3_pilot_9a3e258",
+  "schema_sha256": "4fefd408406f0225ec7908f0bac5ee1f49dd89ce08dd38bd659d0f6fee1c0ec9",
+  "status": "completed",
+  "total_latency_s": 10.344,
+  "usage": {
+    "cached_input_tokens": 1195,
+    "input_tokens": 6102,
+    "output_tokens": 766,
+    "reasoning_tokens": 305
+  }
+}

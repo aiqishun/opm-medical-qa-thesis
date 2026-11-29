@@ -1,0 +1,1596 @@
+{
+  "answer": "A",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 2,
+    "repair_rounds_used": 2,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "A",
+        "evidence": {
+          "copy_flags": [],
+          "selected": [
+            "InternalMed_Harrison:013293",
+            "Anatomy_Gray:000380",
+            "InternalMed_Harrison:013298",
+            "InternalMed_Harrison:013481",
+            "InternalMed_Harrison:012702"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "add_evidence",
+            "check": "evidence_support",
+            "problem": "The Gray passage links coronary narrowing to ischemia in general but does not specifically support the stated multivessel flow-limitation process.",
+            "source": "verifier",
+            "target_id": "p1",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "check": "evidence_support",
+            "problem": "The graph treats the 65% LAD stenosis as functionally flow-limiting without evidence supporting that inference from the reported angiographic severity.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "check": "evidence_support",
+            "problem": "The graph treats the 75% circumflex stenosis as contributing to the inferred flow limitation without citing evidence for that link.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "check": "evidence_support",
+            "problem": "The cited passages discuss coronary ischemia and restoration of blood flow after revascularization, but do not establish the claimed perfusion deficit in the territories supplied by both lesions.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "check": "applicability",
+            "problem": "The stem reports anatomic stenoses but does not document inadequate perfusion in the affected territories, so this state should be presented as an inference rather than an established patient finding.",
+            "source": "verifier",
+            "target_id": "s1",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "check": "evidence_support",
+            "problem": "Gray links narrowing to ischemia but not to systolic dysfunction, and Harrison discusses established ischemic cardiomyopathy without showing that flow limitation from the current lesions triggered it.",
+            "source": "verifier",
+            "target_id": "r4",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "check": "evidence_support",
+            "problem": "The uncited support-path relation attributes the reduced ejection fraction to current ischemia even though prior infarct damage could also explain it.",
+            "source": "verifier",
+            "target_id": "r5",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "check": "applicability",
+            "problem": "The stem does not establish that myocardial ischemia caused this episode of new chest pain, although the result relation states that attribution as fact.",
+            "source": "verifier",
+            "target_id": "r6",
+            "target_known": true
+          },
+          {
+            "action": "remove_element",
+            "check": "applicability",
+            "problem": "The stem provides no serial findings showing atherosclerotic progression to the two reported stenoses, and this branch does not support the treatment comparison.",
+            "source": "verifier",
+            "target_id": "p4",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "check": "relation_semantics",
+            "problem": "The instrument relation treats diabetes as an enabling instrument of atherosclerotic progression when the intended relationship is that diabetes is a risk factor.",
+            "source": "verifier",
+            "target_id": "r9",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "check": "answer_consistency",
+            "problem": "The path explains how CABG could restore perfusion but not why it should be preferred to PCI, because the cited two-vessel selection criterion specifies proximal LAD involvement and the alternative ischemic-cardiomyopathy rationale is not established by a reduced ejection fraction alone.",
+            "source": "verifier",
+            "target_id": "p3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 11,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "previous myocardial infarction, angina, hypertension, hyperlipidemia, diabetes mellitus, peripheral vascular disease, and below knee amputation has developed new chest pain",
+              "sentence": "This man with prior myocardial infarction and diabetes has developed new chest pain while already taking antianginal medication."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a reduced ejection fraction, a 65% stenosis of the left anterior descending artery, and a 75% stenosis of the left circumflex artery",
+              "sentence": "Angiography shows a reduced ejection fraction and two-vessel coronary disease involving the LAD and circumflex arteries."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012702",
+                "InternalMed_Harrison:013298"
+              ],
+              "question_quote": null,
+              "sentence": "CABG is considered for multivessel coronary disease with ischemic left ventricular dysfunction, while PCI is ordinarily favored for suitable one- or two-vessel disease when ventricular function is normal."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Although the stem does not specify whether the LAD lesion is proximal, diabetes and reduced ejection fraction together favor CABG over PCI in this patient."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Heparin and long-acting nitrates do not provide definitive revascularization of the stenosed vessels."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p3",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "LAD stenosis (65%)",
+                "passage_ids": [],
+                "question_quote": "a 65% stenosis of the left anterior descending artery"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": true,
+                "label": "Left circumflex stenosis (75%)",
+                "passage_ids": [],
+                "question_quote": "a 75% stenosis of the left circumflex artery"
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Myocardial perfusion",
+                "passage_ids": [
+                  "InternalMed_Harrison:013293"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Left ventricular ejection fraction",
+                "passage_ids": [],
+                "question_quote": "ejection fraction"
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": true,
+                "label": "New chest pain",
+                "passage_ids": [],
+                "question_quote": "new chest pain"
+              },
+              {
+                "grounding": "question",
+                "id": "o6",
+                "is_question_finding": true,
+                "label": "Diabetes mellitus",
+                "passage_ids": [],
+                "question_quote": "diabetes mellitus"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Coronary flow limitation from multivessel stenosis",
+                "passage_ids": [
+                  "Anatomy_Gray:000380",
+                  "InternalMed_Harrison:013293"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Myocardial ischemia with systolic dysfunction",
+                "passage_ids": [
+                  "InternalMed_Harrison:012702"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Coronary artery bypass grafting (CABG)",
+                "passage_ids": [
+                  "InternalMed_Harrison:012702",
+                  "InternalMed_Harrison:013298"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Coronary atherosclerotic progression",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o2",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "Anatomy_Gray:000380",
+                  "InternalMed_Harrison:013293"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Anatomy_Gray:000380",
+                  "InternalMed_Harrison:012702"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "o5",
+                "type": "result"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "InternalMed_Harrison:013293"
+                ],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r8",
+                "passage_ids": [
+                  "InternalMed_Harrison:013293"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o6",
+                "target_id": "p4",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r10",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "o1",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r11",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "o2",
+                "type": "result"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "none",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Inadequate perfusion in affected coronary territories",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Reduced ejection fraction",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "a reduced ejection fraction"
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Improved perfusion via patent bypass grafts",
+                "owner_object_id": "o3",
+                "passage_ids": [
+                  "InternalMed_Harrison:013293"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r5",
+              "p2",
+              "r4",
+              "p1",
+              "r3",
+              "s1",
+              "r7",
+              "p3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "provided_passages": [
+          "InternalMed_Harrison:013293",
+          "Anatomy_Gray:000380",
+          "InternalMed_Harrison:013298",
+          "InternalMed_Harrison:013481",
+          "InternalMed_Harrison:012702"
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "A",
+        "evidence": {
+          "added": [
+            "InternalMed_Harrison:012318"
+          ],
+          "copy_flags": [],
+          "gap_responses": [
+            {
+              "note": "The passages link coronary narrowing to ischemia in general, but none shows that the two lesions in this patient jointly limit blood flow.",
+              "outcome": "no_support_in_passages",
+              "passage_ids": [],
+              "target_id": "p1"
+            },
+            {
+              "note": "The LAD stress-imaging examples show inducible ischemia in other patients but do not establish that the 65% LAD stenosis in this case is flow-limiting.",
+              "outcome": "no_support_in_passages",
+              "passage_ids": [],
+              "target_id": "r1"
+            },
+            {
+              "note": "No passage supplies a criterion or functional result showing that this patient's 75% circumflex stenosis contributes to flow limitation.",
+              "outcome": "no_support_in_passages",
+              "passage_ids": [],
+              "target_id": "r2"
+            },
+            {
+              "note": "The passages describe restoration of coronary flow and illustrate territory-specific ischemia elsewhere, but none demonstrates a perfusion deficit in both territories in this patient.",
+              "outcome": "no_support_in_passages",
+              "passage_ids": [],
+              "target_id": "r3"
+            },
+            {
+              "note": "The discussion of ischemic cardiomyopathy describes a general mechanism for potentially reversible dysfunction but does not show that the current lesions caused this patient's systolic dysfunction.",
+              "outcome": "no_support_in_passages",
+              "passage_ids": [],
+              "target_id": "r4"
+            },
+            {
+              "note": "No passage provides patient-specific evidence that distinguishes ongoing ischemia from prior infarct damage as the cause of the reduced ejection fraction.",
+              "outcome": "no_support_in_passages",
+              "passage_ids": [],
+              "target_id": "r5"
+            }
+          ],
+          "selected": [
+            "InternalMed_Harrison:013293",
+            "Anatomy_Gray:000380",
+            "InternalMed_Harrison:013298",
+            "InternalMed_Harrison:012318",
+            "InternalMed_Harrison:013481",
+            "InternalMed_Harrison:012702"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "check": "relation_semantics",
+            "problem": "Reduced ejection fraction characterizes impaired ventricular ejection; systolic ejection does not put the ejection fraction into a reduced state.",
+            "source": "verifier",
+            "target_id": "r5",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "check": "applicability",
+            "problem": "The relation treats possible downstream hypoperfusion as the patient's established preoperative state, although the angiographic percentages do not establish functional flow limitation.",
+            "source": "verifier",
+            "target_id": "r7",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "check": "evidence_support",
+            "problem": "The support path uses the left ventricle's systolic ejection as an uncited link between the ejection-fraction finding and the ventricle.",
+            "source": "verifier",
+            "target_id": "r12",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "check": "evidence_support",
+            "problem": "Harrison:013293 describes restored blood flow, symptom relief, and possible survival benefit rather than a change in ventricular function, while Harrison:012702 describes functional recovery as possible in viable dysfunctional myocardium.",
+            "source": "verifier",
+            "target_id": "r13",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "check": "answer_consistency",
+            "problem": "The support path links reduced ejection fraction to a possible effect of CABG rather than showing why CABG is preferred to PCI in this diabetic patient with two-vessel disease, for whom proximal LAD involvement and the ischemic basis of LV dysfunction are not established.",
+            "source": "verifier",
+            "target_id": "p3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 5,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "previous myocardial infarction, angina, hypertension, hyperlipidemia, diabetes mellitus, peripheral vascular disease, and below knee amputation has developed new chest pain",
+              "sentence": "The patient has diabetes and a prior myocardial infarction and has developed new chest pain while already taking antianginal medication."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a reduced ejection fraction, a 65% stenosis of the left anterior descending artery, and a 75% stenosis of the left circumflex artery",
+              "sentence": "Angiography shows a reduced ejection fraction and two-vessel coronary disease involving the LAD and circumflex arteries."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012702",
+                "InternalMed_Harrison:013298"
+              ],
+              "question_quote": null,
+              "sentence": "CABG is considered for multivessel coronary disease with ischemic left ventricular dysfunction, whereas PCI is ordinarily favored for suitable one- or two-vessel disease when ventricular function is normal."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The stem does not specify a proximal LAD lesion or establish that the current stenoses caused the reduced ejection fraction, but diabetes, LAD-involving two-vessel disease, and impaired ventricular function make CABG the best choice among the options."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Neither heparin nor a long-acting nitrate provides definitive revascularization."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p3",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "LAD stenosis (65%)",
+                "passage_ids": [],
+                "question_quote": "a 65% stenosis of the left anterior descending artery"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": true,
+                "label": "Left circumflex stenosis (75%)",
+                "passage_ids": [],
+                "question_quote": "a 75% stenosis of the left circumflex artery"
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Myocardial perfusion",
+                "passage_ids": [
+                  "InternalMed_Harrison:013293"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Left ventricular ejection fraction",
+                "passage_ids": [],
+                "question_quote": "ejection fraction"
+              },
+              {
+                "grounding": "passages",
+                "id": "o7",
+                "is_question_finding": false,
+                "label": "Left ventricle",
+                "passage_ids": [
+                  "InternalMed_Harrison:012702"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Possible coronary flow limitation from the observed stenoses",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Left ventricular systolic ejection",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Coronary artery bypass grafting (CABG)",
+                "passage_ids": [
+                  "InternalMed_Harrison:012702",
+                  "InternalMed_Harrison:013298"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o2",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "InternalMed_Harrison:013293"
+                ],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r8",
+                "passage_ids": [
+                  "InternalMed_Harrison:013293"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r12",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o7",
+                "target_id": "p2",
+                "type": "exhibition"
+              },
+              {
+                "grounding": "passages",
+                "id": "r13",
+                "passage_ids": [
+                  "InternalMed_Harrison:013293",
+                  "InternalMed_Harrison:012702"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "o7",
+                "type": "effect"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "none",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Potentially limited perfusion downstream of coronary narrowing; not measured",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Reduced ejection fraction",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "a reduced ejection fraction"
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Improved perfusion via patent bypass grafts",
+                "owner_object_id": "o3",
+                "passage_ids": [
+                  "InternalMed_Harrison:013293"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r5",
+              "p2",
+              "r12",
+              "o7",
+              "r13",
+              "p3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "provided_passages": [
+          "InternalMed_Harrison:013293",
+          "Anatomy_Gray:000380",
+          "InternalMed_Harrison:013298",
+          "InternalMed_Harrison:012318",
+          "InternalMed_Harrison:013481",
+          "InternalMed_Harrison:012702"
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "A",
+        "evidence": {
+          "added": [],
+          "copy_flags": [],
+          "gap_responses": [
+            {
+              "note": "The passages link coronary narrowing to ischemia in general, but none shows that the two lesions in this patient jointly limit blood flow.",
+              "outcome": "no_support_in_passages",
+              "passage_ids": [],
+              "target_id": "p1"
+            },
+            {
+              "note": "The LAD stress-imaging examples show inducible ischemia in other patients but do not establish that the 65% LAD stenosis in this case is flow-limiting.",
+              "outcome": "no_support_in_passages",
+              "passage_ids": [],
+              "target_id": "r1"
+            },
+            {
+              "note": "No passage supplies a criterion or functional result showing that this patient's 75% circumflex stenosis contributes to flow limitation.",
+              "outcome": "no_support_in_passages",
+              "passage_ids": [],
+              "target_id": "r2"
+            },
+            {
+              "note": "The passages describe restoration of coronary flow and illustrate territory-specific ischemia elsewhere, but none demonstrates a perfusion deficit in both territories in this patient.",
+              "outcome": "no_support_in_passages",
+              "passage_ids": [],
+              "target_id": "r3"
+            },
+            {
+              "note": "The discussion of ischemic cardiomyopathy describes a general mechanism for potentially reversible dysfunction but does not show that the current lesions caused this patient's systolic dysfunction.",
+              "outcome": "no_support_in_passages",
+              "passage_ids": [],
+              "target_id": "r4"
+            },
+            {
+              "note": "No passage provides patient-specific evidence that distinguishes ongoing ischemia from prior infarct damage as the cause of the reduced ejection fraction.",
+              "outcome": "no_support_in_passages",
+              "passage_ids": [],
+              "target_id": "r5"
+            },
+            {
+              "note": "The first two passages explicitly use reduced ejection fraction as a marker of impaired left ventricular pumping function. The third uses ejection fraction to characterize dysfunction in ischemic heart failure. Together they support the link to left ventricular systolic function without supplying this patient's numeric value.",
+              "outcome": "added_passages",
+              "passage_ids": [
+                "InternalMed_Harrison:013298",
+                "InternalMed_Harrison:013293",
+                "InternalMed_Harrison:012702"
+              ],
+              "target_id": "r12"
+            }
+          ],
+          "selected": [
+            "InternalMed_Harrison:013293",
+            "Anatomy_Gray:000380",
+            "InternalMed_Harrison:013298",
+            "InternalMed_Harrison:012318",
+            "InternalMed_Harrison:013481",
+            "InternalMed_Harrison:012702"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_answer_link",
+            "check": "answer_consistency",
+            "problem": "The support path uses only the LAD lesion and hypothetical flow limitation, which could also justify PCI, and does not explain how two-vessel disease and reduced ejection fraction favor CABG when proximal LAD involvement and ischemic cardiomyopathy are not established.",
+            "source": "verifier",
+            "target_id": "p3",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "check": "relation_semantics",
+            "problem": "The instrument relation treats diabetes as an enabler of this patient's specific atherosclerotic progression, whereas the graph establishes only that diabetes is present and can be a risk factor.",
+            "source": "verifier",
+            "target_id": "r15",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "check": "applicability",
+            "problem": "The angiogram documents a 65% LAD stenosis but does not establish that it resulted from the particular progression process modeled in the graph.",
+            "source": "verifier",
+            "target_id": "r16",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "check": "applicability",
+            "problem": "The angiogram documents a 75% circumflex stenosis but does not establish that it resulted from the particular progression process modeled in the graph.",
+            "source": "verifier",
+            "target_id": "r17",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "check": "evidence_support",
+            "problem": "The answer-path link from LAD narrowing to possible flow limitation lacks a citation supporting the conditional mechanism without implying that a 65% stenosis proves functional significance.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "check": "evidence_support",
+            "problem": "The answer-path link from possible coronary flow limitation to reduced downstream myocardial perfusion is uncited.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "check": "applicability",
+            "problem": "The support path uses reduced downstream perfusion as a pretreatment state for this patient even though neither the stem nor the cited passage establishes that his lesions cause it.",
+            "source": "verifier",
+            "target_id": "r7",
+            "target_known": true
+          }
+        ],
+        "n_findings": 7,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "previous myocardial infarction, angina, hypertension, hyperlipidemia, diabetes mellitus, peripheral vascular disease, and below knee amputation has developed new chest pain",
+              "sentence": "The patient has diabetes and a prior myocardial infarction and has developed new chest pain while already taking antianginal medication."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a reduced ejection fraction, a 65% stenosis of the left anterior descending artery, and a 75% stenosis of the left circumflex artery",
+              "sentence": "Angiography shows a reduced ejection fraction and two-vessel coronary disease involving the LAD and circumflex arteries."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012702",
+                "InternalMed_Harrison:013298"
+              ],
+              "question_quote": null,
+              "sentence": "CABG is considered for multivessel coronary disease with ischemic left ventricular dysfunction, whereas PCI is ordinarily favored for suitable one- or two-vessel disease when ventricular function is normal."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The stem does not specify a proximal LAD lesion or establish that the current stenoses caused the reduced ejection fraction, but diabetes, LAD-involving two-vessel disease, and impaired ventricular function make CABG the best choice among the options."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Neither heparin nor a long-acting nitrate provides definitive revascularization."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p3",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "LAD stenosis (65%)",
+                "passage_ids": [],
+                "question_quote": "a 65% stenosis of the left anterior descending artery"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": true,
+                "label": "Left circumflex stenosis (75%)",
+                "passage_ids": [],
+                "question_quote": "a 75% stenosis of the left circumflex artery"
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Myocardial perfusion",
+                "passage_ids": [
+                  "InternalMed_Harrison:013293"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Left ventricular ejection fraction",
+                "passage_ids": [
+                  "InternalMed_Harrison:013298"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o7",
+                "is_question_finding": false,
+                "label": "Left ventricle",
+                "passage_ids": [
+                  "InternalMed_Harrison:012702"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o8",
+                "is_question_finding": true,
+                "label": "Diabetes mellitus",
+                "passage_ids": [],
+                "question_quote": "diabetes mellitus"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Possible coronary flow limitation from the observed stenoses",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Coronary artery bypass grafting (CABG)",
+                "passage_ids": [
+                  "InternalMed_Harrison:012702",
+                  "InternalMed_Harrison:013298"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p4",
+                "label": "Possible functional recovery after revascularization if viable dysfunctional myocardium is present",
+                "passage_ids": [
+                  "InternalMed_Harrison:012702"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p5",
+                "label": "Progression of multivessel coronary atherosclerosis, to which diabetes can contribute",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o2",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "InternalMed_Harrison:013293"
+                ],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r8",
+                "passage_ids": [
+                  "InternalMed_Harrison:013293"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r12",
+                "passage_ids": [
+                  "InternalMed_Harrison:013298",
+                  "InternalMed_Harrison:013293"
+                ],
+                "question_quote": null,
+                "source_id": "o7",
+                "target_id": "o4",
+                "type": "exhibition"
+              },
+              {
+                "grounding": "passages",
+                "id": "r13",
+                "passage_ids": [
+                  "InternalMed_Harrison:012702"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "o7",
+                "type": "effect"
+              },
+              {
+                "grounding": "passages",
+                "id": "r14",
+                "passage_ids": [
+                  "InternalMed_Harrison:012702"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r15",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o8",
+                "target_id": "p5",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r16",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "o1",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r17",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "o2",
+                "type": "result"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "none",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Reduced downstream perfusion if the lesions are flow-limiting; not established in this patient",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Reduced ejection fraction",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "a reduced ejection fraction"
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Improved perfusion via patent bypass grafts",
+                "owner_object_id": "o3",
+                "passage_ids": [
+                  "InternalMed_Harrison:013293"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "o8",
+              "r15",
+              "p5",
+              "r16",
+              "o1",
+              "r1",
+              "p1",
+              "r3",
+              "s1",
+              "r7",
+              "p3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "provided_passages": [
+          "InternalMed_Harrison:013293",
+          "Anatomy_Gray:000380",
+          "InternalMed_Harrison:013298",
+          "InternalMed_Harrison:012318",
+          "InternalMed_Harrison:013481",
+          "InternalMed_Harrison:012702"
+        ],
+        "reasoning_valid": true,
+        "round": 2,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "stop_reason": "budget_exhausted"
+  },
+  "invalid_reason": null,
+  "n_calls": 9,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "previous myocardial infarction, angina, hypertension, hyperlipidemia, diabetes mellitus, peripheral vascular disease, and below knee amputation has developed new chest pain",
+        "sentence": "The patient has diabetes and a prior myocardial infarction and has developed new chest pain while already taking antianginal medication."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a reduced ejection fraction, a 65% stenosis of the left anterior descending artery, and a 75% stenosis of the left circumflex artery",
+        "sentence": "Angiography shows a reduced ejection fraction and two-vessel coronary disease involving the LAD and circumflex arteries."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012702",
+          "InternalMed_Harrison:013298"
+        ],
+        "question_quote": null,
+        "sentence": "CABG is considered for multivessel coronary disease with ischemic left ventricular dysfunction, whereas PCI is ordinarily favored for suitable one- or two-vessel disease when ventricular function is normal."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The stem does not specify a proximal LAD lesion or establish that the current stenoses caused the reduced ejection fraction, but diabetes, LAD-involving two-vessel disease, and impaired ventricular function make CABG the best choice among the options."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Neither heparin nor a long-acting nitrate provides definitive revascularization."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p3",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "LAD stenosis (65%)",
+          "passage_ids": [],
+          "question_quote": "a 65% stenosis of the left anterior descending artery"
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": true,
+          "label": "Left circumflex stenosis (75%)",
+          "passage_ids": [],
+          "question_quote": "a 75% stenosis of the left circumflex artery"
+        },
+        {
+          "grounding": "passages",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Myocardial perfusion",
+          "passage_ids": [
+            "InternalMed_Harrison:013293"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Left ventricular ejection fraction",
+          "passage_ids": [
+            "InternalMed_Harrison:013298"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "o7",
+          "is_question_finding": false,
+          "label": "Left ventricle",
+          "passage_ids": [
+            "InternalMed_Harrison:012702"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o8",
+          "is_question_finding": true,
+          "label": "Diabetes mellitus",
+          "passage_ids": [],
+          "question_quote": "diabetes mellitus"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Possible coronary flow limitation from the observed stenoses",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Coronary artery bypass grafting (CABG)",
+          "passage_ids": [
+            "InternalMed_Harrison:012702",
+            "InternalMed_Harrison:013298"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p4",
+          "label": "Possible functional recovery after revascularization if viable dysfunctional myocardium is present",
+          "passage_ids": [
+            "InternalMed_Harrison:012702"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p5",
+          "label": "Progression of multivessel coronary atherosclerosis, to which diabetes can contribute",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o2",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r7",
+          "passage_ids": [
+            "InternalMed_Harrison:013293"
+          ],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p3",
+          "type": "input_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r8",
+          "passage_ids": [
+            "InternalMed_Harrison:013293"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r12",
+          "passage_ids": [
+            "InternalMed_Harrison:013298",
+            "InternalMed_Harrison:013293"
+          ],
+          "question_quote": null,
+          "source_id": "o7",
+          "target_id": "o4",
+          "type": "exhibition"
+        },
+        {
+          "grounding": "passages",
+          "id": "r13",
+          "passage_ids": [
+            "InternalMed_Harrison:012702"
+          ],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "o7",
+          "type": "effect"
+        },
+        {
+          "grounding": "passages",
+          "id": "r14",
+          "passage_ids": [
+            "InternalMed_Harrison:012702"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "p4",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r15",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o8",
+          "target_id": "p5",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r16",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p5",
+          "target_id": "o1",
+          "type": "result"
+        },
+        {
+          "grounding": "none",
+          "id": "r17",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p5",
+          "target_id": "o2",
+          "type": "result"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "none",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Reduced downstream perfusion if the lesions are flow-limiting; not established in this patient",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Reduced ejection fraction",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "a reduced ejection fraction"
+        },
+        {
+          "grounding": "passages",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Improved perfusion via patent bypass grafts",
+          "owner_object_id": "o3",
+          "passage_ids": [
+            "InternalMed_Harrison:013293"
+          ],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "o8",
+        "r15",
+        "p5",
+        "r16",
+        "o1",
+        "r1",
+        "p1",
+        "r3",
+        "s1",
+        "r7",
+        "p3"
+      ]
+    }
+  },
+  "question_id": "mq_ecad4a40c12f2e404e0d9b2c4a56a16772950858eb96da6b2b978a3fd244d09c",
+  "run_id": "20261129T073537Z_C3_pilot_0deb257",
+  "validity": "valid"
+}

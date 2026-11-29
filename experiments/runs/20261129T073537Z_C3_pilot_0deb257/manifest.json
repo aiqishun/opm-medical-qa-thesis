@@ -1,0 +1,137 @@
+{
+  "agents": {
+    "evidence": {
+      "prompt_files": {
+        "system": {
+          "path": "prompts/c3_evidence/system.md",
+          "sha256": "82b4d30bd5e97246abfad54898ce04144808f55b902071cc47738337cb30b72c"
+        },
+        "user": {
+          "path": "prompts/c3_evidence/user.md",
+          "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+        },
+        "user_repair": {
+          "path": "prompts/c3_evidence/user_repair.md",
+          "sha256": "b5ab73f0813084f882116f68f5c05f098f86b4b45ff6aba0fd229e75012a6994"
+        }
+      },
+      "schema": {
+        "name": "c3_evidence",
+        "path": "schemas/c3_evidence.schema.json",
+        "sha256": "80ac92eabb813ab8cbd3d8f10c7c394e94d1756a4f30773cfd122e4825e06f4b"
+      }
+    },
+    "reasoning": {
+      "prompt_files": {
+        "system": {
+          "path": "prompts/c3_reasoning/system.md",
+          "sha256": "632ce7a376a0258c27b85620ab4da180eafbdaf2ca4572f0dfd7a8c655b3e7ba"
+        },
+        "user": {
+          "path": "prompts/c3_reasoning/user.md",
+          "sha256": "27f66fd3e4ccc54948376be7162f6a13ae7237f3b59881abec87a0016a7b98b0"
+        },
+        "user_repair": {
+          "path": "prompts/c3_reasoning/user_repair.md",
+          "sha256": "3dfed586f6c51b141a75b690f18ee3982291c4d0a4ac0bf2e6cc8c54f2e13c7d"
+        }
+      },
+      "schema": {
+        "name": "c3_reasoning_answer_with_evidence_linked_opm_graph",
+        "path": "schemas/c3_reasoning.schema.json",
+        "sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8"
+      }
+    },
+    "verification": {
+      "prompt_files": {
+        "system": {
+          "path": "prompts/c3_verification/system.md",
+          "sha256": "276dc69aa9cfe00142162ceb59452972d993b824b3021dd279b071a4d51d4f58"
+        },
+        "user": {
+          "path": "prompts/c3_verification/user.md",
+          "sha256": "1b5241840e9f0b3b70b93ac1b4f1006f7d0b8d80e01620de7cb7b381ef1b4d96"
+        }
+      },
+      "schema": {
+        "name": "c3_verification",
+        "path": "schemas/c3_verification.schema.json",
+        "sha256": "9f473daddff8b67d7356a202cc6fcac82d4becbb1fff976870c2bee99291f393"
+      }
+    }
+  },
+  "allow_dirty": false,
+  "condition": "C3",
+  "config_file": "configs/c3.json",
+  "git": {
+    "branch": "c3-full-system",
+    "commit": "0deb257b8fb3b20643b1b53144e389ba0c765b63",
+    "dirty": false,
+    "modified_tracked": [],
+    "short": "0deb257",
+    "tag": null,
+    "untracked_code_files": []
+  },
+  "git_tag": null,
+  "inputs": {
+    "corpus_manifest_sha256": "988a28b5723ec438b35aad9a355c9bc038d333a4ac5cfe0da2f33bb647327daa",
+    "questions": {
+      "path": "data/versions/thesis-v0.2/inputs/pilot_questions.jsonl",
+      "sha256": "9278e0de8beda332475b8fb110f6ee754bc86215c5f6168a252ad7172a3ffff4"
+    },
+    "retrieval": {
+      "manifest_sha256": "a7c536db4af39ef030868989d24b3fd8ee23504574dc0c9004307ecf8e4aaf01",
+      "path": "experiments/retrieval/medqa-textbooks-en-v1__bm25_k10/pilot.jsonl",
+      "sha256": "d93d12636eca9b609017762cdd40c8da52b7035feab207fe3daf556f76d3f7d0"
+    }
+  },
+  "limit": 2,
+  "model_config": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "options": {
+      "repair_budget": 2
+    },
+    "reasoning_effort": "medium",
+    "sampling_parameters": "none (not sent)"
+  },
+  "passage_ids": {
+    "mq_bc1defbfe9631047b557ef5e3b96edfbe24805d776189eb3ed4c6448cf03cf88": [
+      "InternalMed_Harrison:014566",
+      "Histology_Ross:000582",
+      "Neurology_Adams:002191",
+      "Surgery_Schwartz:006037",
+      "InternalMed_Harrison:015066",
+      "InternalMed_Harrison:016827",
+      "Anatomy_Gray:000645",
+      "Immunology_Janeway:000528",
+      "InternalMed_Harrison:017582",
+      "Surgery_Schwartz:003597"
+    ],
+    "mq_ecad4a40c12f2e404e0d9b2c4a56a16772950858eb96da6b2b978a3fd244d09c": [
+      "InternalMed_Harrison:013293",
+      "Pharmacology_Katzung:001780",
+      "InternalMed_Harrison:000447",
+      "InternalMed_Harrison:000444",
+      "Anatomy_Gray:000380",
+      "InternalMed_Harrison:013298",
+      "InternalMed_Harrison:012318",
+      "InternalMed_Harrison:013481",
+      "InternalMed_Harrison:013479",
+      "InternalMed_Harrison:012702"
+    ]
+  },
+  "question_ids": [
+    "mq_ecad4a40c12f2e404e0d9b2c4a56a16772950858eb96da6b2b978a3fd244d09c",
+    "mq_bc1defbfe9631047b557ef5e3b96edfbe24805d776189eb3ed4c6448cf03cf88"
+  ],
+  "repair_budget": 2,
+  "retry_policy": "at most 1 retry, only on network or rate-limit errors; SDK auto-retry disabled",
+  "run_id": "20261129T073537Z_C3_pilot_0deb257",
+  "software": {
+    "openai": "2.34.0",
+    "python": "3.11.3"
+  },
+  "split": "pilot",
+  "started_at": "2026-11-29T07:35:37.300460+00:00"
+}
