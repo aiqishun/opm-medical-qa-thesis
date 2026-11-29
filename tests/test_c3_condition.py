@@ -165,9 +165,11 @@ def test_no_progress_when_count_does_not_drop_and_budget_exhausted(fake_data):
                 "verification": [verifier_json(*f), verifier_json(*f[1:]), verifier_json(*f[2:])]}
     _, preds, _, _ = _run_c3(fake_data, plans)
     q0 = preds["q0"]["extra"]
-    assert q0["stop_reason"] == "no_progress" and q0["final_round"] == 1 and preds["q0"]["n_calls"] == 5
+    assert q0["stop_reason"] == "no_progress" and preds["q0"]["n_calls"] == 5
+    assert q0["last_round"] == 1 and q0["final_round"] == 0  # 1 vs 1 finding: tie -> earlier round
     q1 = preds["q1"]["extra"]
-    assert q1["stop_reason"] == "budget_exhausted" and q1["final_round"] == 2 and preds["q1"]["n_calls"] == 7
+    assert q1["stop_reason"] == "budget_exhausted" and q1["final_round"] == 2 and q1["last_round"] == 2
+    assert preds["q1"]["n_calls"] == 7
     assert [r["n_findings"] for r in q1["rounds"]] == [3, 2, 1]
     assert q1["rounds"][-1]["findings"][0]["target_id"] == "o3"  # unresolved findings are returned
     assert preds["q1"]["validity"] == "valid"
@@ -181,7 +183,8 @@ def test_more_findings_after_repair_is_no_progress(fake_data):
                                                ("o2", "applicability", "y", "remove_element"))]}
     _, preds, _, _ = _run_c3(fake_data, plans)
     assert preds["q0"]["extra"]["stop_reason"] == "no_progress"
-    assert preds["q0"]["extra"]["final_round"] == 1  # the final output is the last round
+    assert preds["q0"]["extra"]["last_round"] == 1
+    assert preds["q0"]["extra"]["final_round"] == 0  # fewest findings (1 < 2) is the final output
 
 
 def test_invalid_outputs(fake_data):
@@ -221,7 +224,9 @@ def test_verifier_invalid_after_repair_and_with_validator_findings(fake_data):
     plans[1] = {"evidence": [evidence_json(1)], "reasoning": [json.dumps(bad), json.dumps(reasoning_output(1))],
                 "verification": ["garbage", verifier_json()]}
     _, preds, _, _ = _run_c3(fake_data, plans)
-    assert preds["q0"]["extra"]["stop_reason"] == "verifier_invalid" and preds["q0"]["extra"]["final_round"] == 1
+    q0 = preds["q0"]["extra"]
+    assert q0["stop_reason"] == "verifier_invalid" and q0["last_round"] == 1
+    assert q0["final_round"] == 0  # the unverified round 1 (0 findings) is not preferred over verified round 0
     q1 = preds["q1"]["extra"]
     assert q1["rounds"][0]["verifier_valid"] is False and q1["rounds"][0]["n_findings"] > 0
     assert q1["stop_reason"] == "accepted" and q1["final_round"] == 1
@@ -518,3 +523,18 @@ def test_score_with_selection_rule(fake_data):
     changes = last["repair"]["finding_changes"]
     assert changes["totals"]["graph"] == {"persisted": 1, "resolved": 0, "new": 1, "pending": 0}
     assert "never by id" in changes["matching_rules"]
+
+
+def test_controller_returns_fewest_findings_round(fake_data):
+    plans = {q: accepted_plan(q) for q in range(3)}
+    plans[1] = {"evidence": [evidence_json(1)],
+                "reasoning": [json.dumps(reasoning_output(1, answer="B")), json.dumps(reasoning_output(1, answer="A"))],
+                "verification": [verifier_json(("p1", "applicability", "x", "revise_relation")),
+                                 verifier_json(("p1", "applicability", "x", "revise_relation"),
+                                               ("o2", "applicability", "y", "remove_element"))]}
+    run_dir, preds, _, _ = _run_c3(fake_data, plans)
+    q1 = preds["q1"]
+    assert q1["answer"] == "B" and q1["extra"]["final_round"] == 0 and q1["extra"]["last_round"] == 1
+    assert q1["extra"]["selection_rule"] == "fewest_findings_earliest_on_tie_verified_first"
+    default = score_run.score_run(run_dir, dataset_dir=fake_data / "dataset")
+    assert default["selection_rule"].startswith("fewest:") and default["answers"]["correct"] == 2

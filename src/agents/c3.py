@@ -13,6 +13,12 @@ selection is shown to the Reasoning Agent as "recommended passages" with its
 own-words contributions, together with the tested concept, the key findings and
 the evidence gaps. The Reasoning Agent may cite any passage of E_q.
 
+Final output (selection rule, agreed with the author 2026-11-29): the valid
+round with the fewest findings; ties go to the earlier round. Rounds whose
+Verification Agent output was valid are preferred over rounds where it was
+invalid. The stop reason records why the loop ended; the selected round is
+stored as ``final_round``, and the last round as ``last_round``.
+
 Stop reasons (checked after every round):
 * accepted: the Verification Agent's output was valid and no findings remain;
 * verifier_invalid: the Verification Agent's output was invalid and the
@@ -115,6 +121,18 @@ def validator_findings(validation: dict[str, Any], provided_issues: list[dict[st
             "source": "validator",
         })
     return findings
+
+
+SELECTION_RULE = "fewest_findings_earliest_on_tie_verified_first"
+
+
+def select_final_round(rounds: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """The round returned as the final output: fewest findings, earliest on ties, verified rounds first."""
+    valid = [r for r in rounds if r.get("reasoning_valid")]
+    if not valid:
+        return None
+    verified = [r for r in valid if r.get("verifier_valid")] or valid
+    return min(verified, key=lambda r: (r["n_findings"], r["round"]))
 
 
 def finding_key(findings: list[dict[str, Any]]) -> frozenset[tuple[str, str, str]]:
@@ -295,7 +313,8 @@ class C3Agent(Condition):
             n_calls += 1
             on_call(record)
 
-        def result(final: dict[str, Any] | None, stop: str, invalid_reason: str | None = None) -> QuestionResult:
+        def result(last: dict[str, Any] | None, stop: str, invalid_reason: str | None = None) -> QuestionResult:
+            final = select_final_round(rounds) if last else None
             output = final["output"] if final else None
             return QuestionResult(
                 question_id=qid, answer=output["answer"] if output else None,
@@ -303,6 +322,8 @@ class C3Agent(Condition):
                 n_calls=n_calls,
                 extra={"stop_reason": stop, "budget": self.budget,
                        "final_round": final["round"] if final else None,
+                       "last_round": last["round"] if last else None,
+                       "selection_rule": SELECTION_RULE,
                        "repair_rounds_used": max((r["round"] for r in rounds), default=0),
                        "rounds": rounds})
 

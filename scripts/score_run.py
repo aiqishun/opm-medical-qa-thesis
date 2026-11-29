@@ -208,7 +208,7 @@ def round_view(pred: dict[str, Any], round_: int | None, select: str = "last") -
 
 
 def score_run(run_dir: Path, dataset_dir: Path = DATASET_DIR, round_: int | None = None,
-              select: str = "last") -> dict[str, Any]:
+              select: str = "fewest") -> dict[str, Any]:
     manifest = read_json(run_dir / "manifest.json")
     split = manifest["split"]
     gold = load_gold(split, dataset_dir)
@@ -738,8 +738,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("run_dir", type=Path)
     parser.add_argument("--out", type=Path, help="also write the full score as JSON (must not be inside the run dir)")
     parser.add_argument("--dataset-dir", type=Path, default=DATASET_DIR)
-    parser.add_argument("--select", choices=sorted(SELECTION_RULES), default="last",
-                        help="C3 only: which stored round is the final output (default: last)")
+    parser.add_argument("--select", choices=sorted(SELECTION_RULES), default="fewest",
+                        help="C3 only: which stored round is the final output (default: fewest, the controller's "
+                             "rule since 2026-11-29; 'last' reproduces runs made before that)")
     parser.add_argument("--round", type=int, dest="round_",
                         help="C3 only: score the output of this round instead of the final one (0 = C4); "
                              "cost counts only calls up to this round")
