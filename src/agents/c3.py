@@ -6,8 +6,11 @@ Repair rounds b = 1..B (B from the config, default 2) run while findings remain:
 an Evidence Agent repair call if there are add_evidence findings, a Reasoning
 Agent repair call, then validators and Verification Agent again.
 
-Stop reasons:
-* accepted: no findings;
+Stop reasons (checked after every round):
+* accepted: the Verification Agent's output was valid and no findings remain;
+* verifier_invalid: the Verification Agent's output was invalid and the
+  validators found nothing, so the round could not be fully verified. The final
+  output is this round's output;
 * budget_exhausted: B repair rounds used and findings remain;
 * no_progress: a round produced the same findings as the previous round, compared
   as the set of (target_id, check, action);
@@ -310,9 +313,12 @@ class C3Agent(Condition):
         rounds.append(current)
         findings = check["findings"]
 
+        def clean_stop() -> str:
+            return "accepted" if current["verifier_valid"] else "verifier_invalid"
+
         for b in range(1, self.budget + 1):
             if not findings:
-                return result(current, "accepted")
+                return result(current, clean_stop())
             # evidence repair for add_evidence findings
             evidence_round: dict[str, Any] | None = None
             add_ev = [f for f in findings if f["action"] == "add_evidence"]
@@ -370,4 +376,4 @@ class C3Agent(Condition):
             if finding_key(check["findings"]) == finding_key(findings) and check["findings"]:
                 return result(current, "no_progress")
             findings = check["findings"]
-        return result(current, "accepted" if not findings else "budget_exhausted")
+        return result(current, clean_stop() if not findings else "budget_exhausted")

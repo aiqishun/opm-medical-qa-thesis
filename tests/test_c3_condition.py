@@ -187,7 +187,25 @@ def test_invalid_outputs(fake_data):
     assert q1["extra"]["rounds"][1]["reasoning_valid"] is False
     q2 = preds["q2"]["extra"]["rounds"][0]
     assert q2["verifier_valid"] is False and q2["findings"] == []  # validator findings only (none here)
-    assert preds["q2"]["extra"]["stop_reason"] == "accepted"
+    assert preds["q2"]["extra"]["stop_reason"] == "verifier_invalid"  # not "accepted": never fully verified
+    assert preds["q2"]["validity"] == "valid" and preds["q2"]["extra"]["final_round"] == 0
+
+
+def test_verifier_invalid_after_repair_and_with_validator_findings(fake_data):
+    plans = {q: accepted_plan(q) for q in range(3)}
+    # q0: repair round fixes the verifier's finding, but the round-1 verifier output is invalid
+    plans[0] = {"evidence": [evidence_json(0)], "reasoning": [json.dumps(reasoning_output(0))] * 2,
+                "verification": [verifier_json(("p1", "applicability", "x", "revise_relation")), "garbage"]}
+    # q1: round-0 verifier invalid but the validators find a problem -> repair continues
+    bad = reasoning_output(1)
+    bad["graph"]["support_path"] = ["o3", "r4", "p1"]
+    plans[1] = {"evidence": [evidence_json(1)], "reasoning": [json.dumps(bad), json.dumps(reasoning_output(1))],
+                "verification": ["garbage", verifier_json()]}
+    _, preds, _, _ = _run_c3(fake_data, plans)
+    assert preds["q0"]["extra"]["stop_reason"] == "verifier_invalid" and preds["q0"]["extra"]["final_round"] == 1
+    q1 = preds["q1"]["extra"]
+    assert q1["rounds"][0]["verifier_valid"] is False and q1["rounds"][0]["n_findings"] > 0
+    assert q1["stop_reason"] == "accepted" and q1["final_round"] == 1
 
 
 def test_invalid_evidence_repair_keeps_previous_evidence(fake_data):
