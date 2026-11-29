@@ -6,14 +6,19 @@
 
 {{options}}
 
-## Tested concept (from the evidence analyst)
-
-{{tested_concept}}
-
-## Key findings (from the evidence analyst)
-
-{{key_findings}}
-
-## Passages selected by the evidence analyst
+## Passages
 
 {{passages}}
+
+## Evidence analyst's notes
+
+Tested concept: {{tested_concept}}
+
+Key findings:
+{{key_findings}}
+
+Recommended passages (identifier: what the passage contributes, in the analyst's words):
+{{recommended}}
+
+Evidence gaps:
+{{evidence_gaps}}

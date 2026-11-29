@@ -3,17 +3,24 @@
 Round 0: Evidence Agent -> Reasoning Agent -> deterministic validators + Verification Agent.
 The complete round-0 output is stored; it is condition C4.
 Repair rounds b = 1..B (B from the config, default 2) run while findings remain:
-an Evidence Agent repair call if there are add_evidence findings, a Reasoning
-Agent repair call, then validators and Verification Agent again.
+a Reasoning Agent repair call, then validators and Verification Agent again.
+The Evidence Agent runs only in round 0. add_evidence findings carry
+candidate passage ids from E_q and go directly to the Reasoning Agent.
+
+Inputs: the Evidence Agent, the Reasoning Agent and the Verification Agent all
+see the full text of the ten passages of E_q, as C2 does. The Evidence Agent's
+selection is shown to the Reasoning Agent as "recommended passages" with its
+own-words contributions, together with the tested concept, the key findings and
+the evidence gaps. The Reasoning Agent may cite any passage of E_q.
 
 Stop reasons (checked after every round):
 * accepted: the Verification Agent's output was valid and no findings remain;
 * verifier_invalid: the Verification Agent's output was invalid and the
   validators found nothing, so the round could not be fully verified. The final
   output is this round's output;
+* no_progress: a repair round did not reduce the number of findings. Element
+  ids change between rounds, so findings are compared by count, not by id;
 * budget_exhausted: B repair rounds used and findings remain;
-* no_progress: a round produced the same findings as the previous round, compared
-  as the set of (target_id, check, action);
 * repair_invalid: a Reasoning Agent repair output was invalid. The final output
   is then the last valid round;
 * invalid_output: the round-0 Evidence or Reasoning output was invalid. The
@@ -21,17 +28,15 @@ Stop reasons (checked after every round):
 
 Further decisions (agreed with the author, 2026-11-29):
 * An invalid Verification Agent output leaves that round with only the
-  validator findings. An invalid Evidence Agent repair output keeps the previous
-  evidence. Every invalid output stays in the trace.
+  validator findings. Every invalid output stays in the trace.
 * Validator issues become findings: citations -> add_evidence, endpoint types and
   unique ids -> revise_relation, state ownership -> reattach_state, isolated
   elements -> remove_element, support path and answer element -> revise_answer_link,
   question quotes and grounding rules -> revise_grounding. The exception is
   "passages without citation", which becomes add_evidence.
-* The verifier sees the cited passages' text, the Evidence Agent's notes
-  (selected ids + own-words contributions) and the ids of unselected passages.
-  It does not see the unselected passages' text.
-* The Evidence Agent's selection only grows across rounds.
+* Verifier add_evidence findings must name candidate passages. One that names
+  none, or names an id outside E_q, is kept and flagged (and counted by the
+  scorer).
 
 Passage text is never written to the trace: only identifiers, the agents' own
 words and flags from a check for copied wording.
@@ -60,7 +65,11 @@ ACTIONS = ("add_evidence", "revise_relation", "reattach_state", "remove_element"
 # --------------------------------------------------------------------------- deterministic findings
 
 def provided_passage_issues(output: dict[str, Any], provided: set[str]) -> list[dict[str, Any]]:
-    """C3-only check: every citation must be one of the passages given to the Reasoning Agent this round."""
+    """Every citation, in the explanation or the graph, must be one of the passages given to the Reasoning Agent.
+
+    The Reasoning Agent now receives all of E_q, so for the graph this overlaps
+    with citation_validity; for the explanation sentences it is the only check.
+    """
     issues = []
     for index, sentence in enumerate(output.get("explanation", [])):
         for pid in sentence["passage_ids"]:
@@ -102,6 +111,7 @@ def validator_findings(validation: dict[str, Any], provided_issues: list[dict[st
             "check": check,
             "problem": issue["problem"] + (f" {json.dumps(detail, sort_keys=True)}" if detail else ""),
             "action": _action_for(check, issue["problem"]),
+            "candidate_passage_ids": [],
             "source": "validator",
         })
     return findings
@@ -127,6 +137,13 @@ def longest_shared_run(a: str, b: str) -> int:
                 best = max(best, cur[j])
         prev = cur
     return best
+
+
+def finding_labels(output: dict[str, Any]) -> list[dict[str, Any]]:
+    """The question-finding elements of a graph (for checking that repair keeps them)."""
+    graph = output["graph"]
+    return [{"id": e["id"], "label": e["label"], "question_quote": e["question_quote"]}
+            for e in graph["objects"] + graph["states"] if e["is_question_finding"]]
 
 
 # --------------------------------------------------------------------------- agents
@@ -173,8 +190,7 @@ class C3Agent(Condition):
     def __init__(self, config: ModelConfig, client: LLMClient) -> None:
         super().__init__(config, client)
         self.budget = int(config.options.get("repair_budget", DEFAULT_BUDGET))
-        self.evidence = _Role(self, "evidence", "c3_evidence", "c3_evidence.schema.json", "c3_evidence",
-                              ("user", "user_repair"))
+        self.evidence = _Role(self, "evidence", "c3_evidence", "c3_evidence.schema.json", "c3_evidence", ("user",))
         self.reasoning = _Role(self, "reasoning", "c3_reasoning", "c3_reasoning.schema.json",
                                "c3_reasoning_answer_with_evidence_linked_opm_graph", ("user", "user_repair"))
         self.verification = _Role(self, "verification", "c3_verification", "c3_verification.schema.json",
@@ -193,57 +209,56 @@ class C3Agent(Condition):
         return "\n".join(f'- {f["id"]}: "{f["question_quote"]}"' for f in evidence["key_findings"])
 
     @staticmethod
+    def _recommended(evidence: dict[str, Any], eq_ids: list[str]) -> str:
+        notes = {r["passage_id"]: r["contribution"] for r in evidence["relevant_passages"]}
+        lines = [f"- {pid}: {notes[pid]}" for pid in eq_ids if pid in notes]
+        return "\n".join(lines) if lines else "(the analyst recommended no passage)"
+
+    @staticmethod
+    def _gaps(evidence: dict[str, Any]) -> str:
+        if not evidence["evidence_gaps"]:
+            return "(none listed)"
+        return "\n".join(f"- {g['about']}: {g['description']}" for g in evidence["evidence_gaps"])
+
+    @staticmethod
     def _copy_flags(evidence: dict[str, Any], texts: dict[str, str]) -> list[dict[str, Any]]:
         flags = []
-        own_words = [(p["passage_id"], p["contribution"]) for p in evidence["relevant_passages"]]
-        own_words += [(pid, r["note"]) for r in evidence["gap_responses"] for pid in r["passage_ids"]]
-        for pid, text in own_words:
+        for item in evidence["relevant_passages"]:
+            pid = item["passage_id"]
             if pid in texts:
-                run = longest_shared_run(text, texts[pid])
+                run = longest_shared_run(item["contribution"], texts[pid])
                 if run >= COPY_WORDS:
                     flags.append({"passage_id": pid, "shared_consecutive_words": run})
         return flags
 
-    def _verify(self, question: Question, output: dict[str, Any], validator_list: list[dict[str, Any]],
-                passages: list[EvidencePassage], selected: list[str], notes: dict[str, str], *,
-                round_: int, on_call: OnCall) -> dict[str, Any]:
-        texts = {p.passage_id: p.text for p in passages}
-        cited = []
-        for item in output["explanation"] + [i for k in ("objects", "processes", "states", "relations")
-                                             for i in output["graph"][k]]:
-            for pid in item["passage_ids"]:
-                if pid not in cited:
-                    cited.append(pid)
-        cited_blocks = [f"[{pid}]\n{texts[pid]}" if pid in texts else f"[{pid}]\n(not one of the available passages)"
-                        for pid in cited]
-        validator_text = ("All structural checks passed." if not validator_list else "\n".join(
-            f"- {f['target_id']} · {f['check']} · {f['problem']}" for f in validator_list))
-        values = {
-            "question": question.question,
-            "options": format_options(question),
-            "output": json.dumps(output, indent=2, ensure_ascii=False),
-            "cited_passages": "\n\n".join(cited_blocks) if cited_blocks else "(no passages cited)",
-            "selected_notes": "\n".join(f"- {pid}: {notes.get(pid, '')}" for pid in selected) or "(none selected)",
-            "unselected_ids": ", ".join(p.passage_id for p in passages if p.passage_id not in selected) or "(none)",
-            "validator_results": validator_text,
-        }
-        return self.verification.call("user", values, question_id=question.id, round_=round_, on_call=on_call)
-
     def _check(self, question: Question, output: dict[str, Any], passages: list[EvidencePassage],
-               selected: list[str], notes: dict[str, str], *, round_: int, on_call: OnCall) -> dict[str, Any]:
+               recommended: str, *, round_: int, on_call: OnCall) -> dict[str, Any]:
         """Validators + Verification Agent on one Reasoning output."""
         eq = {p.passage_id for p in passages}
         validation = validate_graph(output["graph"], answer=output["answer"], stem=question.question,
                                     allowed_passages=eq)
-        provided = provided_passage_issues(output, set(selected))
+        provided = provided_passage_issues(output, eq)
         from_validators = validator_findings(validation, provided)
-        verifier = self._verify(question, output, from_validators, passages, selected, notes,
-                                round_=round_, on_call=on_call)
+        validator_text = ("All structural checks passed." if not from_validators else "\n".join(
+            f"- {f['target_id']} · {f['check']} · {f['problem']}" for f in from_validators))
+        verifier = self.verification.call("user", {
+            "question": question.question,
+            "options": format_options(question),
+            "output": json.dumps(output, indent=2, ensure_ascii=False),
+            "passages": format_passages(passages),
+            "recommended": recommended,
+            "validator_results": validator_text,
+        }, question_id=question.id, round_=round_, on_call=on_call)
         known = {i["id"] for k in ("objects", "processes", "states", "relations") for i in output["graph"][k]}
         from_verifier = []
         if verifier["valid"]:
             for f in verifier["output"]["findings"]:
-                from_verifier.append({**f, "source": "verifier", "target_known": f["target_id"] in known})
+                candidates = f["candidate_passage_ids"]
+                from_verifier.append({
+                    **f, "source": "verifier", "target_known": f["target_id"] in known,
+                    "add_evidence_without_candidates": f["action"] == "add_evidence" and not candidates,
+                    "candidates_not_in_Eq": [pid for pid in candidates if pid not in eq],
+                })
         return {
             "validation": validation,
             "provided_passage_issues": provided,
@@ -251,15 +266,27 @@ class C3Agent(Condition):
             "verifier_invalid_reason": verifier["reason"],
             "accept": verifier["output"]["accept"] if verifier["valid"] else None,
             "findings": from_validators + from_verifier,
+            "question_findings": finding_labels(output),
         }
+
+    @staticmethod
+    def _requests(findings: list[dict[str, Any]]) -> str:
+        lines = []
+        for f in findings:
+            line = f"- target_id `{f['target_id']}` · check {f['check']} · action {f['action']}: {f['problem']}"
+            if f.get("candidate_passage_ids"):
+                line += f" Candidate passages: {', '.join(f['candidate_passage_ids'])}."
+            lines.append(line)
+        return "\n".join(lines)
 
     # ----------------------------------------------------------------- controller
 
     def run_question(self, question: Question, passages: list[EvidencePassage], on_call: OnCall) -> QuestionResult:
         qid = question.id
         texts = {p.passage_id: p.text for p in passages}
-        by_id = {p.passage_id: p for p in passages}
-        base = {"question": question.question, "options": format_options(question)}
+        eq_ids = [p.passage_id for p in passages]
+        base = {"question": question.question, "options": format_options(question),
+                "passages": format_passages(passages)}
         rounds: list[dict[str, Any]] = []
         n_calls = 0
 
@@ -279,101 +306,56 @@ class C3Agent(Condition):
                        "repair_rounds_used": max((r["round"] for r in rounds), default=0),
                        "rounds": rounds})
 
-        # round 0: evidence
-        ev = self.evidence.call("user", {**base, "passages": format_passages(passages)},
-                                question_id=qid, round_=0, on_call=counted)
+        # round 0: evidence (the only Evidence Agent call)
+        ev = self.evidence.call("user", base, question_id=qid, round_=0, on_call=counted)
         if not ev["valid"]:
             rounds.append({"round": 0, "evidence": {"valid": False, "reason": ev["reason"]}})
             return result(None, "invalid_output", f"evidence: {ev['reason']}")
         evidence = ev["output"]
-        selected = [p.passage_id for p in passages
-                    if p.passage_id in {r["passage_id"] for r in evidence["relevant_passages"]}]
-        notes = {r["passage_id"]: r["contribution"] for r in evidence["relevant_passages"]}
-        evidence_record = {"valid": True, "selected": list(selected),
+        recommended_ids = [pid for pid in eq_ids if pid in {r["passage_id"] for r in evidence["relevant_passages"]}]
+        recommended = self._recommended(evidence, eq_ids)
+        evidence_record = {"valid": True, "recommended": recommended_ids,
                            "unknown_ids": sorted({r["passage_id"] for r in evidence["relevant_passages"]} - set(texts)),
                            "copy_flags": self._copy_flags(evidence, texts)}
-
-        def reasoning_values() -> dict[str, str]:
-            chosen = [by_id[pid] for pid in selected]
-            return {**base, "tested_concept": evidence["tested_concept"],
-                    "key_findings": self._key_findings(evidence),
-                    "passages": format_passages(chosen) if chosen else "(no passages were selected)"}
+        reasoning_base = {**base, "tested_concept": evidence["tested_concept"],
+                          "key_findings": self._key_findings(evidence), "recommended": recommended,
+                          "evidence_gaps": self._gaps(evidence)}
 
         # round 0: reasoning
-        rs = self.reasoning.call("user", reasoning_values(), question_id=qid, round_=0, on_call=counted)
+        rs = self.reasoning.call("user", reasoning_base, question_id=qid, round_=0, on_call=counted)
         if not rs["valid"]:
             rounds.append({"round": 0, "evidence": evidence_record, "reasoning_valid": False,
                            "reasoning_invalid_reason": rs["reason"]})
             return result(None, "invalid_output", f"reasoning: {rs['reason']}")
         output = rs["output"]
-        check = self._check(question, output, passages, selected, notes, round_=0, on_call=counted)
+        check = self._check(question, output, passages, recommended, round_=0, on_call=counted)
         current = {"round": 0, "evidence": evidence_record, "reasoning_valid": True, "output": output,
-                   "answer": output["answer"], "provided_passages": list(selected), **check,
-                   "n_findings": len(check["findings"])}
+                   "answer": output["answer"], **check, "n_findings": len(check["findings"])}
         rounds.append(current)
         findings = check["findings"]
 
         def clean_stop() -> str:
             return "accepted" if current["verifier_valid"] else "verifier_invalid"
 
+        if not findings:
+            return result(current, clean_stop())
         for b in range(1, self.budget + 1):
-            if not findings:
-                return result(current, clean_stop())
-            # evidence repair for add_evidence findings
-            evidence_round: dict[str, Any] | None = None
-            add_ev = [f for f in findings if f["action"] == "add_evidence"]
-            responses: list[dict[str, Any]] = []
-            if add_ev:
-                requests = "\n".join(f"- target_id `{f['target_id']}` ({f['check']}): {f['problem']}" for f in add_ev)
-                er = self.evidence.call("user_repair", {**base, "passages": format_passages(passages),
-                                                        "previous_evidence": json.dumps(evidence, indent=2,
-                                                                                        ensure_ascii=False),
-                                                        "evidence_requests": requests},
-                                        question_id=qid, round_=b, on_call=counted)
-                if er["valid"]:
-                    new = er["output"]
-                    responses = new["gap_responses"]
-                    wanted = {r["passage_id"] for r in new["relevant_passages"]}
-                    wanted |= {pid for r in responses for pid in r["passage_ids"]}
-                    added = [p.passage_id for p in passages if p.passage_id in wanted and p.passage_id not in selected]
-                    selected = [p.passage_id for p in passages if p.passage_id in set(selected) | set(added)]
-                    notes.update({r["passage_id"]: r["contribution"] for r in new["relevant_passages"]})
-                    evidence = {**new, "relevant_passages": [
-                        {"passage_id": pid, "contribution": notes.get(pid, "")} for pid in selected]}
-                    evidence_round = {"valid": True, "selected": list(selected), "added": added,
-                                      "gap_responses": responses, "unknown_ids": sorted(wanted - set(texts)),
-                                      "copy_flags": self._copy_flags(new, texts)}
-                else:
-                    evidence_round = {"valid": False, "reason": er["reason"], "selected": list(selected)}
-            # reasoning repair
-            request_lines = "\n".join(f"- target_id `{f['target_id']}` · check {f['check']} · action {f['action']}: "
-                                      f"{f['problem']}" for f in findings)
-            response_text = ""
-            if responses:
-                response_text = "## Evidence analyst's responses to the add_evidence requests\n\n" + "\n".join(
-                    f"- `{r['target_id']}`: {r['outcome']}"
-                    + (f" ({', '.join(r['passage_ids'])})" if r["passage_ids"] else "") + f". {r['note']}"
-                    for r in responses)
-            elif add_ev:
-                response_text = ("## Evidence analyst's responses to the add_evidence requests\n\n"
-                                 "The evidence analyst gave no usable response; no passages were added.")
-            rr = self.reasoning.call("user_repair", {**reasoning_values(),
+            rr = self.reasoning.call("user_repair", {**reasoning_base,
                                                      "previous_output": json.dumps(output, indent=2,
                                                                                    ensure_ascii=False),
-                                                     "repair_requests": request_lines,
-                                                     "evidence_responses": response_text},
+                                                     "repair_requests": self._requests(findings)},
                                      question_id=qid, round_=b, on_call=counted)
             if not rr["valid"]:
-                rounds.append({"round": b, "evidence": evidence_round, "reasoning_valid": False,
-                               "reasoning_invalid_reason": rr["reason"]})
+                rounds.append({"round": b, "reasoning_valid": False, "reasoning_invalid_reason": rr["reason"]})
                 return result(current, "repair_invalid")
             output = rr["output"]
-            check = self._check(question, output, passages, selected, notes, round_=b, on_call=counted)
-            current = {"round": b, "evidence": evidence_round, "reasoning_valid": True, "output": output,
-                       "answer": output["answer"], "provided_passages": list(selected), **check,
-                       "n_findings": len(check["findings"])}
+            check = self._check(question, output, passages, recommended, round_=b, on_call=counted)
+            current = {"round": b, "reasoning_valid": True, "output": output, "answer": output["answer"],
+                       **check, "n_findings": len(check["findings"])}
             rounds.append(current)
-            if finding_key(check["findings"]) == finding_key(findings) and check["findings"]:
+            if not check["findings"]:
+                return result(current, clean_stop())
+            if len(check["findings"]) >= len(findings):
                 return result(current, "no_progress")
             findings = check["findings"]
-        return result(current, clean_stop() if not findings else "budget_exhausted")
+        return result(current, "budget_exhausted")

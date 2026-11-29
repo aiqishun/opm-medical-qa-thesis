@@ -5,8 +5,7 @@
     "tested_concept",
     "key_findings",
     "relevant_passages",
-    "evidence_gaps",
-    "gap_responses"
+    "evidence_gaps"
   ],
   "properties": {
     "tested_concept": {
@@ -77,44 +76,6 @@
           "description": {
             "type": "string",
             "description": "What evidence is missing."
-          }
-        }
-      }
-    },
-    "gap_responses": {
-      "type": "array",
-      "description": "Repair rounds only: one response per add_evidence request. Empty in the first round.",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "target_id",
-          "outcome",
-          "passage_ids",
-          "note"
-        ],
-        "properties": {
-          "target_id": {
-            "type": "string",
-            "description": "The target_id of the add_evidence request."
-          },
-          "outcome": {
-            "type": "string",
-            "enum": [
-              "added_passages",
-              "no_support_in_passages"
-            ]
-          },
-          "passage_ids": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Passages that support the requested item; empty if none."
-          },
-          "note": {
-            "type": "string",
-            "description": "In your own words: what the passages support, or why none does."
           }
         }
       }

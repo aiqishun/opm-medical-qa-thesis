@@ -33,13 +33,12 @@ def pid(q: int, j: int) -> str:
     return f"Book:{q:06d}{j}"
 
 
-def evidence_json(q: int, selected=(0, 1), responses=()) -> str:
+def evidence_json(q: int, selected=(0, 1)) -> str:
     return json.dumps({
         "tested_concept": "A concept.",
         "key_findings": [{"id": "f1", "question_quote": f"Stem {q} with"}],
         "relevant_passages": [{"passage_id": pid(q, j), "contribution": "Explains the mechanism."} for j in selected],
-        "evidence_gaps": [],
-        "gap_responses": list(responses),
+        "evidence_gaps": [{"about": "f1", "description": "No passage on the trigger."}],
     })
 
 
@@ -56,8 +55,12 @@ def reasoning_output(q: int, answer="A", r3_grounding="none", r3_ids=()) -> dict
 
 
 def verifier_json(*findings) -> str:
-    return json.dumps({"findings": [dict(zip(("target_id", "check", "problem", "action"), f)) for f in findings],
-                       "accept": not findings})
+    """findings: (target_id, check, problem, action[, candidate_passage_ids])."""
+    items = []
+    for f in findings:
+        items.append({"target_id": f[0], "check": f[1], "problem": f[2], "action": f[3],
+                      "candidate_passage_ids": list(f[4]) if len(f) > 4 else []})
+    return json.dumps({"findings": items, "accept": not findings})
 
 
 class Script:
@@ -105,70 +108,80 @@ def test_accepted_at_round_0(fake_data):
     assert preds["q0"]["n_calls"] == 3 and preds["q0"]["answer"] == "A"
     calls = [json.loads(p.read_text()) for p in sorted((run_dir / "calls").glob("*.json"))]
     assert [c["agent"] for c in calls[:3]] == ["evidence", "reasoning", "verification"]
-    assert all(c["round"] == 0 for c in calls)
     manifest = json.loads((run_dir / "manifest.json").read_text())
     assert manifest["repair_budget"] == 2 and manifest["model_config"]["options"] == {"repair_budget": 2}
-    assert set(manifest["agents"]) == {"evidence", "reasoning", "verification"}
+    assert set(manifest["agents"]["evidence"]["prompt_files"]) == {"system", "user"}  # no evidence repair
     assert "user_repair" in manifest["agents"]["reasoning"]["prompt_files"]
 
 
-def test_reasoning_sees_only_selected_passages(fake_data):
+def test_all_agents_see_all_passages_and_reasoning_gets_notes(fake_data):
     plans = {q: accepted_plan(q) for q in range(3)}
-    plans[0]["evidence"] = [evidence_json(0, selected=(0, 1, 7))]
-    _, _, script, _ = _run_c3(fake_data, plans)
-    evidence_prompt = script.prompts[(0, "evidence")][0]
-    reasoning_prompt = script.prompts[(0, "reasoning")][0]
-    assert all(f"[{pid(0, j)}]" in evidence_prompt for j in range(10))
-    assert {m for m in re.findall(r"\[(Book:\d+)\]", reasoning_prompt)} == {pid(0, 0), pid(0, 1), pid(0, 7)}
-    assert "A concept." in reasoning_prompt and '- f1: "Stem 0 with"' in reasoning_prompt
+    plans[0]["evidence"] = [evidence_json(0, selected=(0, 7))]
+    _, preds, script, _ = _run_c3(fake_data, plans)
+    for agent in ("evidence", "reasoning", "verification"):
+        prompt = script.prompts[(0, agent)][0]
+        assert {m for m in re.findall(r"\[(Book:\d+)\]", prompt)} == {pid(0, j) for j in range(10)}, agent
+    reasoning = script.prompts[(0, "reasoning")][0]
+    assert f"- {pid(0, 0)}: Explains the mechanism." in reasoning and f"- {pid(0, 7)}: Explains" in reasoning
+    assert "Tested concept: A concept." in reasoning and '- f1: "Stem 0 with"' in reasoning
+    assert "- f1: No passage on the trigger." in reasoning
+    assert preds["q0"]["extra"]["rounds"][0]["evidence"]["recommended"] == [pid(0, 0), pid(0, 7)]
 
 
-def test_repair_with_evidence_then_accepted(fake_data):
+def test_repair_add_evidence_goes_to_reasoning_with_candidates(fake_data):
     plans = {q: accepted_plan(q) for q in range(3)}
     plans[1] = {
-        "evidence": [evidence_json(1),
-                     evidence_json(1, selected=(0, 1, 2), responses=[
-                         {"target_id": "r3", "outcome": "added_passages", "passage_ids": [pid(1, 2)],
-                          "note": "Supports the link."}])],
+        "evidence": [evidence_json(1)],
         "reasoning": [json.dumps(reasoning_output(1, answer="A")),
                       json.dumps(reasoning_output(1, answer="B", r3_grounding="passages", r3_ids=[pid(1, 2)]))],
-        "verification": [verifier_json(("r3", "evidence_support", "No support.", "add_evidence"),
+        "verification": [verifier_json(("r3", "evidence_support", "Passage 2 states it.", "add_evidence", [pid(1, 2)]),
                                        ("o3", "answer_consistency", "Path is weak.", "revise_answer_link")),
                          verifier_json()],
     }
     _, preds, script, _ = _run_c3(fake_data, plans)
     extra = preds["q1"]["extra"]
-    assert extra["stop_reason"] == "accepted" and extra["final_round"] == 1 and preds["q1"]["n_calls"] == 6
+    assert extra["stop_reason"] == "accepted" and extra["final_round"] == 1
+    assert preds["q1"]["n_calls"] == 5 and script.seen[(1, "evidence")] == 1  # evidence only in round 0
     assert [r["n_findings"] for r in extra["rounds"]] == [2, 0]
-    assert extra["rounds"][1]["evidence"]["added"] == [pid(1, 2)]
-    assert extra["rounds"][1]["provided_passages"] == [pid(1, 0), pid(1, 1), pid(1, 2)]
     assert preds["q1"]["answer"] == "B" and extra["rounds"][0]["answer"] == "A"
     repair_prompt = script.prompts[(1, "reasoning")][1]
-    assert f"[{pid(1, 2)}]" in repair_prompt and "Your previous output" in repair_prompt
-    assert "`r3`: added_passages" in repair_prompt and "action revise_answer_link" in repair_prompt
-    evidence_repair = script.prompts[(1, "evidence")][1]
-    assert "target_id `r3`" in evidence_repair and "o3" not in evidence_repair.split("## Evidence requests")[1]
-    verify_prompt = script.prompts[(1, "verification")][0]
-    assert f"[{pid(1, 0)}]\n{SECRET_PASSAGE_TEXT}" in verify_prompt  # cited passage text is shown
-    assert f"[{pid(1, 5)}]" not in verify_prompt and pid(1, 5) in verify_prompt  # unselected: id only
+    assert f"Candidate passages: {pid(1, 2)}." in repair_prompt and "action revise_answer_link" in repair_prompt
+    for rule in ("Do not remove findings stated in the question", "Do not move a finding that distinguishes",
+                 'such as "possible"', "Change only the elements and relations named"):
+        assert rule in repair_prompt
+    assert all(f"[{pid(1, j)}]" in repair_prompt for j in range(10))
 
 
-def test_no_progress_and_budget_exhausted(fake_data):
-    same = ("p1", "relation_semantics", "Misused.", "revise_relation")
+def test_no_progress_when_count_does_not_drop_and_budget_exhausted(fake_data):
     plans = {q: accepted_plan(q) for q in range(3)}
+    # q0: 1 finding, then 1 different finding (ids changed) -> no_progress after round 1
     plans[0] = {"evidence": [evidence_json(0)], "reasoning": [json.dumps(reasoning_output(0))] * 2,
-                "verification": [verifier_json(same), verifier_json(same)]}
+                "verification": [verifier_json(("p1", "relation_semantics", "Misused.", "revise_relation")),
+                                 verifier_json(("p9", "applicability", "Other.", "remove_element"))]}
+    # q1: 3 -> 2 -> 1 findings: progress every round, budget exhausted after round 2
+    f = [("p1", "applicability", "x", "revise_relation"), ("o2", "applicability", "y", "remove_element"),
+         ("o3", "applicability", "z", "remove_element")]
     plans[1] = {"evidence": [evidence_json(1)], "reasoning": [json.dumps(reasoning_output(1))] * 3,
-                "verification": [verifier_json(("p1", "applicability", "x", "revise_relation")),
-                                 verifier_json(("o2", "applicability", "y", "remove_element")),
-                                 verifier_json(("o3", "applicability", "z", "remove_element"))]}
+                "verification": [verifier_json(*f), verifier_json(*f[1:]), verifier_json(*f[2:])]}
     _, preds, _, _ = _run_c3(fake_data, plans)
-    assert preds["q0"]["extra"]["stop_reason"] == "no_progress" and preds["q0"]["extra"]["final_round"] == 1
-    assert preds["q0"]["n_calls"] == 5  # no evidence repair: no add_evidence finding
+    q0 = preds["q0"]["extra"]
+    assert q0["stop_reason"] == "no_progress" and q0["final_round"] == 1 and preds["q0"]["n_calls"] == 5
     q1 = preds["q1"]["extra"]
     assert q1["stop_reason"] == "budget_exhausted" and q1["final_round"] == 2 and preds["q1"]["n_calls"] == 7
+    assert [r["n_findings"] for r in q1["rounds"]] == [3, 2, 1]
     assert q1["rounds"][-1]["findings"][0]["target_id"] == "o3"  # unresolved findings are returned
     assert preds["q1"]["validity"] == "valid"
+
+
+def test_more_findings_after_repair_is_no_progress(fake_data):
+    plans = {q: accepted_plan(q) for q in range(3)}
+    plans[0] = {"evidence": [evidence_json(0)], "reasoning": [json.dumps(reasoning_output(0))] * 2,
+                "verification": [verifier_json(("p1", "applicability", "x", "revise_relation")),
+                                 verifier_json(("p1", "applicability", "x", "revise_relation"),
+                                               ("o2", "applicability", "y", "remove_element"))]}
+    _, preds, _, _ = _run_c3(fake_data, plans)
+    assert preds["q0"]["extra"]["stop_reason"] == "no_progress"
+    assert preds["q0"]["extra"]["final_round"] == 1  # the final output is the last round
 
 
 def test_invalid_outputs(fake_data):
@@ -191,12 +204,18 @@ def test_invalid_outputs(fake_data):
     assert preds["q2"]["validity"] == "valid" and preds["q2"]["extra"]["final_round"] == 0
 
 
+def test_invalid_evidence_makes_question_invalid(fake_data):
+    plans = {q: accepted_plan(q) for q in range(3)}
+    plans[0]["evidence"] = ['{"tested_concept": "x"}']
+    _, preds, script, _ = _run_c3(fake_data, plans)
+    assert preds["q0"]["validity"] == "invalid" and preds["q0"]["invalid_reason"].startswith("evidence: schema")
+    assert script.seen[(0, "reasoning")] == 0
+
+
 def test_verifier_invalid_after_repair_and_with_validator_findings(fake_data):
     plans = {q: accepted_plan(q) for q in range(3)}
-    # q0: repair round fixes the verifier's finding, but the round-1 verifier output is invalid
     plans[0] = {"evidence": [evidence_json(0)], "reasoning": [json.dumps(reasoning_output(0))] * 2,
                 "verification": [verifier_json(("p1", "applicability", "x", "revise_relation")), "garbage"]}
-    # q1: round-0 verifier invalid but the validators find a problem -> repair continues
     bad = reasoning_output(1)
     bad["graph"]["support_path"] = ["o3", "r4", "p1"]
     plans[1] = {"evidence": [evidence_json(1)], "reasoning": [json.dumps(bad), json.dumps(reasoning_output(1))],
@@ -208,30 +227,21 @@ def test_verifier_invalid_after_repair_and_with_validator_findings(fake_data):
     assert q1["stop_reason"] == "accepted" and q1["final_round"] == 1
 
 
-def test_invalid_evidence_repair_keeps_previous_evidence(fake_data):
+def test_citation_outside_eq_and_flagged_verifier_findings(fake_data):
     plans = {q: accepted_plan(q) for q in range(3)}
-    plans[0] = {"evidence": [evidence_json(0), "broken"],
-                "reasoning": [json.dumps(reasoning_output(0))] * 2,
-                "verification": [verifier_json(("r3", "evidence_support", "x", "add_evidence")), verifier_json()]}
-    _, preds, script, _ = _run_c3(fake_data, plans)
-    r1 = preds["q0"]["extra"]["rounds"][1]
-    assert r1["evidence"]["valid"] is False and r1["provided_passages"] == [pid(0, 0), pid(0, 1)]
-    assert "no passages were added" in script.prompts[(0, "reasoning")][1]
-    assert preds["q0"]["extra"]["stop_reason"] == "accepted"
-
-
-def test_citing_unselected_passage_is_an_add_evidence_finding(fake_data):
-    plans = {q: accepted_plan(q) for q in range(3)}
-    plans[0]["reasoning"] = [json.dumps(reasoning_output(0, r3_grounding="passages", r3_ids=[pid(0, 5)])),
+    plans[0]["reasoning"] = [json.dumps(reasoning_output(0, r3_grounding="passages", r3_ids=["Book:404"])),
                              json.dumps(reasoning_output(0))]
-    plans[0]["verification"] = [verifier_json(), verifier_json()]
-    plans[0]["evidence"] = [evidence_json(0), evidence_json(0)]
+    plans[0]["verification"] = [verifier_json(("r1", "evidence_support", "x", "add_evidence"),
+                                              ("r2", "evidence_support", "y", "add_evidence", ["Book:999"])),
+                                verifier_json()]
     _, preds, _, _ = _run_c3(fake_data, plans)
     round0 = preds["q0"]["extra"]["rounds"][0]
-    assert round0["validation"]["all_passed"]  # pid(0, 5) is in E_q
-    [finding] = round0["findings"]
-    assert (finding["target_id"], finding["check"], finding["action"]) == ("r3", "provided_passages", "add_evidence")
-    assert preds["q0"]["extra"]["stop_reason"] == "accepted" and preds["q0"]["extra"]["final_round"] == 1
+    got = {(f["target_id"], f["check"], f["action"]) for f in round0["findings"]}
+    assert ("r3", "citation_validity", "add_evidence") in got and ("r3", "provided_passages", "add_evidence") in got
+    verifier = [f for f in round0["findings"] if f["source"] == "verifier"]
+    assert verifier[0]["add_evidence_without_candidates"] is True
+    assert verifier[1]["candidates_not_in_Eq"] == ["Book:999"]
+    assert preds["q0"]["extra"]["stop_reason"] == "accepted"
 
 
 def test_no_passage_text_in_run_files(fake_data):
@@ -292,9 +302,20 @@ def test_reasoning_prompt_and_schema_reuse_c2_verbatim():
     c2 = (ROOT / "prompts/c2/system.md").read_text()
     c3 = (ROOT / "prompts/c3_reasoning/system.md").read_text()
     assert c2.split("\n\n", 1)[1] == c3.split("\n\n", 1)[1]  # everything after the introduction is identical
-    assert "cite only the passages provided" in c3.split("\n\n", 1)[0]
+    intro = c3.split("\n\n", 1)[0]
+    assert "ten numbered textbook passages" in intro and "any of the ten passages" in intro
     assert json.loads((ROOT / "schemas/c3_reasoning.schema.json").read_text()) == \
         json.loads((ROOT / "schemas/c2_output.schema.json").read_text())
+
+
+def test_verifier_prompt_criteria():
+    text = (ROOT / "prompts/c3_verification/system.md").read_text()
+    for phrase in ("Do not require a passage to prove anything about this particular patient",
+                   "report only if the information in the question contradicts",
+                   "Never report add_evidence without candidate passages",
+                   "Do not ask for information that is neither in the question nor in the passages"):
+        assert phrase in text
+    assert not (ROOT / "prompts/c3_evidence/user_repair.md").exists()
 
 
 def _walk_objects(node):
@@ -317,6 +338,7 @@ def test_c3_schemas_are_strict_mode_compatible(name):
 
 def test_evidence_schema_limits_and_verifier_vocabulary():
     ev = json.loads((ROOT / "schemas/c3_evidence.schema.json").read_text())["properties"]
+    assert "gap_responses" not in ev
     assert ev["key_findings"]["items"]["properties"]["question_quote"]["maxLength"] == 300
     assert "maxLength" in ev["relevant_passages"]["items"]["properties"]["contribution"]
     ver = json.loads((ROOT / "schemas/c3_verification.schema.json").read_text())["properties"]
@@ -324,6 +346,7 @@ def test_evidence_schema_limits_and_verifier_vocabulary():
     assert set(item["check"]["enum"]) == {"evidence_support", "applicability", "relation_semantics",
                                           "answer_consistency"}
     assert set(item["action"]["enum"]) == set(ACTIONS) - {"revise_grounding"}
+    assert item["candidate_passage_ids"]["type"] == "array"
 
 
 def test_c3_config_matches_c1_c2_and_sets_budget():
@@ -382,3 +405,15 @@ def test_render_c3_round0_and_final(fake_data, tmp_path):
     q0 = (out / "q0.md").read_text()
     assert q0.count("```mermaid") == 1 and "no repair round" in q0
     assert SECRET_PASSAGE_TEXT not in q1
+
+
+def test_lost_question_findings():
+    before = reasoning_output(0)
+    after = copy.deepcopy(before)
+    assert score_run.lost_question_findings(before, after) == []
+    after["graph"]["objects"][0]["id"] = "o9"  # renamed id, same label: kept
+    assert score_run.lost_question_findings(before, after) == []
+    after["graph"]["objects"][0]["label"] = "Murmur, harsh systolic"  # new id and label, same quote: kept
+    assert score_run.lost_question_findings(before, after) == []
+    after["graph"]["objects"][0]["question_quote"] = "something else"
+    assert score_run.lost_question_findings(before, after) == ["o1: systolic murmur"]

@@ -422,7 +422,8 @@ def repair_summary(predictions: dict[str, Any], question_ids: list[str], gold: d
                "wrong_to_wrong_changed": 0, "wrong_to_wrong_same": 0}
     changed_questions = []
     entered = verifier_invalid = evidence_invalid = reasoning_invalid = accept_mismatch = unknown_targets = 0
-    copy_flags = 0
+    copy_flags = no_candidates = candidates_outside = 0
+    removed_findings: list[dict[str, Any]] = []
     for qid in question_ids:
         pred = predictions.get(qid)
         if pred is None or "rounds" not in pred.get("extra", {}):
@@ -446,6 +447,8 @@ def repair_summary(predictions: dict[str, Any], question_ids: list[str], gold: d
             accept_mismatch += r["accept"] is not None and r["accept"] != (not any(
                 f["source"] == "verifier" for f in r["findings"]))
             unknown_targets += sum(1 for f in r["findings"] if f["source"] == "verifier" and not f["target_known"])
+            no_candidates += sum(1 for f in r["findings"] if f.get("add_evidence_without_candidates"))
+            candidates_outside += sum(len(f.get("candidates_not_in_Eq", [])) for f in r["findings"])
         valid_rounds = [r for r in rounds if r.get("reasoning_valid")]
         if not valid_rounds:
             continue
@@ -457,6 +460,9 @@ def repair_summary(predictions: dict[str, Any], question_ids: list[str], gold: d
             none, total = _none_share(r["output"], "relations")
             rel_none[label][0] += none
             rel_none[label][1] += total
+        lost = lost_question_findings(first["output"], final["output"])
+        if lost:
+            removed_findings.append({"question_id": qid, "removed": lost})
         before, after, truth = first["answer"], final["answer"], gold[qid]
         if before == truth:
             kind = "correct_to_correct" if after == truth else "correct_to_wrong"
@@ -485,7 +491,35 @@ def repair_summary(predictions: dict[str, Any], question_ids: list[str], gold: d
         "verifier_accept_inconsistent": accept_mismatch,
         "verifier_findings_with_unknown_target": unknown_targets,
         "evidence_copy_flags": copy_flags,
+        "verifier_add_evidence_without_candidates": no_candidates,
+        "verifier_candidate_ids_not_in_Eq": candidates_outside,
+        "question_findings_removed_by_repair": removed_findings,
     }
+
+
+def lost_question_findings(before: dict[str, Any], after: dict[str, Any]) -> list[str]:
+    """Question-finding elements of ``before`` with no counterpart among the findings of ``after``.
+
+    A counterpart is a finding element with the same id and label, the same
+    normalized label, or the same normalized question quote (ids and wording
+    may change between rounds).
+    """
+    def findings(output: dict[str, Any]) -> list[dict[str, Any]]:
+        graph = output["graph"]
+        return [e for e in graph["objects"] + graph["states"] if e["is_question_finding"]]
+
+    kept = findings(after)
+    ids = {(e["id"], e["label"]) for e in kept}
+    labels = {normalize_text(e["label"]) for e in kept}
+    quotes = {normalize_text(e["question_quote"]) for e in kept if e["question_quote"]}
+    lost = []
+    for e in findings(before):
+        if (e["id"], e["label"]) in ids or normalize_text(e["label"]) in labels:
+            continue
+        if e["question_quote"] and normalize_text(e["question_quote"]) in quotes:
+            continue
+        lost.append(f"{e['id']}: {e['label']}")
+    return lost
 
 
 def _changed_checks(runtime: dict[str, Any] | None, current: dict[str, Any]) -> dict[str, dict[str, Any]]:
@@ -588,6 +622,11 @@ def format_summary(score: dict[str, Any]) -> str:
         lines.append(f"  invalid agent outputs {r['invalid_agent_outputs']}; verifier accept inconsistent "
                      f"{r['verifier_accept_inconsistent']}; verifier unknown targets "
                      f"{r['verifier_findings_with_unknown_target']}; evidence copy flags {r['evidence_copy_flags']}")
+        lines.append(f"  verifier add_evidence without candidates {r['verifier_add_evidence_without_candidates']}; "
+                     f"candidate ids outside E_q {r['verifier_candidate_ids_not_in_Eq']}; question findings removed "
+                     f"by repair: {len(r['question_findings_removed_by_repair'])} question(s)")
+        for item in r["question_findings_removed_by_repair"]:
+            lines.append(f"    {item['question_id'][:15]}: {item['removed']}")
     lines += [
         f"Calls: {k['calls']} (api errors {k['api_errors']}, retries {k['retries']})",
         f"Tokens: input {k['input_tokens']}, output {k['output_tokens_incl_reasoning']} "

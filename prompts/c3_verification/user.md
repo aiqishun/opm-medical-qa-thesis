@@ -12,17 +12,13 @@
 {{output}}
 ```
 
-## Cited passages
+## Passages
 
-{{cited_passages}}
+{{passages}}
 
-## Evidence analyst's notes
+## Passages recommended by the evidence analyst
 
-Selected passages (identifier: contribution, in the analyst's words):
-
-{{selected_notes}}
-
-Passages not selected: {{unselected_ids}}
+{{recommended}}
 
 ## Automatic structural checks
 
