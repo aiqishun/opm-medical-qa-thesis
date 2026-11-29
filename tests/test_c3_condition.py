@@ -547,11 +547,12 @@ def test_manual_decisions_resolve_pending_pairs(fake_data, tmp_path):
     plans[0] = {"evidence": [evidence_json(0)], "reasoning": [json.dumps(reasoning_output(0)), json.dumps(reworded)],
                 "verification": [verifier_json(("p1", "applicability", "x", "revise_relation"),
                                                ("o3", "applicability", "y", "remove_element")),
-                                 verifier_json(("p1", "applicability", "x", "revise_relation"))]}
-    run_dir, _, _, _ = _run_c3(fake_data, plans)
+                                 verifier_json(("p1", "applicability", "x", "revise_relation"),
+                                               ("o2", "relation_semantics", "z", "revise_relation"))]}
+    run_dir, _, _, _ = _run_c3(fake_data, plans)  # 2 -> 2 findings: no_progress after round 1
     without = score_run.score_run(run_dir, dataset_dir=fake_data / "dataset", decisions_path=None)
     [pair] = without["repair"]["finding_changes"]["pending_review"]
-    assert without["repair"]["finding_changes"]["totals"]["graph"] == {"persisted": 0, "resolved": 1, "new": 0,
+    assert without["repair"]["finding_changes"]["totals"]["graph"] == {"persisted": 0, "resolved": 1, "new": 1,
                                                                       "pending": 1}
     decision = {"type": "finding_match", "run_id": without["run_id"], "question_id": "q0", "from_round": 0,
                 "to_round": 1, "check": pair["previous"]["check"], "previous_target": pair["previous"]["target"],
@@ -559,13 +560,13 @@ def test_manual_decisions_resolve_pending_pairs(fake_data, tmp_path):
     path = tmp_path / "decisions.json"
     path.write_text(json.dumps({"decided_by": "author", "date": "2026-11-29", "decisions": [decision]}))
     with_ = score_run.score_run(run_dir, dataset_dir=fake_data / "dataset", decisions_path=path)
-    assert with_["repair"]["finding_changes"]["totals"]["graph"] == {"persisted": 1, "resolved": 1, "new": 0,
+    assert with_["repair"]["finding_changes"]["totals"]["graph"] == {"persisted": 1, "resolved": 1, "new": 1,
                                                                     "pending": 0}
     assert with_["repair"]["manual_decisions"]["n_for_this_run"] == 1
     assert len(with_["repair"]["manual_decisions"]["sha256"]) == 64
     path.write_text(json.dumps({"decisions": [{**decision, "decision": "different"}]}))
     diff = score_run.score_run(run_dir, dataset_dir=fake_data / "dataset", decisions_path=path)
-    assert diff["repair"]["finding_changes"]["totals"]["graph"] == {"persisted": 0, "resolved": 2, "new": 1,
+    assert diff["repair"]["finding_changes"]["totals"]["graph"] == {"persisted": 0, "resolved": 2, "new": 2,
                                                                    "pending": 0}
     path.write_text(json.dumps({"decisions": [{**decision, "run_id": "another run"}]}))  # other runs are ignored
     other = score_run.score_run(run_dir, dataset_dir=fake_data / "dataset", decisions_path=path)
