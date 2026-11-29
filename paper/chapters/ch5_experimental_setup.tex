@@ -26,8 +26,8 @@ Table~\ref{tab:rq_map} links each research question to the conditions compared a
 \toprule
 Question & Comparison & Main metrics \\
 \midrule
-RQ1 & C1 vs.\ C2 & Answer accuracy; supported-claim rate \\
-RQ2 & C2 vs.\ C3 & Supported-relation rate; answer--graph consistency; structural validity \\
+RQ1 & C1 vs.\ C2 & Answer accuracy; grounding profile; supported-element rate of the explanation \\
+RQ2 & C2 vs.\ C3 & Supported-element rate of the graph; answer--graph consistency; structural validity \\
 RQ3 & C4 vs.\ C3 & Change in all metrics after repair; repair success and regressions; calls, tokens, latency \\
 \bottomrule
 \end{tabularx}
@@ -70,8 +70,8 @@ Four conditions are compared (Table~\ref{tab:conditions}).
 \toprule
 Condition & Description & Output \\
 \midrule
-C1 & Single agent: answers from $E_q$ with a free-text explanation that cites passage identifiers & Answer, explanation \\
-C2 & Single agent: answers from $E_q$ and builds an evidence-linked OPM graph (Definition~\ref{def:graph}); validators run, no repair & Answer, explanation, graph \\
+C1 & Single agent: answers from $E_q$ with an explanation whose sentences each carry a grounding (question span, cited passages, or none) & Answer, explanation \\
+C2 & Single agent: answers from $E_q$ with the same kind of explanation and builds an evidence-linked OPM graph (Definition~\ref{def:graph}); validators run, no repair & Answer, explanation, graph \\
 C3 & Full system: Evidence, Reasoning and Verification agents with at most two repair rounds (Chapter~\ref{chap:method}) & Answer, explanation, graph, trace \\
 C4 & C3 without repair: the round-0 output of C3 & Answer, explanation, graph \\
 \bottomrule
@@ -89,7 +89,8 @@ Let $N = 28$ be the number of evaluation questions. Abstentions, outputs that ca
 \begin{description}[leftmargin=0.6cm, style=nextline]
   \item[Answer accuracy] The share of questions for which the selected option equals the reference answer. Abstentions and invalid outputs count as incorrect; the abstention rate is reported separately.
   \item[Structural validity] The share of graphs that pass all deterministic checks in Table~\ref{tab:checks}.
-  \item[Supported-relation rate] For graphs, the share of relations whose cited passages support the relation; for C1, the share of explanation sentences whose cited passages support them (supported-claim rate). Relations or sentences without a citation count as unsupported.
+  \item[Grounding profile] For each output, the share of explanation sentences, and for graphs the share of elements and relations, grounded in the question, in passages, and in neither. C1 and C2 use the same explanation format and the same grounding instructions, so their sentence-level profiles are directly comparable.
+  \item[Supported-element rate] The share of sentences, graph elements, or relations that are supported: a \emph{passages} item is supported if its cited passages entail it, a \emph{question} item if its verbatim span is found in the stem and it restates that span correctly, and a \emph{none} item never counts as supported. The rate is reported separately for sentences, elements, and relations.
   \item[Finding coverage] The share of the key findings of the question that appear in the graph or explanation. The key findings of each question are extracted once, before the runs, and are shared by all conditions. This metric prevents a system from raising its support rate by omitting difficult content.
   \item[Answer--graph consistency] The share of graphs that contain a connected path from a question finding to the selected option and whose path supports the selected option rather than another option.
   \item[Repair outcomes] For C3: the number of questions that entered repair, the number of findings resolved, and the number of \emph{regressions}, in which repair changed a correct answer to an incorrect one or turned a supported relation into an unsupported one.

@@ -3,58 +3,137 @@
 \updateheader{Chapter 2. Background and Related Work}
 
 %==============================================================================
-% 写作时间：Day 1（先读文献，每篇记 5 行笔记：问题/方法/数据/结果/与本文的区别）。
-% 学长的写法：按主题分节，不按论文罗列；每节最后一段写"现有方法的不足 + 与本文的关系"。
-% 只引用你真正读过的文献。
+% 进度稿版本（2026-11-29）。各文献的描述依据其摘要和网页概要核对过；
+% DDRG 和 MedAgent-R1 是预印本，作者必须读过原文、核对描述后才能保留引用。
+% 只引用自己读过的文献。
 %==============================================================================
 
-This chapter reviews the research areas on which this thesis builds. \todo{One-paragraph roadmap.}
+This chapter reviews the work on which the thesis builds and against which its contribution is defined. Section~\ref{sec:rw_medqa} introduces medical question answering and the MedQA dataset. Section~\ref{sec:rw_rag} reviews retrieval-augmented generation for medicine, and Section~\ref{sec:rw_agents} reviews multi-agent frameworks for medical reasoning. Section~\ref{sec:rw_graphs} discusses structured and graph-based explanations and their verification. Section~\ref{sec:rw_opm} introduces the Object-Process Methodology, the modeling language used for the explanations in this thesis. Section~\ref{sec:rw_faithfulness} clarifies what it means for an explanation to be faithful or supported, and Section~\ref{sec:rw_summary} positions this thesis with respect to the reviewed work.
 
+%==============================================================================
 \section{Medical Question Answering}
 \label{sec:rw_medqa}
-% MedQA 数据集~\cite{jin_medqa_2021}；LLM 在医学考试题上的表现；
-% 为什么只看准确率不够（解释是否可检查）。
-\todo{Write this section.}
 
+Medical question answering asks a system to answer questions that require clinical or biomedical knowledge. Multiple-choice questions from medical licensing examinations are a common benchmark because they have unambiguous reference answers and cover a broad range of topics. MedQA~\cite{jin_medqa_2021} collects such questions from the medical licensing examinations of the United States, mainland China, and Taiwan. Its English questions follow the style of the United States Medical Licensing Examination: a clinical vignette describes a patient, and the question asks for a diagnosis, a mechanism, a next step, or a treatment. MedQA is distributed together with a collection of medical textbooks intended as a knowledge source for answering the questions; this thesis uses the English textbooks as its evidence corpus (Chapter~\ref{chap:setup}).
+
+Benchmarks of this kind measure whether the selected option is correct. They do not measure whether the reasoning that leads to the option is correct, or whether it rests on reliable knowledge. A model may select the right option for a wrong reason, or present a plausible explanation that does not follow from the facts in the question. For educational and clinical use, where the explanation is read and acted on, this gap matters. The present thesis therefore evaluates explanations separately from answers.
+
+%==============================================================================
 \section{Retrieval-Augmented Medical Question Answering}
 \label{sec:rw_rag}
-% RAG~\cite{lewis_rag_2020}；MedRAG/MIRAGE~\cite{xiong_medrag_2024}（医学 RAG 基准，
-% 也使用教科书语料）；BM25~\cite{robertson_bm25_2009}。
-% 不足：检索到证据 ≠ 回答真正依赖该证据。
-\todo{Write this section.}
 
+Retrieval-augmented generation (RAG) combines a language model with a retriever that supplies relevant documents at inference time~\cite{lewis_rag_2020}. The model can then base its output on knowledge outside its parameters, and the retrieved documents can be shown to the user.
+
+Xiong et al.~\cite{xiong_medrag_2024} systematically evaluated RAG for medicine. They introduced MIRAGE, a benchmark of 7,663 questions from five medical question answering datasets, and the MedRAG toolkit, and compared 41 combinations of corpora, retrievers, and backbone models. MedRAG improved the accuracy of six models by up to 18\% over chain-of-thought prompting, and the best results came from combining several medical corpora and retrievers. The authors also observed a ``lost-in-the-middle'' effect, in which the position of relevant content among the retrieved documents affects performance.
+
+Lexical retrievers such as BM25~\cite{robertson_bm25_2009} remain strong and transparent baselines, and they are deterministic, which simplifies the reproduction of retrieval results.
+
+The evaluation of medical RAG has focused on answer accuracy. Making evidence available to the model, however, does not ensure that the explanation actually uses it. A model may cite a passage that is related to the topic but does not support the specific claim, or combine supported and unsupported statements in one explanation. This thesis therefore fixes the retrieved passages for all compared systems and evaluates, element by element, whether the explanation is supported by the passages it cites.
+
+%==============================================================================
 \section{Multi-Agent Collaboration for Medical Reasoning}
 \label{sec:rw_agents}
-% MedAgents~\cite{tang_medagents_2024}（多专家角色讨论）；
-% KACR~\cite{li_kacr_2025}；GraphDx~\cite{tan_graphdx_2026}（知识增强、成本感知）。
-% 要点：agent 数量本身不是创新；本文的区别在于"证据链接的 OPM 图 + 有界验证修复"。
-\todo{Write this section and state clearly how this thesis differs.}
 
-\section{Structured and Graph-Based Explanations}
+Multi-agent frameworks divide a task among several LLM instances, each with its own role, and coordinate them through a fixed protocol. In medicine, the roles often imitate clinical specialists.
+
+MedAgents~\cite{tang_medagents_2024} lets LLM-based agents play the roles of domain experts in a training-free, zero-shot setting. The framework proceeds in five steps: gathering domain experts, proposing individual analyses, summarizing them into a report, iterating the discussion until consensus is reached, and making a final decision. It was evaluated on nine datasets, including MedQA.
+
+KACR~\cite{li_kacr_2025} addresses two weaknesses of earlier multi-agent approaches for diagnosis, namely the selection of agents and the integration of knowledge. A reinforcement-learning-optimized agent uses clinical knowledge graphs to decide which medical disciplines should take part, and a collaboration strategy with an interdisciplinary persuasion mechanism helps the agents reach a consensus.
+
+GraphDx~\cite{tan_graphdx_2026} targets sequential diagnosis, in which tests are ordered step by step and their cost matters. It builds medical diagnosis knowledge graphs with an automated LLM-based pipeline and divides the work among a Perception Agent, a Decision Agent, and a Reasoning Agent that performs deterministic evidence scoring and cost-aware planning over the graph. On MedQA and MIMIC-IV, it raised diagnostic success rates from 50--68\% to 79--93\% while reducing test costs by 20--54\%.
+
+These systems show that role separation and structured knowledge can improve diagnostic accuracy and efficiency. Their final output, however, is an answer accompanied by free text or a discussion transcript, and their evaluation centers on accuracy and cost. The number of agents is not in itself a guarantee that each reasoning step is supported. In this thesis, the roles are defined by the function they perform on a shared, checkable representation: selecting evidence, building the explanation graph, and verifying it.
+
+%==============================================================================
+\section{Structured Explanations and Their Verification}
 \label{sec:rw_graphs}
-% 知识图谱/因果图用于解释；结构合法 ≠ 内容正确（会议工作的发现可在此引用）。
-\todo{Write this section.}
 
+Representing reasoning as a graph makes its steps explicit, so that individual steps can be inspected, checked, and corrected.
+
+DDRG~\cite{liu_ddrg_2026} builds a reasoning graph from each of several sampled reasoning traces. Its nodes store exact quotations from the problem together with their locations, and its edges record inferred support relations. Claims about the same entity are aligned across traces, conflicts are turned into localized disputes, and a verifier that does not see the candidate answers checks them. Only when a refutation reaches the support path of the majority answer is at most one focused repair triggered. The method was evaluated on MedQA and on mathematical and logical reasoning tasks. Two findings of that work are directly relevant here. First, the authors report that in an ablation, removing the graph structure changed the number of correct answers only marginally, so that a causal benefit of the graph could not be established. Second, they note that quoted spans establish provenance, not truth. Whether a graph-structured explanation adds value therefore remains an open, empirical question.
+
+A related line of work asks whether the evidence cited in a medical explanation actually supports it. MedAgent-R1~\cite{chen_medagentr1_2026} reports that training a retrieval agent with outcome-only rewards increased answer accuracy but also increased the rate of fabricated citations, from 16.5\% to 31.8\%, and proposes a reward that gates accuracy credit on evidence support. This finding illustrates that answer accuracy and explanation support can move in opposite directions and must be measured separately.
+
+The author's earlier prototype exported an OPM-style graph from a stored template for each matched topic \todo{cite the conference paper}. Its graphs were structurally valid, but their labels were only weakly grounded in the question and explanation text, and answer--graph misalignment was frequent. A graph that is well formed is not yet a supported explanation.
+
+%==============================================================================
 \section{Object-Process Methodology}
 \label{sec:rw_opm}
-% 读者可能不了解 OPM，这一节要写得像教程：
-% - 对象（object）、过程（process）、状态（state）三种基本元素~\cite{dori_opm_2016,iso_19450_2015}
-% - 主要链接类型（如 instrument、consumption/result、effect、state-specified links）
-% - OPD（图）与 OPL（自然语言）双重表示
-% - OPCloud 建模工具
-% - 为什么适合表示医学机制（例：Valve calcification → Narrowing → Outflow obstruction）
-% 建议放一张简单的 OPD 示例图。
-\todo{Write this section with one small illustrative OPD.}
 
-\section{Faithfulness and Evaluation of Explanations}
+The Object-Process Methodology (OPM) is a conceptual modeling language for describing systems in terms of their structure and behavior~\cite{dori_opm_2016}. It is standardized as ISO/PAS~19450~\cite{iso_19450_2015}. OPM rests on three kinds of elements:
+\begin{itemize}
+  \item an \textbf{object} is a thing that exists, or can exist, physically or informationally;
+  \item a \textbf{process} is a thing that transforms objects, by creating or consuming them or by changing their state;
+  \item a \textbf{state} is a situation in which an object can be, and always belongs to an object.
+\end{itemize}
+
+Elements are connected by links. \emph{Transforming links} connect a process to the objects that it consumes, creates, or affects; when the affected object has states, the link can name the input state and the output state, so that the model says from which state to which state the process changes the object. \emph{Enabling links} connect a process to the objects that it requires but does not change: an agent link for a human enabler and an instrument link for any other enabler. \emph{Structural links} relate objects to one another, as in whole--part (aggregation), thing--attribute (exhibition), and kind-of (generalization) relations.
+
+Every OPM model has two equivalent representations: a graphical Object-Process Diagram (OPD) and a set of sentences in a restricted natural language, the Object-Process Language (OPL). Figure~\ref{fig:opm_example} shows a small example. OPCloud is a web-based tool for building OPM models in both representations.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  obj/.style={draw, thick, minimum width=34mm, minimum height=20mm, align=center, font=\small},
+  st/.style={draw, rounded corners=4pt, minimum width=13mm, minimum height=6mm, font=\footnotesize},
+  proc/.style={draw, thick, ellipse, minimum width=30mm, minimum height=11mm, font=\small},
+  arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+\node[obj] (valve) {\\[-8mm]Aortic Valve};
+\node[st] (normal) at ([xshift=-8mm, yshift=-4mm]valve.center) {normal};
+\node[st] (sten) at ([xshift=8mm, yshift=-4mm]valve.center) {stenotic};
+\node[proc] (calc) at ([yshift=-26mm]valve.center) {Calcifying};
+\draw[arr] (normal.south) to[out=-100, in=150] (calc.west);
+\draw[arr] (calc.east) to[out=30, in=-80] (sten.south);
+\end{tikzpicture}
+
+\medskip
+{\small\itshape Aortic Valve can be normal or stenotic. \quad Calcifying changes Aortic Valve from normal to stenotic.}
+\caption{A minimal OPM example: an Object-Process Diagram (top) and its Object-Process Language sentences (bottom). \todo{Replace with an OPD exported from OPCloud.}}
+\label{fig:opm_example}
+\end{figure}
+
+Three properties make OPM a candidate representation for medical explanations. First, explanations in pathophysiology are largely mechanistic: a cause starts a process that changes the state of an organ or tissue, and the changed state produces the findings in the question. These are exactly the elements that OPM distinguishes. Second, OPM's link types have defined endpoints, and states have owning objects, so that a model can be checked for well-formedness by a program. Third, the bimodal representation lets the same explanation be read as a diagram or as sentences.
+
+%==============================================================================
+\section{Faithfulness, Support, and Consistency of Explanations}
 \label{sec:rw_faithfulness}
-% 依据~\cite{lyu_faithful_2024} 区分：faithfulness（反映模型内部推理）与
-% evidence support / consistency（解释是否被证据支持、是否与答案一致）。
-% 本文只评估后者，不声称测量了模型的内部推理。
-\todo{Write this section and define the claim boundary of this thesis.}
 
+In explainability research, an explanation is called \emph{faithful} if it accurately reflects the reasoning process behind the model's prediction~\cite{lyu_faithful_2024}. Lyu et al.\ review more than 110 explanation methods in natural language processing and group them into five categories: methods based on similarity, analysis of internal model structures, backpropagation-based methods, counterfactual interventions, and self-explanatory models.
+
+Faithfulness in this sense concerns the relation between an explanation and the computation inside the model. For a model accessed through an API, whose internal reasoning is not visible, it cannot be measured directly. This thesis therefore uses two weaker but observable properties:
+\begin{itemize}
+  \item \textbf{evidence support}: each element of the explanation is entailed by the evidence it cites, or is a correct restatement of the question; and
+  \item \textbf{answer--explanation consistency}: the explanation leads to the selected answer rather than to another option.
+\end{itemize}
+An explanation can be supported and consistent without being faithful, because the model may have reached its answer by another route. The claims of this thesis are limited accordingly.
+
+%==============================================================================
 \section{Summary and Positioning}
 \label{sec:rw_summary}
-% 用一个表对比代表性方法：是否检索证据 / 是否多 agent / 是否结构化图 /
-% 是否验证修复 / 是否评估证据支持度。最后一行是本文。
-\todo{Add a comparison table and a positioning paragraph.}
+
+Table~\ref{tab:positioning} summarizes how the reviewed approaches and this thesis differ.
+
+\begin{table}[H]
+\centering
+\caption{Positioning of this thesis relative to related work, based on the published descriptions of each approach.}
+\label{tab:positioning}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.17\linewidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+Approach & External evidence & Roles & Explanation structure & Verification / repair & Main evaluation \\
+\midrule
+MedRAG~\cite{xiong_medrag_2024} & Retrieved documents & Single model & Free text & None & Accuracy \\
+MedAgents~\cite{tang_medagents_2024} & None (zero-shot) & Expert role-play & Discussion and report & Consensus discussion & Accuracy \\
+KACR~\cite{li_kacr_2025} & Clinical knowledge graphs & Disciplines selected by an RL agent & Collaborative reasoning & Persuasion to consensus & Diagnostic performance \\
+GraphDx~\cite{tan_graphdx_2026} & Diagnosis knowledge graphs & Perception, decision, reasoning & Knowledge graph for planning & Deterministic evidence scoring & Success rate and test cost \\
+DDRG~\cite{liu_ddrg_2026} & Question text only & Solver and verifier & Reasoning graph with quoted spans & Answer-blind verifier, one repair & Accuracy \\
+MedAgent-R1~\cite{chen_medagentr1_2026} & Retrieved evidence & Single trained agent & Claims with citations & Reward gated on support & Accuracy and citation fabrication \\
+Prior prototype \todo{cite} & Stored topic knowledge & Rule-based matcher & Template OPM graph & None & Heuristic graph audit \\
+\textbf{This thesis} & Fixed textbook passages & Evidence, reasoning, verification & Evidence-linked OPM graph & Validators and agent, up to two localized repairs & Evidence support, consistency, accuracy, cost \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three gaps follow from this comparison. First, medical RAG and multi-agent systems are evaluated mainly by accuracy, and their explanations are not checked element by element against evidence. Second, in the reviewed work, graph-structured reasoning has been verified and repaired with generic support relations and without external evidence, and its benefit over unstructured reasoning has not been established. Third, no reviewed approach represents a medical explanation in a standardized conceptual modeling language with typed links and state ownership. This thesis addresses these gaps by linking each element of an OPM explanation to external evidence, verifying it with deterministic and semantic checks, and measuring the effect of the representation and of verification separately from answer accuracy.
