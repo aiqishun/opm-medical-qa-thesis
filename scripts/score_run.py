@@ -15,9 +15,13 @@ modifies the run directory. Counting rules (thesis protocol):
   occur verbatim in the question stem after normalization (NFKC, case-fold,
   unified quotes and dashes, collapsed whitespace, outer punctuation stripped).
   Rule violations are reported, but they do not make an output invalid;
-* graphs (C2): pass rates of the deterministic validator checks recorded at run
-  time, graph sizes, and the share of valid support paths. A graph that fails
-  validation is still a valid output; denominators are valid outputs with a graph;
+* graphs (C2): the deterministic validators are re-run on the raw outputs with
+  the *current* validator code (its sha256 is recorded in the score). The
+  validation written into the run directory at run time is left unchanged as
+  a historical record; questions whose result differs from it are listed.
+  Reported: pass rate per check, graph sizes, and the share of valid support
+  paths. A graph that fails validation is still a valid output; denominators
+  are valid outputs with a graph;
 * cost = input tokens x $2/M + output tokens x $10/M. Output tokens include
   reasoning tokens (OpenAI usage convention), which are also reported separately.
 
@@ -38,7 +42,15 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
 from evidence_graph.grounding import GROUNDINGS, grounding_violations, normalize_text, quote_in_stem  # noqa: E402,F401
-from evidence_graph.validate import CHECKS  # noqa: E402
+from evidence_graph.validate import CHECKS, validate_graph  # noqa: E402
+from experiment.records import sha256_file  # noqa: E402
+
+VALIDATOR_FILES = ("src/evidence_graph/validate.py", "src/evidence_graph/grounding.py")
+
+
+def validator_fingerprint() -> dict[str, str]:
+    """sha256 of the validator code used to recompute graph checks at scoring time."""
+    return {path: sha256_file(ROOT / path) for path in VALIDATOR_FILES}
 
 DATASET_DIR = ROOT / "data/versions/thesis-v0.2"
 GOLD_FILES = {"pilot": "evaluator_only/pilot_gold.jsonl", "test": "evaluator_only/test_answers.jsonl"}
@@ -172,6 +184,7 @@ def score_run(run_dir: Path, dataset_dir: Path = DATASET_DIR) -> dict[str, Any]:
     sentences_total = sentences_cited = 0
     outputs_all_legal = outputs_with_citations = 0
     graphs: list[dict[str, Any]] = []
+    validation_changes: list[dict[str, Any]] = []
     for qid in question_ids:
         if qid not in gold:
             raise KeyError(f"question {qid} has no reference answer in {GOLD_FILES[split]}")
@@ -208,7 +221,11 @@ def score_run(run_dir: Path, dataset_dir: Path = DATASET_DIR) -> dict[str, Any]:
                      grounding=[s.get("grounding") for s in sentences], non_verbatim_quotes=bad_quotes)
         if "graph" in output:
             graph = output["graph"]
-            validation = pred.get("extra", {}).get("validation")
+            validation = validate_graph(graph, answer=output["answer"], stem=stem, allowed_passages=allowed)
+            runtime = pred.get("extra", {}).get("validation")
+            changed = _changed_checks(runtime, validation)
+            if changed:
+                validation_changes.append({"question_id": qid, "checks": changed})
             elements_tally.add(_graph_items(graph, ("objects", "processes", "states")), stem, allowed)
             relations_tally.add(graph["relations"], stem, allowed)
             graphs.append({"graph": graph, "validation": validation})
@@ -217,6 +234,7 @@ def score_run(run_dir: Path, dataset_dir: Path = DATASET_DIR) -> dict[str, Any]:
                 "all_checks_passed": validation["all_passed"] if validation else None,
                 "failed_checks": [n for n, c in validation["checks"].items() if not c["passed"]] if validation else None,
                 "support_path_valid": validation["support_path_valid"] if validation else None,
+                "checks_changed_vs_runtime": changed,
             }
         per_question.append(entry)
 
@@ -282,6 +300,8 @@ def score_run(run_dir: Path, dataset_dir: Path = DATASET_DIR) -> dict[str, Any]:
     }
     if graphs:
         score["graph"] = _graph_summary(graphs, elements_tally, relations_tally)
+        score["graph"]["validator_sha256"] = validator_fingerprint()
+        score["graph"]["validation_changed_vs_runtime"] = validation_changes
     return score
 
 
@@ -312,6 +332,18 @@ def _graph_summary(graphs: list[dict[str, Any]], elements: GroundingTally,
         "element_grounding": elements.summary("items"),
         "relation_grounding": relations.summary("items"),
     }
+
+
+def _changed_checks(runtime: dict[str, Any] | None, current: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """Checks whose pass/fail differs between the run-time record and the re-computation."""
+    if not runtime:
+        return {}
+    changed = {}
+    for name, check in current["checks"].items():
+        before = runtime.get("checks", {}).get(name, {}).get("passed")
+        if before != check["passed"]:
+            changed[name] = {"runtime": before, "current": check["passed"]}
+    return changed
 
 
 def _type_counts(graphs: list[dict[str, Any]]) -> dict[str, int]:
@@ -364,6 +396,12 @@ def format_summary(score: dict[str, Any]) -> str:
     ]
     if "graph" in score:
         g = score["graph"]
+        lines.append(f"Validator re-run at scoring time; sha256 "
+                     + ", ".join(f"{p.rsplit('/', 1)[-1]}={h[:12]}" for p, h in g["validator_sha256"].items())
+                     + f"; results differing from run time: {len(g['validation_changed_vs_runtime'])} question(s)")
+        for change in g["validation_changed_vs_runtime"]:
+            lines.append(f"  changed {change['question_id'][:15]}: "
+                         + ", ".join(f"{n} {c['runtime']}->{c['current']}" for n, c in change["checks"].items()))
         lines.append(f"Graphs: {g['graphs']} (validated {g['validated']}); all checks passed "
                      f"{g['all_checks_passed']}/{g['validated']}; support_path valid "
                      f"{g['support_path_valid']}/{g['support_path_applicable']} ({_pct(g['support_path_valid_rate'])})")
