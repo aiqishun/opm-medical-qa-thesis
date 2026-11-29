@@ -410,10 +410,111 @@ def test_render_c3_round0_and_final(fake_data, tmp_path):
 def test_lost_question_findings():
     before = reasoning_output(0)
     after = copy.deepcopy(before)
-    assert score_run.lost_question_findings(before, after) == []
+    assert score_run.lost_question_findings(before, after) == {"removed": [], "pending_review": []}
     after["graph"]["objects"][0]["id"] = "o9"  # renamed id, same label: kept
-    assert score_run.lost_question_findings(before, after) == []
-    after["graph"]["objects"][0]["label"] = "Murmur, harsh systolic"  # new id and label, same quote: kept
-    assert score_run.lost_question_findings(before, after) == []
-    after["graph"]["objects"][0]["question_quote"] = "something else"
-    assert score_run.lost_question_findings(before, after) == ["o1: systolic murmur"]
+    assert score_run.lost_question_findings(before, after)["removed"] == []
+    after["graph"]["objects"][0]["label"] = "Murmur, harsh"  # new label, same quote: kept
+    after["graph"]["objects"][0]["question_quote"] = "Stem 0 with."  # trailing punctuation is normalized away
+    assert score_run.lost_question_findings(before, after) == {"removed": [], "pending_review": []}
+    after["graph"]["objects"][0]["question_quote"] = "something else entirely"
+    after["graph"]["objects"][0]["label"] = "systolic murmur loud"  # one word added: near, needs review
+    result = score_run.lost_question_findings(before, after)
+    assert result["removed"] == [] and result["pending_review"][0].startswith("o1: systolic murmur")
+    after["graph"]["objects"][0]["label"] = "Pericardial rub"
+    assert score_run.lost_question_findings(before, after)["removed"] == ["o1: systolic murmur"]
+
+
+# --------------------------------------------------------------------------- finding matching and selection rule
+
+from evidence_graph.finding_match import compare_rounds, normalize_label, text_similarity, target_descriptor  # noqa: E402
+
+
+def _finding(target, check="applicability", action="revise_relation"):
+    return {"target_id": target, "check": check, "action": action, "problem": "p", "source": "verifier"}
+
+
+def test_normalize_label():
+    assert normalize_label("  Left-ventricular   ejection_fraction. ") == "left ventricular ejection fraction"
+    assert normalize_label("(High)") == "high"
+
+
+def test_text_similarity_rules():
+    assert text_similarity("reduced ejection fraction", "reduced ejection fraction") is None  # equal: not "near"
+    assert text_similarity("aortic stenosis", "severe aortic stenosis") is not None  # one word inserted
+    assert text_similarity("aortic stenosis", "mitral stenosis") is not None  # one word substituted
+    assert text_similarity("loss of contractility after infarction", "infarction causes contractility loss") \
+        is not None  # stop-word-free Jaccard 3/4
+    assert text_similarity("pulmonary embolism", "cardiac tamponade with hypotension") is None
+
+
+def test_descriptors_ignore_ids_and_include_state_owner():
+    a = reasoning_output(0)
+    b = copy.deepcopy(a)
+    for item in b["graph"]["objects"] + b["graph"]["processes"] + b["graph"]["states"] + b["graph"]["relations"]:
+        item["id"] = "x" + item["id"]
+    for rel in b["graph"]["relations"]:
+        rel["source_id"], rel["target_id"] = "x" + rel["source_id"], "x" + rel["target_id"]
+    for st in b["graph"]["states"]:
+        st["owner_object_id"] = "x" + st["owner_object_id"]
+    assert target_descriptor(a, "r1") == target_descriptor(b, "xr1")
+    assert target_descriptor(a, "s1") == ("state", "normal", "aortic valve")
+    b["graph"]["objects"][1]["label"] = "Mitral valve"  # same state label, different owner
+    assert target_descriptor(a, "s1") != target_descriptor(b, "xs1")
+
+
+def test_compare_rounds_by_content():
+    a = reasoning_output(0)
+    b = copy.deepcopy(a)
+    for item in b["graph"]["relations"]:  # renumber ids in the next round
+        item["id"] = item["id"].replace("r", "q")
+    b["graph"]["processes"][0]["label"] = "valve calcification process"  # near (one word added)
+    prev = [_finding("r1"), _finding("o3", "answer_consistency", "revise_answer_link"), _finding("p1"),
+            _finding("explanation:0", "evidence_support", "add_evidence")]
+    nxt = [_finding("q1"), _finding("o2", "relation_semantics"), _finding("p1"),
+           _finding("explanation:0", "evidence_support", "add_evidence")]
+    result = compare_rounds(a, prev, b, nxt)
+    # r1 (s1 -input_state-> p1) vs q1: same type, same source, near process label -> pending
+    # p1 (process) vs p1 (near label) -> pending; o3 resolved; o2 new; explanation persisted
+    assert result["counts"]["graph"] == {"persisted": 0, "resolved": 1, "new": 1, "pending": 2}
+    assert result["counts"]["explanation"] == {"persisted": 1, "resolved": 0, "new": 0, "pending": 0}
+    assert result["new_by_check"] == {"relation_semantics": 1}
+    assert {p["previous"]["target_id"] for p in result["pending_review"]} == {"r1", "p1"}
+
+
+def test_pending_pairs_are_one_to_one():
+    a = reasoning_output(0)
+    b = copy.deepcopy(a)
+    b["graph"]["processes"][0]["label"] = "valve calcification process"
+    result = compare_rounds(a, [_finding("p1")], b, [_finding("p1"), _finding("p1")])
+    assert len(result["pending_review"]) == 1 and result["counts"]["graph"]["new"] == 1
+
+
+def test_selection_rules():
+    rounds = [{"round": 0, "reasoning_valid": True, "verifier_valid": True, "n_findings": 2},
+              {"round": 1, "reasoning_valid": True, "verifier_valid": True, "n_findings": 3},
+              {"round": 2, "reasoning_valid": True, "verifier_valid": True, "n_findings": 2},
+              {"round": 3, "reasoning_valid": False}]
+    assert score_run.select_round({"rounds": rounds}, "last")["round"] == 2
+    assert score_run.select_round({"rounds": rounds}, "fewest")["round"] == 0  # tie -> earlier
+    rounds[1].update(n_findings=0, verifier_valid=False)  # unverified "0 findings" is not preferred
+    assert score_run.select_round({"rounds": rounds}, "fewest")["round"] == 0
+
+
+def test_score_with_selection_rule(fake_data):
+    plans = {q: accepted_plan(q) for q in range(3)}  # gold: q0 A, q1 B, q2 C
+    plans[1] = {"evidence": [evidence_json(1)],
+                "reasoning": [json.dumps(reasoning_output(1, answer="B")), json.dumps(reasoning_output(1, answer="A"))],
+                "verification": [verifier_json(("p1", "applicability", "x", "revise_relation")),
+                                 verifier_json(("p1", "applicability", "x", "revise_relation"),
+                                               ("o2", "applicability", "y", "remove_element"))]}
+    run_dir, preds, _, _ = _run_c3(fake_data, plans)
+    last = score_run.score_run(run_dir, dataset_dir=fake_data / "dataset", select="last")
+    fewest = score_run.score_run(run_dir, dataset_dir=fake_data / "dataset", select="fewest")
+    assert last["answers"]["correct"] == 1 and fewest["answers"]["correct"] == 2
+    assert last["repair"]["answer_changes"]["correct_to_wrong"] == 1
+    assert fewest["repair"]["answer_changes"]["correct_to_wrong"] == 0
+    assert fewest["repair"]["selected_round"] == {"0": 3}
+    assert fewest["selection_rule"].startswith("fewest:")
+    changes = last["repair"]["finding_changes"]
+    assert changes["totals"]["graph"] == {"persisted": 1, "resolved": 0, "new": 1, "pending": 0}
+    assert "never by id" in changes["matching_rules"]

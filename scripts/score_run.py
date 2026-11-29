@@ -42,6 +42,7 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
 from evidence_graph.grounding import GROUNDINGS, grounding_violations, normalize_text, quote_in_stem  # noqa: E402,F401
+from evidence_graph.finding_match import RULES as MATCH_RULES, compare_rounds, normalize_label, text_similarity  # noqa: E402,E501
 from evidence_graph.validate import CHECKS, validate_graph  # noqa: E402
 from experiment.records import sha256_file  # noqa: E402
 
@@ -161,14 +162,42 @@ def _graph_items(graph: dict[str, Any], keys: tuple[str, ...]) -> list[dict[str,
     return [item for key in keys for item in graph.get(key, [])]
 
 
-def round_view(pred: dict[str, Any], round_: int | None) -> dict[str, Any]:
-    """The prediction as scored. For C3 with ``round_`` set, the output of that round (round 0 = C4)."""
+SELECTION_RULES = {
+    "last": "the last valid round (the round at which the controller stopped)",
+    "fewest": "the valid round with the fewest findings; ties go to the earlier round; rounds whose "
+              "Verification Agent output was valid are preferred over rounds where it was invalid",
+}
+
+
+def select_round(extra: dict[str, Any], select: str) -> dict[str, Any] | None:
+    """The C3 round used as the final output under a selection rule (computed from the stored rounds)."""
+    valid = [r for r in extra.get("rounds", []) if r.get("reasoning_valid")]
+    if not valid:
+        return None
+    if select == "last":
+        return valid[-1]
+    if select == "fewest":
+        verified = [r for r in valid if r.get("verifier_valid")] or valid
+        return min(verified, key=lambda r: (r["n_findings"], r["round"]))
+    raise ValueError(f"unknown selection rule {select!r}")
+
+
+def round_view(pred: dict[str, Any], round_: int | None, select: str = "last") -> dict[str, Any]:
+    """The prediction as scored.
+
+    For C3: with ``round_`` set, the output of that round (round 0 = C4);
+    otherwise the round chosen by the selection rule ``select``.
+    """
     rounds = pred.get("extra", {}).get("rounds")
-    if round_ is None or rounds is None:
-        runtime = pred.get("extra", {}).get("validation")
-        if rounds and pred.get("extra", {}).get("final_round") is not None:
-            runtime = next(r for r in rounds if r["round"] == pred["extra"]["final_round"]).get("validation")
-        return {**pred, "runtime_validation": runtime}
+    if rounds is None:
+        return {**pred, "runtime_validation": pred.get("extra", {}).get("validation")}
+    if round_ is None:
+        chosen = select_round(pred["extra"], select)
+        if chosen is None:
+            return {**pred, "answer": None, "validity": "invalid", "output": None, "runtime_validation": None}
+        return {**pred, "answer": chosen["answer"], "validity": "valid", "invalid_reason": None,
+                "output": chosen["output"], "runtime_validation": chosen.get("validation"),
+                "selected_round": chosen["round"]}
     chosen = next((r for r in rounds if r["round"] == round_), None)
     if chosen is None or not chosen.get("reasoning_valid"):
         reason = (chosen or {}).get("reasoning_invalid_reason") or pred.get("invalid_reason") or f"no round {round_}"
@@ -178,7 +207,8 @@ def round_view(pred: dict[str, Any], round_: int | None) -> dict[str, Any]:
             "output": chosen["output"], "runtime_validation": chosen.get("validation")}
 
 
-def score_run(run_dir: Path, dataset_dir: Path = DATASET_DIR, round_: int | None = None) -> dict[str, Any]:
+def score_run(run_dir: Path, dataset_dir: Path = DATASET_DIR, round_: int | None = None,
+              select: str = "last") -> dict[str, Any]:
     manifest = read_json(run_dir / "manifest.json")
     split = manifest["split"]
     gold = load_gold(split, dataset_dir)
@@ -210,7 +240,7 @@ def score_run(run_dir: Path, dataset_dir: Path = DATASET_DIR, round_: int | None
             raise KeyError(f"question {qid} has no reference answer in {GOLD_FILES[split]}")
         pred = predictions.get(qid)
         if pred is not None:
-            pred = round_view(pred, round_)
+            pred = round_view(pred, round_, select)
         entry: dict[str, Any] = {"question_id": qid, "gold": gold[qid]}
         if pred is None:
             missing += 1
@@ -282,6 +312,8 @@ def score_run(run_dir: Path, dataset_dir: Path = DATASET_DIR, round_: int | None
         "condition": manifest["condition"] if round_ is None else f"{manifest['condition']} round {round_}"
                      + (" (= C4)" if manifest["condition"] == "C3" and round_ == 0 else ""),
         "scored_round": round_,
+        "selection_rule": (f"{select}: {SELECTION_RULES[select]}" if manifest["condition"] == "C3" and round_ is None
+                           else None),
         "split": split,
         "note": ("DEVELOPMENT PILOT — not a held-out result." if split == "pilot" else "held-out evaluation split"),
         "complete": (run_dir / "complete.json").exists(),
@@ -326,7 +358,7 @@ def score_run(run_dir: Path, dataset_dir: Path = DATASET_DIR, round_: int | None
     score["cost"]["per_question_calls"] = _distribution(_count_by_question(calls))
     score["cost"]["per_question_cost_usd"] = _cost_distribution(calls)
     if manifest["condition"] == "C3" and round_ is None:
-        score["repair"] = repair_summary(predictions, question_ids, gold, all_calls)
+        score["repair"] = repair_summary(predictions, question_ids, gold, all_calls, select)
     if graphs:
         score["graph"] = _graph_summary(graphs, elements_tally, relations_tally)
         score["graph"]["validator_sha256"] = validator_fingerprint()
@@ -410,8 +442,10 @@ def _none_share(output: dict[str, Any], key: str) -> tuple[int, int]:
 
 
 def repair_summary(predictions: dict[str, Any], question_ids: list[str], gold: dict[str, str],
-                   calls: list[dict[str, Any]]) -> dict[str, Any]:
-    """Bounded-repair statistics for C3 (round 0 = C4 vs final)."""
+                   calls: list[dict[str, Any]], select: str = "last") -> dict[str, Any]:
+    """Bounded-repair statistics for C3 (round 0 = C4 vs the round chosen by ``select``)."""
+    transitions: list[dict[str, Any]] = []
+    selected_rounds: list[int] = []
     stops: dict[str, int] = {}
     used: list[int] = []
     per_round: dict[int, list[int]] = {}
@@ -452,7 +486,12 @@ def repair_summary(predictions: dict[str, Any], question_ids: list[str], gold: d
         valid_rounds = [r for r in rounds if r.get("reasoning_valid")]
         if not valid_rounds:
             continue
-        first, final = valid_rounds[0], next(r for r in valid_rounds if r["round"] == extra["final_round"])
+        first, final = valid_rounds[0], select_round(extra, select)
+        selected_rounds.append(final["round"])
+        for a, b in zip(valid_rounds, valid_rounds[1:]):
+            comparison = compare_rounds(a["output"], a["findings"], b["output"], b["findings"])
+            transitions.append({"question_id": qid, "from_round": a["round"], "to_round": b["round"],
+                                "n_from": a["n_findings"], "n_to": b["n_findings"], **comparison})
         for label, r in (("round0", first), ("final", final)):
             for f in r["findings"]:
                 sources[label][f["source"]] = sources[label].get(f["source"], 0) + 1
@@ -461,8 +500,8 @@ def repair_summary(predictions: dict[str, Any], question_ids: list[str], gold: d
             rel_none[label][0] += none
             rel_none[label][1] += total
         lost = lost_question_findings(first["output"], final["output"])
-        if lost:
-            removed_findings.append({"question_id": qid, "removed": lost})
+        if lost["removed"] or lost["pending_review"]:
+            removed_findings.append({"question_id": qid, **lost})
         before, after, truth = first["answer"], final["answer"], gold[qid]
         if before == truth:
             kind = "correct_to_correct" if after == truth else "correct_to_wrong"
@@ -494,15 +533,48 @@ def repair_summary(predictions: dict[str, Any], question_ids: list[str], gold: d
         "verifier_add_evidence_without_candidates": no_candidates,
         "verifier_candidate_ids_not_in_Eq": candidates_outside,
         "question_findings_removed_by_repair": removed_findings,
+        "selected_round": {str(k): selected_rounds.count(k) for k in sorted(set(selected_rounds))},
+        "finding_changes": _summarize_transitions(transitions),
     }
 
 
-def lost_question_findings(before: dict[str, Any], after: dict[str, Any]) -> list[str]:
-    """Question-finding elements of ``before`` with no counterpart among the findings of ``after``.
+def _summarize_transitions(transitions: list[dict[str, Any]]) -> dict[str, Any]:
+    totals = {cat: {"persisted": 0, "resolved": 0, "new": 0, "pending": 0} for cat in ("graph", "explanation")}
+    by_step: dict[str, dict[str, dict[str, int]]] = {}
+    new_by_check: dict[str, int] = {}
+    for t in transitions:
+        step = by_step.setdefault(f"r{t['from_round']}->r{t['to_round']}",
+                                  {cat: {"persisted": 0, "resolved": 0, "new": 0, "pending": 0}
+                                   for cat in ("graph", "explanation")})
+        for cat, counts in t["counts"].items():
+            for name, value in counts.items():
+                totals[cat][name] += value
+                step[cat][name] += value
+        for check, value in t["new_by_check"].items():
+            new_by_check[check] = new_by_check.get(check, 0) + value
+    return {
+        "matching_rules": MATCH_RULES,
+        "totals": totals,
+        "by_step": by_step,
+        "new_by_check": dict(sorted(new_by_check.items(), key=lambda kv: -kv[1])),
+        "per_transition": [{k: t[k] for k in ("question_id", "from_round", "to_round", "n_from", "n_to", "counts",
+                                              "new_by_check")} for t in transitions],
+        "pending_review": [{"question_id": t["question_id"], "from_round": t["from_round"],
+                            "to_round": t["to_round"], **p} for t in transitions for p in t["pending_review"]],
+        "details": transitions,
+    }
 
-    A counterpart is a finding element with the same id and label, the same
-    normalized label, or the same normalized question quote (ids and wording
-    may change between rounds).
+
+def lost_question_findings(before: dict[str, Any], after: dict[str, Any]) -> dict[str, list[str]]:
+    """Question-finding elements of ``before`` without a counterpart among the findings of ``after``.
+
+    The finding matcher's normalization is used (``finding_match.normalize_label``),
+    and kinds may differ: a finding may change from state to object. A
+    counterpart has the same id and label, the same normalized label, or the
+    same normalized question quote. If there is no counterpart but a near
+    label or quote exists (the finding matcher's near rule: one word different,
+    or stop-word-free Jaccard >= 0.5), the finding is listed for manual review
+    instead of as removed.
     """
     def findings(output: dict[str, Any]) -> list[dict[str, Any]]:
         graph = output["graph"]
@@ -510,16 +582,17 @@ def lost_question_findings(before: dict[str, Any], after: dict[str, Any]) -> lis
 
     kept = findings(after)
     ids = {(e["id"], e["label"]) for e in kept}
-    labels = {normalize_text(e["label"]) for e in kept}
-    quotes = {normalize_text(e["question_quote"]) for e in kept if e["question_quote"]}
-    lost = []
+    texts = {normalize_label(e["label"]) for e in kept} | {normalize_label(e["question_quote"])
+                                                         for e in kept if e["question_quote"]}
+    result: dict[str, list[str]] = {"removed": [], "pending_review": []}
     for e in findings(before):
-        if (e["id"], e["label"]) in ids or normalize_text(e["label"]) in labels:
+        own = [normalize_label(e["label"])] + ([normalize_label(e["question_quote"])] if e["question_quote"] else [])
+        if (e["id"], e["label"]) in ids or any(t in texts for t in own):
             continue
-        if e["question_quote"] and normalize_text(e["question_quote"]) in quotes:
-            continue
-        lost.append(f"{e['id']}: {e['label']}")
-    return lost
+        near = [k for t in own for k in texts if text_similarity(t, k) is not None]
+        key = "pending_review" if near else "removed"
+        result[key].append(f"{e['id']}: {e['label']}" + (f" ~ {near[0]}" if near else ""))
+    return result
 
 
 def _changed_checks(runtime: dict[str, Any] | None, current: dict[str, Any]) -> dict[str, dict[str, Any]]:
@@ -619,14 +692,26 @@ def format_summary(score: dict[str, Any]) -> str:
         lines.append(f"  answer changes: {r['answer_changes']}")
         for c in r["changed_questions"]:
             lines.append(f"    {c['question_id'][:15]}: {c['round0']} -> {c['final']} (gold {c['gold']}, {c['kind']})")
+        fc = r["finding_changes"]
+        lines.append(f"  selection rule: {score['selection_rule']}; selected rounds {r['selected_round']}")
+        for cat in ("graph", "explanation"):
+            t = fc["totals"][cat]
+            lines.append(f"  finding changes ({cat} targets): persisted {t['persisted']}, resolved {t['resolved']}, "
+                         f"new {t['new']}, pending review {t['pending']}")
+        for step, cats in fc["by_step"].items():
+            lines.append(f"    {step}: graph {cats['graph']}; explanation {cats['explanation']}")
+        lines.append(f"  new findings by check: {fc['new_by_check']}")
+        lines.append(f"  pending manual review: {len(fc['pending_review'])} pair(s)")
         lines.append(f"  invalid agent outputs {r['invalid_agent_outputs']}; verifier accept inconsistent "
                      f"{r['verifier_accept_inconsistent']}; verifier unknown targets "
                      f"{r['verifier_findings_with_unknown_target']}; evidence copy flags {r['evidence_copy_flags']}")
         lines.append(f"  verifier add_evidence without candidates {r['verifier_add_evidence_without_candidates']}; "
                      f"candidate ids outside E_q {r['verifier_candidate_ids_not_in_Eq']}; question findings removed "
-                     f"by repair: {len(r['question_findings_removed_by_repair'])} question(s)")
+                     f"by repair: {sum(1 for i in r['question_findings_removed_by_repair'] if i['removed'])} "
+                     f"question(s); pending review "
+                     f"{sum(1 for i in r['question_findings_removed_by_repair'] if i['pending_review'])}")
         for item in r["question_findings_removed_by_repair"]:
-            lines.append(f"    {item['question_id'][:15]}: {item['removed']}")
+            lines.append(f"    {item['question_id'][:15]}: removed {item['removed']}; review {item['pending_review']}")
     lines += [
         f"Calls: {k['calls']} (api errors {k['api_errors']}, retries {k['retries']})",
         f"Tokens: input {k['input_tokens']}, output {k['output_tokens_incl_reasoning']} "
@@ -653,11 +738,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("run_dir", type=Path)
     parser.add_argument("--out", type=Path, help="also write the full score as JSON (must not be inside the run dir)")
     parser.add_argument("--dataset-dir", type=Path, default=DATASET_DIR)
+    parser.add_argument("--select", choices=sorted(SELECTION_RULES), default="last",
+                        help="C3 only: which stored round is the final output (default: last)")
     parser.add_argument("--round", type=int, dest="round_",
                         help="C3 only: score the output of this round instead of the final one (0 = C4); "
                              "cost counts only calls up to this round")
     args = parser.parse_args(argv)
-    score = score_run(args.run_dir, args.dataset_dir, args.round_)
+    score = score_run(args.run_dir, args.dataset_dir, args.round_, args.select)
     print(format_summary(score))
     if args.out:
         if args.run_dir.resolve() in args.out.resolve().parents:
