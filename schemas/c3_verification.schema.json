@@ -1,0 +1,57 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "findings",
+    "accept"
+  ],
+  "properties": {
+    "findings": {
+      "type": "array",
+      "description": "Problems found; empty if there are none.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target_id",
+          "check",
+          "problem",
+          "action"
+        ],
+        "properties": {
+          "target_id": {
+            "type": "string",
+            "description": "Id of the element or relation concerned (use the answer element id for answer_consistency)."
+          },
+          "check": {
+            "type": "string",
+            "enum": [
+              "evidence_support",
+              "applicability",
+              "relation_semantics",
+              "answer_consistency"
+            ]
+          },
+          "problem": {
+            "type": "string",
+            "description": "The problem, in one sentence."
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "add_evidence",
+              "revise_relation",
+              "reattach_state",
+              "remove_element",
+              "revise_answer_link"
+            ]
+          }
+        }
+      }
+    },
+    "accept": {
+      "type": "boolean",
+      "description": "True if the output can be accepted as it is (no findings)."
+    }
+  }
+}

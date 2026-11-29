@@ -1,0 +1,123 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tested_concept",
+    "key_findings",
+    "relevant_passages",
+    "evidence_gaps",
+    "gap_responses"
+  ],
+  "properties": {
+    "tested_concept": {
+      "type": "string",
+      "description": "The concept the question tests, in one sentence."
+    },
+    "key_findings": {
+      "type": "array",
+      "description": "Key findings of the question.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "question_quote"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Short identifier, e.g. f1, f2."
+          },
+          "question_quote": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "The shortest verbatim span of the question stem that states this finding (at most one sentence, at most 300 characters)."
+          }
+        }
+      }
+    },
+    "relevant_passages": {
+      "type": "array",
+      "description": "Passages of the provided set that are relevant to the tested concept.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "passage_id",
+          "contribution"
+        ],
+        "properties": {
+          "passage_id": {
+            "type": "string",
+            "description": "Identifier exactly as given in square brackets."
+          },
+          "contribution": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "In your own words (no copying of passage text): what this passage contributes to answering the question."
+          }
+        }
+      }
+    },
+    "evidence_gaps": {
+      "type": "array",
+      "description": "Findings or reasoning steps for which no provided passage is relevant.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "about",
+          "description"
+        ],
+        "properties": {
+          "about": {
+            "type": "string",
+            "description": "A key-finding id (e.g. f2) or a short name of the reasoning step."
+          },
+          "description": {
+            "type": "string",
+            "description": "What evidence is missing."
+          }
+        }
+      }
+    },
+    "gap_responses": {
+      "type": "array",
+      "description": "Repair rounds only: one response per add_evidence request. Empty in the first round.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target_id",
+          "outcome",
+          "passage_ids",
+          "note"
+        ],
+        "properties": {
+          "target_id": {
+            "type": "string",
+            "description": "The target_id of the add_evidence request."
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "added_passages",
+              "no_support_in_passages"
+            ]
+          },
+          "passage_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Passages that support the requested item; empty if none."
+          },
+          "note": {
+            "type": "string",
+            "description": "In your own words: what the passages support, or why none does."
+          }
+        }
+      }
+    }
+  }
+}

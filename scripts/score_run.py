@@ -161,7 +161,24 @@ def _graph_items(graph: dict[str, Any], keys: tuple[str, ...]) -> list[dict[str,
     return [item for key in keys for item in graph.get(key, [])]
 
 
-def score_run(run_dir: Path, dataset_dir: Path = DATASET_DIR) -> dict[str, Any]:
+def round_view(pred: dict[str, Any], round_: int | None) -> dict[str, Any]:
+    """The prediction as scored. For C3 with ``round_`` set, the output of that round (round 0 = C4)."""
+    rounds = pred.get("extra", {}).get("rounds")
+    if round_ is None or rounds is None:
+        runtime = pred.get("extra", {}).get("validation")
+        if rounds and pred.get("extra", {}).get("final_round") is not None:
+            runtime = next(r for r in rounds if r["round"] == pred["extra"]["final_round"]).get("validation")
+        return {**pred, "runtime_validation": runtime}
+    chosen = next((r for r in rounds if r["round"] == round_), None)
+    if chosen is None or not chosen.get("reasoning_valid"):
+        reason = (chosen or {}).get("reasoning_invalid_reason") or pred.get("invalid_reason") or f"no round {round_}"
+        return {**pred, "answer": None, "validity": "invalid", "invalid_reason": reason, "output": None,
+                "runtime_validation": None}
+    return {**pred, "answer": chosen["answer"], "validity": "valid", "invalid_reason": None,
+            "output": chosen["output"], "runtime_validation": chosen.get("validation")}
+
+
+def score_run(run_dir: Path, dataset_dir: Path = DATASET_DIR, round_: int | None = None) -> dict[str, Any]:
     manifest = read_json(run_dir / "manifest.json")
     split = manifest["split"]
     gold = load_gold(split, dataset_dir)
@@ -173,6 +190,9 @@ def score_run(run_dir: Path, dataset_dir: Path = DATASET_DIR) -> dict[str, Any]:
         record = read_json(path)
         predictions[record["question_id"]] = record
     calls = [read_json(path) for path in sorted((run_dir / "calls").glob("*.json"))]
+    all_calls = calls
+    if round_ is not None:
+        calls = [c for c in calls if c["round"] <= round_]
 
     stem_path = Path(manifest["inputs"]["questions"]["path"])
     stems = load_stems(stem_path if stem_path.is_absolute() else ROOT / stem_path)
@@ -189,6 +209,8 @@ def score_run(run_dir: Path, dataset_dir: Path = DATASET_DIR) -> dict[str, Any]:
         if qid not in gold:
             raise KeyError(f"question {qid} has no reference answer in {GOLD_FILES[split]}")
         pred = predictions.get(qid)
+        if pred is not None:
+            pred = round_view(pred, round_)
         entry: dict[str, Any] = {"question_id": qid, "gold": gold[qid]}
         if pred is None:
             missing += 1
@@ -222,7 +244,7 @@ def score_run(run_dir: Path, dataset_dir: Path = DATASET_DIR) -> dict[str, Any]:
         if "graph" in output:
             graph = output["graph"]
             validation = validate_graph(graph, answer=output["answer"], stem=stem, allowed_passages=allowed)
-            runtime = pred.get("extra", {}).get("validation")
+            runtime = pred.get("runtime_validation")
             changed = _changed_checks(runtime, validation)
             if changed:
                 validation_changes.append({"question_id": qid, "checks": changed})
@@ -257,7 +279,9 @@ def score_run(run_dir: Path, dataset_dir: Path = DATASET_DIR) -> dict[str, Any]:
 
     score: dict[str, Any] = {
         "run_id": manifest["run_id"],
-        "condition": manifest["condition"],
+        "condition": manifest["condition"] if round_ is None else f"{manifest['condition']} round {round_}"
+                     + (" (= C4)" if manifest["condition"] == "C3" and round_ == 0 else ""),
+        "scored_round": round_,
         "split": split,
         "note": ("DEVELOPMENT PILOT — not a held-out result." if split == "pilot" else "held-out evaluation split"),
         "complete": (run_dir / "complete.json").exists(),
@@ -298,6 +322,11 @@ def score_run(run_dir: Path, dataset_dir: Path = DATASET_DIR) -> dict[str, Any]:
         },
         "per_question": per_question,
     }
+    score["cost"]["per_agent"] = _per_agent(calls)
+    score["cost"]["per_question_calls"] = _distribution(_count_by_question(calls))
+    score["cost"]["per_question_cost_usd"] = _cost_distribution(calls)
+    if manifest["condition"] == "C3" and round_ is None:
+        score["repair"] = repair_summary(predictions, question_ids, gold, all_calls)
     if graphs:
         score["graph"] = _graph_summary(graphs, elements_tally, relations_tally)
         score["graph"]["validator_sha256"] = validator_fingerprint()
@@ -331,6 +360,131 @@ def _graph_summary(graphs: list[dict[str, Any]], elements: GroundingTally,
         "relation_types": _type_counts(graphs),
         "element_grounding": elements.summary("items"),
         "relation_grounding": relations.summary("items"),
+    }
+
+
+def _call_cost(call: dict[str, Any]) -> float:
+    u = call["usage"]
+    return ((u["input_tokens"] or 0) / 1e6 * PRICE_INPUT_PER_M
+            + (u["output_tokens"] or 0) / 1e6 * PRICE_OUTPUT_PER_M)
+
+
+def _count_by_question(calls: list[dict[str, Any]]) -> list[int]:
+    counts: dict[str, int] = {}
+    for c in calls:
+        counts[c["question_id"]] = counts.get(c["question_id"], 0) + 1
+    return list(counts.values())
+
+
+def _cost_distribution(calls: list[dict[str, Any]]) -> dict[str, Any]:
+    costs: dict[str, float] = {}
+    for c in calls:
+        costs[c["question_id"]] = costs.get(c["question_id"], 0.0) + _call_cost(c)
+    values = list(costs.values())
+    if not values:
+        return {"n": 0}
+    return {"n": len(values), "min": round(min(values), 4), "median": round(statistics.median(values), 4),
+            "mean": round(statistics.mean(values), 4), "max": round(max(values), 4)}
+
+
+def _per_agent(calls: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    agents: dict[str, dict[str, Any]] = {}
+    for c in calls:
+        key = f"{c['agent']} r{c['round']}"
+        a = agents.setdefault(key, {"calls": 0, "input_tokens": 0, "output_tokens": 0, "reasoning_tokens": 0,
+                                    "latency_s": 0.0, "cost_usd": 0.0, "invalid": 0})
+        u = c["usage"]
+        a["calls"] += 1
+        a["input_tokens"] += u["input_tokens"] or 0
+        a["output_tokens"] += u["output_tokens"] or 0
+        a["reasoning_tokens"] += u["reasoning_tokens"] or 0
+        a["latency_s"] = round(a["latency_s"] + c["total_latency_s"], 2)
+        a["cost_usd"] = round(a["cost_usd"] + _call_cost(c), 4)
+        a["invalid"] += not c["parse"]["valid"]
+    return dict(sorted(agents.items(), key=lambda kv: (int(kv[0].rsplit("r", 1)[1]), kv[0])))
+
+
+def _none_share(output: dict[str, Any], key: str) -> tuple[int, int]:
+    items = output["graph"][key] if key != "explanation" else output["explanation"]
+    return sum(1 for i in items if i["grounding"] == "none"), len(items)
+
+
+def repair_summary(predictions: dict[str, Any], question_ids: list[str], gold: dict[str, str],
+                   calls: list[dict[str, Any]]) -> dict[str, Any]:
+    """Bounded-repair statistics for C3 (round 0 = C4 vs final)."""
+    stops: dict[str, int] = {}
+    used: list[int] = []
+    per_round: dict[int, list[int]] = {}
+    sources: dict[str, dict[str, int]] = {"round0": {}, "final": {}}
+    actions: dict[str, dict[str, int]] = {"round0": {}, "final": {}}
+    rel_none = {"round0": [0, 0], "final": [0, 0]}
+    changes = {"correct_to_correct": 0, "correct_to_wrong": 0, "wrong_to_correct": 0,
+               "wrong_to_wrong_changed": 0, "wrong_to_wrong_same": 0}
+    changed_questions = []
+    entered = verifier_invalid = evidence_invalid = reasoning_invalid = accept_mismatch = unknown_targets = 0
+    copy_flags = 0
+    for qid in question_ids:
+        pred = predictions.get(qid)
+        if pred is None or "rounds" not in pred.get("extra", {}):
+            continue
+        extra = pred["extra"]
+        rounds = extra["rounds"]
+        stops[extra["stop_reason"]] = stops.get(extra["stop_reason"], 0) + 1
+        used.append(extra["repair_rounds_used"])
+        entered += extra["repair_rounds_used"] > 0
+        for r in rounds:
+            ev = r.get("evidence") or {}
+            evidence_invalid += ev.get("valid") is False
+            copy_flags += len(ev.get("copy_flags", []))
+            if r.get("reasoning_valid") is False:
+                reasoning_invalid += 1
+                continue
+            if not r.get("reasoning_valid"):
+                continue
+            per_round.setdefault(r["round"], []).append(r["n_findings"])
+            verifier_invalid += not r["verifier_valid"]
+            accept_mismatch += r["accept"] is not None and r["accept"] != (not any(
+                f["source"] == "verifier" for f in r["findings"]))
+            unknown_targets += sum(1 for f in r["findings"] if f["source"] == "verifier" and not f["target_known"])
+        valid_rounds = [r for r in rounds if r.get("reasoning_valid")]
+        if not valid_rounds:
+            continue
+        first, final = valid_rounds[0], next(r for r in valid_rounds if r["round"] == extra["final_round"])
+        for label, r in (("round0", first), ("final", final)):
+            for f in r["findings"]:
+                sources[label][f["source"]] = sources[label].get(f["source"], 0) + 1
+                actions[label][f["action"]] = actions[label].get(f["action"], 0) + 1
+            none, total = _none_share(r["output"], "relations")
+            rel_none[label][0] += none
+            rel_none[label][1] += total
+        before, after, truth = first["answer"], final["answer"], gold[qid]
+        if before == truth:
+            kind = "correct_to_correct" if after == truth else "correct_to_wrong"
+        else:
+            kind = "wrong_to_correct" if after == truth else (
+                "wrong_to_wrong_changed" if after != before else "wrong_to_wrong_same")
+        changes[kind] += 1
+        if before != after:
+            changed_questions.append({"question_id": qid, "round0": before, "final": after, "gold": truth,
+                                      "kind": kind})
+    return {
+        "questions": len(used),
+        "entered_repair": entered,
+        "repair_rounds_used": {str(k): used.count(k) for k in sorted(set(used))},
+        "stop_reasons": dict(sorted(stops.items())),
+        "findings_per_round": {str(k): {"questions": len(v), "total": sum(v), "mean": round(statistics.mean(v), 2),
+                                        "zero": sum(1 for x in v if x == 0)} for k, v in sorted(per_round.items())},
+        "findings_by_source": sources,
+        "findings_by_action": actions,
+        "relation_none_share": {k: {"none": v[0], "relations": v[1], "share": _ratio(v[0], v[1])}
+                                for k, v in rel_none.items()},
+        "answer_changes": changes,
+        "changed_questions": changed_questions,
+        "invalid_agent_outputs": {"evidence": evidence_invalid, "reasoning": reasoning_invalid,
+                                  "verification": verifier_invalid},
+        "verifier_accept_inconsistent": accept_mismatch,
+        "verifier_findings_with_unknown_target": unknown_targets,
+        "evidence_copy_flags": copy_flags,
     }
 
 
@@ -413,6 +567,27 @@ def format_summary(score: dict[str, Any]) -> str:
         lines.append(f"  relation types: {g['relation_types']}")
         lines.append(_grounding_line(g["element_grounding"], "Element grounding", "items"))
         lines.append(_grounding_line(g["relation_grounding"], "Relation grounding", "items"))
+    if "repair" in score:
+        r = score["repair"]
+        lines.append(f"Repair: {r['entered_repair']}/{r['questions']} questions entered repair; rounds used "
+                     f"{r['repair_rounds_used']}; stop reasons {r['stop_reasons']}")
+        lines.append("  findings per round: " + "; ".join(
+            f"r{k}: total {v['total']}, mean {v['mean']}, zero {v['zero']}/{v['questions']}"
+            for k, v in r["findings_per_round"].items()))
+        lines.append(f"  findings by source round0 {r['findings_by_source']['round0']} -> final "
+                     f"{r['findings_by_source']['final']}")
+        lines.append(f"  findings by action round0 {r['findings_by_action']['round0']} -> final "
+                     f"{r['findings_by_action']['final']}")
+        rn = r["relation_none_share"]
+        lines.append(f"  relation grounding none: round0 {rn['round0']['none']}/{rn['round0']['relations']} "
+                     f"({_pct(rn['round0']['share'])}) -> final {rn['final']['none']}/{rn['final']['relations']} "
+                     f"({_pct(rn['final']['share'])})")
+        lines.append(f"  answer changes: {r['answer_changes']}")
+        for c in r["changed_questions"]:
+            lines.append(f"    {c['question_id'][:15]}: {c['round0']} -> {c['final']} (gold {c['gold']}, {c['kind']})")
+        lines.append(f"  invalid agent outputs {r['invalid_agent_outputs']}; verifier accept inconsistent "
+                     f"{r['verifier_accept_inconsistent']}; verifier unknown targets "
+                     f"{r['verifier_findings_with_unknown_target']}; evidence copy flags {r['evidence_copy_flags']}")
     lines += [
         f"Calls: {k['calls']} (api errors {k['api_errors']}, retries {k['retries']})",
         f"Tokens: input {k['input_tokens']}, output {k['output_tokens_incl_reasoning']} "
@@ -423,7 +598,14 @@ def format_summary(score: dict[str, Any]) -> str:
         f"Output tokens per question:    {_dist_text(k['output_tokens_per_question'])}",
         f"Latency: total {k['latency_s_total']} s, mean {k['latency_s_mean_per_call']} s/call, max {k['latency_s_max']} s",
         f"Estimated cost: ${k['estimated_cost_usd']:.4f} (${k['estimated_cost_usd_per_question']:.5f}/question)",
+        f"Per question: calls {_dist_text(k['per_question_calls'])}; cost {k['per_question_cost_usd']}",
     ]
+    if len(k["per_agent"]) > 1:
+        lines.append("Per agent and round:")
+        for name, a in k["per_agent"].items():
+            lines.append(f"  {name:<22} calls {a['calls']:>3}, in {a['input_tokens']:>7}, out {a['output_tokens']:>6}, "
+                         f"reasoning {a['reasoning_tokens']:>5}, {a['latency_s']:>7} s, ${a['cost_usd']:.4f}"
+                         + (f", invalid {a['invalid']}" if a["invalid"] else ""))
     return "\n".join(lines)
 
 
@@ -432,8 +614,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("run_dir", type=Path)
     parser.add_argument("--out", type=Path, help="also write the full score as JSON (must not be inside the run dir)")
     parser.add_argument("--dataset-dir", type=Path, default=DATASET_DIR)
+    parser.add_argument("--round", type=int, dest="round_",
+                        help="C3 only: score the output of this round instead of the final one (0 = C4); "
+                             "cost counts only calls up to this round")
     args = parser.parse_args(argv)
-    score = score_run(args.run_dir, args.dataset_dir)
+    score = score_run(args.run_dir, args.dataset_dir, args.round_)
     print(format_summary(score))
     if args.out:
         if args.run_dir.resolve() in args.out.resolve().parents:

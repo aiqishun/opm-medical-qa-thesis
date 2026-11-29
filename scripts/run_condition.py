@@ -81,8 +81,10 @@ def resolve_config(args: argparse.Namespace) -> ModelConfig:
     missing = [key for key, value in values.items() if not value]
     if missing:
         raise SystemExit(f"error: missing model settings {missing} (config {path} or command line)")
+    options = {k: v for k, v in config.items() if k not in {"condition", "model", "reasoning_effort",
+                                                           "max_output_tokens"}}
     return ModelConfig(model=values["model"], reasoning_effort=values["reasoning_effort"],
-                       max_output_tokens=int(values["max_output_tokens"]))
+                       max_output_tokens=int(values["max_output_tokens"]), options=options)
 
 
 def main(argv: list[str] | None = None,
@@ -138,7 +140,8 @@ def main(argv: list[str] | None = None,
         "split": args.split,
         "started_at": started.isoformat(),
         "model_config": {"model": config.model, "reasoning_effort": config.reasoning_effort,
-                         "max_output_tokens": config.max_output_tokens, "sampling_parameters": "none (not sent)"},
+                         "max_output_tokens": config.max_output_tokens, "sampling_parameters": "none (not sent)",
+                         "options": config.options},
         "config_file": rel(args.config or CONFIGS_DIR / f"{args.condition.lower()}.json"),
         "retry_policy": "at most 1 retry, only on network or rate-limit errors; SDK auto-retry disabled",
         **agent.provenance(),
