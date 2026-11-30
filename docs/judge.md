@@ -62,12 +62,24 @@ drafts and freezes the approved version before it is used. Extraction rules
   studies are normal");
 - negative or normal results are included only if they help to distinguish
   the options;
-- at most 10 findings per question (checked);
+- at most 10 findings per question for automatic extraction (checked);
 - each quote must occur verbatim in the stem (checked after normalization).
 
 Drafts: `data/judge/key_findings/<UTC time>_draft_<commit>/`, each with
 `review.md`. The first draft, `20261129T092814Z_draft_345fd14`, predates the
 one-observation rule and is kept for reference.
+
+The author reviewed and froze the second draft (`20261129T140727Z_draft_70ccba4`)
+as `data/judge/key_findings/v1/` on 2026-11-30.
+
+人工审核规则：删除描述题目设定、假设或检查是否完成的条目；体位动作和已给予的治疗保留；补充被上限挤掉、可能有助于区分选项的发现。
+
+`scripts/freeze_key_findings.py` checks the 10-item cap on the automatic draft
+before applying edits. Reviewed manual additions may take the final count above
+10 (`mq_1f491476` has 12 in v1). Surviving IDs stay fixed, additions follow the
+highest original ID, and each new quote must appear literally in the stem.
+`manual_edits.json` records the edits and their reasons. `manifest.json` records
+the SHA-256 hashes of the frozen data, audit log, source draft and question files.
 
 ## Metrics (`scripts/score_judge.py`)
 
@@ -89,14 +101,17 @@ Further metrics:
   the share whose best-supported option is the selected one;
 - key-finding coverage: covered pairs / all pairs;
 - judge cost: the total, and the cost attributed to each condition;
-- `--examples N` draws random examples per label for manual checking.
+- `--examples N` draws up to N distinct random examples per observed label for
+  manual checking. The IDs on path and coverage examples are the citations in
+  the path and the evaluated output, respectively.
 
 ## Runs
 
 `scripts/run_judge.py` prints the task counts and a cost estimate first. It
 refuses to start if the estimate exceeds the cap (`--max-cost-usd`, default
 from the config), unless `--confirm-cost` is given. During the run it stops
-before the next call once the cost would exceed the cap. Records are written
+before any call whose reserved cost would exceed the cap. The cap includes
+all in-flight reservations when using `--workers`. Records are written
 once to `experiments/judge/<run_id>/`:
 - `manifest.json`: judged runs and views, prompt and schema hashes, seed,
   sample, key-findings file and its sha256, estimate;

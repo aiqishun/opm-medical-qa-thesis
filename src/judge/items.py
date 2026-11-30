@@ -135,15 +135,21 @@ def collect(specs: list[RunSpec], questions: dict[str, Question], passage_texts:
 
             if graph and output["answer"] != "abstain" and output["graph"]["support_path"]:
                 answer = output["answer"]
-                path_text = graph.path(output["graph"]["support_path"], output["graph"]["answer_element_id"])
+                path = output["graph"]["support_path"]
+                path_text = graph.path(path, output["graph"]["answer_element_id"])
+                path_passages = list(dict.fromkeys(pid for _, locator, item, _ in units if locator in path
+                                                   for pid in item["passage_ids"]))
                 values = {**context, "path": path_text, "selected": f"{answer}. {q.options[answer]}"}
                 out.occurrences.append({**base, "unit": "path", "locator": "support_path", "selected": answer,
+                                        "item_text": path_text, "passage_ids": path_passages,
                                         "task": "path", "input_hash": add_task("path", values, qid)})
 
+            output_passages = list(dict.fromkeys(pid for _, _, item, _ in units for pid in item["passage_ids"]))
             for finding in (key_findings or {}).get(qid, []):
                 finding_text = f"{finding['finding']} (question text: “{finding['question_quote']}”)"
                 values = {"finding": finding_text, "explanation": explanation_text(output)}
                 out.occurrences.append({**base, "unit": "coverage", "locator": finding["id"],
+                                        "item_text": finding_text, "passage_ids": output_passages,
                                         "finding": finding["finding"], "task": "coverage",
                                         "input_hash": add_task("coverage", values, qid)})
     return out

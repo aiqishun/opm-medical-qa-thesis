@@ -29,9 +29,10 @@ sampled ids are recorded in the manifest.
 
 Cost cap: ``--max-cost-usd`` (default: the config's limit). Without
 ``--confirm-cost``, the run is refused if the estimate exceeds the cap. With it,
-the run starts, but it stops before the next call once the spent cost plus
-the mean cost per call so far would exceed the cap; complete.json then records
-``stopped_at_cost_cap``.
+the run starts within the same cap. Before dispatching each call, reserve
+its maximum configured output cost and a conservative input cost. Release
+the reservation on completion and charge the recorded token usage instead.
+``--workers`` permits concurrent calls under the same shared cap.
 
 Pilot only: runs on the test split are refused.
 """
@@ -40,8 +41,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from collections import Counter
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
@@ -99,6 +102,55 @@ def estimate(tasks: dict[str, dict[str, Any]], judge_tasks: dict[str, JudgeTask]
                            f"{output_tokens} tokens per call"}
 
 
+def reserve_cost(task: JudgeTask, values: dict[str, str]) -> int:
+    """Reserve microdollars for uncached input and the maximum response size."""
+    request = task.request(values)
+    # A text token consumes at least one UTF-8 byte. Count the schema too and
+    # allow extra space for the structured-output and message wrappers.
+    source = request.system_prompt + request.user_prompt + json.dumps(request.schema)
+    input_bound = len(source.encode("utf-8")) + 2048
+    return math.ceil(task.config.cost(input_bound, 0, request.max_output_tokens) * 1_000_000)
+
+
+def run_calls(run_dir, run_id, order, tasks, judge_tasks, client, cap, workers):
+    cap_units = math.floor(cap * 1_000_000)
+    total = reserved = done = invalid = next_index = 0
+    pending = {}
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        while next_index < len(order) or pending:
+            while next_index < len(order) and len(pending) < workers:
+                digest = order[next_index]
+                item = tasks[digest]
+                task = judge_tasks[item["task"]]
+                allowance = reserve_cost(task, item["values"])
+                if total + reserved + allowance > cap_units:
+                    break
+                next_index += 1
+                meta = {"run_id": run_id, "call_index": next_index, "question_id": item["question_id"]}
+                future = pool.submit(task.call, client, item["values"], meta)
+                pending[future] = (next_index, digest, item["task"], allowance)
+                reserved += allowance
+            if not pending:
+                break
+            finished, _ = wait(pending, return_when=FIRST_COMPLETED)
+            for future in finished:
+                index, digest, task_name, allowance = pending.pop(future)
+                record = future.result()
+                assert record["input_sha256"] == digest
+                write_once_json(run_dir / "calls" / f"{index:04d}_{task_name}_{digest[:12]}.json", record)
+                reserved -= allowance
+                total += round(record["cost_usd"] * 1_000_000)
+                done += 1
+                invalid += not record["parse"]["valid"]
+                if done % 25 == 0 or done == len(order):
+                    print(f"[{done}/{len(order)}] cost so far ${total / 1_000_000:.4f}, invalid {invalid}", flush=True)
+    stopped = done < len(order)
+    if stopped:
+        print(f"stopping at the cost cap: spent ${total / 1_000_000:.4f} of ${cap:.2f} after {done} calls", flush=True)
+    return {"calls": done, "planned_calls": len(order), "invalid": invalid, "cost_usd": round(total / 1_000_000, 4),
+            "cost_cap_usd": cap, "stopped_at_cost_cap": stopped}
+
+
 def main(argv: list[str] | None = None, client_factory: Callable[[], LLMClient] = OpenAIResponsesClient,
          root: Path = ROOT) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -112,6 +164,7 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], LLMClient] 
     parser.add_argument("--sample-questions", type=int, help="judge only N pilot questions (seeded sample)")
     parser.add_argument("--sample-seed", type=int, help="seed for --sample-questions (default: config shuffle seed)")
     parser.add_argument("--max-cost-usd", type=float, help="hard cost cap (default: config limit)")
+    parser.add_argument("--workers", type=int, default=1, help="concurrent calls sharing the cost cap (default: 1)")
     parser.add_argument("--out-dir", type=Path, default=OUT_DIR)
     parser.add_argument("--allow-dirty", action="store_true")
     args = parser.parse_args(argv)
@@ -134,6 +187,8 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], LLMClient] 
     key_findings, kf_meta = load_key_findings(args.key_findings)
 
     cap = args.max_cost_usd if args.max_cost_usd is not None else config.max_cost
+    if args.workers < 1 or not math.isfinite(cap) or cap <= 0:
+        parser.error("--workers and the cost cap must be positive")
     sample_seed = args.sample_seed if args.sample_seed is not None else config.shuffle_seed
     run_questions = sorted({qid for m in manifests.values() for qid in m["question_ids"]})
     sampled = (sample_questions(run_questions, args.sample_questions, sample_seed)
@@ -175,7 +230,7 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], LLMClient] 
         "key_findings": kf_meta, "estimate": est, "limit_tasks": args.limit_tasks, "git": git,
         "question_sample": ({"n": args.sample_questions, "seed": sample_seed, "question_ids": sampled}
                             if sampled else None),
-        "cost_cap_usd": cap,
+        "cost_cap_usd": cap, "workers": args.workers,
         "blinding": "judge input contains only question, options, item content and cited passage text; "
                     "no condition label, run id, reasoning trace or reference answer",
     })
@@ -185,29 +240,9 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], LLMClient] 
         "order": order,
     })
 
-    total = 0.0
-    invalid = 0
-    stopped = False
-    done = 0
-    for index, digest in enumerate(order, 1):
-        if done and total + total / done > cap:
-            stopped = True
-            print(f"stopping at the cost cap: spent ${total:.4f} of ${cap:.2f} after {done} calls", flush=True)
-            break
-        item = collected.tasks[digest]
-        record = judge_tasks[item["task"]].call(client, item["values"], {
-            "run_id": run_id, "call_index": index, "question_id": item["question_id"]})
-        assert record["input_sha256"] == digest
-        write_once_json(run_dir / "calls" / f"{index:04d}_{item['task']}_{digest[:12]}.json", record)
-        total += record["cost_usd"]
-        done += 1
-        invalid += not record["parse"]["valid"]
-        if index % 25 == 0 or index == len(order):
-            print(f"[{index}/{len(order)}] cost so far ${total:.4f}, invalid {invalid}", flush=True)
+    completed = run_calls(run_dir, run_id, order, collected.tasks, judge_tasks, client, cap, args.workers)
     write_once_json(run_dir / "complete.json", {"run_id": run_id, "finished_at": datetime.now(timezone.utc).isoformat(),
-                                                "calls": done, "planned_calls": len(order), "invalid": invalid,
-                                                "cost_usd": round(total, 4), "cost_cap_usd": cap,
-                                                "stopped_at_cost_cap": stopped})
+                                                **completed})
     print(f"written to {run_dir}")
     return 0
 

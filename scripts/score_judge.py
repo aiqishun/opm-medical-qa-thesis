@@ -45,6 +45,19 @@ CLASSES = ("supported", "partially_supported", "not_supported", "question_correc
            "judge_invalid")
 
 
+def example_reason(occ: dict[str, Any], record: dict[str, Any] | None) -> str | None:
+    if occ.get("grounding") == "none":
+        return "The output declares no source for this item (grounding=none)."
+    if occ.get("auto_reason"):
+        return occ["auto_reason"]
+    if record and record["judgment"]:
+        reason = record["judgment"].get("reason")
+        if occ.get("quote_verbatim") is False:
+            return f"The quote does not match the stem verbatim. Judge: {reason}"
+        return reason
+    return record["parse"]["reason"] if record else None
+
+
 def read_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -90,8 +103,7 @@ def score_judge(run_dir: Path, examples: int = 0, seed: int = 0) -> dict[str, An
                 judgment = record["judgment"] if record else None
                 label = item_class(o, judgment)
                 classes[label] += 1
-                if label not in ("none",):
-                    labelled[label].append({"condition": cond, **o, "reason": (judgment or {}).get("reason")})
+                labelled[label].append({**o, "reason": example_reason(o, record)})
             total = sum(v for k, v in classes.items() if k != "not_judged")
             units[unit] = {
                 "items": total,
@@ -109,12 +121,18 @@ def score_judge(run_dir: Path, examples: int = 0, seed: int = 0) -> dict[str, An
         coverage = [calls[o["input_hash"]]["judgment"] for o in occs
                     if o["unit"] == "coverage" and o["input_hash"] in calls]
         for o in occs:
-            if o["unit"] in ("path", "coverage") and o["input_hash"] in calls and calls[o["input_hash"]]["judgment"]:
-                j = calls[o["input_hash"]]["judgment"]
-                key = (f"path_supports_selected_{j['supports_selected_option']}" if o["unit"] == "path"
-                       else f"coverage_{j['label']}")
-                labelled[key].append({"condition": cond, **o, "reason": j.get("reason"),
-                                      "best_supported_option": j.get("best_supported_option")})
+            if o["unit"] not in ("path", "coverage") or o["input_hash"] not in calls:
+                continue
+            record = calls[o["input_hash"]]
+            j = record["judgment"]
+            if j is None:
+                key = "judge_invalid"
+            elif o["unit"] == "path":
+                key = f"path_supports_selected_{j['supports_selected_option']}"
+            else:
+                key = f"coverage_{j['label']}"
+            labelled[key].append({**o, "reason": example_reason(o, record),
+                                  "best_supported_option": (j or {}).get("best_supported_option")})
         used = {o["input_hash"] for o in occs if o.get("input_hash") in calls}
         summary[cond] = {
             "units": units,
@@ -141,10 +159,14 @@ def score_judge(run_dir: Path, examples: int = 0, seed: int = 0) -> dict[str, An
     samples = {}
     if examples:
         for label in sorted(labelled):
-            pool = labelled[label]
-            samples[label] = [{k: e.get(k) for k in ("condition", "question_id", "unit", "item_text", "passage_ids",
-                                                       "question_quote", "finding", "selected",
-                                                       "best_supported_option", "reason")}
+            unique = {}
+            for e in labelled[label]:
+                key = e.get("input_hash") or (e["question_id"], e.get("item_text"), tuple(e.get("passage_ids", [])))
+                unique.setdefault(key, e)
+            pool = list(unique.values())
+            samples[label] = [{"label": label, **{k: e.get(k) for k in (
+                "condition", "question_id", "unit", "locator", "item_text", "passage_ids", "question_quote",
+                "finding", "selected", "best_supported_option", "reason")}}
                               for e in rng.sample(pool, min(examples, len(pool)))]
     all_calls = list(calls.values())
     return {

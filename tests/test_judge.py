@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+import freeze_key_findings
 import judge_key_findings
 import run_condition
 import run_judge
@@ -218,6 +219,26 @@ def test_key_finding_prompt_states_the_rules():
         assert rule in text
 
 
+def test_manual_additions_preserve_ids_and_only_they_can_exceed_the_limit():
+    findings = [{"id": f"k{i}", "finding": "observation", "question_quote": "Stem", "quote_verbatim": True}
+                for i in range(1, 11)]
+    draft = {"questions": {"q0": {"split": "pilot", "valid": True, "findings": findings}}}
+    questions = {"q0": ("pilot", "Stem with an additional observation.")}
+    edits = [{"question_id": "q0", "id": "k2", "action": "delete", "reason": "Question framing"}]
+    edits += [{"question_id": "q0", "id": f"k{i}", "action": "add", "reason": "Relevant observation",
+               "finding": "new", "question_quote": "additional observation"} for i in (11, 12)]
+    frozen, audit = freeze_key_findings.apply_edits(draft, edits, questions)
+    assert [f["id"] for f in frozen["q0"]["findings"]] == ["k1", *(f"k{i}" for i in range(3, 13))]
+    assert frozen["q0"]["manual_limit_exception"] is True
+    assert audit[0]["entry"] == findings[1]
+    edits[-1]["question_quote"] = "Additional observation"
+    with pytest.raises(ValueError, match="manual quote is not verbatim"):
+        freeze_key_findings.apply_edits(draft, edits, questions)
+    findings.append({**findings[-1], "id": "k11"})
+    with pytest.raises(ValueError, match="automatic extraction exceeds 10"):
+        freeze_key_findings.apply_edits(draft, edits, questions)
+
+
 # --------------------------------------------------------------------------- scoring
 
 def test_score_judge(judged_runs):
@@ -234,6 +255,10 @@ def test_score_judge(judged_runs):
     assert alpha["path"]["paths"] == 2 and alpha["coverage"]["pairs"] == 2 and alpha["coverage"]["coverage_rate"] == 1
     assert score["conditions"]["COND-BETA"]["units"] == score["conditions"]["COND-GAMMA"]["units"]
     assert score["judge"]["calls"] > 0 and "supported" in score["examples"]
+    for label in ("none", "coverage_covered", "path_supports_selected_True"):
+        for example in score["examples"][label]:
+            assert example["label"] == label and example["item_text"] and example["reason"]
+            assert isinstance(example["passage_ids"], list)
     text = score_judge.format_summary(score)
     assert "supported-element rate" in text and "COND-ALPHA" in text
 
@@ -262,10 +287,18 @@ def test_question_sample_is_seeded_and_recorded(judged_runs):
     assert {o["question_id"] for o in items["occurrences"]} <= set(sample["question_ids"])
 
 
-def test_cost_cap_stops_the_run(judged_runs):
+def test_cost_cap_stops_the_run(judged_runs, monkeypatch):
     # each fake call costs 1000 x $8/M + 300 x $40/M = $0.02
-    code, client, [run_dir] = _run_judge(judged_runs, extra=["--max-cost-usd", "0.05"])
+    monkeypatch.setattr(run_judge, "reserve_cost", lambda task, values: 20_000)
+    code, client, [run_dir] = _run_judge(judged_runs, extra=["--max-cost-usd", "0.05", "--workers", "4"])
     complete = json.loads((run_dir / "complete.json").read_text())
     assert code == 0 and complete["stopped_at_cost_cap"] is True
     assert complete["calls"] == 2 and len(client.requests) == 2 and complete["cost_usd"] <= 0.05
     assert complete["planned_calls"] > 2
+
+
+def test_cost_cap_checks_the_initial_reservation(judged_runs):
+    code, client, [run_dir] = _run_judge(judged_runs, extra=["--max-cost-usd", "0.50"])
+    complete = json.loads((run_dir / "complete.json").read_text())
+    assert code == 0 and client.requests == []
+    assert complete["calls"] == 0 and complete["stopped_at_cost_cap"] is True
