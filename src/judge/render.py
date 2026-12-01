@@ -85,7 +85,7 @@ class GraphText:
                 continue
             lines.append(f"{step}. {self.relation_reading(rel)}")
         end = answer_element_id or path[-1]
-        lines.append(f"End (the element that stands for the selected option): {self.element(end)}.")
+        lines.append(f"End (the final element of the path): {self.element(end)}.")
         return "\n".join(lines)
 
     def as_text(self) -> str:

@@ -15,8 +15,8 @@ https://developers.openai.com/api/docs/pricing, checked 2026-11-29.
 | Task | Judged items | Input | Output |
 | --- | --- | --- | --- |
 | support | every item with grounding *passages*: explanation sentences, graph elements, relations | the item, the cited passages' text, question and options (context only) | supported / partially_supported / not_supported + reason (≤ 200 chars) |
-| restatement | every item with grounding *question* | the item and its quoted span of the stem | correct / incorrect + reason |
-| path | every support path (one per graph) | the path as a chain of sentences, question, options, the selected option | best-supported option (A–D or none), whether the path supports the selected option, reason |
+| restatement | every item with grounding *question* | the whole stem, the item, and its quoted span (for locating only) | correct / incorrect + reason |
+| path | every support path (one per graph) | the path as a chain of sentences, question, options (not the system's answer) | best-supported option (A–D or none) + reason |
 | coverage | every (output, key finding) pair | the key finding (phrase + quote), the explanation sentences and the graph as text | covered / not_covered + reason |
 | key_findings | every question stem, once | stem and options only, no answer | the key findings (see below) |
 
@@ -25,7 +25,7 @@ Rendering (`src/judge/render.py`) is deterministic:
 - a relation is "source —type→ target" plus a plain-language reading per
   relation type (e.g. output_state: "The process X puts O into the state S");
 - a support path is "Start: …", numbered relation readings, then "End (the
-  element that stands for the selected option): …".
+  final element of the path): …".
 
 Grounding *none* items are not sent and count as unsupported by definition. A
 *passages* item that cites nothing, or a passage outside E_q, is not sent and
@@ -97,13 +97,66 @@ elements and relations:
 
 Further metrics:
 - restatement accuracy;
-- path consistency: the share of paths that support the selected option, and
-  the share whose best-supported option is the selected one;
+- path consistency: the share of judged paths whose best-supported option
+  (judged without seeing the system's answer) is the system's answer; paths
+  whose best option is another option or "none" are counted separately;
 - key-finding coverage: covered pairs / all pairs;
 - judge cost: the total, and the cost attributed to each condition;
 - `--examples N` draws up to N distinct random examples per observed label for
   manual checking. The IDs on path and coverage examples are the citations in
   the path and the evaluated output, respectively.
+
+## Revision of the judge prompts after the pilot trial (2026-12-01)
+
+The first pilot trial (`experiments/judge/20261130T025501Z_judge_pilot_d8dc235`,
+10 sampled pilot questions, prompts of commit `d8dc235`) showed three problems.
+The author decided on one revision of the judge in the pilot phase; after it is
+re-run and confirmed, the judge is frozen and not changed again.
+
+1. **restatement.** Input: the whole stem plus the quoted span. The span is
+   only used to locate the relevant part of the stem.
+   - Labels: *correct* means everything the item says is stated in the stem or
+     follows directly from it. Rewording, summarizing, and naming a value in
+     general terms are allowed. *incorrect* means the item adds content the
+     stem does not state (a diagnosis, cause, mechanism, severity or time
+     course), or contradicts the stem.
+   - The reason must not assess whether the span covers the whole item.
+   - Why: before, the judge saw only the span. Many first explanation
+     sentences restate several findings but quote only one of them, and were
+     labelled incorrect although every statement was in the stem. The C1
+     restatement accuracy of 23% (n = 13) mostly measured span length, not
+     faithfulness.
+   - The scorer still requires the quote to be verbatim in the stem for
+     question_correct (the deterministic `question_quotes` check).
+2. **support.** One sentence was added after the label definitions: "Details
+   that the item takes from the question, such as the patient's values,
+   grades, durations or sides, are not required of the passages; judge whether
+   the passages support the general fact or mechanism that the item
+   expresses."
+   - Why: some of the 18 partially_supported judgments rested only on patient
+     details that the passages do not repeat (e.g. "does not specify that the
+     enlargement is moderate"; "the only specified grade is 3+ …, not 2+").
+3. **path.** The system's answer is no longer shown to the judge. The judge sees
+   only the path, the question and the options, and returns the option the path
+   most supports (A–D or none) with a reason. Agreement with the system's
+   answer is computed by the scorer.
+   - Why: with the selected option in the input, all 30 paths (21 distinct
+     judgments) were judged to support it. The judgment should not be anchored on the answer.
+   - For the same reason, the path rendering now ends with "End (the final
+     element of the path): …" instead of naming the selected option.
+4. **Negative control** (new, `scripts/run_judge_control.py`). From the support
+   items of the first trial, 30 are drawn with a fixed seed. Their cited
+   passages are replaced by as many passages from the E_q of another pilot
+   question (seeded; passages in the item's own E_q are excluded), and the
+   support judgment is run again with the revised prompt. A judge that reads
+   the passages should label almost all of them not_supported.
+   - Why: the first trial had no not_supported judgment at all, so it was
+     unclear whether the support task can say no.
+   - Control runs are written to `experiments/judge_controls/`, separate from
+     the judge runs, and are scored as a label distribution.
+
+The re-run covers restatement, support and path on the same 10 questions
+(coverage unchanged and not re-run), plus the control, with a $5 cap in total.
 
 ## Runs
 

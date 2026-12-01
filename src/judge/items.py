@@ -8,6 +8,10 @@ contain only content (question, options, item text, cited passage text, key
 finding). They never contain a condition name, run id, reasoning trace or
 reference answer.
 
+Restatement tasks get the whole stem plus the quoted span (for locating only).
+Path tasks get the question, the options and the path, but not the option the
+system selected; agreement with the selection is computed by the scorer.
+
 Items with grounding "none" are not sent and count as unsupported by
 definition. A "passages" item that cites nothing, or cites a passage outside
 E_q, is not sent and counts as not_supported (``auto_label``).
@@ -130,7 +134,7 @@ def collect(specs: list[RunSpec], questions: dict[str, Question], passage_texts:
                     occ["question_quote"] = quote
                     occ["quote_verbatim"] = bool(quote) and quote_in_stem(quote, q.question)
                     occ["task"] = "restatement"
-                    occ["input_hash"] = add_task("restatement", {"item": text, "quote": quote}, qid)
+                    occ["input_hash"] = add_task("restatement", {"question": q.question, "item": text, "quote": quote}, qid)
                 out.occurrences.append(occ)
 
             if graph and output["answer"] != "abstain" and output["graph"]["support_path"]:
@@ -139,7 +143,7 @@ def collect(specs: list[RunSpec], questions: dict[str, Question], passage_texts:
                 path_text = graph.path(path, output["graph"]["answer_element_id"])
                 path_passages = list(dict.fromkeys(pid for _, locator, item, _ in units if locator in path
                                                    for pid in item["passage_ids"]))
-                values = {**context, "path": path_text, "selected": f"{answer}. {q.options[answer]}"}
+                values = {**context, "path": path_text}  # the selected option is not shown to the judge
                 out.occurrences.append({**base, "unit": "path", "locator": "support_path", "selected": answer,
                                         "item_text": path_text, "passage_ids": path_passages,
                                         "task": "path", "input_hash": add_task("path", values, qid)})

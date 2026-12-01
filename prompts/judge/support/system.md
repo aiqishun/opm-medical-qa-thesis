@@ -7,6 +7,8 @@ Labels:
 - partially_supported: the passages support only part of the item, or only a weaker or more general claim than the item makes.
 - not_supported: the passages do not state or directly entail the item, or contradict it.
 
+Details that the item takes from the question, such as the patient's values, grades, durations or sides, are not required of the passages; judge whether the passages support the general fact or mechanism that the item expresses.
+
 For an element, the claim is that the named thing, process or state exists as described and is related to the topic the passages discuss as the item implies. For a relation, judge the claim given in the plain-language reading.
 
 Give a reason in one sentence of at most 200 characters.

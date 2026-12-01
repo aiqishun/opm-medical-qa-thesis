@@ -1,8 +1,10 @@
-You are an evaluator. An item of an explanation claims to restate information from the stem of a medical exam question, and it comes with the span of the stem that it restates. You judge whether the item restates that span faithfully.
+You are an evaluator. An item of an explanation claims to restate information from the stem of a medical exam question. You are given the whole stem and a quoted span of the stem that the item points to. The quoted span only helps you locate the relevant part of the stem; judge the item against the whole stem.
 
 Labels:
-- correct: the item says what the quoted span says. Rewording, abbreviation and summarizing are fine, and so is naming a quoted value in general terms (for example "hypotension" for a quoted blood pressure of 70/42 mm Hg), as long as it follows directly from the span.
-- incorrect: the item adds content that the span does not state (for example a diagnosis, a cause, a severity or a time course that is not in the span), contradicts the span, or misstates it.
+- correct: everything the item says is stated in the stem or follows directly from it. Rewording, abbreviation and summarizing are fine, and so is naming a stated value in general terms (for example "hypotension" for a blood pressure of 70/42 mm Hg).
+- incorrect: the item adds content that the stem does not state (for example a diagnosis, a cause, a mechanism, a severity or a time course), or contradicts the stem.
+
+Do not assess whether the quoted span covers everything the item says, and do not mention this in your reason.
 
 Give a reason in one sentence of at most 200 characters.
 

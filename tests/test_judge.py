@@ -12,6 +12,7 @@ import freeze_key_findings
 import judge_key_findings
 import run_condition
 import run_judge
+import run_judge_control
 import score_judge
 from experiment import inputs as data
 from judge.caller import JudgeConfig, JudgeTask
@@ -35,7 +36,7 @@ def _judge_responder(request):
     elif name == "judge_restatement":
         body = {"label": "correct", "reason": "Faithful."}
     elif name == "judge_path":
-        body = {"best_supported_option": "A", "supports_selected_option": True, "reason": "Leads to A."}
+        body = {"best_supported_option": "A", "reason": "Leads to A."}
     elif name == "judge_coverage":
         body = {"label": "covered", "reason": "Mentioned."}
     elif name == "judge_key_findings":
@@ -101,7 +102,7 @@ def test_judge_inputs_are_blind(judged_runs):
 
 
 def test_judge_sources_never_mention_evaluator_only():
-    sources = [*sorted((ROOT / "src/judge").glob("*.py")), ROOT / "scripts/run_judge.py",
+    sources = [*sorted((ROOT / "src/judge").glob("*.py")), ROOT / "scripts/run_judge.py", ROOT / "scripts/run_judge_control.py",
                ROOT / "scripts/judge_key_findings.py", ROOT / "scripts/score_judge.py",
                *sorted((ROOT / "prompts/judge").rglob("*.md"))]
     offenders = [str(p.relative_to(ROOT)) for p in sources if "evaluator_only" in p.read_text()]
@@ -181,7 +182,7 @@ def test_relation_readings_cover_every_type():
     path = text.path(graph["support_path"], graph["answer_element_id"])
     assert path.splitlines()[0] == "Start: “systolic murmur”."
     assert "1. The process “valve calcification” creates “systolic murmur”." in path
-    assert path.splitlines()[-1].startswith("End (the element that stands for the selected option): “aortic")
+    assert path.splitlines()[-1].startswith("End (the final element of the path): “aortic")
     full = explanation_text({"explanation": [{"sentence": "S."}], "graph": graph})
     assert "Sentences:\n- S." in full and "Relations:" in full
 
@@ -255,7 +256,8 @@ def test_score_judge(judged_runs):
     assert alpha["path"]["paths"] == 2 and alpha["coverage"]["pairs"] == 2 and alpha["coverage"]["coverage_rate"] == 1
     assert score["conditions"]["COND-BETA"]["units"] == score["conditions"]["COND-GAMMA"]["units"]
     assert score["judge"]["calls"] > 0 and "supported" in score["examples"]
-    for label in ("none", "coverage_covered", "path_supports_selected_True"):
+    assert alpha["path"]["best_is_selected"] + alpha["path"]["best_is_other"] == 2  # fake judge always says A
+    for label in ("none", "coverage_covered"):
         for example in score["examples"][label]:
             assert example["label"] == label and example["item_text"] and example["reason"]
             assert isinstance(example["passage_ids"], list)
@@ -302,3 +304,90 @@ def test_cost_cap_checks_the_initial_reservation(judged_runs):
     complete = json.loads((run_dir / "complete.json").read_text())
     assert code == 0 and client.requests == []
     assert complete["calls"] == 0 and complete["stopped_at_cost_cap"] is True
+
+
+# --------------------------------------------------------------------------- revised prompts (2026-12-01)
+
+def test_restatement_sees_the_whole_stem_and_path_not_the_selection(judged_runs):
+    _, client, _ = _run_judge(judged_runs)
+    restate = [r for r in client.requests if r.schema_name == "judge_restatement"]
+    paths = [r for r in client.requests if r.schema_name == "judge_path"]
+    assert restate and paths
+    stems = {q.question for q in data.load_questions(data.question_file("pilot"))}
+    for r in restate:
+        assert sum(stem in r.user_prompt for stem in stems) == 1 and "Quoted span" in r.user_prompt
+    for r in paths:
+        assert "selected" not in (r.system_prompt + r.user_prompt).lower()
+    schema = json.loads((ROOT / "schemas/judge_path.schema.json").read_text())
+    assert set(schema["required"]) == {"best_supported_option", "reason"}
+
+
+def test_revised_prompt_texts():
+    support = (ROOT / "prompts/judge/support/system.md").read_text()
+    assert ("Details that the item takes from the question, such as the patient's values, grades, durations or "
+            "sides, are not required of the passages; judge whether the passages support the general fact or "
+            "mechanism that the item expresses.") in support
+    assert support.index("not_supported:") < support.index("Details that the item takes")
+    restatement = (ROOT / "prompts/judge/restatement/system.md").read_text()
+    assert "only helps you locate" in restatement and "Do not assess whether the quoted span covers" in restatement
+
+
+def test_path_consistency_is_computed_by_the_scorer():
+    occ = {"selected": "B"}
+    assert score_judge.path_class(occ, {"best_supported_option": "B"}) == "best_is_selected"
+    assert score_judge.path_class(occ, {"best_supported_option": "C"}) == "best_is_other"
+    assert score_judge.path_class(occ, {"best_supported_option": "none"}) == "best_is_none"
+
+
+# --------------------------------------------------------------------------- negative control
+
+def _control(judged_runs, extra=()):
+    _, _, [trial] = _run_judge(judged_runs)
+    client = FakeClient(lambda r: make_response(json.dumps({"label": "not_supported", "reason": "Unrelated."})))
+    out = judged_runs["root"] / "controls"
+    code = run_judge_control.main(["--trial", str(trial), "--runs-dir", str(judged_runs["c2"].parent),
+                                   "--runs-dir", str(judged_runs["c3"].parent), "--n", "3", "--seed", "5",
+                                   "--allow-dirty", "--confirm-cost", "--out-dir", str(out), *extra],
+                                  client_factory=lambda: client)
+    return code, client, trial, out
+
+
+def test_negative_control(judged_runs):
+    code, client, trial, out = _control(judged_runs)
+    [run_dir] = list(out.iterdir())
+    assert code == 0 and run_dir.parent != trial.parent  # a separate run directory
+    manifest = json.loads((run_dir / "manifest.json").read_text())
+    assert manifest["kind"] == "negative_control" and manifest["seed"] == 5
+    assert manifest["source_judge_run"]["run_id"] == trial.name
+    items = json.loads((run_dir / "items.json").read_text())["items"]
+    eq = json.loads((judged_runs["c2"] / "manifest.json").read_text())["passage_ids"]
+    assert len(items) == 3
+    for item in items:
+        assert item["donor_question_id"] != item["question_id"]
+        assert len(item["passage_ids"]) == len(item["original_passage_ids"])
+        assert set(item["passage_ids"]) <= set(eq[item["donor_question_id"]])
+        assert not set(item["passage_ids"]) & set(eq[item["question_id"]])
+    # the judge saw the replacement passages, never the original ones
+    for r in client.requests:
+        assert r.schema_name == "judge_support"
+    for item in items:  # some request carries the item with exactly its replacement passages
+        assert any(item["item_text"] in r.user_prompt and all(f"[{pid}]" in r.user_prompt for pid in item["passage_ids"])
+                   for r in client.requests)
+    stems = {q.id: q.question for q in data.load_questions(data.question_file("pilot"))}
+    for r in client.requests:  # no prompt contains a passage of its own question's E_q
+        [qid] = [q for q, stem in stems.items() if stem in r.user_prompt]
+        assert not any(f"[{pid}]" in r.user_prompt for pid in eq[qid])
+    for path in run_dir.rglob("*.json"):
+        assert SECRET_PASSAGE_TEXT not in path.read_text()
+    score = score_judge.score_judge(run_dir)
+    assert score["labels"]["not_supported"] == 3 and score["items"] == 3
+    assert "Negative control" in score_judge.format_summary(score)
+
+
+def test_negative_control_draw_is_reproducible(judged_runs):
+    _, _, trial = _control(judged_runs)[:3]
+    items = run_judge_control.support_items(json.loads((trial / "items.json").read_text()))
+    eq = json.loads((judged_runs["c2"] / "manifest.json").read_text())["passage_ids"]
+    first = run_judge_control.draw_controls(items, eq, 3, 7)
+    assert first == run_judge_control.draw_controls(items, eq, 3, 7)
+    assert first != run_judge_control.draw_controls(items, eq, 3, 8)
