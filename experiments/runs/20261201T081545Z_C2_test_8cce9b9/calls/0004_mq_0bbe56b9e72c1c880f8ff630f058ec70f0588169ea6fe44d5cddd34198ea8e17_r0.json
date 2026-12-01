@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 4,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 18.464,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_0bbe56b9e72c1c880f8ff630f058ec70f0588169ea6fe44d5cddd34198ea8e17",
+  "raw_text": "{\n  \"answer\": \"B\",\n  \"explanation\": [\n    {\n      \"sentence\": \"His sharp chest pain worsens when he lies down and improves when he leans forward.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"The pain is sharp, severe, increases when lying down, and improves with leaning forward.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"The scratchy, to-and-fro sound at the left sternal border is a pericardial friction rub, which, together with the positional pain, identifies acute pericarditis.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Surgery_Schwartz:003699\", \"InternalMed_Harrison:013070\"]\n    },\n    {\n      \"sentence\": \"Ibuprofen treats the acute inflammation and pain, while adding colchicine reduces the risk of recurrence, making this regimen preferable to indomethacin alone.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Omeprazole can be added for gastroprotection during NSAID therapy.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"The case does not suggest tamponade requiring pericardiocentesis or chronic constrictive pericarditis requiring pericardiectomy.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Pericardium\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013070\"]\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Scratchy to-and-fro sound at the left sternal border\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"a scratching sound of to-and-from character is audible over the left sternal border\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Sharp chest pain worse supine and relieved by leaning forward\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"The pain is sharp, severe, increases when lying down, and improves with leaning forward.\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Ibuprofen and colchicine\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Acute pericardial inflammation\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013070\"]\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Rubbing of inflamed pericardial surfaces during cardiac motion\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Anti-inflammatory therapy with ibuprofen and colchicine, with omeprazole as needed\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Acutely inflamed\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013070\"]\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Reduced inflammation\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"result\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"o2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Surgery_Schwartz:003699\"]\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"result\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"o3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013070\"]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013070\"]\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"input_state\",\n        \"source_id\": \"s1\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r7\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o4\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"answer_element_id\": \"p3\",\n    \"support_path\": [\"o2\", \"r2\", \"p2\", \"r1\", \"p1\", \"r4\", \"s1\", \"r5\", \"p3\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "ae9ad7e58ec622099c59cd48a3e22936775d49b07fd8579abc307ff09bb0dc61"
+  },
+  "response_id": "resp_093b4b3001f7d2fb016b0e827f8ee487d0a596d5ae07e4bc4e",
+  "round": 0,
+  "run_id": "20261201T081545Z_C2_test_8cce9b9",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 18.464,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 6383,
+    "output_tokens": 1534,
+    "reasoning_tokens": 72
+  }
+}

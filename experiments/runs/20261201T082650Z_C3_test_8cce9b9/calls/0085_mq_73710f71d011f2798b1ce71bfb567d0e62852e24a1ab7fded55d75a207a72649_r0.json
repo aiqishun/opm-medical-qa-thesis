@@ -1,0 +1,59 @@
+{
+  "agent": "reasoning",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 85,
+  "condition": "C3",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 33.578,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c3_reasoning_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c3_reasoning/system.md",
+      "sha256": "7937167caeb6e787786c1135854176b8eef81fa0b5aa675dea9dc67a4490d874"
+    },
+    "user": {
+      "path": "prompts/c3_reasoning/user.md",
+      "sha256": "e4ab67a9ea7fcdce5d7264c08023691a878ae984e4330850aca75723ddfa696f"
+    }
+  },
+  "question_id": "mq_73710f71d011f2798b1ce71bfb567d0e62852e24a1ab7fded55d75a207a72649",
+  "raw_text": "{\n  \"answer\": \"A\",\n  \"explanation\": [\n    {\n      \"sentence\": \"The patient has fever, current injection drug use, and a systolic murmur that becomes louder with inspiration.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"A high-pitched systolic murmur is heard, loudest in the left sternal border and with inspiration.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"One blood culture drawn 12 hours earlier has grown Staphylococcus aureus.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"One of the blood cultures drawn 12 hours ago returns positive for Staphylococcus aureus.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"The murmur suggests tricuspid regurgitation, which in this setting raises concern for tricuspid infective endocarditis.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Two separate cultures growing S. aureus satisfy a major Duke microbiologic criterion without having to meet the separate criterion for cultures drawn more than 12 hours apart.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\n        \"InternalMed_Harrison:007133\",\n        \"Pediatrics_Nelson:001554\"\n      ]\n    },\n    {\n      \"sentence\": \"Repeat blood cultures now rather than waiting until 24 or 48 hours, because a second independently drawn positive culture can establish the microbiologic criterion.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Blood culture series\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\n          \"InternalMed_Harrison:007133\"\n        ]\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Circulating blood\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\n          \"InternalMed_Harrison:014465\"\n        ]\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Cardiac auscultatory sound\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"A high-pitched systolic murmur is heard\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Body temperature\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"temperature is 100.6 deg F (38.1 deg C)\",\n        \"passage_ids\": []\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Suspected tricuspid valve infection with bloodstream seeding\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Tricuspid regurgitant flow\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Initial blood culturing\",\n        \"grounding\": \"question\",\n        \"question_quote\": \"One of the blood cultures drawn 12 hours ago returns positive for Staphylococcus aureus.\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p4\",\n        \"label\": \"Repeat blood sampling and culture now\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p5\",\n        \"label\": \"Injection drug use\",\n        \"grounding\": \"question\",\n        \"question_quote\": \"current intravenous drug use\",\n        \"passage_ids\": []\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"One culture positive for S. aureus from blood drawn 12 hours earlier\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"One of the blood cultures drawn 12 hours ago returns positive for Staphylococcus aureus.\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Additional independently drawn cultures included in the series\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\n          \"InternalMed_Harrison:007133\",\n          \"InternalMed_Harrison:007136\"\n        ]\n      },\n      {\n        \"id\": \"s3\",\n        \"label\": \"Contains S. aureus\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\n          \"InternalMed_Harrison:014465\"\n        ]\n      },\n      {\n        \"id\": \"s4\",\n        \"label\": \"Systolic murmur at left sternal border, louder with inspiration\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"A high-pitched systolic murmur is heard, loudest in the left sternal border and with inspiration.\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s5\",\n        \"label\": \"Febrile at 38.1 °C\",\n        \"owner_object_id\": \"o4\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"temperature is 100.6 deg F (38.1 deg C)\",\n        \"passage_ids\": []\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p5\",\n        \"target_id\": \"p1\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s4\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\n          \"InternalMed_Harrison:007133\"\n        ]\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s5\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\n          \"InternalMed_Harrison:007133\"\n        ]\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"consumption\",\n        \"source_id\": \"o2\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\n          \"InternalMed_Harrison:007136\"\n        ]\n      },\n      {\n        \"id\": \"r7\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"question\",\n        \"question_quote\": \"One of the blood cultures drawn 12 hours ago returns positive for Staphylococcus aureus.\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r8\",\n        \"type\": \"input_state\",\n        \"source_id\": \"s1\",\n        \"target_id\": \"p4\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r9\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p4\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\n          \"InternalMed_Harrison:007136\"\n        ]\n      }\n    ],\n    \"answer_element_id\": \"p4\",\n    \"support_path\": [\"s1\", \"r8\", \"p4\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "7937167caeb6e787786c1135854176b8eef81fa0b5aa675dea9dc67a4490d874",
+    "user": "4a1e252dabb845a4e667ed889efdbc8e512c4b2acdcc7ba0f925aba74725b72a"
+  },
+  "response_id": "resp_0eb744de93fb7f61016b0e8bbc990c87d08ea21fa35ab6dbb7",
+  "round": 0,
+  "run_id": "20261201T082650Z_C3_test_8cce9b9",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 33.578,
+  "usage": {
+    "cached_input_tokens": 3480,
+    "input_tokens": 6846,
+    "output_tokens": 2150,
+    "reasoning_tokens": 142
+  }
+}

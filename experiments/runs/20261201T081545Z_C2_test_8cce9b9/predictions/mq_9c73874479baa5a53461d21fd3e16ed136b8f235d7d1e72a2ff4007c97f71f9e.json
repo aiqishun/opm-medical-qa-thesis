@@ -1,0 +1,203 @@
+{
+  "answer": "B",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "B",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a localized harsh pansystolic murmur is heard over the left sternal border at the level of the 2nd–3rd intercostal space",
+        "sentence": "The boy has a harsh pansystolic murmur at the left sternal border in the second to third intercostal spaces."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step2:000550",
+          "InternalMed_Harrison:002031"
+        ],
+        "question_quote": null,
+        "sentence": "A ventricular septal defect can produce a harsh pansystolic murmur as blood shunts from the left ventricle to the right ventricle."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "The murmur becomes louder when the patient is asked to squat",
+        "sentence": "The murmur becomes louder with squatting."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The upper left sternal location favors an outlet (supracristal) defect involving the infundibular septum over a perimembranous defect, which is typically heard lower along the left sternal border."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o1",
+      "objects": [
+        {
+          "grounding": "none",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Infundibular septum",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": true,
+          "label": "Systolic murmur",
+          "passage_ids": [],
+          "question_quote": "a localized harsh pansystolic murmur"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Deficient formation of the ventricular outlet septum",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Systolic left-to-right shunting through a ventricular septal defect",
+          "passage_ids": [
+            "InternalMed_Harrison:002031"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p3",
+          "label": "Squatting-induced increase in shunt turbulence",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "o1",
+          "type": "effect"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p3",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s2",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Harsh and pansystolic at the upper left sternal border",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "a localized harsh pansystolic murmur is heard over the left sternal border at the level of the 2nd–3rd intercostal space"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Louder during squatting",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "The murmur becomes louder when the patient is asked to squat"
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r3",
+        "p2",
+        "r2",
+        "p1",
+        "r1",
+        "o1"
+      ]
+    }
+  },
+  "question_id": "mq_9c73874479baa5a53461d21fd3e16ed136b8f235d7d1e72a2ff4007c97f71f9e",
+  "run_id": "20261201T081545Z_C2_test_8cce9b9",
+  "validity": "valid"
+}

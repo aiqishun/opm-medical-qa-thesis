@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 12,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 19.233,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_330525b047526b591b18f29b9f44a9bfb9da433823410d179b8c1d8c1a6e7a0c",
+  "raw_text": "{\n  \"answer\": \"C\",\n  \"explanation\": [\n    {\n      \"sentence\": \"Echocardiography shows a full-thickness injury to the right ventricular free wall, with no apparent coronary artery injury.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"a full thickness penetrating injury to the right ventricular free wall\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"The patient is hypotensive and tachycardic, with a blood pressure of 85/55 mm Hg and a pulse of 115/min.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"blood pressure of 85/55 mm Hg, pulse of 115/min\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Resuscitation supports circulation but does not replace urgent operative control of bleeding from a penetrating cardiac wound.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Surgery_Schwartz:000953\", \"Surgery_Schwartz:000647\"]\n    },\n    {\n      \"sentence\": \"Interrupted 2-0 polypropylene sutures provide definitive closure, and pledgets help prevent the sutures from pulling through the thin right ventricular myocardium.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Surgery_Schwartz:000953\", \"Surgery_Schwartz:000954\"]\n    },\n    {\n      \"sentence\": \"Needle thoracostomy decompresses a tension pneumothorax; it does not close a ventricular wound.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Surgery_Schwartz:000840\", \"Surgery_Schwartz:000953\"]\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Right ventricular free wall\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"right ventricular free wall\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Interrupted 2-0 polypropylene sutures with supporting pledgets\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Surgery_Schwartz:000953\", \"Surgery_Schwartz:000954\"]\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Arterial blood pressure\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"blood pressure of 85/55 mm Hg\",\n        \"passage_ids\": []\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Penetrating myocardial injury\",\n        \"grounding\": \"question\",\n        \"question_quote\": \"a full thickness penetrating injury to the right ventricular free wall\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Hemorrhage from the ventricular wound\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Surgery_Schwartz:000953\"]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Direct suture repair of the ventricular wound\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Surgery_Schwartz:000953\", \"Surgery_Schwartz:000954\"]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Full-thickness penetrating defect\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"a full thickness penetrating injury to the right ventricular free wall\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Wound edges approximated with hemostatic closure\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Surgery_Schwartz:000953\", \"Surgery_Schwartz:000954\"]\n      },\n      {\n        \"id\": \"s3\",\n        \"label\": \"Low at 85/55 mm Hg\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"blood pressure of 85/55 mm Hg\",\n        \"passage_ids\": []\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"question\",\n        \"question_quote\": \"a full thickness penetrating injury to the right ventricular free wall\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Surgery_Schwartz:000953\"]\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s3\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"input_state\",\n        \"source_id\": \"s1\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Surgery_Schwartz:000953\"]\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Surgery_Schwartz:000953\", \"Surgery_Schwartz:000954\"]\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o2\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Surgery_Schwartz:000953\", \"Surgery_Schwartz:000954\"]\n      }\n    ],\n    \"answer_element_id\": \"o2\",\n    \"support_path\": [\"s1\", \"r4\", \"p3\", \"r6\", \"o2\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "2b729428e77214e16697e4f0107efbf2316c554c088bd08d9271a90dba4a7269"
+  },
+  "response_id": "resp_0e0bcd8baba66b2d016b0e832c850c87d09c6ed3d2a080bca8",
+  "round": 0,
+  "run_id": "20261201T081545Z_C2_test_8cce9b9",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 19.233,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 6682,
+    "output_tokens": 1526,
+    "reasoning_tokens": 0
+  }
+}

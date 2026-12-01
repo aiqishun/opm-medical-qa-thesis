@@ -1,0 +1,238 @@
+{
+  "answer": "C",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "Telemetry shows polymorphic ventricular tachycardia with cyclic alteration of the QRS axis, which spontaneously resolves after 30 seconds.",
+        "sentence": "He has recurrent syncope, and telemetry shows self-terminating polymorphic ventricular tachycardia with cyclic changes in the QRS axis."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012548",
+          "Pharmacology_Katzung:000933"
+        ],
+        "question_quote": null,
+        "sentence": "This twisting QRS pattern is characteristic of torsades de pointes, a form of ventricular tachycardia that occurs with QT prolongation and can cause syncope."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Azithromycin can prolong the QT interval, making acquired QT prolongation the most likely underlying cause."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Hypomagnesemia can contribute to torsades, but no magnesium level is provided to establish it as the trigger."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "s1",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Azithromycin",
+          "passage_ids": [],
+          "question_quote": "azithromycin"
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "QT interval",
+          "passage_ids": [
+            "InternalMed_Harrison:012548"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Ventricular rhythm",
+          "passage_ids": [],
+          "question_quote": "polymorphic ventricular tachycardia"
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Consciousness",
+          "passage_ids": [],
+          "question_quote": "he loses consciousness again"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Delay of ventricular repolarization",
+          "passage_ids": [
+            "InternalMed_Harrison:001236"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Torsades de pointes",
+          "passage_ids": [
+            "InternalMed_Harrison:012548"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:001236"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:001236",
+            "InternalMed_Harrison:012548"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "InternalMed_Harrison:012548"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "Pharmacology_Katzung:000933",
+            "First_Aid_Step2:000013"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s3",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Prolonged QT interval",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "InternalMed_Harrison:001236",
+            "InternalMed_Harrison:012548"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Polymorphic VT with cyclic QRS axis changes",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "polymorphic ventricular tachycardia with cyclic alteration of the QRS axis"
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Transient loss of consciousness",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "losing consciousness for 1 minute"
+        }
+      ],
+      "support_path": [
+        "s2",
+        "r4",
+        "p2",
+        "r3",
+        "p1",
+        "r2",
+        "s1"
+      ]
+    }
+  },
+  "question_id": "mq_05861c436716ec18f0778bf45a65f70997d07cd452cddb50bc2235aee036a43d",
+  "run_id": "20261201T081545Z_C2_test_8cce9b9",
+  "validity": "valid"
+}

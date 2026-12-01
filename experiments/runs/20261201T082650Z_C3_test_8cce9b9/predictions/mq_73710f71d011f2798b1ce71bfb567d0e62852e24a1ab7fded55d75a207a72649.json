@@ -1,0 +1,1732 @@
+{
+  "answer": "A",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 2,
+    "last_round": 2,
+    "repair_rounds_used": 2,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "A",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "Pediatrics_Nelson:001554",
+            "InternalMed_Harrison:007133",
+            "InternalMed_Harrison:007136"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:007133"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage defines bacteremia in general but does not identify S. aureus as a bloodstream isolate in infective endocarditis.",
+            "source": "verifier",
+            "target_id": "s3",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Injection drug use is a predisposing risk factor, but the invocation relation represents it as the process that triggered the suspected valve infection.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Initial blood culturing uses a collected blood specimen, not the patient's circulating blood as a whole.",
+            "source": "verifier",
+            "target_id": "r6",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Repeat sampling does not take the culture series out of its initial positive-result state; that result provides a reason to sample again.",
+            "source": "verifier",
+            "target_id": "r8",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path does not explain why sampling now is preferable to waiting: a second separately drawn culture growing S. aureus can meet the major microbiologic criterion without a minimum interval, but that criterion alone does not establish definite endocarditis.",
+            "source": "verifier",
+            "target_id": "p4",
+            "target_known": true
+          }
+        ],
+        "n_findings": 5,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "A high-pitched systolic murmur is heard, loudest in the left sternal border and with inspiration.",
+              "sentence": "The patient has fever, current injection drug use, and a systolic murmur that becomes louder with inspiration."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "One of the blood cultures drawn 12 hours ago returns positive for Staphylococcus aureus.",
+              "sentence": "One blood culture drawn 12 hours earlier has grown Staphylococcus aureus."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The murmur suggests tricuspid regurgitation, which in this setting raises concern for tricuspid infective endocarditis."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:007133",
+                "Pediatrics_Nelson:001554"
+              ],
+              "question_quote": null,
+              "sentence": "Two separate cultures growing S. aureus satisfy a major Duke microbiologic criterion without having to meet the separate criterion for cultures drawn more than 12 hours apart."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Repeat blood cultures now rather than waiting until 24 or 48 hours, because a second independently drawn positive culture can establish the microbiologic criterion."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p4",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Blood culture series",
+                "passage_ids": [
+                  "InternalMed_Harrison:007133"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Circulating blood",
+                "passage_ids": [
+                  "InternalMed_Harrison:014465"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Cardiac auscultatory sound",
+                "passage_ids": [],
+                "question_quote": "A high-pitched systolic murmur is heard"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Body temperature",
+                "passage_ids": [],
+                "question_quote": "temperature is 100.6 deg F (38.1 deg C)"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Suspected tricuspid valve infection with bloodstream seeding",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Tricuspid regurgitant flow",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "p3",
+                "label": "Initial blood culturing",
+                "passage_ids": [],
+                "question_quote": "One of the blood cultures drawn 12 hours ago returns positive for Staphylococcus aureus."
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Repeat blood sampling and culture now",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "p5",
+                "label": "Injection drug use",
+                "passage_ids": [],
+                "question_quote": "current intravenous drug use"
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "p1",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "InternalMed_Harrison:007133"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:007133"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "InternalMed_Harrison:007136"
+                ],
+                "question_quote": null,
+                "source_id": "o2",
+                "target_id": "p3",
+                "type": "consumption"
+              },
+              {
+                "grounding": "question",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": "One of the blood cultures drawn 12 hours ago returns positive for Staphylococcus aureus.",
+                "source_id": "p3",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p4",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r9",
+                "passage_ids": [
+                  "InternalMed_Harrison:007136"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s2",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "One culture positive for S. aureus from blood drawn 12 hours earlier",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "One of the blood cultures drawn 12 hours ago returns positive for Staphylococcus aureus."
+              },
+              {
+                "grounding": "passages",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Additional independently drawn cultures included in the series",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "InternalMed_Harrison:007133",
+                  "InternalMed_Harrison:007136"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Contains S. aureus",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "InternalMed_Harrison:014465"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Systolic murmur at left sternal border, louder with inspiration",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "A high-pitched systolic murmur is heard, loudest in the left sternal border and with inspiration."
+              },
+              {
+                "grounding": "question",
+                "id": "s5",
+                "is_question_finding": true,
+                "label": "Febrile at 38.1 °C",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "temperature is 100.6 deg F (38.1 deg C)"
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r8",
+              "p4"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "One culture positive for S. aureus from blood drawn 12 hours earlier",
+            "question_quote": "One of the blood cultures drawn 12 hours ago returns positive for Staphylococcus aureus."
+          },
+          {
+            "id": "s4",
+            "label": "Systolic murmur at left sternal border, louder with inspiration",
+            "question_quote": "A high-pitched systolic murmur is heard, loudest in the left sternal border and with inspiration."
+          },
+          {
+            "id": "s5",
+            "label": "Febrile at 38.1 °C",
+            "question_quote": "temperature is 100.6 deg F (38.1 deg C)"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "A",
+        "findings": [
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path connects the initial and repeat draws only through their shared blood source, so it does not show why one S. aureus–positive culture warrants repeating cultures now rather than waiting: a second independently drawn positive culture can meet the major microbiologic criterion without a 24- or 48-hour interval.",
+            "source": "verifier",
+            "target_id": "p4",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Repeat sampling removes a specimen from circulation but does not consume the circulating blood object.",
+            "source": "verifier",
+            "target_id": "r8",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Initial specimen collection removes a sample from circulation but does not consume the circulating blood object.",
+            "source": "verifier",
+            "target_id": "r11",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Growth in the repeat culture does not take the series out of the state of including independently drawn cultures; the input state should instead describe a series with one positive culture and a separately drawn repeat culture pending.",
+            "source": "verifier",
+            "target_id": "r13",
+            "target_known": true
+          }
+        ],
+        "n_findings": 4,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "A high-pitched systolic murmur is heard, loudest in the left sternal border and with inspiration.",
+              "sentence": "The patient has fever, current injection drug use, and a systolic murmur that becomes louder with inspiration."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "One of the blood cultures drawn 12 hours ago returns positive for Staphylococcus aureus.",
+              "sentence": "One blood culture drawn 12 hours earlier has grown Staphylococcus aureus."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The murmur suggests tricuspid regurgitation, which in this setting raises concern for tricuspid infective endocarditis."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:007133",
+                "Pediatrics_Nelson:001554"
+              ],
+              "question_quote": null,
+              "sentence": "Two separate cultures growing S. aureus satisfy a major Duke microbiologic criterion without having to meet the separate persistent-bacteremia criterion for cultures drawn more than 12 hours apart."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Repeat blood cultures now rather than waiting until 24 or 48 hours, because a second independently drawn culture growing the same organism can satisfy the major microbiologic criterion without waiting for either time point."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pediatrics_Nelson:001554",
+                "InternalMed_Harrison:007133"
+              ],
+              "question_quote": null,
+              "sentence": "Meeting that microbiologic criterion alone does not establish definite infective endocarditis, so echocardiographic evaluation for endocardial involvement is also important."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p4",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Blood culture series",
+                "passage_ids": [
+                  "InternalMed_Harrison:007133"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Circulating blood",
+                "passage_ids": [
+                  "InternalMed_Harrison:014465"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Cardiac auscultatory sound",
+                "passage_ids": [],
+                "question_quote": "A high-pitched systolic murmur is heard"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Body temperature",
+                "passage_ids": [],
+                "question_quote": "temperature is 100.6 deg F (38.1 deg C)"
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Initial blood specimen",
+                "passage_ids": [],
+                "question_quote": "blood cultures drawn 12 hours ago"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Tricuspid valve infection with bloodstream seeding",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Tricuspid regurgitant flow",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "p3",
+                "label": "Initial blood culturing",
+                "passage_ids": [],
+                "question_quote": "blood cultures drawn 12 hours ago"
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Repeat blood sampling and culture now from a separate draw",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "p5",
+                "label": "Injection drug use",
+                "passage_ids": [],
+                "question_quote": "current intravenous drug use"
+              },
+              {
+                "grounding": "question",
+                "id": "p6",
+                "label": "Initial blood specimen collection",
+                "passage_ids": [],
+                "question_quote": "blood cultures drawn 12 hours ago"
+              },
+              {
+                "grounding": "none",
+                "id": "p7",
+                "label": "Injection-associated bacterial entry into blood",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p8",
+                "label": "Growth of S. aureus in a separately drawn repeat culture",
+                "passage_ids": [
+                  "InternalMed_Harrison:007133"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "p7",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "InternalMed_Harrison:007133"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:007133"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "InternalMed_Harrison:007136"
+                ],
+                "question_quote": null,
+                "source_id": "o5",
+                "target_id": "p3",
+                "type": "consumption"
+              },
+              {
+                "grounding": "question",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": "One of the blood cultures drawn 12 hours ago returns positive for Staphylococcus aureus.",
+                "source_id": "p3",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o2",
+                "target_id": "p4",
+                "type": "consumption"
+              },
+              {
+                "grounding": "passages",
+                "id": "r9",
+                "passage_ids": [
+                  "InternalMed_Harrison:007136"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r10",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p7",
+                "target_id": "p1",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r11",
+                "passage_ids": [
+                  "InternalMed_Harrison:007136"
+                ],
+                "question_quote": null,
+                "source_id": "o2",
+                "target_id": "p6",
+                "type": "consumption"
+              },
+              {
+                "grounding": "question",
+                "id": "r12",
+                "passage_ids": [],
+                "question_quote": "blood cultures drawn 12 hours ago",
+                "source_id": "p6",
+                "target_id": "o5",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r13",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s2",
+                "target_id": "p8",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r14",
+                "passage_ids": [
+                  "InternalMed_Harrison:007133"
+                ],
+                "question_quote": null,
+                "source_id": "p8",
+                "target_id": "s6",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "One culture positive for S. aureus from blood drawn 12 hours earlier",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "One of the blood cultures drawn 12 hours ago returns positive for Staphylococcus aureus."
+              },
+              {
+                "grounding": "passages",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Additional independently drawn cultures included in the series",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "InternalMed_Harrison:007133",
+                  "InternalMed_Harrison:007136"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Contains S. aureus",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "InternalMed_Harrison:007133"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Systolic murmur at left sternal border, louder with inspiration",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "A high-pitched systolic murmur is heard, loudest in the left sternal border and with inspiration."
+              },
+              {
+                "grounding": "question",
+                "id": "s5",
+                "is_question_finding": true,
+                "label": "Febrile at 38.1 °C",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "temperature is 100.6 deg F (38.1 deg C)"
+              },
+              {
+                "grounding": "passages",
+                "id": "s6",
+                "is_question_finding": false,
+                "label": "Two separate cultures positive for S. aureus, meeting the major microbiologic criterion",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "InternalMed_Harrison:007133"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r7",
+              "p3",
+              "r6",
+              "o5",
+              "r12",
+              "p6",
+              "r11",
+              "o2",
+              "r8",
+              "p4"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "One culture positive for S. aureus from blood drawn 12 hours earlier",
+            "question_quote": "One of the blood cultures drawn 12 hours ago returns positive for Staphylococcus aureus."
+          },
+          {
+            "id": "s4",
+            "label": "Systolic murmur at left sternal border, louder with inspiration",
+            "question_quote": "A high-pitched systolic murmur is heard, loudest in the left sternal border and with inspiration."
+          },
+          {
+            "id": "s5",
+            "label": "Febrile at 38.1 °C",
+            "question_quote": "temperature is 100.6 deg F (38.1 deg C)"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "A",
+        "findings": [
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path jumps from one positive culture to immediate repeat collection without showing that a second independently drawn S. aureus–positive culture can meet the major microbiologic criterion without a 24- or 48-hour wait.",
+            "source": "verifier",
+            "target_id": "p4",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage lists fever as a minor diagnostic criterion but does not establish the causal transition from tricuspid valve infection to fever modeled by this relation.",
+            "source": "verifier",
+            "target_id": "r5",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage supports collecting blood specimens for culture but does not state that culturing uses up the initial specimen, as the consumption relation asserts.",
+            "source": "verifier",
+            "target_id": "r6",
+            "target_known": true
+          }
+        ],
+        "n_findings": 3,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "A high-pitched systolic murmur is heard, loudest in the left sternal border and with inspiration.",
+              "sentence": "The patient has fever, current injection drug use, and a systolic murmur that becomes louder with inspiration."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "One of the blood cultures drawn 12 hours ago returns positive for Staphylococcus aureus.",
+              "sentence": "One blood culture drawn 12 hours earlier has grown Staphylococcus aureus."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The murmur suggests tricuspid regurgitation, which in this setting raises concern for tricuspid infective endocarditis."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:007133",
+                "Pediatrics_Nelson:001554"
+              ],
+              "question_quote": null,
+              "sentence": "Two separate cultures growing S. aureus satisfy a major Duke microbiologic criterion without having to meet the separate persistent-bacteremia criterion for cultures drawn more than 12 hours apart."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Repeat blood cultures now rather than waiting until 24 or 48 hours, because a second independently drawn culture growing the same organism can satisfy the major microbiologic criterion without waiting for either time point."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pediatrics_Nelson:001554",
+                "InternalMed_Harrison:007133"
+              ],
+              "question_quote": null,
+              "sentence": "Meeting that microbiologic criterion alone does not establish definite infective endocarditis, so echocardiographic evaluation for endocardial involvement is also important."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p4",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Blood culture series",
+                "passage_ids": [
+                  "InternalMed_Harrison:007133"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Circulating blood",
+                "passage_ids": [
+                  "InternalMed_Harrison:014465"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Cardiac auscultatory sound",
+                "passage_ids": [],
+                "question_quote": "A high-pitched systolic murmur is heard"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Body temperature",
+                "passage_ids": [],
+                "question_quote": "temperature is 100.6 deg F (38.1 deg C)"
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Initial blood specimen",
+                "passage_ids": [],
+                "question_quote": "blood cultures drawn 12 hours ago"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Tricuspid valve infection with bloodstream seeding",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Tricuspid regurgitant flow",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "p3",
+                "label": "Initial blood culturing",
+                "passage_ids": [],
+                "question_quote": "blood cultures drawn 12 hours ago"
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Immediate repeat blood culture collection by independent venipuncture",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "p5",
+                "label": "Injection drug use",
+                "passage_ids": [],
+                "question_quote": "current intravenous drug use"
+              },
+              {
+                "grounding": "question",
+                "id": "p6",
+                "label": "Initial blood specimen collection",
+                "passage_ids": [],
+                "question_quote": "blood cultures drawn 12 hours ago"
+              },
+              {
+                "grounding": "none",
+                "id": "p7",
+                "label": "Injection-associated bacterial entry into blood",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p8",
+                "label": "Growth of S. aureus in a separately drawn repeat culture",
+                "passage_ids": [
+                  "InternalMed_Harrison:007133"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "p7",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "InternalMed_Harrison:007133"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:007133"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "InternalMed_Harrison:007136"
+                ],
+                "question_quote": null,
+                "source_id": "o5",
+                "target_id": "p3",
+                "type": "consumption"
+              },
+              {
+                "grounding": "question",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": "One of the blood cultures drawn 12 hours ago returns positive for Staphylococcus aureus.",
+                "source_id": "p3",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "o2",
+                "type": "effect"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r10",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p7",
+                "target_id": "p1",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r11",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p6",
+                "target_id": "o2",
+                "type": "effect"
+              },
+              {
+                "grounding": "question",
+                "id": "r12",
+                "passage_ids": [],
+                "question_quote": "blood cultures drawn 12 hours ago",
+                "source_id": "p6",
+                "target_id": "o5",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r13",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s2",
+                "target_id": "p8",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r14",
+                "passage_ids": [
+                  "InternalMed_Harrison:007133"
+                ],
+                "question_quote": null,
+                "source_id": "p8",
+                "target_id": "s6",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r15",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p4",
+                "type": "input_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "One culture positive for S. aureus from blood drawn 12 hours earlier",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "One of the blood cultures drawn 12 hours ago returns positive for Staphylococcus aureus."
+              },
+              {
+                "grounding": "none",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "One S. aureus–positive culture and a separately drawn repeat culture pending",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Contains S. aureus",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "InternalMed_Harrison:007133"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Systolic murmur at left sternal border, louder with inspiration",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "A high-pitched systolic murmur is heard, loudest in the left sternal border and with inspiration."
+              },
+              {
+                "grounding": "question",
+                "id": "s5",
+                "is_question_finding": true,
+                "label": "Febrile at 38.1 °C",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "temperature is 100.6 deg F (38.1 deg C)"
+              },
+              {
+                "grounding": "passages",
+                "id": "s6",
+                "is_question_finding": false,
+                "label": "Two separate cultures positive for S. aureus, meeting the major microbiologic criterion",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "InternalMed_Harrison:007133"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r15",
+              "p4"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "One culture positive for S. aureus from blood drawn 12 hours earlier",
+            "question_quote": "One of the blood cultures drawn 12 hours ago returns positive for Staphylococcus aureus."
+          },
+          {
+            "id": "s4",
+            "label": "Systolic murmur at left sternal border, louder with inspiration",
+            "question_quote": "A high-pitched systolic murmur is heard, loudest in the left sternal border and with inspiration."
+          },
+          {
+            "id": "s5",
+            "label": "Febrile at 38.1 °C",
+            "question_quote": "temperature is 100.6 deg F (38.1 deg C)"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 2,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "budget_exhausted"
+  },
+  "invalid_reason": null,
+  "n_calls": 7,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "A high-pitched systolic murmur is heard, loudest in the left sternal border and with inspiration.",
+        "sentence": "The patient has fever, current injection drug use, and a systolic murmur that becomes louder with inspiration."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "One of the blood cultures drawn 12 hours ago returns positive for Staphylococcus aureus.",
+        "sentence": "One blood culture drawn 12 hours earlier has grown Staphylococcus aureus."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The murmur suggests tricuspid regurgitation, which in this setting raises concern for tricuspid infective endocarditis."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:007133",
+          "Pediatrics_Nelson:001554"
+        ],
+        "question_quote": null,
+        "sentence": "Two separate cultures growing S. aureus satisfy a major Duke microbiologic criterion without having to meet the separate persistent-bacteremia criterion for cultures drawn more than 12 hours apart."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Repeat blood cultures now rather than waiting until 24 or 48 hours, because a second independently drawn culture growing the same organism can satisfy the major microbiologic criterion without waiting for either time point."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pediatrics_Nelson:001554",
+          "InternalMed_Harrison:007133"
+        ],
+        "question_quote": null,
+        "sentence": "Meeting that microbiologic criterion alone does not establish definite infective endocarditis, so echocardiographic evaluation for endocardial involvement is also important."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p4",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Blood culture series",
+          "passage_ids": [
+            "InternalMed_Harrison:007133"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Circulating blood",
+          "passage_ids": [
+            "InternalMed_Harrison:014465"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Cardiac auscultatory sound",
+          "passage_ids": [],
+          "question_quote": "A high-pitched systolic murmur is heard"
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Body temperature",
+          "passage_ids": [],
+          "question_quote": "temperature is 100.6 deg F (38.1 deg C)"
+        },
+        {
+          "grounding": "question",
+          "id": "o5",
+          "is_question_finding": false,
+          "label": "Initial blood specimen",
+          "passage_ids": [],
+          "question_quote": "blood cultures drawn 12 hours ago"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Tricuspid valve infection with bloodstream seeding",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Tricuspid regurgitant flow",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "p3",
+          "label": "Initial blood culturing",
+          "passage_ids": [],
+          "question_quote": "blood cultures drawn 12 hours ago"
+        },
+        {
+          "grounding": "none",
+          "id": "p4",
+          "label": "Immediate repeat blood culture collection by independent venipuncture",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "p5",
+          "label": "Injection drug use",
+          "passage_ids": [],
+          "question_quote": "current intravenous drug use"
+        },
+        {
+          "grounding": "question",
+          "id": "p6",
+          "label": "Initial blood specimen collection",
+          "passage_ids": [],
+          "question_quote": "blood cultures drawn 12 hours ago"
+        },
+        {
+          "grounding": "none",
+          "id": "p7",
+          "label": "Injection-associated bacterial entry into blood",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p8",
+          "label": "Growth of S. aureus in a separately drawn repeat culture",
+          "passage_ids": [
+            "InternalMed_Harrison:007133"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p5",
+          "target_id": "p7",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "InternalMed_Harrison:007133"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "InternalMed_Harrison:007133"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s5",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r6",
+          "passage_ids": [
+            "InternalMed_Harrison:007136"
+          ],
+          "question_quote": null,
+          "source_id": "o5",
+          "target_id": "p3",
+          "type": "consumption"
+        },
+        {
+          "grounding": "question",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": "One of the blood cultures drawn 12 hours ago returns positive for Staphylococcus aureus.",
+          "source_id": "p3",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r8",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "o2",
+          "type": "effect"
+        },
+        {
+          "grounding": "none",
+          "id": "r9",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r10",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p7",
+          "target_id": "p1",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r11",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p6",
+          "target_id": "o2",
+          "type": "effect"
+        },
+        {
+          "grounding": "question",
+          "id": "r12",
+          "passage_ids": [],
+          "question_quote": "blood cultures drawn 12 hours ago",
+          "source_id": "p6",
+          "target_id": "o5",
+          "type": "result"
+        },
+        {
+          "grounding": "none",
+          "id": "r13",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s2",
+          "target_id": "p8",
+          "type": "input_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r14",
+          "passage_ids": [
+            "InternalMed_Harrison:007133"
+          ],
+          "question_quote": null,
+          "source_id": "p8",
+          "target_id": "s6",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r15",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p4",
+          "type": "input_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "One culture positive for S. aureus from blood drawn 12 hours earlier",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "One of the blood cultures drawn 12 hours ago returns positive for Staphylococcus aureus."
+        },
+        {
+          "grounding": "none",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "One S. aureus–positive culture and a separately drawn repeat culture pending",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Contains S. aureus",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "InternalMed_Harrison:007133"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s4",
+          "is_question_finding": true,
+          "label": "Systolic murmur at left sternal border, louder with inspiration",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "A high-pitched systolic murmur is heard, loudest in the left sternal border and with inspiration."
+        },
+        {
+          "grounding": "question",
+          "id": "s5",
+          "is_question_finding": true,
+          "label": "Febrile at 38.1 °C",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "temperature is 100.6 deg F (38.1 deg C)"
+        },
+        {
+          "grounding": "passages",
+          "id": "s6",
+          "is_question_finding": false,
+          "label": "Two separate cultures positive for S. aureus, meeting the major microbiologic criterion",
+          "owner_object_id": "o1",
+          "passage_ids": [
+            "InternalMed_Harrison:007133"
+          ],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r15",
+        "p4"
+      ]
+    }
+  },
+  "question_id": "mq_73710f71d011f2798b1ce71bfb567d0e62852e24a1ab7fded55d75a207a72649",
+  "run_id": "20261201T082650Z_C3_test_8cce9b9",
+  "validity": "valid"
+}

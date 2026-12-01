@@ -1,0 +1,258 @@
+{
+  "answer": "C",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a full thickness penetrating injury to the right ventricular free wall",
+        "sentence": "Echocardiography shows a full-thickness injury to the right ventricular free wall, with no apparent coronary artery injury."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "blood pressure of 85/55 mm Hg, pulse of 115/min",
+        "sentence": "The patient is hypotensive and tachycardic, with a blood pressure of 85/55 mm Hg and a pulse of 115/min."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Surgery_Schwartz:000953",
+          "Surgery_Schwartz:000647"
+        ],
+        "question_quote": null,
+        "sentence": "Resuscitation supports circulation but does not replace urgent operative control of bleeding from a penetrating cardiac wound."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Surgery_Schwartz:000953",
+          "Surgery_Schwartz:000954"
+        ],
+        "question_quote": null,
+        "sentence": "Interrupted 2-0 polypropylene sutures provide definitive closure, and pledgets help prevent the sutures from pulling through the thin right ventricular myocardium."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Surgery_Schwartz:000840",
+          "Surgery_Schwartz:000953"
+        ],
+        "question_quote": null,
+        "sentence": "Needle thoracostomy decompresses a tension pneumothorax; it does not close a ventricular wound."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o2",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Right ventricular free wall",
+          "passage_ids": [],
+          "question_quote": "right ventricular free wall"
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Interrupted 2-0 polypropylene sutures with supporting pledgets",
+          "passage_ids": [
+            "Surgery_Schwartz:000953",
+            "Surgery_Schwartz:000954"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Arterial blood pressure",
+          "passage_ids": [],
+          "question_quote": "blood pressure of 85/55 mm Hg"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "question",
+          "id": "p1",
+          "label": "Penetrating myocardial injury",
+          "passage_ids": [],
+          "question_quote": "a full thickness penetrating injury to the right ventricular free wall"
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Hemorrhage from the ventricular wound",
+          "passage_ids": [
+            "Surgery_Schwartz:000953"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Direct suture repair of the ventricular wound",
+          "passage_ids": [
+            "Surgery_Schwartz:000953",
+            "Surgery_Schwartz:000954"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "question",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": "a full thickness penetrating injury to the right ventricular free wall",
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "Surgery_Schwartz:000953"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "Surgery_Schwartz:000953"
+          ],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p3",
+          "type": "input_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "Surgery_Schwartz:000953",
+            "Surgery_Schwartz:000954"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r6",
+          "passage_ids": [
+            "Surgery_Schwartz:000953",
+            "Surgery_Schwartz:000954"
+          ],
+          "question_quote": null,
+          "source_id": "o2",
+          "target_id": "p3",
+          "type": "instrument"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Full-thickness penetrating defect",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "a full thickness penetrating injury to the right ventricular free wall"
+        },
+        {
+          "grounding": "passages",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "Wound edges approximated with hemostatic closure",
+          "owner_object_id": "o1",
+          "passage_ids": [
+            "Surgery_Schwartz:000953",
+            "Surgery_Schwartz:000954"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Low at 85/55 mm Hg",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "blood pressure of 85/55 mm Hg"
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r4",
+        "p3",
+        "r6",
+        "o2"
+      ]
+    }
+  },
+  "question_id": "mq_330525b047526b591b18f29b9f44a9bfb9da433823410d179b8c1d8c1a6e7a0c",
+  "run_id": "20261201T081545Z_C2_test_8cce9b9",
+  "validity": "valid"
+}

@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 8,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 22.686,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_1e35a856f681e4cd8e6decc0c1864a57d0e05ed568adfeda7a2e7e4c70d27749",
+  "raw_text": "{\n  \"answer\": \"B\",\n  \"explanation\": [\n    {\n      \"sentence\": \"The patient has sudden, excruciating chest pain that he describes as ripping and radiating to the back.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"ripping and radiating to the back\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"He is tall and hypermobile and has a pre-existing heart murmur.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"He is tall and has joint hypermobility.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"The acute pain, hypotension, and weak distal pulses suggest aortic dissection, while the tall, hypermobile habitus points to an underlying connective tissue disorder such as Marfan syndrome.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Marfan syndrome can cause myxomatous mitral valve prolapse, which produces a midsystolic click followed by a late systolic crescendo murmur best heard at the apex.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"First_Aid_Step1:000178\"]\n    },\n    {\n      \"sentence\": \"Aortic regurgitation would instead produce an early diastolic decrescendo murmur, which is not among the choices.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"First_Aid_Step1:000178\", \"First_Aid_Step2:000006\"]\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Patient's musculoskeletal system\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Marfan-type connective tissue abnormality\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Mitral valve\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step1:000178\"]\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Chest pain\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"chest pain\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o5\",\n        \"label\": \"Late systolic crescendo murmur at the apex with midsystolic click\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step1:000178\"]\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Connective tissue–related skeletal growth and joint laxity\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Myxomatous degeneration of the mitral valve\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step1:000178\"]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Systolic mitral leaflet prolapse with abrupt chordal tensing\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step1:000178\"]\n      },\n      {\n        \"id\": \"p4\",\n        \"label\": \"Acute aortic dissection\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Tall stature with joint hypermobility\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"He is tall and has joint hypermobility.\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Ripping and radiating to the back\",\n        \"owner_object_id\": \"o4\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"ripping and radiating to the back\",\n        \"passage_ids\": []\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o2\",\n        \"target_id\": \"p1\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o2\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step1:000178\"]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"effect\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"o3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step1:000178\"]\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step1:000178\"]\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"result\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"o5\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step1:000178\"]\n      },\n      {\n        \"id\": \"r7\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o2\",\n        \"target_id\": \"p4\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r8\",\n        \"type\": \"result\",\n        \"source_id\": \"p4\",\n        \"target_id\": \"o4\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r9\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p4\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"answer_element_id\": \"o5\",\n    \"support_path\": [\"s1\", \"r2\", \"p1\", \"r1\", \"o2\", \"r3\", \"p2\", \"r5\", \"p3\", \"r6\", \"o5\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "aca7322a0f61df8cb4dfbbe2a9293815d09277888abddd0eae6da865edc5f445"
+  },
+  "response_id": "resp_09d41420373fda03016b0e82d1f67087d09d5364b56b48d77e",
+  "round": 0,
+  "run_id": "20261201T081545Z_C2_test_8cce9b9",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 22.686,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 6646,
+    "output_tokens": 1809,
+    "reasoning_tokens": 82
+  }
+}

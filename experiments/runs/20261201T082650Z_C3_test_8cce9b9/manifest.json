@@ -1,0 +1,472 @@
+{
+  "agents": {
+    "evidence": {
+      "prompt_files": {
+        "system": {
+          "path": "prompts/c3_evidence/system.md",
+          "sha256": "e822f7a41b0b4eb9171d87ae36c55a73e94dcdad07b661e19f58019bb6d4a449"
+        },
+        "user": {
+          "path": "prompts/c3_evidence/user.md",
+          "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+        }
+      },
+      "schema": {
+        "name": "c3_evidence",
+        "path": "schemas/c3_evidence.schema.json",
+        "sha256": "ee5454d4755ae2274f924d514557cb7489f60a22c8b6218f98984b19603fc6bf"
+      }
+    },
+    "reasoning": {
+      "prompt_files": {
+        "system": {
+          "path": "prompts/c3_reasoning/system.md",
+          "sha256": "7937167caeb6e787786c1135854176b8eef81fa0b5aa675dea9dc67a4490d874"
+        },
+        "user": {
+          "path": "prompts/c3_reasoning/user.md",
+          "sha256": "e4ab67a9ea7fcdce5d7264c08023691a878ae984e4330850aca75723ddfa696f"
+        },
+        "user_repair": {
+          "path": "prompts/c3_reasoning/user_repair.md",
+          "sha256": "a8c5ee22aef4d8c3002d2743bd6a4696191f0d1a776b5104e93a46a238359d8a"
+        }
+      },
+      "schema": {
+        "name": "c3_reasoning_answer_with_evidence_linked_opm_graph",
+        "path": "schemas/c3_reasoning.schema.json",
+        "sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8"
+      }
+    },
+    "verification": {
+      "prompt_files": {
+        "system": {
+          "path": "prompts/c3_verification/system.md",
+          "sha256": "3aa1817d39fc3cbd48735a5c72871da3c17212ecc63617bd024f10be8102c689"
+        },
+        "user": {
+          "path": "prompts/c3_verification/user.md",
+          "sha256": "a539f59fcabe515940c6afd6917d575fccfb8d18daa9e43d48207576b67c8ed7"
+        }
+      },
+      "schema": {
+        "name": "c3_verification",
+        "path": "schemas/c3_verification.schema.json",
+        "sha256": "4fefd408406f0225ec7908f0bac5ee1f49dd89ce08dd38bd659d0f6fee1c0ec9"
+      }
+    }
+  },
+  "allow_dirty": false,
+  "condition": "C3",
+  "config_file": "configs/c3.json",
+  "git": {
+    "branch": "main",
+    "commit": "8cce9b99d6044022bdb6100977d601702426e5b2",
+    "dirty": false,
+    "modified_tracked": [],
+    "short": "8cce9b9",
+    "tag": "thesis-test-v1",
+    "untracked_code_files": []
+  },
+  "git_tag": "thesis-test-v1",
+  "inputs": {
+    "corpus_manifest_sha256": "988a28b5723ec438b35aad9a355c9bc038d333a4ac5cfe0da2f33bb647327daa",
+    "questions": {
+      "path": "data/versions/thesis-v0.2/inputs/test_questions.jsonl",
+      "sha256": "3dfced534efac5ff9d750e1ab13b0e0a6dedfc25264dd6fec104fead83c7d158"
+    },
+    "retrieval": {
+      "manifest_sha256": "a7c536db4af39ef030868989d24b3fd8ee23504574dc0c9004307ecf8e4aaf01",
+      "path": "experiments/retrieval/medqa-textbooks-en-v1__bm25_k10/test.jsonl",
+      "sha256": "6c2c2e593d035bf08bb42e4f0a15dde2e1d7e6b570293d624f34d12fe34424d9"
+    }
+  },
+  "limit": null,
+  "max_cost_usd": 8.88,
+  "model_config": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "options": {
+      "repair_budget": 2
+    },
+    "reasoning_effort": "medium",
+    "sampling_parameters": "none (not sent)"
+  },
+  "passage_ids": {
+    "mq_05861c436716ec18f0778bf45a65f70997d07cd452cddb50bc2235aee036a43d": [
+      "InternalMed_Harrison:001236",
+      "InternalMed_Harrison:012548",
+      "InternalMed_Harrison:001216",
+      "Pharmacology_Katzung:000933",
+      "First_Aid_Step2:000013",
+      "InternalMed_Harrison:002480",
+      "InternalMed_Harrison:001243",
+      "InternalMed_Harrison:001239",
+      "First_Aid_Step2:000009",
+      "Neurology_Adams:002233"
+    ],
+    "mq_091aabf3f53d13170f9737558a09585d256f0d9c7cc5a8e3a09839129a209d70": [
+      "Pharmacology_Katzung:000835",
+      "Pharmacology_Katzung:000893",
+      "Pharmacology_Katzung:002520",
+      "InternalMed_Harrison:001996",
+      "First_Aid_Step2:000022",
+      "InternalMed_Harrison:014332",
+      "First_Aid_Step2:000051",
+      "First_Aid_Step2:000672",
+      "Physiology_Levy:001209",
+      "Pharmacology_Katzung:001273"
+    ],
+    "mq_0a7d81ed4d543350f6b1fae3a43778b490d47f3ac54c6a7a96889ffa9d3399d1": [
+      "First_Aid_Step2:000027",
+      "InternalMed_Harrison:013257",
+      "Pharmacology_Katzung:000835",
+      "Anatomy_Gray:000182",
+      "InternalMed_Harrison:012170",
+      "First_Aid_Step2:000028",
+      "InternalMed_Harrison:013479",
+      "Pharmacology_Katzung:000999",
+      "Obstentrics_Williams:004490",
+      "Pharmacology_Katzung:003329"
+    ],
+    "mq_0bbe56b9e72c1c880f8ff630f058ec70f0588169ea6fe44d5cddd34198ea8e17": [
+      "Pharmacology_Katzung:004697",
+      "Pharmacology_Katzung:000673",
+      "Surgery_Schwartz:003699",
+      "Biochemistry_Lippincott:001306",
+      "Pharmacology_Katzung:003329",
+      "InternalMed_Harrison:000957",
+      "InternalMed_Harrison:013070",
+      "InternalMed_Harrison:012849",
+      "Pharmacology_Katzung:001377",
+      "First_Aid_Step2:000026"
+    ],
+    "mq_11c32a243c25f448322e2cdfb885eb1b1ed316c5dd69850b273687cf495439c2": [
+      "Neurology_Adams:002253",
+      "Pediatrics_Nelson:000888",
+      "Pharmacology_Katzung:004697",
+      "Neurology_Adams:003119",
+      "Gynecology_Novak:001606",
+      "First_Aid_Step2:000045",
+      "InternalMed_Harrison:002051",
+      "Obstentrics_Williams:004245",
+      "Pharmacology_Katzung:000835",
+      "InternalMed_Harrison:001243"
+    ],
+    "mq_17a57ddf62f08005aac8b6f4f736c8cccb0fc059eb12d639726e5f33555f2e28": [
+      "Anatomy_Gray:000380",
+      "Pharmacology_Katzung:002520",
+      "Pharmacology_Katzung:004697",
+      "Pharmacology_Katzung:001780",
+      "Biochemistry_Lippincott:001306",
+      "InternalMed_Harrison:002072",
+      "First_Aid_Step2:000672",
+      "Pharmacology_Katzung:003329",
+      "First_Aid_Step2:000668",
+      "InternalMed_Harrison:001931"
+    ],
+    "mq_19a7ae8227bd10dae271b42fc151ab52cab31861c22bcb07103847475d9f300c": [
+      "Biochemistry_Lippincott:001306",
+      "Pharmacology_Katzung:004697",
+      "Pharmacology_Katzung:003329",
+      "InternalMed_Harrison:014465",
+      "InternalMed_Harrison:002072",
+      "Pharmacology_Katzung:000835",
+      "Pharmacology_Katzung:000673",
+      "Anatomy_Gray:000183",
+      "Anatomy_Gray:000366",
+      "Pharmacology_Katzung:001780"
+    ],
+    "mq_1e35a856f681e4cd8e6decc0c1864a57d0e05ed568adfeda7a2e7e4c70d27749": [
+      "First_Aid_Step2:000746",
+      "Pediatrics_Nelson:002024",
+      "First_Aid_Step1:000178",
+      "InternalMed_Harrison:002032",
+      "Pediatrics_Nelson:001990",
+      "InternalMed_Harrison:012849",
+      "InternalMed_Harrison:002072",
+      "Pediatrics_Nelson:002026",
+      "First_Aid_Step2:000006",
+      "InternalMed_Harrison:012959"
+    ],
+    "mq_21369b80b18fbe79a483d8792faef8b417cc3c68c5e5e57571532344860907a3": [
+      "Pediatrics_Nelson:001995",
+      "InternalMed_Harrison:012176",
+      "First_Aid_Step2:000003",
+      "InternalMed_Harrison:012143",
+      "Obstentrics_Williams:004405",
+      "Pharmacology_Katzung:003329",
+      "Pediatrics_Nelson:002010",
+      "Pharmacology_Katzung:000896",
+      "First_Aid_Step2:000010",
+      "Physiology_Levy:001059"
+    ],
+    "mq_28dfd090e8b8f4003eebe36f1b2d15d21262a2c3e78547ec4204f839f1c9e209": [
+      "Pharmacology_Katzung:004697",
+      "Obstentrics_Williams:005960",
+      "First_Aid_Step2:000838",
+      "InternalMed_Harrison:003067",
+      "Pathology_Robbins:001600",
+      "Pharmacology_Katzung:000758",
+      "Pharmacology_Katzung:000999",
+      "InternalMed_Harrison:005587",
+      "Pharmacology_Katzung:003786",
+      "InternalMed_Harrison:014465"
+    ],
+    "mq_2f2c93e81a637268e4c9badcb75a62c9f501baa2f83faae36b420b927ffee54e": [
+      "InternalMed_Harrison:013115",
+      "InternalMed_Harrison:013092",
+      "InternalMed_Harrison:014731",
+      "InternalMed_Harrison:013914",
+      "InternalMed_Harrison:014458",
+      "InternalMed_Harrison:013917",
+      "InternalMed_Harrison:001971",
+      "InternalMed_Harrison:013913",
+      "InternalMed_Harrison:013912",
+      "InternalMed_Harrison:001934"
+    ],
+    "mq_330525b047526b591b18f29b9f44a9bfb9da433823410d179b8c1d8c1a6e7a0c": [
+      "Surgery_Schwartz:000953",
+      "Surgery_Schwartz:000856",
+      "Surgery_Schwartz:000841",
+      "InternalMed_Harrison:014249",
+      "Surgery_Schwartz:000840",
+      "Surgery_Schwartz:000647",
+      "Surgery_Schwartz:000954",
+      "Surgery_Schwartz:000864",
+      "Surgery_Schwartz:000682",
+      "Pharmacology_Katzung:002520"
+    ],
+    "mq_37e2c2f3ffde349b25dd2ea5c8d05167c1d1ba431297e18ae175d5898574ab42": [
+      "Pediatrics_Nelson:002024",
+      "InternalMed_Harrison:002061",
+      "Pediatrics_Nelson:002026",
+      "InternalMed_Harrison:012849",
+      "InternalMed_Harrison:013133",
+      "First_Aid_Step2:000010",
+      "InternalMed_Harrison:002037",
+      "Pediatrics_Nelson:001990",
+      "First_Aid_Step2:000746",
+      "InternalMed_Harrison:012775"
+    ],
+    "mq_703b4c2730e2deb11a9e0009afddf550830b8fc7d4c7a7f8afacf15115d3226b": [
+      "Pharmacology_Katzung:003329",
+      "Pediatrics_Nelson:001182",
+      "Pharmacology_Katzung:003503",
+      "Anatomy_Gray:000392",
+      "Pharmacology_Katzung:002359",
+      "Biochemistry_Lippincott:001370",
+      "Psichiatry_DSM-5:001261",
+      "Psichiatry_DSM-5:001245",
+      "Psichiatry_DSM-5:000552",
+      "InternalMed_Harrison:000152"
+    ],
+    "mq_70f5eb122612d9f85df367858f6cd11ee5a8285042519ebae5c09cf5e4e32bd8": [
+      "InternalMed_Harrison:012115",
+      "First_Aid_Step2:000552",
+      "InternalMed_Harrison:002061",
+      "First_Aid_Step2:000551",
+      "Pediatrics_Nelson:002029",
+      "InternalMed_Harrison:012780",
+      "InternalMed_Harrison:002046",
+      "Pediatrics_Nelson:000891",
+      "Pediatrics_Nelson:002035",
+      "InternalMed_Harrison:002041"
+    ],
+    "mq_73710f71d011f2798b1ce71bfb567d0e62852e24a1ab7fded55d75a207a72649": [
+      "Pediatrics_Nelson:001554",
+      "First_Aid_Step2:000487",
+      "InternalMed_Harrison:004059",
+      "Pharmacology_Katzung:003443",
+      "First_Aid_Step2:000320",
+      "InternalMed_Harrison:007133",
+      "InternalMed_Harrison:006767",
+      "InternalMed_Harrison:014465",
+      "InternalMed_Harrison:007219",
+      "InternalMed_Harrison:007136"
+    ],
+    "mq_9c73874479baa5a53461d21fd3e16ed136b8f235d7d1e72a2ff4007c97f71f9e": [
+      "InternalMed_Harrison:012849",
+      "InternalMed_Harrison:012873",
+      "InternalMed_Harrison:002031",
+      "InternalMed_Harrison:012110",
+      "InternalMed_Harrison:012875",
+      "InternalMed_Harrison:002041",
+      "Pediatrics_Nelson:001990",
+      "InternalMed_Harrison:002032",
+      "InternalMed_Harrison:002049",
+      "First_Aid_Step2:000550"
+    ],
+    "mq_9d945e0ec10bd87884fed08dad22aebd8c1523d403d712bf3e6a8fc5bab1eb2c": [
+      "InternalMed_Harrison:012748",
+      "InternalMed_Harrison:002021",
+      "InternalMed_Harrison:002057",
+      "Pediatrics_Nelson:002024",
+      "InternalMed_Harrison:002039",
+      "InternalMed_Harrison:002064",
+      "InternalMed_Harrison:002025",
+      "InternalMed_Harrison:012816",
+      "InternalMed_Harrison:012849",
+      "InternalMed_Harrison:012942"
+    ],
+    "mq_a23a0d056298452a3141ea2ed80ca8c475d01b41193e6a222b11faf9a796d849": [
+      "Pharmacology_Katzung:000835",
+      "Pediatrics_Nelson:001533",
+      "InternalMed_Harrison:000444",
+      "Pharmacology_Katzung:000611",
+      "InternalMed_Harrison:008067",
+      "Pediatrics_Nelson:001951",
+      "InternalMed_Harrison:001942",
+      "Pharmacology_Katzung:000673",
+      "Pharmacology_Katzung:000758",
+      "Biochemistry_Lippincott:001306"
+    ],
+    "mq_b64cff7c80b8fc435190da5acd4cdff643353462585f2311e5a0e3f04fb421ae": [
+      "Pathoma_Husain:000106",
+      "InternalMed_Harrison:012159",
+      "Pharmacology_Katzung:001780",
+      "Pharmacology_Katzung:003503",
+      "First_Aid_Step2:000023",
+      "Pharmacology_Katzung:004697",
+      "InternalMed_Harrison:013479",
+      "Pharmacology_Katzung:003329",
+      "Anatomy_Gray:000380",
+      "InternalMed_Harrison:013311"
+    ],
+    "mq_b8590d478c369bd6b45d1a7bbbefe082e5cba0efb4406b161a84da955d8a4d07": [
+      "InternalMed_Harrison:001241",
+      "Pediatrics_Nelson:002001",
+      "InternalMed_Harrison:012575",
+      "InternalMed_Harrison:001213",
+      "Pediatrics_Nelson:002554",
+      "Neurology_Adams:002231",
+      "Neurology_Adams:001904",
+      "InternalMed_Harrison:001225",
+      "First_Aid_Step2:000399",
+      "InternalMed_Harrison:001216"
+    ],
+    "mq_b9a2286e859a39da42681e86d9acb246d3dbb870ffb2e209270bf4c1d889b463": [
+      "Pharmacology_Katzung:001780",
+      "Pharmacology_Katzung:004697",
+      "InternalMed_Harrison:008067",
+      "Pharmacology_Katzung:002520",
+      "InternalMed_Harrison:013340",
+      "Pharmacology_Katzung:003329",
+      "Pediatrics_Nelson:002036",
+      "First_Aid_Step2:000673",
+      "Anatomy_Gray:000665",
+      "Biochemistry_Lippincott:001306"
+    ],
+    "mq_c07caf85c639663199af19fa503eff9e0fccb665e893472a8e93dc2956182a7c": [
+      "Pharmacology_Katzung:000893",
+      "Pharmacology_Katzung:004697",
+      "InternalMed_Harrison:013257",
+      "First_Aid_Step1:000192",
+      "First_Aid_Step2:000023",
+      "First_Aid_Step2:000026",
+      "InternalMed_Harrison:012322",
+      "Pediatrics_Nelson:002002",
+      "First_Aid_Step2:000022",
+      "First_Aid_Step2:000010"
+    ],
+    "mq_c4a495bda70bd6b588e89b84f5adb954e77714cf2845c15f80c36795448a5bff": [
+      "Pharmacology_Katzung:000673",
+      "InternalMed_Harrison:022451",
+      "InternalMed_Harrison:002536",
+      "InternalMed_Harrison:002494",
+      "Surgery_Schwartz:006309",
+      "Pharmacology_Katzung:003106",
+      "InternalMed_Harrison:000412",
+      "InternalMed_Harrison:002527",
+      "Gynecology_Novak:002387",
+      "InternalMed_Harrison:014786"
+    ],
+    "mq_d138f56a33d18d0341318ca7e2f1db87181b74d3d7befb631c487207f5e6b022": [
+      "Biochemistry_Lippincott:001373",
+      "InternalMed_Harrison:012113",
+      "Pediatrics_Nelson:001992",
+      "First_Aid_Step2:000550",
+      "InternalMed_Harrison:003243",
+      "InternalMed_Harrison:006077",
+      "InternalMed_Harrison:010754",
+      "Biochemistry_Lippincott:001371",
+      "InternalMed_Harrison:012960",
+      "InternalMed_Harrison:015398"
+    ],
+    "mq_d5819cff5d6a85ae44470ba4a4618172476f606fd8f5c89df37d94e218792e8a": [
+      "Pharmacology_Katzung:002520",
+      "Pharmacology_Katzung:003329",
+      "Pharmacology_Katzung:000099",
+      "Pharmacology_Katzung:000758",
+      "Pharmacology_Katzung:004697",
+      "Pharmacology_Katzung:000673",
+      "Anatomy_Gray:000177",
+      "Pharmacology_Katzung:001780",
+      "First_Aid_Step2:000023",
+      "Anatomy_Gray:000182"
+    ],
+    "mq_deb13a78384e054ee263801f343980b06d931a99b88113514891d99829babb6a": [
+      "First_Aid_Step2:000550",
+      "InternalMed_Harrison:012113",
+      "InternalMed_Harrison:012849",
+      "InternalMed_Harrison:002041",
+      "First_Aid_Step1:000178",
+      "First_Aid_Step2:000746",
+      "Pathology_Robbins:000960",
+      "InternalMed_Harrison:002044",
+      "InternalMed_Harrison:012110",
+      "InternalMed_Harrison:002046"
+    ],
+    "mq_e4120b536bf39418f3c0eb1362647ab2f35f801c0d68847af0f11586fc1b4f34": [
+      "InternalMed_Harrison:002032",
+      "InternalMed_Harrison:002053",
+      "InternalMed_Harrison:002020",
+      "InternalMed_Harrison:002057",
+      "InternalMed_Harrison:002037",
+      "InternalMed_Harrison:012849",
+      "First_Aid_Step2:000746",
+      "InternalMed_Harrison:002054",
+      "InternalMed_Harrison:012348",
+      "InternalMed_Harrison:002051"
+    ]
+  },
+  "question_ids": [
+    "mq_05861c436716ec18f0778bf45a65f70997d07cd452cddb50bc2235aee036a43d",
+    "mq_091aabf3f53d13170f9737558a09585d256f0d9c7cc5a8e3a09839129a209d70",
+    "mq_0a7d81ed4d543350f6b1fae3a43778b490d47f3ac54c6a7a96889ffa9d3399d1",
+    "mq_0bbe56b9e72c1c880f8ff630f058ec70f0588169ea6fe44d5cddd34198ea8e17",
+    "mq_11c32a243c25f448322e2cdfb885eb1b1ed316c5dd69850b273687cf495439c2",
+    "mq_17a57ddf62f08005aac8b6f4f736c8cccb0fc059eb12d639726e5f33555f2e28",
+    "mq_19a7ae8227bd10dae271b42fc151ab52cab31861c22bcb07103847475d9f300c",
+    "mq_1e35a856f681e4cd8e6decc0c1864a57d0e05ed568adfeda7a2e7e4c70d27749",
+    "mq_21369b80b18fbe79a483d8792faef8b417cc3c68c5e5e57571532344860907a3",
+    "mq_28dfd090e8b8f4003eebe36f1b2d15d21262a2c3e78547ec4204f839f1c9e209",
+    "mq_2f2c93e81a637268e4c9badcb75a62c9f501baa2f83faae36b420b927ffee54e",
+    "mq_330525b047526b591b18f29b9f44a9bfb9da433823410d179b8c1d8c1a6e7a0c",
+    "mq_37e2c2f3ffde349b25dd2ea5c8d05167c1d1ba431297e18ae175d5898574ab42",
+    "mq_703b4c2730e2deb11a9e0009afddf550830b8fc7d4c7a7f8afacf15115d3226b",
+    "mq_70f5eb122612d9f85df367858f6cd11ee5a8285042519ebae5c09cf5e4e32bd8",
+    "mq_73710f71d011f2798b1ce71bfb567d0e62852e24a1ab7fded55d75a207a72649",
+    "mq_9c73874479baa5a53461d21fd3e16ed136b8f235d7d1e72a2ff4007c97f71f9e",
+    "mq_9d945e0ec10bd87884fed08dad22aebd8c1523d403d712bf3e6a8fc5bab1eb2c",
+    "mq_a23a0d056298452a3141ea2ed80ca8c475d01b41193e6a222b11faf9a796d849",
+    "mq_b64cff7c80b8fc435190da5acd4cdff643353462585f2311e5a0e3f04fb421ae",
+    "mq_b8590d478c369bd6b45d1a7bbbefe082e5cba0efb4406b161a84da955d8a4d07",
+    "mq_b9a2286e859a39da42681e86d9acb246d3dbb870ffb2e209270bf4c1d889b463",
+    "mq_c07caf85c639663199af19fa503eff9e0fccb665e893472a8e93dc2956182a7c",
+    "mq_c4a495bda70bd6b588e89b84f5adb954e77714cf2845c15f80c36795448a5bff",
+    "mq_d138f56a33d18d0341318ca7e2f1db87181b74d3d7befb631c487207f5e6b022",
+    "mq_d5819cff5d6a85ae44470ba4a4618172476f606fd8f5c89df37d94e218792e8a",
+    "mq_deb13a78384e054ee263801f343980b06d931a99b88113514891d99829babb6a",
+    "mq_e4120b536bf39418f3c0eb1362647ab2f35f801c0d68847af0f11586fc1b4f34"
+  ],
+  "repair_budget": 2,
+  "retry_policy": "at most 1 retry, only on network or rate-limit errors; SDK auto-retry disabled",
+  "run_id": "20261201T082650Z_C3_test_8cce9b9",
+  "software": {
+    "openai": "2.34.0",
+    "python": "3.11.3"
+  },
+  "split": "test",
+  "started_at": "2026-12-01T08:26:50.969002+00:00"
+}

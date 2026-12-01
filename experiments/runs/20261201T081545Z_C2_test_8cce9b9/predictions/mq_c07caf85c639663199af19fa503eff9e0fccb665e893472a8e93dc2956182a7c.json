@@ -1,0 +1,315 @@
+{
+  "answer": "A",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "The pain is recurrent and occurs when she exerts herself or when she is outside during cold weather.",
+        "sentence": "Her retrosternal discomfort is triggered by exertion or cold and resolves with rest."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step2:000023"
+        ],
+        "question_quote": null,
+        "sentence": "Exertional retrosternal discomfort relieved by rest is characteristic of angina from transient myocardial ischemia."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step1:000192"
+        ],
+        "question_quote": null,
+        "sentence": "The recent increase in episode frequency raises concern for unstable angina despite a nonischemic ECG and normal initial cardiac markers."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "If serial evaluation shows no high-risk features requiring early angiography, pharmacologic stress imaging is the best listed next test because she is unlikely to achieve an adequate treadmill workload while using crutches without her prosthesis."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012322"
+        ],
+        "question_quote": null,
+        "sentence": "Pharmacologic myocardial perfusion imaging can reveal a regional perfusion defect during stress that resolves at rest, demonstrating inducible ischemia."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p3",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Patient",
+          "passage_ids": [],
+          "question_quote": "A 58-year-old woman"
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": true,
+          "label": "Crutches",
+          "passage_ids": [],
+          "question_quote": "walks with crutches"
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Resting ECG findings",
+          "passage_ids": [],
+          "question_quote": "An ECG shows a normal sinus rhythm without any signs of ischemia."
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Serum cardiac marker levels",
+          "passage_ids": [],
+          "question_quote": "Serum cardiac markers are within the reference range."
+        },
+        {
+          "grounding": "passages",
+          "id": "o5",
+          "is_question_finding": false,
+          "label": "Stress and rest myocardial perfusion images",
+          "passage_ids": [
+            "InternalMed_Harrison:012322"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Transient myocardial ischemia",
+          "passage_ids": [
+            "First_Aid_Step2:000023"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Pharmacologic coronary stress",
+          "passage_ids": [
+            "InternalMed_Harrison:012322"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Myocardial perfusion scanning under pharmacologic stress",
+          "passage_ids": [
+            "InternalMed_Harrison:012322"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "p4",
+          "label": "Walking with crutches while awaiting a prosthesis",
+          "passage_ids": [],
+          "question_quote": "She is currently waiting for a new prosthesis and walks with crutches."
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "First_Aid_Step2:000023"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:012322"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p1",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:012322"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "InternalMed_Harrison:012322"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "o5",
+          "type": "result"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "InternalMed_Harrison:012322"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "question",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": "walks with crutches",
+          "source_id": "o2",
+          "target_id": "p4",
+          "type": "instrument"
+        },
+        {
+          "grounding": "question",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": "She is currently waiting for a new prosthesis and walks with crutches.",
+          "source_id": "o1",
+          "target_id": "p4",
+          "type": "exhibition"
+        },
+        {
+          "grounding": "question",
+          "id": "r8",
+          "passage_ids": [],
+          "question_quote": "An ECG shows a normal sinus rhythm without any signs of ischemia.",
+          "source_id": "o1",
+          "target_id": "o3",
+          "type": "exhibition"
+        },
+        {
+          "grounding": "question",
+          "id": "r9",
+          "passage_ids": [],
+          "question_quote": "Serum cardiac markers are within the reference range.",
+          "source_id": "o1",
+          "target_id": "o4",
+          "type": "exhibition"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Episodic retrosternal discomfort relieved by rest",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "The symptoms resolve spontaneously when she stops or sits down for a while."
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "No ischemic changes",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "without any signs of ischemia"
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Within reference range",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "Serum cardiac markers are within the reference range."
+        },
+        {
+          "grounding": "passages",
+          "id": "s4",
+          "is_question_finding": false,
+          "label": "Reversible regional perfusion defect if ischemia is provoked",
+          "owner_object_id": "o5",
+          "passage_ids": [
+            "InternalMed_Harrison:012322"
+          ],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r1",
+        "p1",
+        "r2",
+        "p2",
+        "r3",
+        "p3"
+      ]
+    }
+  },
+  "question_id": "mq_c07caf85c639663199af19fa503eff9e0fccb665e893472a8e93dc2956182a7c",
+  "run_id": "20261201T081545Z_C2_test_8cce9b9",
+  "validity": "valid"
+}

@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 21,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 23.514,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_b8590d478c369bd6b45d1a7bbbefe082e5cba0efb4406b161a84da955d8a4d07",
+  "raw_text": "{\n  \"answer\": \"A\",\n  \"explanation\": [\n    {\n      \"sentence\": \"She became pale and diaphoretic before losing consciousness while seated and being tattooed.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"She was seated and was being tattooed on her right upper flank when she became diaphoretic, pale, and passed out.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Pain is a classic trigger for vasovagal syncope, and pallor and diaphoresis are characteristic prodromal signs.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:001225\", \"Pediatrics_Nelson:002001\"]\n    },\n    {\n      \"sentence\": \"She had a few seconds of limb jerking and regained consciousness within half a minute with immediate full orientation.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"She regained consciousness within half a minute and was alert and fully oriented immediately.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Brief jerks can accompany syncope, and rapid, complete recovery favors syncope over an epileptic seizure.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Pediatrics_Nelson:002554\", \"InternalMed_Harrison:001213\"]\n    },\n    {\n      \"sentence\": \"The absence of a postural change argues against orthostatic syncope, and the painful trigger and typical prodrome favor a vasovagal episode over a cardiac cause despite the incomplete right bundle branch block.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Patient\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"A 24-year-old woman\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Tattooing stimulus\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"being tattooed on her right upper flank\",\n        \"passage_ids\": []\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Vasovagal syncope (reflex episode)\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:001213\", \"InternalMed_Harrison:001225\"]\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Transient global cerebral hypoperfusion\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:001213\"]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Restoration of cerebral perfusion\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Seated\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"She was seated\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Pale and diaphoretic before loss of consciousness\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"she became diaphoretic, pale, and passed out\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s3\",\n        \"label\": \"Transiently unconscious\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"passed out\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s4\",\n        \"label\": \"Brief limb jerking\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"her arms and legs moved in a jerky fashion for a few seconds\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s5\",\n        \"label\": \"Rapidly awake and fully oriented\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"She regained consciousness within half a minute and was alert and fully oriented immediately.\",\n        \"passage_ids\": []\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o2\",\n        \"target_id\": \"p1\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:002001\"]\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:001213\", \"Pediatrics_Nelson:002001\"]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:001213\"]\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s4\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:002554\", \"Neurology_Adams:002231\"]\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"input_state\",\n        \"source_id\": \"s3\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r7\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"s5\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"answer_element_id\": \"p1\",\n    \"support_path\": [\"s2\", \"r2\", \"p1\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "919e7d754e6867065fa4d3ddd0d591beee570b603c6689b81e17cda855c6c5e4"
+  },
+  "response_id": "resp_0a45f507f118000c016b0e83e9704887d0bc7255920d06007a",
+  "round": 0,
+  "run_id": "20261201T081545Z_C2_test_8cce9b9",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 23.514,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 6338,
+    "output_tokens": 1818,
+    "reasoning_tokens": 224
+  }
+}

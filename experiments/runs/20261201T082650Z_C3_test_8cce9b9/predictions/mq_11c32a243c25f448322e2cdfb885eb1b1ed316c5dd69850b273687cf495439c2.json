@@ -1,0 +1,1379 @@
+{
+  "answer": "C",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 2,
+    "last_round": 2,
+    "repair_rounds_used": 2,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "C",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "InternalMed_Harrison:001243"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Fragment detachment does not necessarily take the residual tumor out of its large, pedunculated state.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The fragment changes from freely circulating to lodged during p2, so it is not an unchanged instrument.",
+            "source": "verifier",
+            "target_id": "r4",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path skips the inference of atrial myxoma and goes directly from the tumor's morphology to fragmentation, leaving out the diagnostic step that explains the embolic risk.",
+            "source": "verifier",
+            "target_id": "s4",
+            "target_known": true
+          }
+        ],
+        "n_findings": 3,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a large, pedunculated tumor in the left atrium",
+              "sentence": "Echocardiography shows a large, pedunculated tumor in the left atrium."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "This appearance is characteristic of an atrial myxoma, which can produce a diastolic murmur by intermittently obstructing mitral inflow."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "A tumor fragment or overlying thrombus can enter the systemic circulation and lodge in an artery, causing acute arterial occlusion."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Abrupt hypotension and sudden death are possible with severe mitral inflow obstruction, but systemic embolization can occur without preceding obstructive symptoms."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The mass is more consistent with a myxoma than an infected valvular vegetation, so septic embolism is less likely."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s4",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Left atrial tumor",
+                "passage_ids": [],
+                "question_quote": "tumor in the left atrium"
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Tumor fragment in systemic circulation",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Systemic artery",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": true,
+                "label": "New diastolic murmur",
+                "passage_ids": [],
+                "question_quote": "new onset diastolic murmur"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Fragment detachment and entry into systemic circulation",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Embolus lodging in a systemic artery",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Intermittent obstruction of mitral inflow",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p1",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o2",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o2",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s3",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "o4",
+                "type": "result"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Large and pedunculated",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "large, pedunculated tumor"
+              },
+              {
+                "grounding": "none",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Partially fragmented",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Patent",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Acute arterial occlusion",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r1",
+              "p1",
+              "r3",
+              "o2",
+              "r4",
+              "p2",
+              "r6",
+              "s4"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Left atrial tumor",
+            "question_quote": "tumor in the left atrium"
+          },
+          {
+            "id": "o4",
+            "label": "New diastolic murmur",
+            "question_quote": "new onset diastolic murmur"
+          },
+          {
+            "id": "s1",
+            "label": "Large and pedunculated",
+            "question_quote": "large, pedunculated tumor"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "C",
+        "findings": [
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path traverses r1 backward and then treats friable tissue as a consequence of the observed morphology, rather than using that morphology to infer a likely myxoma and linking it to the risk of embolization.",
+            "source": "verifier",
+            "target_id": "s4",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Fragment detachment does not use up the surface tissue; the same tissue persists as a detached, circulating fragment.",
+            "source": "verifier",
+            "target_id": "r10",
+            "target_known": true
+          }
+        ],
+        "n_findings": 2,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a large, pedunculated tumor in the left atrium",
+              "sentence": "Echocardiography shows a large, pedunculated tumor in the left atrium."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "This appearance is characteristic of an atrial myxoma, which can produce a diastolic murmur by intermittently obstructing mitral inflow."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "A tumor fragment or overlying thrombus can enter the systemic circulation and lodge in an artery, causing acute arterial occlusion."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Abrupt hypotension and sudden death are possible with severe mitral inflow obstruction, but systemic embolization can occur without preceding obstructive symptoms."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The mass is more consistent with a myxoma than an infected valvular vegetation, so septic embolism is less likely."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s4",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Left atrial tumor",
+                "passage_ids": [],
+                "question_quote": "tumor in the left atrium"
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Tumor fragment",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Systemic artery",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": true,
+                "label": "New diastolic murmur",
+                "passage_ids": [],
+                "question_quote": "new onset diastolic murmur"
+              },
+              {
+                "grounding": "none",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Friable surface tissue of the atrial myxoma",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Fragment detachment and entry into systemic circulation",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Embolus lodging in a systemic artery",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Intermittent obstruction of mitral inflow",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Growth of a pedunculated left atrial myxoma",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o2",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s5",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s3",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "o4",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "o5",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r10",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o5",
+                "target_id": "p1",
+                "type": "consumption"
+              },
+              {
+                "grounding": "none",
+                "id": "r11",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r12",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s6",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Large and pedunculated",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "large, pedunculated tumor"
+              },
+              {
+                "grounding": "none",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Partially fragmented",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Patent",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Acute arterial occlusion",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s5",
+                "is_question_finding": false,
+                "label": "Freely circulating in systemic arterial blood",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s6",
+                "is_question_finding": false,
+                "label": "Lodged in a systemic artery",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r1",
+              "p4",
+              "r9",
+              "o5",
+              "r10",
+              "p1",
+              "r11",
+              "s5",
+              "r4",
+              "p2",
+              "r6",
+              "s4"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Left atrial tumor",
+            "question_quote": "tumor in the left atrium"
+          },
+          {
+            "id": "o4",
+            "label": "New diastolic murmur",
+            "question_quote": "new onset diastolic murmur"
+          },
+          {
+            "id": "s1",
+            "label": "Large and pedunculated",
+            "question_quote": "large, pedunculated tumor"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "C",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The input-state link implies that fragmentation takes the tumor out of its large, pedunculated state, but shedding a fragment changes the tumor's integrity without necessarily changing either feature.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "Transthoracic echocardiography reveals a large, pedunculated tumor in the left atrium",
+              "sentence": "Echocardiography shows a large, pedunculated tumor in the left atrium."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "This appearance is characteristic of an atrial myxoma, which can produce a diastolic murmur by intermittently obstructing mitral inflow."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "A tumor fragment or overlying thrombus can enter the systemic circulation and lodge in an artery, causing acute arterial occlusion."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Abrupt hypotension and sudden death are possible with severe mitral inflow obstruction, but systemic embolization can occur without preceding obstructive symptoms."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The mass is more consistent with a myxoma than an infected valvular vegetation, so septic embolism is less likely."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s4",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Left atrial tumor",
+                "passage_ids": [],
+                "question_quote": "tumor in the left atrium"
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Myxoma tissue",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Systemic artery",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": true,
+                "label": "New diastolic murmur",
+                "passage_ids": [],
+                "question_quote": "new onset diastolic murmur"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Myxoma fragmentation and entry of detached tissue into systemic circulation",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Embolus lodging in a systemic artery",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Intermittent obstruction of mitral inflow",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Growth of a pedunculated left atrial myxoma",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p1",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s5",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s3",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "o4",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "o2",
+                "type": "aggregation"
+              },
+              {
+                "grounding": "none",
+                "id": "r10",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s7",
+                "target_id": "p1",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r11",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r12",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s6",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Large and pedunculated",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "large, pedunculated tumor"
+              },
+              {
+                "grounding": "none",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Partially fragmented",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Patent",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Acute arterial occlusion",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s5",
+                "is_question_finding": false,
+                "label": "Detached and circulating in systemic arterial blood",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s6",
+                "is_question_finding": false,
+                "label": "Lodged in a systemic artery",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s7",
+                "is_question_finding": false,
+                "label": "Attached to the tumor surface",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r3",
+              "p1",
+              "r11",
+              "s5",
+              "r4",
+              "p2",
+              "r6",
+              "s4"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Left atrial tumor",
+            "question_quote": "tumor in the left atrium"
+          },
+          {
+            "id": "o4",
+            "label": "New diastolic murmur",
+            "question_quote": "new onset diastolic murmur"
+          },
+          {
+            "id": "s1",
+            "label": "Large and pedunculated",
+            "question_quote": "large, pedunculated tumor"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 2,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "budget_exhausted"
+  },
+  "invalid_reason": null,
+  "n_calls": 7,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "Transthoracic echocardiography reveals a large, pedunculated tumor in the left atrium",
+        "sentence": "Echocardiography shows a large, pedunculated tumor in the left atrium."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "This appearance is characteristic of an atrial myxoma, which can produce a diastolic murmur by intermittently obstructing mitral inflow."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "A tumor fragment or overlying thrombus can enter the systemic circulation and lodge in an artery, causing acute arterial occlusion."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Abrupt hypotension and sudden death are possible with severe mitral inflow obstruction, but systemic embolization can occur without preceding obstructive symptoms."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The mass is more consistent with a myxoma than an infected valvular vegetation, so septic embolism is less likely."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "s4",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Left atrial tumor",
+          "passage_ids": [],
+          "question_quote": "tumor in the left atrium"
+        },
+        {
+          "grounding": "none",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Myxoma tissue",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Systemic artery",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": true,
+          "label": "New diastolic murmur",
+          "passage_ids": [],
+          "question_quote": "new onset diastolic murmur"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Myxoma fragmentation and entry of detached tissue into systemic circulation",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Embolus lodging in a systemic artery",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p3",
+          "label": "Intermittent obstruction of mitral inflow",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p4",
+          "label": "Growth of a pedunculated left atrial myxoma",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p1",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s5",
+          "target_id": "p2",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s3",
+          "target_id": "p2",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p3",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r8",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "o4",
+          "type": "result"
+        },
+        {
+          "grounding": "none",
+          "id": "r9",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "o2",
+          "type": "aggregation"
+        },
+        {
+          "grounding": "none",
+          "id": "r10",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s7",
+          "target_id": "p1",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r11",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s5",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r12",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s6",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Large and pedunculated",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "large, pedunculated tumor"
+        },
+        {
+          "grounding": "none",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "Partially fragmented",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Patent",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "s4",
+          "is_question_finding": false,
+          "label": "Acute arterial occlusion",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "s5",
+          "is_question_finding": false,
+          "label": "Detached and circulating in systemic arterial blood",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "s6",
+          "is_question_finding": false,
+          "label": "Lodged in a systemic artery",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "s7",
+          "is_question_finding": false,
+          "label": "Attached to the tumor surface",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r3",
+        "p1",
+        "r11",
+        "s5",
+        "r4",
+        "p2",
+        "r6",
+        "s4"
+      ]
+    }
+  },
+  "question_id": "mq_11c32a243c25f448322e2cdfb885eb1b1ed316c5dd69850b273687cf495439c2",
+  "run_id": "20261201T082650Z_C3_test_8cce9b9",
+  "validity": "valid"
+}

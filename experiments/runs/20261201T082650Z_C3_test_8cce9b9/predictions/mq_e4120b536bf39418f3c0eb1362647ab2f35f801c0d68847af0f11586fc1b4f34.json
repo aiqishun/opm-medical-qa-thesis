@@ -1,0 +1,806 @@
+{
+  "answer": "D",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 1,
+    "last_round": 1,
+    "repair_rounds_used": 1,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "D",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "InternalMed_Harrison:002032",
+            "InternalMed_Harrison:002037",
+            "First_Aid_Step2:000746",
+            "InternalMed_Harrison:012348"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path starts at the upright state and traverses r2 backward, treating an outcome of standing as the starting point instead of following r1 from the supine state into the maneuver.",
+            "source": "verifier",
+            "target_id": "s4",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "stand from a supine position",
+              "sentence": "An asymptomatic patient with a midsystolic murmur radiating to the carotids is asked to stand from a supine position."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:002032"
+              ],
+              "question_quote": null,
+              "sentence": "Carotid radiation is characteristic of aortic stenosis, but the question asks about the physiologic response to standing rather than the diagnosis of the murmur."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Standing causes blood to pool in the lower body, reducing venous return and initially lowering both right atrial and pulmonary capillary wedge pressures."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The baroreflex increases sympathetic drive and reduces vagal tone, steepening the pacemaker potential rather than flattening it."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The resulting increase in heart rate shortens diastole, reducing ventricular filling time per beat."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s4",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Body posture",
+                "passage_ids": [],
+                "question_quote": "stand from a supine position"
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Venous return",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Ventricular diastolic filling time",
+                "passage_ids": [
+                  "InternalMed_Harrison:012348"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "question",
+                "id": "p1",
+                "label": "Standing from supine",
+                "passage_ids": [],
+                "question_quote": "stand from a supine position"
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Gravitational venous pooling in the lower body",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Baroreflex activation following a transient fall in arterial pressure",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Sinus rate acceleration from steeper pacemaker depolarization",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "question",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": "stand from a supine position",
+                "source_id": "s1",
+                "target_id": "p1",
+                "type": "input_state"
+              },
+              {
+                "grounding": "question",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": "stand from a supine position",
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s4",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Supine",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "supine position"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Standing upright",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "stand from a supine position"
+              },
+              {
+                "grounding": "none",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Reduced",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Reduced per beat",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r2",
+              "p1",
+              "r3",
+              "p2",
+              "r5",
+              "p3",
+              "r6",
+              "p4",
+              "r7",
+              "s4"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Supine",
+            "question_quote": "supine position"
+          },
+          {
+            "id": "s2",
+            "label": "Standing upright",
+            "question_quote": "stand from a supine position"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": true,
+        "answer": "D",
+        "findings": [],
+        "n_findings": 0,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "stand from a supine position",
+              "sentence": "An asymptomatic patient with a midsystolic murmur radiating to the carotids is asked to stand from a supine position."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:002032"
+              ],
+              "question_quote": null,
+              "sentence": "Carotid radiation is characteristic of aortic stenosis, but the question asks about the physiologic response to standing rather than the diagnosis of the murmur."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Standing causes blood to pool in the lower body, reducing venous return and initially lowering both right atrial and pulmonary capillary wedge pressures."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The baroreflex increases sympathetic drive and reduces vagal tone, steepening the pacemaker potential rather than flattening it."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The resulting increase in heart rate shortens diastole, reducing ventricular filling time per beat."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s4",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Body posture",
+                "passage_ids": [],
+                "question_quote": "stand from a supine position"
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Venous return",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Ventricular diastolic filling time",
+                "passage_ids": [
+                  "InternalMed_Harrison:012348"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "question",
+                "id": "p1",
+                "label": "Standing from supine",
+                "passage_ids": [],
+                "question_quote": "stand from a supine position"
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Gravitational venous pooling in the lower body",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Baroreflex activation following a transient fall in arterial pressure",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Sinus rate acceleration from steeper pacemaker depolarization",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "question",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": "stand from a supine position",
+                "source_id": "s1",
+                "target_id": "p1",
+                "type": "input_state"
+              },
+              {
+                "grounding": "question",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": "stand from a supine position",
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s4",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Supine",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "supine position"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Standing upright",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "stand from a supine position"
+              },
+              {
+                "grounding": "none",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Reduced",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Reduced per beat",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r1",
+              "p1",
+              "r3",
+              "p2",
+              "r5",
+              "p3",
+              "r6",
+              "p4",
+              "r7",
+              "s4"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Supine",
+            "question_quote": "supine position"
+          },
+          {
+            "id": "s2",
+            "label": "Standing upright",
+            "question_quote": "stand from a supine position"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "accepted"
+  },
+  "invalid_reason": null,
+  "n_calls": 5,
+  "output": {
+    "answer": "D",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "stand from a supine position",
+        "sentence": "An asymptomatic patient with a midsystolic murmur radiating to the carotids is asked to stand from a supine position."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:002032"
+        ],
+        "question_quote": null,
+        "sentence": "Carotid radiation is characteristic of aortic stenosis, but the question asks about the physiologic response to standing rather than the diagnosis of the murmur."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Standing causes blood to pool in the lower body, reducing venous return and initially lowering both right atrial and pulmonary capillary wedge pressures."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The baroreflex increases sympathetic drive and reduces vagal tone, steepening the pacemaker potential rather than flattening it."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The resulting increase in heart rate shortens diastole, reducing ventricular filling time per beat."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "s4",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Body posture",
+          "passage_ids": [],
+          "question_quote": "stand from a supine position"
+        },
+        {
+          "grounding": "none",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Venous return",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Ventricular diastolic filling time",
+          "passage_ids": [
+            "InternalMed_Harrison:012348"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "question",
+          "id": "p1",
+          "label": "Standing from supine",
+          "passage_ids": [],
+          "question_quote": "stand from a supine position"
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Gravitational venous pooling in the lower body",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p3",
+          "label": "Baroreflex activation following a transient fall in arterial pressure",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p4",
+          "label": "Sinus rate acceleration from steeper pacemaker depolarization",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "question",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": "stand from a supine position",
+          "source_id": "s1",
+          "target_id": "p1",
+          "type": "input_state"
+        },
+        {
+          "grounding": "question",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": "stand from a supine position",
+          "source_id": "p1",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "p4",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "s4",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Supine",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "supine position"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Standing upright",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "stand from a supine position"
+        },
+        {
+          "grounding": "none",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Reduced",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "s4",
+          "is_question_finding": false,
+          "label": "Reduced per beat",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r1",
+        "p1",
+        "r3",
+        "p2",
+        "r5",
+        "p3",
+        "r6",
+        "p4",
+        "r7",
+        "s4"
+      ]
+    }
+  },
+  "question_id": "mq_e4120b536bf39418f3c0eb1362647ab2f35f801c0d68847af0f11586fc1b4f34",
+  "run_id": "20261201T082650Z_C3_test_8cce9b9",
+  "validity": "valid"
+}

@@ -1,0 +1,925 @@
+{
+  "answer": "C",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 0,
+    "last_round": 1,
+    "repair_rounds_used": 1,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "C",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "Pediatrics_Nelson:002010",
+            "Pharmacology_Katzung:000896",
+            "Physiology_Levy:001059"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path reaches pacing from the ECG pattern and slow ventricular rate alone, omitting the hypotension and poor perfusion in s3 and s4 that establish hemodynamic instability and justify immediate transcutaneous pacing.",
+            "source": "verifier",
+            "target_id": "p2",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "His pulse is 48/min and blood pressure is 89/50 mm Hg.",
+              "sentence": "The patient has a pulse of 48/min, a blood pressure of 89/50 mm Hg, and signs of poor peripheral perfusion."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a constant PR interval of 0.15 seconds with every third P wave that is nonconducted",
+              "sentence": "The ECG shows a fixed PR interval of 0.15 seconds, with every third P wave failing to conduct."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pediatrics_Nelson:002010"
+              ],
+              "question_quote": null,
+              "sentence": "Dropped beats without progressive PR prolongation indicate Mobitz type II second-degree AV block rather than Mobitz type I."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The hypotension and poor perfusion make this unstable bradycardia, so immediate transcutaneous pacing is the best next step to restore an adequate ventricular rate."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Epinephrine can temporarily support the rate and blood pressure if pacing is delayed or ineffective, but pacing directly provides ventricular beats despite the conduction block."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p2",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "ECG atrioventricular conduction pattern",
+                "passage_ids": [
+                  "Pediatrics_Nelson:002010"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Ventricular rate",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Arterial blood pressure",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Peripheral perfusion",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Intermittent conduction failure in Mobitz type II second-degree AV block",
+                "passage_ids": [
+                  "Pediatrics_Nelson:002010"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Cardiac pacing by transcutaneous ventricular stimulation",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Bradycardia-induced reduction in cardiac output",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "Pediatrics_Nelson:002010"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s2",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s5",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Fixed PR interval with every third P wave nonconducted",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "a constant PR interval of 0.15 seconds with every third P wave that is nonconducted"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Slow, with a pulse of 48/min",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "His pulse is 48/min"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Low at 89/50 mm Hg",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "blood pressure is 89/50 mm Hg"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Inadequate, with cold extremities and 4-second capillary refill",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "distal extremities are cold, and capillary refill time is 4 seconds"
+              },
+              {
+                "grounding": "none",
+                "id": "s5",
+                "is_question_finding": false,
+                "label": "Supported at an adequate paced rate",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r1",
+              "p1",
+              "r2",
+              "s2",
+              "r6",
+              "p2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Fixed PR interval with every third P wave nonconducted",
+            "question_quote": "a constant PR interval of 0.15 seconds with every third P wave that is nonconducted"
+          },
+          {
+            "id": "s2",
+            "label": "Slow, with a pulse of 48/min",
+            "question_quote": "His pulse is 48/min"
+          },
+          {
+            "id": "s3",
+            "label": "Low at 89/50 mm Hg",
+            "question_quote": "blood pressure is 89/50 mm Hg"
+          },
+          {
+            "id": "s4",
+            "label": "Inadequate, with cold extremities and 4-second capillary refill",
+            "question_quote": "distal extremities are cold, and capillary refill time is 4 seconds"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "C",
+        "findings": [
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "Pediatrics_Nelson:002010"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The relation lacks a citation for the mechanism by which Mobitz II conduction failure slows the ventricular rate: nonconducted P waves are not followed by QRS complexes.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "His pulse is 48/min and blood pressure is 89/50 mm Hg.",
+              "sentence": "The patient has a pulse of 48/min, a blood pressure of 89/50 mm Hg, and signs of poor peripheral perfusion."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a constant PR interval of 0.15 seconds with every third P wave that is nonconducted",
+              "sentence": "The ECG shows a fixed PR interval of 0.15 seconds, with every third P wave failing to conduct."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pediatrics_Nelson:002010"
+              ],
+              "question_quote": null,
+              "sentence": "Dropped beats without progressive PR prolongation indicate Mobitz type II second-degree AV block rather than Mobitz type I."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The hypotension and poor perfusion make this unstable bradycardia, so immediate transcutaneous pacing is the best next step to restore an adequate ventricular rate."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Epinephrine can temporarily support the rate and blood pressure if pacing is delayed or ineffective, but pacing directly provides ventricular beats despite the conduction block."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p2",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "ECG atrioventricular conduction pattern",
+                "passage_ids": [
+                  "Pediatrics_Nelson:002010"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Ventricular rate",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Arterial blood pressure",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Peripheral perfusion",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Intermittent conduction failure in Mobitz type II second-degree AV block",
+                "passage_ids": [
+                  "Pediatrics_Nelson:002010"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Transcutaneous cardiac pacing restores ventricular rate and supports blood pressure and perfusion",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Bradycardia-induced reduction in cardiac output",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "Pediatrics_Nelson:002010"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s2",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s3",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s4",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r10",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s6",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r11",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s7",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Fixed PR interval with every third P wave nonconducted",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "a constant PR interval of 0.15 seconds with every third P wave that is nonconducted"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Slow, with a pulse of 48/min",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "His pulse is 48/min"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Low at 89/50 mm Hg",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "blood pressure is 89/50 mm Hg"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Inadequate, with cold extremities and 4-second capillary refill",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "distal extremities are cold, and capillary refill time is 4 seconds"
+              },
+              {
+                "grounding": "none",
+                "id": "s5",
+                "is_question_finding": false,
+                "label": "Supported at an adequate paced rate",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s6",
+                "is_question_finding": false,
+                "label": "Increased with restoration of ventricular rate",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s7",
+                "is_question_finding": false,
+                "label": "Improved with restoration of ventricular rate",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r1",
+              "p1",
+              "r3",
+              "p3",
+              "r5",
+              "s4",
+              "r9",
+              "p2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Fixed PR interval with every third P wave nonconducted",
+            "question_quote": "a constant PR interval of 0.15 seconds with every third P wave that is nonconducted"
+          },
+          {
+            "id": "s2",
+            "label": "Slow, with a pulse of 48/min",
+            "question_quote": "His pulse is 48/min"
+          },
+          {
+            "id": "s3",
+            "label": "Low at 89/50 mm Hg",
+            "question_quote": "blood pressure is 89/50 mm Hg"
+          },
+          {
+            "id": "s4",
+            "label": "Inadequate, with cold extremities and 4-second capillary refill",
+            "question_quote": "distal extremities are cold, and capillary refill time is 4 seconds"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 5,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "His pulse is 48/min and blood pressure is 89/50 mm Hg.",
+        "sentence": "The patient has a pulse of 48/min, a blood pressure of 89/50 mm Hg, and signs of poor peripheral perfusion."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a constant PR interval of 0.15 seconds with every third P wave that is nonconducted",
+        "sentence": "The ECG shows a fixed PR interval of 0.15 seconds, with every third P wave failing to conduct."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pediatrics_Nelson:002010"
+        ],
+        "question_quote": null,
+        "sentence": "Dropped beats without progressive PR prolongation indicate Mobitz type II second-degree AV block rather than Mobitz type I."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The hypotension and poor perfusion make this unstable bradycardia, so immediate transcutaneous pacing is the best next step to restore an adequate ventricular rate."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Epinephrine can temporarily support the rate and blood pressure if pacing is delayed or ineffective, but pacing directly provides ventricular beats despite the conduction block."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p2",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "ECG atrioventricular conduction pattern",
+          "passage_ids": [
+            "Pediatrics_Nelson:002010"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Ventricular rate",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Arterial blood pressure",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Peripheral perfusion",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Intermittent conduction failure in Mobitz type II second-degree AV block",
+          "passage_ids": [
+            "Pediatrics_Nelson:002010"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Cardiac pacing by transcutaneous ventricular stimulation",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p3",
+          "label": "Bradycardia-induced reduction in cardiac output",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "Pediatrics_Nelson:002010"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s2",
+          "target_id": "p2",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s5",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Fixed PR interval with every third P wave nonconducted",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "a constant PR interval of 0.15 seconds with every third P wave that is nonconducted"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Slow, with a pulse of 48/min",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "His pulse is 48/min"
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Low at 89/50 mm Hg",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "blood pressure is 89/50 mm Hg"
+        },
+        {
+          "grounding": "question",
+          "id": "s4",
+          "is_question_finding": true,
+          "label": "Inadequate, with cold extremities and 4-second capillary refill",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "distal extremities are cold, and capillary refill time is 4 seconds"
+        },
+        {
+          "grounding": "none",
+          "id": "s5",
+          "is_question_finding": false,
+          "label": "Supported at an adequate paced rate",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r1",
+        "p1",
+        "r2",
+        "s2",
+        "r6",
+        "p2"
+      ]
+    }
+  },
+  "question_id": "mq_21369b80b18fbe79a483d8792faef8b417cc3c68c5e5e57571532344860907a3",
+  "run_id": "20261201T082650Z_C3_test_8cce9b9",
+  "validity": "valid"
+}

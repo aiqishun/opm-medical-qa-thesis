@@ -1,0 +1,251 @@
+{
+  "answer": "D",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "D",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "she coughs and seems to have difficulty breathing while feeding",
+        "sentence": "The infant has difficulty breathing during feeds and has never been observed to turn blue."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a high-pitched holosystolic murmur that is best heard at the lower left sternal border",
+        "sentence": "The key examination finding is a high-pitched holosystolic murmur best heard at the lower left sternal border."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step2:000550",
+          "InternalMed_Harrison:012113"
+        ],
+        "question_quote": null,
+        "sentence": "A ventricular septal defect (VSD) produces a holosystolic murmur at the left sternal border, and a significant left-to-right shunt can increase pulmonary blood flow enough to cause dyspnea."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step2:000550"
+        ],
+        "question_quote": null,
+        "sentence": "VSD is associated with fetal alcohol syndrome, making maternal alcohol consumption the best answer."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The other options are more classically associated with different lesions: 22q11 deletion with conotruncal defects, chromosome 7 deletion with supravalvular aortic stenosis, and prenatal lithium exposure with Ebstein anomaly."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o1",
+      "objects": [
+        {
+          "grounding": "none",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Maternal alcohol consumption",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Ventricular septal defect",
+          "passage_ids": [
+            "First_Aid_Step2:000550"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Cardiac murmur",
+          "passage_ids": [],
+          "question_quote": "murmur"
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Breathing during feeds",
+          "passage_ids": [],
+          "question_quote": "breathing while feeding"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Alcohol-related disruption of fetal ventricular septation",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Left-to-right ventricular shunting during systole",
+          "passage_ids": [
+            "First_Aid_Step2:000550",
+            "InternalMed_Harrison:012113"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Pulmonary overcirculation",
+          "passage_ids": [
+            "First_Aid_Step2:000550"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "o2",
+          "type": "result"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "First_Aid_Step2:000550",
+            "InternalMed_Harrison:012113"
+          ],
+          "question_quote": null,
+          "source_id": "o2",
+          "target_id": "p2",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "First_Aid_Step2:000550",
+            "InternalMed_Harrison:012113"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "First_Aid_Step2:000550"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s2",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "High-pitched holosystolic murmur maximal at the lower left sternal border",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "a high-pitched holosystolic murmur that is best heard at the lower left sternal border"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Labored during feeding",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "difficulty breathing while feeding"
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r4",
+        "p2",
+        "r3",
+        "o2",
+        "r2",
+        "p1",
+        "r1",
+        "o1"
+      ]
+    }
+  },
+  "question_id": "mq_deb13a78384e054ee263801f343980b06d931a99b88113514891d99829babb6a",
+  "run_id": "20261201T081545Z_C2_test_8cce9b9",
+  "validity": "valid"
+}

@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 2,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 25.935,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_091aabf3f53d13170f9737558a09585d256f0d9c7cc5a8e3a09839129a209d70",
+  "raw_text": "{\n  \"answer\": \"C\",\n  \"explanation\": [\n    {\n      \"sentence\": \"She has chronic exertional dyspnea and fatigue, with bilateral pitting edema of the feet and ankles.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"bilateral pitting pedal and ankle edema\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Pulmonary hypertension can present with exertional dyspnea, fatigue, a split S2, and peripheral edema from right-sided heart failure.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"First_Aid_Step2:000672\"]\n    },\n    {\n      \"sentence\": \"Her sleep apnea makes pulmonary hypertension plausible, and her right bundle branch block delays right ventricular activation and can explain the wide S2 split.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"In right-sided heart failure, systemic venous congestion raises capillary hydrostatic pressure, driving fluid into the interstitium and producing dependent edema.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:001996\", \"First_Aid_Step2:000022\", \"Physiology_Levy:001209\"]\n    },\n    {\n      \"sentence\": \"The bilateral edema and cardiac findings favor venous congestion over a localized venous or lymphatic obstruction, and there is no specific clue to hypoalbuminemia.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Pedal and ankle interstitium\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:001996\", \"Pharmacology_Katzung:000835\"]\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Capillary hydrostatic pressure\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:001996\"]\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Second heart sound (S2)\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"S2\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Right bundle branch block\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"right bundle branch block\",\n        \"passage_ids\": []\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Pulmonary pressure overload impairing right ventricular function\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000672\"]\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Systemic venous congestion raising capillary pressure\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:001996\"]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Increased capillary filtration into dependent tissues\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:001996\", \"Physiology_Levy:001209\"]\n      },\n      {\n        \"id\": \"p4\",\n        \"label\": \"Delayed right ventricular activation and pulmonic valve closure\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Bilateral pitting pedal and ankle edema\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"bilateral pitting pedal and ankle edema\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Increased capillary hydrostatic pressure\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:001996\"]\n      },\n      {\n        \"id\": \"s3\",\n        \"label\": \"Widely split with respiratory variation\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"a widely split S2 that varies with respiration\",\n        \"passage_ids\": []\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000672\", \"InternalMed_Harrison:001996\"]\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:001996\"]\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:001996\", \"Physiology_Levy:001209\"]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:001996\", \"Physiology_Levy:001209\"]\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o4\",\n        \"target_id\": \"p4\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p4\",\n        \"target_id\": \"s3\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r7\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p4\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"answer_element_id\": \"s2\",\n    \"support_path\": [\"s1\", \"r4\", \"p3\", \"r3\", \"p2\", \"r2\", \"s2\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "b3cbf820e33268c3012d5022694eba390e42c58daf56803c3773ea541e8b1e84"
+  },
+  "response_id": "resp_0751c9e74ab13fa8016b0e8245521c87d08fb32d14a8738893",
+  "round": 0,
+  "run_id": "20261201T081545Z_C2_test_8cce9b9",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 25.935,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 5948,
+    "output_tokens": 1871,
+    "reasoning_tokens": 217
+  }
+}

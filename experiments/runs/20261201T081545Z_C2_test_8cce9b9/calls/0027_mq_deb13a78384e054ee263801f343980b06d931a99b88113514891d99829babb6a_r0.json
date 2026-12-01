@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 27,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 25.595,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_deb13a78384e054ee263801f343980b06d931a99b88113514891d99829babb6a",
+  "raw_text": "{\n  \"answer\": \"D\",\n  \"explanation\": [\n    {\n      \"sentence\": \"The infant has difficulty breathing during feeds and has never been observed to turn blue.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"she coughs and seems to have difficulty breathing while feeding\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"The key examination finding is a high-pitched holosystolic murmur best heard at the lower left sternal border.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"a high-pitched holosystolic murmur that is best heard at the lower left sternal border\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"A ventricular septal defect (VSD) produces a holosystolic murmur at the left sternal border, and a significant left-to-right shunt can increase pulmonary blood flow enough to cause dyspnea.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\n        \"First_Aid_Step2:000550\",\n        \"InternalMed_Harrison:012113\"\n      ]\n    },\n    {\n      \"sentence\": \"VSD is associated with fetal alcohol syndrome, making maternal alcohol consumption the best answer.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\n        \"First_Aid_Step2:000550\"\n      ]\n    },\n    {\n      \"sentence\": \"The other options are more classically associated with different lesions: 22q11 deletion with conotruncal defects, chromosome 7 deletion with supravalvular aortic stenosis, and prenatal lithium exposure with Ebstein anomaly.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Maternal alcohol consumption\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Ventricular septal defect\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\n          \"First_Aid_Step2:000550\"\n        ]\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Cardiac murmur\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"murmur\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Breathing during feeds\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"breathing while feeding\",\n        \"passage_ids\": []\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Alcohol-related disruption of fetal ventricular septation\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Left-to-right ventricular shunting during systole\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\n          \"First_Aid_Step2:000550\",\n          \"InternalMed_Harrison:012113\"\n        ]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Pulmonary overcirculation\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\n          \"First_Aid_Step2:000550\"\n        ]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"High-pitched holosystolic murmur maximal at the lower left sternal border\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"a high-pitched holosystolic murmur that is best heard at the lower left sternal border\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Labored during feeding\",\n        \"owner_object_id\": \"o4\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"difficulty breathing while feeding\",\n        \"passage_ids\": []\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o1\",\n        \"target_id\": \"p1\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"result\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"o2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o2\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\n          \"First_Aid_Step2:000550\",\n          \"InternalMed_Harrison:012113\"\n        ]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\n          \"First_Aid_Step2:000550\",\n          \"InternalMed_Harrison:012113\"\n        ]\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\n          \"First_Aid_Step2:000550\"\n        ]\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"answer_element_id\": \"o1\",\n    \"support_path\": [\"s1\", \"r4\", \"p2\", \"r3\", \"o2\", \"r2\", \"p1\", \"r1\", \"o1\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "fec9a95ff4068da4a54b5e75f955a35d407cb0aaa57e53d80db08f10618d3d3b"
+  },
+  "response_id": "resp_0e522fc5b859992b016b0e847ae7ac87d09b17e1e9f2becedc",
+  "round": 0,
+  "run_id": "20261201T081545Z_C2_test_8cce9b9",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 25.595,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 6230,
+    "output_tokens": 1690,
+    "reasoning_tokens": 187
+  }
+}

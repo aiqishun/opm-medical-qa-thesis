@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 15,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 18.209,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_70f5eb122612d9f85df367858f6cd11ee5a8285042519ebae5c09cf5e4e32bd8",
+  "raw_text": "{\n  \"answer\": \"A\",\n  \"explanation\": [\n    {\n      \"sentence\": \"This 2-day-old preterm infant has a continuous, machine-like murmur at the left upper sternal border.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"continuous machine-like murmur at the left upper sternal border\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"The peripheral pulses are bounding.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"The peripheral pulses are bounding.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"The combination of a continuous murmur and bounding pulses is characteristic of a patent ductus arteriosus, which allows blood to shunt from the aorta to the pulmonary artery.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"First_Aid_Step2:000552\", \"Pediatrics_Nelson:000891\"]\n    },\n    {\n      \"sentence\": \"Indomethacin is the best option because it inhibits prostaglandin synthesis and promotes ductal closure.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Pediatrics_Nelson:000891\"]\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Ductus arteriosus\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000552\"]\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Continuous machine-like murmur at the left upper sternal border\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"continuous machine-like murmur at the left upper sternal border\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Peripheral pulses\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"peripheral pulses\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Indomethacin\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:000891\"]\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Persistent aorta-to-pulmonary artery shunting through the ductus\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000552\"]\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Ductal closure promoted by prostaglandin synthesis inhibition\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:000891\"]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Patent\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000552\"]\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Closed\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:000891\"]\n      },\n      {\n        \"id\": \"s3\",\n        \"label\": \"Bounding\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"peripheral pulses are bounding\",\n        \"passage_ids\": []\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o1\",\n        \"target_id\": \"p1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000552\"]\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"result\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"o2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000552\", \"InternalMed_Harrison:002061\"]\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:000891\"]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"input_state\",\n        \"source_id\": \"s1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:000891\"]\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:000891\"]\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o4\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:000891\"]\n      },\n      {\n        \"id\": \"r7\",\n        \"type\": \"effect\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"o1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:000891\"]\n      }\n    ],\n    \"answer_element_id\": \"o4\",\n    \"support_path\": [\"o2\", \"r2\", \"p1\", \"r1\", \"o1\", \"r7\", \"p2\", \"r6\", \"o4\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "d11ee5bab657ca8dfc4a74d90cd4249a9662a62bc80c468437564ca91adea853"
+  },
+  "response_id": "resp_044c5ab8d0fb5851016b0e836dd29887d0b48ca6e33bb98255",
+  "round": 0,
+  "run_id": "20261201T081545Z_C2_test_8cce9b9",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 18.209,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 6094,
+    "output_tokens": 1476,
+    "reasoning_tokens": 0
+  }
+}

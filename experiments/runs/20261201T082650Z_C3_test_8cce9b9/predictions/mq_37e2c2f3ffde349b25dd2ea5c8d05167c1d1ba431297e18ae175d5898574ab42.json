@@ -1,0 +1,989 @@
+{
+  "answer": "A",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 0,
+    "last_round": 1,
+    "repair_rounds_used": 1,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "A",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "Pediatrics_Nelson:002024",
+            "InternalMed_Harrison:013133",
+            "First_Aid_Step2:000010",
+            "First_Aid_Step2:000746"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "First_Aid_Step2:000010 lists beta blockers for rate control but does not state that they slow atrioventricular nodal conduction; First_Aid_Step2:000746 supports that mechanism.",
+            "source": "verifier",
+            "target_id": "p3",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path links propranolol to rate control but omits the explanation’s distinguishing reason for choosing it over digoxin or amiodarone: beta blockade also relieves adrenergic symptoms of thyrotoxicosis, such as tremor.",
+            "source": "verifier",
+            "target_id": "o3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 2,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "Her pulse is 110/min and irregularly irregular",
+              "sentence": "The patient has palpitations and an irregularly irregular pulse of 110/min."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step2:000010",
+                "InternalMed_Harrison:013133"
+              ],
+              "question_quote": null,
+              "sentence": "An irregularly irregular pulse suggests atrial fibrillation, and thyrotoxicosis is a recognized trigger."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Her fine tremor, eyelid retraction, and warm extremities favor thyrotoxicosis as the cause, with digital swelling providing an additional clue to Graves disease."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step2:000746",
+                "First_Aid_Step2:000010"
+              ],
+              "question_quote": null,
+              "sentence": "Beta blockers slow atrioventricular nodal conduction and control the ventricular rate in atrial fibrillation."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Propranolol is preferred over digoxin or amiodarone here because it controls the ventricular rate while also relieving adrenergic symptoms such as tremor."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step2:000010"
+              ],
+              "question_quote": null,
+              "sentence": "Warfarin addresses thromboembolic risk rather than the rapid ventricular rate."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o3",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Left upper eyelid",
+                "passage_ids": [],
+                "question_quote": "the left upper eyelid"
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Ventricular response reflected in the pulse",
+                "passage_ids": [
+                  "First_Aid_Step2:000010"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Propranolol",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Hands",
+                "passage_ids": [],
+                "question_quote": "both hands"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Thyrotoxicosis",
+                "passage_ids": [
+                  "InternalMed_Harrison:013133"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Atrial fibrillation",
+                "passage_ids": [
+                  "First_Aid_Step2:000010"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Beta blockade slowing atrioventricular nodal conduction",
+                "passage_ids": [
+                  "First_Aid_Step2:000746",
+                  "First_Aid_Step2:000010"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:013133",
+                  "First_Aid_Step2:000010"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "First_Aid_Step2:000010"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "First_Aid_Step2:000010"
+                ],
+                "question_quote": null,
+                "source_id": "s2",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "First_Aid_Step2:000010"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s4",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Retracted",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "retraction of the left upper eyelid"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Rapid and irregularly irregular at 110/min",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "Her pulse is 110/min and irregularly irregular"
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Slower ventricular rate",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "First_Aid_Step2:000010"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Fine bilateral tremor",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "a fine tremor on both hands"
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r1",
+              "p1",
+              "r2",
+              "p2",
+              "r3",
+              "s2",
+              "r4",
+              "p3",
+              "r6",
+              "o3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Retracted",
+            "question_quote": "retraction of the left upper eyelid"
+          },
+          {
+            "id": "s2",
+            "label": "Rapid and irregularly irregular at 110/min",
+            "question_quote": "Her pulse is 110/min and irregularly irregular"
+          },
+          {
+            "id": "s4",
+            "label": "Fine bilateral tremor",
+            "question_quote": "a fine tremor on both hands"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "A",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "As modeled, the tremor-reduction process triggers AV nodal slowing, but tremor relief and AV nodal slowing are parallel effects of beta blockade.",
+            "source": "verifier",
+            "target_id": "r8",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path reaches propranolol through the unsound invocation linking tremor reduction to AV nodal slowing, rather than showing that propranolol enables ventricular rate control.",
+            "source": "verifier",
+            "target_id": "o3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 2,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "Her pulse is 110/min and irregularly irregular",
+              "sentence": "The patient has palpitations and an irregularly irregular pulse of 110/min."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step2:000010",
+                "InternalMed_Harrison:013133"
+              ],
+              "question_quote": null,
+              "sentence": "An irregularly irregular pulse suggests atrial fibrillation, and thyrotoxicosis is a recognized trigger."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Her fine tremor, eyelid retraction, and warm extremities favor thyrotoxicosis as the cause, with digital swelling providing an additional clue to Graves disease."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step2:000746",
+                "First_Aid_Step2:000010"
+              ],
+              "question_quote": null,
+              "sentence": "Beta blockers slow atrioventricular nodal conduction and control the ventricular rate in atrial fibrillation."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Propranolol is preferred over digoxin or amiodarone here because it controls the ventricular rate while also relieving adrenergic symptoms such as tremor."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step2:000010"
+              ],
+              "question_quote": null,
+              "sentence": "Warfarin addresses thromboembolic risk rather than the rapid ventricular rate."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o3",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Left upper eyelid",
+                "passage_ids": [],
+                "question_quote": "the left upper eyelid"
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Ventricular response reflected in the pulse",
+                "passage_ids": [
+                  "First_Aid_Step2:000010"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Propranolol",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Hands",
+                "passage_ids": [],
+                "question_quote": "both hands"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Thyrotoxicosis",
+                "passage_ids": [
+                  "InternalMed_Harrison:013133"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Atrial fibrillation",
+                "passage_ids": [
+                  "First_Aid_Step2:000010"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Slowing of atrioventricular nodal conduction by beta blockade",
+                "passage_ids": [
+                  "First_Aid_Step2:000746"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Systemic beta-adrenergic blockade reducing thyrotoxic tremor",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:013133",
+                  "First_Aid_Step2:000010"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "First_Aid_Step2:000010"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "First_Aid_Step2:000010"
+                ],
+                "question_quote": null,
+                "source_id": "s2",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "First_Aid_Step2:000010"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p4",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r8",
+                "passage_ids": [
+                  "First_Aid_Step2:000746"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s4",
+                "target_id": "p4",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r10",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s5",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Retracted",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "retraction of the left upper eyelid"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Rapid and irregularly irregular at 110/min",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "Her pulse is 110/min and irregularly irregular"
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Slower ventricular rate",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "First_Aid_Step2:000010"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Fine bilateral tremor",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "a fine tremor on both hands"
+              },
+              {
+                "grounding": "none",
+                "id": "s5",
+                "is_question_finding": false,
+                "label": "Reduced tremor",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r1",
+              "p1",
+              "r2",
+              "p2",
+              "r3",
+              "s2",
+              "r4",
+              "p3",
+              "r8",
+              "p4",
+              "r6",
+              "o3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Retracted",
+            "question_quote": "retraction of the left upper eyelid"
+          },
+          {
+            "id": "s2",
+            "label": "Rapid and irregularly irregular at 110/min",
+            "question_quote": "Her pulse is 110/min and irregularly irregular"
+          },
+          {
+            "id": "s4",
+            "label": "Fine bilateral tremor",
+            "question_quote": "a fine tremor on both hands"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 5,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "Her pulse is 110/min and irregularly irregular",
+        "sentence": "The patient has palpitations and an irregularly irregular pulse of 110/min."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step2:000010",
+          "InternalMed_Harrison:013133"
+        ],
+        "question_quote": null,
+        "sentence": "An irregularly irregular pulse suggests atrial fibrillation, and thyrotoxicosis is a recognized trigger."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Her fine tremor, eyelid retraction, and warm extremities favor thyrotoxicosis as the cause, with digital swelling providing an additional clue to Graves disease."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step2:000746",
+          "First_Aid_Step2:000010"
+        ],
+        "question_quote": null,
+        "sentence": "Beta blockers slow atrioventricular nodal conduction and control the ventricular rate in atrial fibrillation."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Propranolol is preferred over digoxin or amiodarone here because it controls the ventricular rate while also relieving adrenergic symptoms such as tremor."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step2:000010"
+        ],
+        "question_quote": null,
+        "sentence": "Warfarin addresses thromboembolic risk rather than the rapid ventricular rate."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o3",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Left upper eyelid",
+          "passage_ids": [],
+          "question_quote": "the left upper eyelid"
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Ventricular response reflected in the pulse",
+          "passage_ids": [
+            "First_Aid_Step2:000010"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Propranolol",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Hands",
+          "passage_ids": [],
+          "question_quote": "both hands"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Thyrotoxicosis",
+          "passage_ids": [
+            "InternalMed_Harrison:013133"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Atrial fibrillation",
+          "passage_ids": [
+            "First_Aid_Step2:000010"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Beta blockade slowing atrioventricular nodal conduction",
+          "passage_ids": [
+            "First_Aid_Step2:000746",
+            "First_Aid_Step2:000010"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:013133",
+            "First_Aid_Step2:000010"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "First_Aid_Step2:000010"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "First_Aid_Step2:000010"
+          ],
+          "question_quote": null,
+          "source_id": "s2",
+          "target_id": "p3",
+          "type": "input_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "First_Aid_Step2:000010"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o3",
+          "target_id": "p3",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s4",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Retracted",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "retraction of the left upper eyelid"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Rapid and irregularly irregular at 110/min",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "Her pulse is 110/min and irregularly irregular"
+        },
+        {
+          "grounding": "passages",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Slower ventricular rate",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "First_Aid_Step2:000010"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s4",
+          "is_question_finding": true,
+          "label": "Fine bilateral tremor",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "a fine tremor on both hands"
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r1",
+        "p1",
+        "r2",
+        "p2",
+        "r3",
+        "s2",
+        "r4",
+        "p3",
+        "r6",
+        "o3"
+      ]
+    }
+  },
+  "question_id": "mq_37e2c2f3ffde349b25dd2ea5c8d05167c1d1ba431297e18ae175d5898574ab42",
+  "run_id": "20261201T082650Z_C3_test_8cce9b9",
+  "validity": "valid"
+}

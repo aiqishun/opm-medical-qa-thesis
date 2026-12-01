@@ -1,0 +1,274 @@
+{
+  "answer": "A",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "shows ST-segment elevations in the anterior leads",
+        "sentence": "The patient developed sudden substernal chest pain at rest, with ST-segment elevation in the anterior leads."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "15 minutes later, the patient's chest pain has resolved and a repeat ECG shows no abnormalities",
+        "sentence": "Fifteen minutes later, the pain had resolved and the repeat ECG was normal."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pathoma_Husain:000106",
+          "First_Aid_Step2:000023"
+        ],
+        "question_quote": null,
+        "sentence": "This pattern is most consistent with variant (Prinzmetal) angina, in which coronary artery vasospasm causes transient transmural ischemia and ST-segment elevation."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pathoma_Husain:000106",
+          "InternalMed_Harrison:012159"
+        ],
+        "question_quote": null,
+        "sentence": "Plaque rupture is less likely: incomplete thrombotic occlusion typically causes ST depression, although early reperfusion after an acute coronary occlusion can also produce transient ST elevation."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p1",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Coronary artery",
+          "passage_ids": [
+            "Pathoma_Husain:000106"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Anterior-lead ST segments",
+          "passage_ids": [],
+          "question_quote": "ST-segment elevations in the anterior leads"
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": true,
+          "label": "Substernal chest pain",
+          "passage_ids": [],
+          "question_quote": "substernal chest pain"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Coronary artery vasospasm",
+          "passage_ids": [
+            "Pathoma_Husain:000106"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Transient transmural myocardial ischemia",
+          "passage_ids": [
+            "Pathoma_Husain:000106"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p3",
+          "label": "Resolution of vasospasm and restoration of coronary flow",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "Pathoma_Husain:000106"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "o1",
+          "type": "effect"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "Pathoma_Husain:000106"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "Pathoma_Husain:000106"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "Pathoma_Husain:000106",
+            "First_Aid_Step2:000023"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p3",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s3",
+          "target_id": "p3",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r8",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s4",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Elevated on initial ECG",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "An ECG obtained on arrival at the emergency department shows ST-segment elevations in the anterior leads"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Normal on repeat ECG 15 minutes later",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "15 minutes later, the patient's chest pain has resolved and a repeat ECG shows no abnormalities"
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Present at rest",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "substernal chest pain while sitting in a chair at home"
+        },
+        {
+          "grounding": "question",
+          "id": "s4",
+          "is_question_finding": true,
+          "label": "Resolved 15 minutes later",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "15 minutes later, the patient's chest pain has resolved"
+        }
+      ],
+      "support_path": [
+        "s2",
+        "r6",
+        "p3",
+        "r5",
+        "s1",
+        "r3",
+        "p2",
+        "r2",
+        "p1"
+      ]
+    }
+  },
+  "question_id": "mq_b64cff7c80b8fc435190da5acd4cdff643353462585f2311e5a0e3f04fb421ae",
+  "run_id": "20261201T081545Z_C2_test_8cce9b9",
+  "validity": "valid"
+}
