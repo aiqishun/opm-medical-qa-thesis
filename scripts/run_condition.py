@@ -17,6 +17,20 @@ Outputs go to ``experiments/runs/<run_id>/`` with
 
 Every file is created once and never modified. Passage text is never written;
 only passage identifiers are stored.
+
+API failures: if any call of a question still fails after the retry policy
+(``api_ok`` false), no prediction is written for that question; the failure is
+recorded in ``api_failures/<qid>__<attempt>.json``. ``--resume RUN_DIR`` runs
+only the questions of that run that have no prediction yet, with the same
+commit, configuration and prompt hashes, and appends new files only
+(``resumes/<nn>.json`` records what was attempted and filled). Questions that
+already have a prediction are never re-run.
+
+Cost cap: ``--max-cost-usd`` (required for the test split). Before each
+question, a reservation of max_calls_per_question x (RESERVE_INPUT_TOKENS input
++ max_output_tokens output) at the model's prices is checked against the cap,
+so the cap is not exceeded unless a call uses more than RESERVE_INPUT_TOKENS
+input tokens. A run stopped at the cap can be completed with ``--resume``.
 """
 
 from __future__ import annotations
@@ -42,6 +56,20 @@ from llm.client import LLMClient, OpenAIResponsesClient  # noqa: E402
 
 RUNS_DIR = ROOT / "experiments/runs"
 CONFIGS_DIR = ROOT / "configs"
+PRICES_USD_PER_MILLION = {"gpt-6.2-sol": {"input": 2.0, "output": 10.0}}  # same as scripts/score_run.py
+RESERVE_INPUT_TOKENS = 40_000  # largest pilot call: about 10,000 input tokens
+
+
+def max_calls_per_question(agent: Any) -> int:
+    """C1/C2: one call. C3: Evidence once, then Reasoning + Verification for rounds 0..budget."""
+    budget = getattr(agent, "budget", None)
+    return 1 if budget is None else 1 + 2 * (budget + 1)
+
+
+def call_cost(record: dict[str, Any], prices: dict[str, float]) -> float:
+    usage = record.get("usage") or {}
+    return ((usage.get("input_tokens") or 0) * prices["input"]
+            + (usage.get("output_tokens") or 0) * prices["output"]) / 1e6
 
 
 def rel(path: Path) -> str:
@@ -65,6 +93,10 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--allow-dirty", action="store_true",
                         help="allow running with uncommitted changes to tracked files (development only)")
     parser.add_argument("--runs-dir", type=Path, default=RUNS_DIR)
+    parser.add_argument("--max-cost-usd", type=float, help="hard cost cap (required for --split test)")
+    parser.add_argument("--resume", type=Path, metavar="RUN_DIR",
+                        help="run only the questions of RUN_DIR that have no prediction (same commit and config)")
+    parser.add_argument("--note", default="", help="free-text note stored in the resume record")
     return parser.parse_args(argv)
 
 
@@ -113,56 +145,102 @@ def main(argv: list[str] | None = None,
               file=sys.stderr)
         return 2
 
+    if args.split == "test" and args.max_cost_usd is None:
+        print("error: --split test requires --max-cost-usd", file=sys.stderr)
+        return 2
+
     condition_cls = get_condition(args.condition)
     config = resolve_config(args)
+    prices = PRICES_USD_PER_MILLION.get(config.model)
+    if args.max_cost_usd is not None and prices is None:
+        print(f"error: no prices for model {config.model}; cannot enforce --max-cost-usd", file=sys.stderr)
+        return 2
 
     question_path = data.question_file(args.split)
     retrieval_path = data.RETRIEVAL_DIR / f"{args.split}.jsonl"
     questions = data.load_questions(question_path)
-    if args.limit is not None:
+    if args.limit is not None and args.resume is None:
         questions = questions[:args.limit]
-    retrieval = data.load_retrieval(retrieval_path)
-    evidence = data.build_evidence(retrieval, questions, data.CORPUS_PASSAGES)
 
     client = client_factory()
     agent = condition_cls(config, client)
-
-    started = datetime.now(timezone.utc)
-    run_id = "_".join([started.strftime("%Y%m%dT%H%M%SZ"), args.condition, args.split, git["short"]])
-    run_dir = args.runs_dir / run_id
-    run_dir.mkdir(parents=True, exist_ok=False)
-
     import openai  # only for the version string
 
-    manifest: dict[str, Any] = {
-        "run_id": run_id,
-        "condition": args.condition,
-        "split": args.split,
-        "started_at": started.isoformat(),
-        "model_config": {"model": config.model, "reasoning_effort": config.reasoning_effort,
-                         "max_output_tokens": config.max_output_tokens, "sampling_parameters": "none (not sent)",
-                         "options": config.options},
-        "config_file": rel(args.config or CONFIGS_DIR / f"{args.condition.lower()}.json"),
-        "retry_policy": "at most 1 retry, only on network or rate-limit errors; SDK auto-retry disabled",
-        **agent.provenance(),
-        "inputs": {
-            "questions": {"path": rel(question_path), "sha256": sha256_file(question_path)},
-            "retrieval": {"path": rel(retrieval_path), "sha256": sha256_file(retrieval_path),
-                          "manifest_sha256": sha256_file(data.RETRIEVAL_DIR / "manifest.json")},
-            "corpus_manifest_sha256": sha256_file(data.CORPUS_PASSAGES.parent / "manifest.json"),
-        },
-        "limit": args.limit,
-        "question_ids": [q.id for q in questions],
-        "passage_ids": {q.id: [p.passage_id for p in evidence[q.id]] for q in questions},
-        "git": git,
-        "git_tag": git["tag"],
-        "allow_dirty": args.allow_dirty,
-        "software": {"python": platform.python_version(), "openai": openai.__version__},
-    }
-    write_once_json(run_dir / "manifest.json", manifest)
+    if args.resume is not None:
+        run_dir = args.resume
+        manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
+        problems = []
+        if (manifest["condition"], manifest["split"]) != (args.condition, args.split):
+            problems.append(f"run is {manifest['condition']}/{manifest['split']}")
+        if manifest["git"]["commit"] != git["commit"]:
+            problems.append(f"run was made at commit {manifest['git']['commit'][:7]}, HEAD is {git['short']}")
+        for key, value in agent.provenance().items():
+            if manifest.get(key) != json.loads(json.dumps(value)):
+                problems.append(f"provenance {key!r} differs")
+        if manifest["model_config"]["model"] != config.model or \
+                manifest["model_config"]["max_output_tokens"] != config.max_output_tokens:
+            problems.append("model configuration differs")
+        if problems:
+            print("error: cannot resume: " + "; ".join(problems), file=sys.stderr)
+            return 2
+        run_id = manifest["run_id"]
+        by_id = {q.id: q for q in questions}
+        done = {p.stem for p in (run_dir / "predictions").glob("*.json")} if (run_dir / "predictions").exists() else set()
+        questions = [by_id[qid] for qid in manifest["question_ids"] if safe_component(qid) not in done]
+        existing = sorted((run_dir / "resumes").glob("*.json")) if (run_dir / "resumes").exists() else []
+        attempt = f"resume{len(existing) + 1:02d}"
+        call_seq = max((int(p.name.split("_")[0]) for p in (run_dir / "calls").glob("*.json")), default=0)
+        print(f"resuming {run_id}: {len(questions)} question(s) without a prediction")
+    else:
+        attempt = "initial"
+        call_seq = 0
 
-    call_seq = 0
-    counts = {"questions": 0, "valid": 0, "invalid": 0, "abstain": 0, "calls": 0}
+    retrieval = data.load_retrieval(retrieval_path)
+    evidence = data.build_evidence(retrieval, questions, data.CORPUS_PASSAGES)
+    started = datetime.now(timezone.utc)
+
+    if args.resume is None:
+        run_id = "_".join([started.strftime("%Y%m%dT%H%M%SZ"), args.condition, args.split, git["short"]])
+        run_dir = args.runs_dir / run_id
+        run_dir.mkdir(parents=True, exist_ok=False)
+        manifest: dict[str, Any] = {
+            "run_id": run_id,
+            "condition": args.condition,
+            "split": args.split,
+            "started_at": started.isoformat(),
+            "model_config": {"model": config.model, "reasoning_effort": config.reasoning_effort,
+                             "max_output_tokens": config.max_output_tokens, "sampling_parameters": "none (not sent)",
+                             "options": config.options},
+            "config_file": rel(args.config or CONFIGS_DIR / f"{args.condition.lower()}.json"),
+            "retry_policy": "at most 1 retry, only on network or rate-limit errors; SDK auto-retry disabled",
+            **agent.provenance(),
+            "inputs": {
+                "questions": {"path": rel(question_path), "sha256": sha256_file(question_path)},
+                "retrieval": {"path": rel(retrieval_path), "sha256": sha256_file(retrieval_path),
+                              "manifest_sha256": sha256_file(data.RETRIEVAL_DIR / "manifest.json")},
+                "corpus_manifest_sha256": sha256_file(data.CORPUS_PASSAGES.parent / "manifest.json"),
+            },
+            "limit": args.limit,
+            "question_ids": [q.id for q in questions],
+            "passage_ids": {q.id: [p.passage_id for p in evidence[q.id]] for q in questions},
+            "git": git,
+            "git_tag": git["tag"],
+            "allow_dirty": args.allow_dirty,
+            "max_cost_usd": args.max_cost_usd,
+            "software": {"python": platform.python_version(), "openai": openai.__version__},
+        }
+        write_once_json(run_dir / "manifest.json", manifest)
+    elif any([p.passage_id for p in evidence[q.id]] != manifest["passage_ids"][q.id] for q in questions):
+        print("error: cannot resume: E_q differs from the run manifest", file=sys.stderr)
+        return 2
+
+    reserve = (max_calls_per_question(agent) * (RESERVE_INPUT_TOKENS * prices["input"]
+                                                + config.max_output_tokens * prices["output"]) / 1e6
+               if prices else 0.0)
+    counts = {"questions": 0, "valid": 0, "invalid": 0, "abstain": 0, "calls": 0, "api_failed": 0}
+    spent = 0.0
+    question_calls: list[dict[str, Any]] = []
+    filled, failed, not_started = [], [], []
 
     def on_call(record: dict[str, Any]) -> None:
         nonlocal call_seq
@@ -170,21 +248,56 @@ def main(argv: list[str] | None = None,
         record = {"run_id": run_id, "call_index": call_seq, **record}
         name = f"{call_seq:04d}_{safe_component(record['question_id'])}_r{record['round']}.json"
         write_once_json(run_dir / "calls" / name, record)
+        question_calls.append(record)
 
     for index, question in enumerate(questions, 1):
+        if args.max_cost_usd is not None and spent + reserve > args.max_cost_usd:
+            not_started = [q.id for q in questions[index - 1:]]
+            print(f"stopping at the cost cap: spent ${spent:.4f}, next question reserves ${reserve:.2f}, "
+                  f"cap ${args.max_cost_usd:.2f}; {len(not_started)} question(s) not started", flush=True)
+            break
+        question_calls.clear()
         result = agent.run_question(question, evidence[question.id], on_call)
+        spent += sum(call_cost(r, prices) for r in question_calls) if prices else 0.0
+        counts["calls"] += result.n_calls
+        errors = [r for r in question_calls if r.get("api_ok") is False]
+        if errors:
+            counts["api_failed"] += 1
+            failed.append(question.id)
+            write_once_json(run_dir / "api_failures" / f"{safe_component(question.id)}__{attempt}.json", {
+                "run_id": run_id, "question_id": question.id, "attempt": attempt,
+                "failed_calls": [{"call_index": r["call_index"], "agent": r.get("agent"), "round": r.get("round"),
+                                  "error": r.get("error"), "attempt_errors": r.get("attempt_errors")}
+                                 for r in errors],
+                "note": "no prediction written; the question can be filled with --resume"})
+            print(f"[{index}/{len(questions)}] {question.id[:15]}… API failure; no prediction written", flush=True)
+            continue
         write_once_json(run_dir / "predictions" / f"{safe_component(question.id)}.json",
                         {"run_id": run_id, "condition": args.condition, **result.to_dict()})
+        filled.append(question.id)
         counts["questions"] += 1
-        counts["calls"] += result.n_calls
         counts[result.validity] += 1
         counts["abstain"] += result.answer == "abstain"
         print(f"[{index}/{len(questions)}] {question.id[:15]}… answer={result.answer} {result.validity}"
-              + (f" ({result.invalid_reason})" if result.invalid_reason else ""), flush=True)
+              + (f" ({result.invalid_reason})" if result.invalid_reason else "")
+              + (f" · ${spent:.4f}" if prices else ""), flush=True)
 
-    write_once_json(run_dir / "complete.json", {
-        "run_id": run_id, "finished_at": datetime.now(timezone.utc).isoformat(), "counts": counts})
-    print(f"run written to {run_dir}")
+    finished = datetime.now(timezone.utc).isoformat()
+    summary = {"run_id": run_id, "attempt": attempt, "started_at": started.isoformat(), "finished_at": finished,
+               "counts": counts, "cost_usd": round(spent, 4), "max_cost_usd": args.max_cost_usd,
+               "reserve_per_question_usd": round(reserve, 4), "stopped_at_cost_cap": bool(not_started),
+               "api_failed_questions": failed, "not_started_questions": not_started}
+    if args.resume is not None:
+        write_once_json(run_dir / "resumes" / f"{attempt[-2:]}.json",
+                        {**summary, "git": git, "attempted_questions": [q.id for q in questions],
+                         "filled_questions": filled, "note": args.note})
+        all_done = all((run_dir / "predictions" / f"{safe_component(q)}.json").exists()
+                       for q in manifest["question_ids"])
+        if not (run_dir / "complete.json").exists() and all_done:
+            write_once_json(run_dir / "complete.json", {**summary, "completed_by": attempt})
+    else:
+        write_once_json(run_dir / "complete.json", summary)
+    print(f"run written to {run_dir} (cost ${spent:.4f})")
     return 0
 
 

@@ -7,8 +7,9 @@ sampling parameters are shared with the experiment runs (``llm.client``).
 
 from __future__ import annotations
 
+import hashlib
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -30,6 +31,7 @@ class JudgeConfig:
     pricing_source: str
     shuffle_seed: int
     max_cost: float
+    frozen: dict[str, Any] | None = field(default=None)
 
     @classmethod
     def load(cls, path: Path) -> "JudgeConfig":
@@ -37,7 +39,7 @@ class JudgeConfig:
         return cls(model=c["model"], reasoning_effort=c["reasoning_effort"],
                    max_output_tokens=int(c["max_output_tokens"]), prices=c["prices_usd_per_million"],
                    pricing_source=c["pricing_source"], shuffle_seed=int(c["shuffle_seed"]),
-                   max_cost=float(c["max_cost_usd_without_confirmation"]))
+                   max_cost=float(c["max_cost_usd_without_confirmation"]), frozen=c.get("frozen"))
 
     def cost(self, input_tokens: int | None, cached: int | None, output_tokens: int | None) -> float:
         inp, cached, out = input_tokens or 0, cached or 0, output_tokens or 0
@@ -52,6 +54,12 @@ class JudgeTask:
         if task not in TASKS:
             raise ValueError(task)
         self.task, self.config = task, config
+        if config.frozen:
+            for rel in (f"prompts/judge/{task}/system.md", f"prompts/judge/{task}/user.md",
+                        f"schemas/judge_{task}.schema.json"):
+                actual = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
+                if config.frozen["files"].get(rel) != actual:
+                    raise ValueError(f"judge is frozen but {rel} differs from its frozen sha256")
         self.system = PromptFile.load(ROOT / "prompts/judge" / task / "system.md")
         self.user = PromptFile.load(ROOT / "prompts/judge" / task / "user.md")
         schema_path = ROOT / "schemas" / f"judge_{task}.schema.json"

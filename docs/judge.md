@@ -158,6 +158,44 @@ re-run and confirmed, the judge is frozen and not changed again.
 The re-run covers restatement, support and path on the same 10 questions
 (coverage unchanged and not re-run), plus the control, with a $5 cap in total.
 
+## Frozen judge (2026-12-01)
+
+After the single pilot revision (commit `f74e76c`, re-run
+`20261201T075053Z_judge_pilot_f74e76c`, negative control
+`20261201T075851Z_judge_control_pilot_f74e76c`), the author confirmed the judge
+on 2026-12-01. It is frozen and is not changed again.
+
+- `configs/judge.json` holds a `frozen` block with the sha256 of every judge
+  prompt and schema and of key findings v1. `JudgeTask` refuses to load a prompt
+  or schema whose sha256 differs.
+- `run_judge.py` judges the test split only with `--i-confirm-judge-frozen`, a
+  clean working tree and the frozen key findings. The judge code, prompts,
+  schemas, configs and key findings must be identical to the most recent tag
+  (`JUDGE_FROZEN_PATHS`).
+
+| File | sha256 |
+| --- | --- |
+| `configs/judge.json` | `573aa7ee1dfcd30b6221112313339e6795749e535ef75190bf6d1e7cd3c68a3b` |
+| `prompts/judge/coverage/system.md` | `1cc82b321fde86ec3145f21e89841adb84f1b887f4799ab149e81f41663a5241` |
+| `prompts/judge/coverage/user.md` | `23e244febc1b570e0cb10780bfd8bd35ac6c6e3f9ab8d45c82ac5e078cc95ede` |
+| `prompts/judge/key_findings/system.md` | `659bd85007908556f0bcbcb3f304c283ab17ff5c051070dd54519e843491c403` |
+| `prompts/judge/key_findings/user.md` | `f1f11c880ee3ef06f6970229e21f16befc8592f0f954431ac3d9b248e187874a` |
+| `prompts/judge/path/system.md` | `7a0ae7d92b75c8200b0afb8b706e87ba761bb74f1822975f0879187075916f0c` |
+| `prompts/judge/path/user.md` | `aaaf789155f1cc19d81c029cd59b8ea15817faa65427f37dfb28aeee2e35542e` |
+| `prompts/judge/restatement/system.md` | `0fef26adf21f6e55575e06cdf104db88aaf827eaa7defd4a0c6d25bd5103eab2` |
+| `prompts/judge/restatement/user.md` | `929c29ff62bc50b6d613b0a9e2b56efbd4d7ed52c506bc814678eec1ad68cb19` |
+| `prompts/judge/support/system.md` | `2327c58a08ceda98b80fdd4b4dece7f6ab7b57d690b75e2e5f55c82488e358af` |
+| `prompts/judge/support/user.md` | `6fc35f6c38b3921f4822a3b8e624d3dbdb458c214c468812bc7775e3d8efea23` |
+| `schemas/judge_coverage.schema.json` | `a466d4f85c87d5c5ddeda48daa8f0b03ed2ac5de0eb55e30542bb051353b9c65` |
+| `schemas/judge_key_findings.schema.json` | `36f7687cf65d5f886e1ed0c59ff6539c0874b7f42c827c3e564ceeb8afdaa5f7` |
+| `schemas/judge_path.schema.json` | `00db9c929fb18566d81a3453a56b3f397d13e95b9cf87be6db93886ab7619a02` |
+| `schemas/judge_restatement.schema.json` | `2c969e60f55713f97dc54144784615b1cba16e5b53c498083052521a886e7e29` |
+| `schemas/judge_support.schema.json` | `413dcd7e0747980a5dd0169771af11b22023a916fc5e7f0f65170541749d9f87` |
+| `data/judge/key_findings/v1/key_findings.json` | `2154f9188977bd2b833f0c3e35538bea398b6804bb360d578017e2db067c06b1` |
+
+Model `gpt-6.2-astra`, reasoning effort `medium`, max output tokens
+16000, no sampling parameters, shuffle seed 20261129.
+
 ## Runs
 
 `scripts/run_judge.py` prints the task counts and a cost estimate first. It
@@ -173,4 +211,4 @@ once to `experiments/judge/<run_id>/`:
   latency);
 - `complete.json`.
 
-Pilot only: runs on the test split are refused.
+Test split: only with the frozen judge (see above).

@@ -34,7 +34,11 @@ its maximum configured output cost and a conservative input cost. Release
 the reservation on completion and charge the recorded token usage instead.
 ``--workers`` permits concurrent calls under the same shared cap.
 
-Pilot only: runs on the test split are refused.
+Test split: allowed only with ``--i-confirm-judge-frozen``, a clean working
+tree, a frozen judge config (prompt and schema sha256 checked on load), the
+frozen key findings (sha256 checked), and judge code, prompts, schemas,
+configs and key findings identical to the most recent tag (JUDGE_FROZEN_PATHS).
+Runs on the test split never mix with pilot runs.
 """
 
 from __future__ import annotations
@@ -54,12 +58,13 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
 from experiment import inputs as data  # noqa: E402
-from experiment.records import git_info, sha256_file, write_once_json  # noqa: E402
+from experiment.records import changed_since, git_info, latest_tag, sha256_file, write_once_json  # noqa: E402
 from judge.caller import TASKS, JudgeConfig, JudgeTask  # noqa: E402
 from judge.items import VIEWS, RunSpec, collect, sample_questions, shuffled_hashes  # noqa: E402
 from llm.client import LLMClient, OpenAIResponsesClient  # noqa: E402
 
 OUT_DIR = ROOT / "experiments/judge"
+JUDGE_FROZEN_PATHS = ["src", "prompts", "schemas", "configs", "scripts/run_judge.py", "data/judge/key_findings/v1"]
 CHARS_PER_TOKEN = 4.0
 
 
@@ -167,21 +172,43 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], LLMClient] 
     parser.add_argument("--workers", type=int, default=1, help="concurrent calls sharing the cost cap (default: 1)")
     parser.add_argument("--out-dir", type=Path, default=OUT_DIR)
     parser.add_argument("--allow-dirty", action="store_true")
+    parser.add_argument("--i-confirm-judge-frozen", action="store_true",
+                        help="required for the test split: the judge is frozen and tagged")
     args = parser.parse_args(argv)
 
     manifests = {spec.label: json.loads((spec.run_dir / "manifest.json").read_text()) for spec in args.runs}
     splits = {m["split"] for m in manifests.values()}
-    if splits != {"pilot"}:
-        print(f"error: the judge may only be run on the pilot split (got {sorted(splits)})", file=sys.stderr)
+    if len(splits) != 1 or not splits <= {"pilot", "test"}:
+        print(f"error: all judged runs must be from one split, pilot or test (got {sorted(splits)})", file=sys.stderr)
         return 2
+    [split] = splits
     git = git_info(root)
-    if git["dirty"] and not args.allow_dirty and not args.dry_run:
+    config = JudgeConfig.load(args.config)
+    frozen_tag = None
+    if split == "test":
+        if not args.i_confirm_judge_frozen:
+            print("error: the test split requires --i-confirm-judge-frozen", file=sys.stderr)
+            return 2
+        if git["dirty"] is not False or args.allow_dirty:
+            print("error: the test split may not be judged from a dirty working tree", file=sys.stderr)
+            return 2
+        if not config.frozen:
+            print("error: the judge config has no frozen block", file=sys.stderr)
+            return 2
+        if args.key_findings is None or sha256_file(args.key_findings) != config.frozen["key_findings"]["sha256"]:
+            print("error: the test split requires the frozen key findings", file=sys.stderr)
+            return 2
+        frozen_tag = latest_tag(root)
+        changed = changed_since(root, frozen_tag, JUDGE_FROZEN_PATHS) if frozen_tag else ["(no tag)"]
+        if changed:
+            print(f"error: judge files differ from tag {frozen_tag}: {changed[:5]}", file=sys.stderr)
+            return 2
+    elif git["dirty"] and not args.allow_dirty and not args.dry_run:
         print("error: working tree is dirty; commit first", file=sys.stderr)
         return 2
 
-    config = JudgeConfig.load(args.config)
     judge_tasks = {t: JudgeTask(t, config) for t in TASKS if t != "key_findings"}
-    questions = {q.id: q for q in data.load_questions(data.question_file("pilot"))}
+    questions = {q.id: q for q in data.load_questions(data.question_file(split))}
     wanted = {pid for m in manifests.values() for ids in m["passage_ids"].values() for pid in ids}
     passage_texts = data.load_passage_texts(data.CORPUS_PASSAGES, wanted)
     key_findings, kf_meta = load_key_findings(args.key_findings)
@@ -216,11 +243,12 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], LLMClient] 
 
     client = client_factory()
     started = datetime.now(timezone.utc)
-    run_id = f"{started.strftime('%Y%m%dT%H%M%SZ')}_judge_pilot_{git['short']}"
+    run_id = f"{started.strftime('%Y%m%dT%H%M%SZ')}_judge_{split}_{git['short']}"
     run_dir = args.out_dir / run_id
     run_dir.mkdir(parents=True, exist_ok=False)
     write_once_json(run_dir / "manifest.json", {
-        "run_id": run_id, "started_at": started.isoformat(),
+        "run_id": run_id, "split": split, "frozen_tag": frozen_tag, "judge_frozen": config.frozen,
+        "started_at": started.isoformat(),
         "judged_runs": [{"label": s.label, "run_id": manifests[s.label]["run_id"], "view": s.view,
                          "manifest_sha256": sha256_file(s.run_dir / "manifest.json")} for s in args.runs],
         "model": config.model, "reasoning_effort": config.reasoning_effort,

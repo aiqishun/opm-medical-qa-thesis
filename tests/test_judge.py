@@ -391,3 +391,59 @@ def test_negative_control_draw_is_reproducible(judged_runs):
     first = run_judge_control.draw_controls(items, eq, 3, 7)
     assert first == run_judge_control.draw_controls(items, eq, 3, 7)
     assert first != run_judge_control.draw_controls(items, eq, 3, 8)
+
+
+# --------------------------------------------------------------------------- frozen judge and the test split
+
+def test_frozen_judge_refuses_changed_files(tmp_path):
+    config = json.loads((ROOT / "configs/judge.json").read_text())
+    assert config["frozen"]["files"]  # the committed judge is frozen
+    for task in ("support", "restatement", "path", "coverage", "key_findings"):
+        JudgeTask(task, JudgeConfig.load(ROOT / "configs/judge.json"))  # hashes match
+    config["frozen"]["files"]["prompts/judge/support/system.md"] = "0" * 64
+    path = tmp_path / "judge.json"
+    path.write_text(json.dumps(config))
+    with pytest.raises(ValueError, match="frozen"):
+        JudgeTask("support", JudgeConfig.load(path))
+    JudgeTask("path", JudgeConfig.load(path))  # other tasks unaffected
+
+
+def test_test_split_gate(judged_runs, monkeypatch, tmp_path):
+    import run_condition
+    from tests.test_c1_condition import _fake_git
+    from experiment.records import sha256_file
+    monkeypatch.setattr(run_condition, "git_info", _fake_git(tag="t1"))
+    test_runs = judged_runs["root"] / "runs_c2_test"
+    assert run_condition.main(["--condition", "C2", "--split", "test", "--i-confirm-config-frozen",
+                               "--max-cost-usd", "5", "--runs-dir", str(test_runs)],
+                              client_factory=lambda: FakeClient(_c2_responder)) == 0
+    [run] = list(test_runs.iterdir())
+    config = json.loads((ROOT / "configs/judge.json").read_text())
+    config["frozen"]["key_findings"]["sha256"] = sha256_file(judged_runs["key_findings"])
+    cfg = tmp_path / "judge.json"
+    cfg.write_text(json.dumps(config))
+    out = tmp_path / "out"
+    base = ["--run", f"A={run}", "--key-findings", str(judged_runs["key_findings"]), "--config", str(cfg),
+            "--confirm-cost", "--out-dir", str(out)]
+
+    def attempt(extra=(), dirty=False, changed=()):
+        monkeypatch.setattr(run_judge, "git_info", _fake_git(tag=None, dirty=dirty))
+        monkeypatch.setattr(run_judge, "latest_tag", lambda root: "t1")
+        monkeypatch.setattr(run_judge, "changed_since", lambda root, ref, paths: list(changed))
+        client = FakeClient(_judge_responder)
+        return run_judge.main([*base, *extra], client_factory=lambda: client), client
+
+    assert attempt()[0] == 2                                                   # no confirmation flag
+    assert attempt(["--i-confirm-judge-frozen"], dirty=True)[0] == 2            # dirty tree
+    assert attempt(["--i-confirm-judge-frozen"], changed=["prompts/x.md"])[0] == 2  # changed since the tag
+    assert not out.exists()
+    code, client = attempt(["--i-confirm-judge-frozen"])
+    assert code == 0 and client.requests
+    [judge_run] = list(out.iterdir())
+    manifest = json.loads((judge_run / "manifest.json").read_text())
+    assert manifest["split"] == "test" and manifest["frozen_tag"] == "t1" and "_judge_test_" in judge_run.name
+    # wrong key findings are refused
+    other = tmp_path / "kf.json"
+    other.write_text(judged_runs["key_findings"].read_text() + " ")
+    base[3] = str(other)
+    assert attempt(["--i-confirm-judge-frozen"])[0] == 2
