@@ -62,5 +62,18 @@ def git_info(root: Path) -> dict[str, Any]:
                 "modified_tracked": [], "untracked_code_files": []}
 
 
+def latest_tag(root: Path) -> str | None:
+    """The most recent tag reachable from HEAD (None if there is none)."""
+    out = subprocess.run(["git", "describe", "--tags", "--abbrev=0"], cwd=root, capture_output=True, text=True)
+    return out.stdout.strip() if out.returncode == 0 else None
+
+
+def changed_since(root: Path, ref: str, paths: list[str]) -> list[str]:
+    """Files under ``paths`` that differ between ``ref`` and HEAD."""
+    out = subprocess.run(["git", "diff", "--name-only", ref, "HEAD", "--", *paths], cwd=root,
+                         capture_output=True, text=True, check=True)
+    return [line for line in out.stdout.splitlines() if line.strip()]
+
+
 def safe_component(text: str) -> str:
     return "".join(ch if ch.isalnum() or ch in "-_." else "_" for ch in text)

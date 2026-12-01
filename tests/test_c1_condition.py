@@ -405,7 +405,8 @@ def test_test_split_requires_exact_tag_and_clean_tree(fake_data, monkeypatch, ta
     monkeypatch.setattr(run_condition, "git_info", _fake_git(tag=tag, dirty=dirty))
     client = FakeClient(_scripted_responder())
     code = run_condition.main(["--condition", "C1", "--split", "test", "--i-confirm-config-frozen", "--allow-dirty",
-                               "--runs-dir", str(fake_data / "runs")], client_factory=lambda: client)
+                               "--max-cost-usd", "5", "--runs-dir", str(fake_data / "runs")],
+                              client_factory=lambda: client)
     assert code == expected
     if expected == 0:
         [run_dir] = list((fake_data / "runs").iterdir())
