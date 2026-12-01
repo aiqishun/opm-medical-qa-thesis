@@ -25,6 +25,11 @@ modifies the run directory. Counting rules (thesis protocol):
 * cost = input tokens x $2/M + output tokens x $10/M. Output tokens include
   reasoning tokens (OpenAI usage convention), which are also reported separately.
 
+Test split: reference answers never appear in the output. The per-question
+entries carry no reference answer and no correctness flag, and the C3 answer
+changes list only the round-0 and final answers (``redact_answers``);
+aggregate counts are kept.
+
 Pilot results are for development only and must not be reported as held-out results.
 """
 
@@ -47,6 +52,19 @@ from evidence_graph.validate import CHECKS, validate_graph  # noqa: E402
 from experiment.records import sha256_file  # noqa: E402
 
 VALIDATOR_FILES = ("src/evidence_graph/validate.py", "src/evidence_graph/grounding.py")
+
+
+def redact_answers(score: dict[str, Any]) -> dict[str, Any]:
+    """Remove every per-question reference answer and correctness flag (test split)."""
+    for entry in score.get("per_question", []):
+        entry.pop("gold", None)
+        entry.pop("correct", None)
+    repair = score.get("repair")
+    if repair:
+        repair["changed_questions"] = [{k: c[k] for k in ("question_id", "round0", "final")}
+                                       for c in repair.get("changed_questions", [])]
+    score["answers_redacted"] = True
+    return score
 
 
 def validator_fingerprint() -> dict[str, str]:
@@ -223,7 +241,9 @@ def _canon(value: Any) -> str:
 
 
 def score_run(run_dir: Path, dataset_dir: Path = DATASET_DIR, round_: int | None = None,
-              select: str = "fewest", decisions_path: Path | None = DECISIONS_FILE) -> dict[str, Any]:
+              select: str = "fewest", decisions_path: Path | None = DECISIONS_FILE,
+              redact: bool | None = None) -> dict[str, Any]:
+    """Score a run. ``redact`` (default: True for the test split) removes per-question answers."""
     manifest = read_json(run_dir / "manifest.json")
     split = manifest["split"]
     gold = load_gold(split, dataset_dir)
@@ -381,6 +401,8 @@ def score_run(run_dir: Path, dataset_dir: Path = DATASET_DIR, round_: int | None
         score["graph"] = _graph_summary(graphs, elements_tally, relations_tally)
         score["graph"]["validator_sha256"] = validator_fingerprint()
         score["graph"]["validation_changed_vs_runtime"] = validation_changes
+    if redact if redact is not None else split == "test":
+        redact_answers(score)
     return score
 
 
@@ -754,7 +776,8 @@ def format_summary(score: dict[str, Any]) -> str:
                      f"({_pct(rn['final']['share'])})")
         lines.append(f"  answer changes: {r['answer_changes']}")
         for c in r["changed_questions"]:
-            lines.append(f"    {c['question_id'][:15]}: {c['round0']} -> {c['final']} (gold {c['gold']}, {c['kind']})")
+            lines.append(f"    {c['question_id'][:15]}: {c['round0']} -> {c['final']}"
+                         + (f" (gold {c['gold']}, {c['kind']})" if "gold" in c else ""))
         fc = r["finding_changes"]
         lines.append(f"  selection rule: {score['selection_rule']}; selected rounds {r['selected_round']}")
         for cat in ("graph", "explanation"):
