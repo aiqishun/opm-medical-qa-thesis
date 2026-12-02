@@ -293,3 +293,10 @@ def test_crosscheck_aborts_when_the_request_itself_is_rejected(judged_runs, tmp_
     assert len(sdk.calls) == 1 and complete["calls"] == 1 and complete["planned_calls"] > 1
     assert complete["aborted"].startswith("HTTP 400") and not complete["stopped_at_cost_cap"]
     assert complete["invalid_reasons"] == {"api_error": 1}
+
+
+def test_matrix_header_names_the_raters():
+    import manual_agreement
+    a = manual_agreement.agreement([("supported", "supported")], sc.SUPPORT_LABELS)
+    assert manual_agreement._matrix_md(a, sc.SUPPORT_LABELS)[0].startswith("| manual \\ judge |")  # unchanged
+    assert manual_agreement._matrix_md(a, sc.SUPPORT_LABELS, "astra", "deepseek")[0].startswith("| astra \\ deepseek |")

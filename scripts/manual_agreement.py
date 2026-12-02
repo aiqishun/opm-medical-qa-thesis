@@ -170,9 +170,10 @@ def _f(x: float | None, pct: bool = False) -> str:
     return f"{100 * x:.1f}%" if pct else f"{x:.3f}"
 
 
-def _matrix_md(a: dict[str, Any], categories: tuple[str, ...]) -> list[str]:
+def _matrix_md(a: dict[str, Any], categories: tuple[str, ...], rows: str = "manual",
+               columns: str = "judge") -> list[str]:
     m = a["confusion_matrix"]["matrix"]
-    lines = ["| manual \\ judge | " + " | ".join(categories) + " | total |",
+    lines = [f"| {rows} \\ {columns} | " + " | ".join(categories) + " | total |",
              "|---|" + "---:|" * (len(categories) + 1)]
     for c in categories:
         lines.append(f"| {c} | " + " | ".join(str(m[c][j]) for j in categories) + f" | {sum(m[c].values())} |")

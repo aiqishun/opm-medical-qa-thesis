@@ -167,7 +167,7 @@ def format_report(result: dict[str, Any]) -> str:
                 continue
             for j, jname in JUDGMENTS.items():
                 out += [f"**{comp.replace('_', ' ')}, {jname}** (rows: {a_name}, columns: {b_name})", "",
-                        *_matrix_md(result[version]["agreement"][comp][j], CATEGORIES[j]), ""]
+                        *_matrix_md(result[version]["agreement"][comp][j], CATEGORIES[j], a_name, b_name), ""]
     out += ["## Three-way comparison", "", "| Version | Judgment | n | " + " | ".join(k.replace("_", " ")
             for k in THREE_WAY) + " |", "|---|---|---:|" + "---:|" * len(THREE_WAY)]
     for version, vname in VERSIONS.items():
