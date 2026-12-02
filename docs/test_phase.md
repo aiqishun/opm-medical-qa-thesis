@@ -58,3 +58,21 @@ tag.
   paired differences.
 - All statistics are exploratory: 28 questions, no correction for multiple
   comparisons.
+
+## 5. Manual evaluation vs judge (`scripts/manual_agreement.py`)
+
+- The author labelled the blind sheet. The annotated copy
+  (`experiments/manual_eval/test_v1_manual_eval_annotated.xlsx`, not committed)
+  is checked against the blank original, whose sha256 is in the key: it must be
+  identical except for the label and notes columns.
+- Each row is matched to the judge's label through its judge input hash.
+- Reported: raw agreement, Cohen's kappa (unweighted) and the confusion matrix
+  for support (three classes and supported vs other) and for restatement,
+  for all rows and without the five rows discussed with the AI assistant
+  before labelling (S001, S007, S022, S024, S032). Every disagreement is
+  listed with the item text, both labels and the judge's reason.
+- Annotation: the labels were decided by the author. An AI assistant explained
+  English passages and drafted English notes; the five rows above were
+  discussed with it before their labels were decided.
+- Committed: `experiments/scores/test_v1/manual_agreement.{json,md}`, which
+  contain no passage text and no rater notes.

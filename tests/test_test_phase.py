@@ -83,3 +83,73 @@ def test_manual_eval_sheet_is_blind(judged_runs, tmp_path):  # noqa: F811
     assert make_manual_eval_sheet.main(args2) == 0
     key2 = json.loads((tmp_path / "keys2/test_v1.json").read_text())
     assert [r["judge_input_sha256"] for r in key2["rows"]] == [r["judge_input_sha256"] for r in key["rows"]]
+
+
+# --------------------------------------------------------------------------- manual vs judge agreement
+
+def test_agreement_kappa_known_value():
+    import manual_agreement
+    a = manual_agreement.agreement([("a", "a"), ("a", "b"), ("b", "b"), ("b", "b")], ("a", "b"))
+    assert a["raw_agreement"] == 0.75 and a["expected_agreement"] == 0.5 and a["cohen_kappa"] == 0.5
+    assert a["confusion_matrix"]["matrix"] == {"a": {"a": 1, "b": 1}, "b": {"a": 0, "b": 2}}
+    assert manual_agreement.agreement([("a", "a")] * 3, ("a", "b"))["cohen_kappa"] is None  # p_e == 1
+
+
+def _annotate(sheet, out, labels_by_row, tamper=None):
+    wb = openpyxl.load_workbook(sheet)
+    for name in ("support", "question"):
+        ws = wb[name]
+        header = [c.value for c in ws[1]]
+        for row in ws.iter_rows(min_row=2):
+            rid = row[0].value
+            row[header.index("label")].value = labels_by_row[rid]
+            row[header.index("notes")].value = "a note that must not be committed"
+            if tamper == rid:
+                row[header.index("item")].value = "changed"
+    wb.save(out)
+
+
+def test_manual_agreement_end_to_end(judged_runs, tmp_path):  # noqa: F811
+    import manual_agreement
+    from tests.test_judge import _run_judge
+    c2, c3 = judged_runs["c2"], judged_runs["c3"]
+    assert make_manual_eval_sheet.main(
+        ["--run", f"COND-ALPHA={c2}", "--run", f"COND-BETA={c3}:fewest", "--run", f"COND-GAMMA={c3}:round0",
+         "--questions", "2", "--question-items", "3", "--seed", "4",
+         "--sheet-dir", str(tmp_path / "sheets"), "--key-dir", str(tmp_path / "keys")]) == 0
+    code, _, [judge_run] = _run_judge(judged_runs)
+    assert code == 0
+    key_path = tmp_path / "keys/test_v1.json"
+    key = json.loads(key_path.read_text())
+    calls = manual_agreement._read_calls(judge_run)
+    judge = {r["row"]: calls[r["judge_input_sha256"]]["judgment"]["label"] for r in key["rows"]}
+    flip = next(r for r in judge if r.startswith("S"))
+    manual = dict(judge)
+    manual[flip] = "not_supported" if judge[flip] != "not_supported" else "supported"
+    sheet = tmp_path / "sheets/test_v1_manual_eval.xlsx"
+    annotated = sheet.with_name("test_v1_manual_eval_annotated.xlsx")
+
+    # a changed content cell is refused
+    _annotate(sheet, annotated, manual, tamper=flip)
+    common = ["--judge-run", str(judge_run), "--key", str(key_path), "--exclude", flip]
+    assert manual_agreement.main([*common, "--out-dir", str(tmp_path / "bad")]) == 2
+    assert not (tmp_path / "bad").exists()
+
+    _annotate(sheet, annotated, manual)
+    out = tmp_path / "out"
+    assert manual_agreement.main([*common, "--out-dir", str(out)]) == 0
+    result = json.loads((out / "manual_agreement.json").read_text())
+    n_support = sum(1 for r in judge if r.startswith("S"))
+    three = result["all_rows"]["support_three_class"]
+    assert three["n"] == n_support and three["agree"] == n_support - 1
+    assert result["excluding_discussed_rows"]["support_three_class"]["agree"] == n_support - 1
+    assert result["excluding_discussed_rows"]["support_three_class"]["n"] == n_support - 1
+    assert result["all_rows"]["restatement"]["raw_agreement"] == 1.0
+    [d] = result["disagreements"]
+    assert d["row"] == flip and d["judge_label"] == judge[flip] and d["excluded_in_sensitivity"]
+    text = (out / "manual_agreement.json").read_text() + (out / "manual_agreement.md").read_text()
+    for word in (SECRET_PASSAGE_TEXT, "a note that must not be committed", GOLD_SENTINEL):
+        assert word not in text
+    assert "AI" in result["annotation_note"]["en"] and not result["sheets"]["annotated"]["committed"]
+    with pytest.raises(FileExistsError):  # written once
+        manual_agreement.main([*common, "--out-dir", str(out)])
