@@ -747,6 +747,9 @@ def main(argv: list[str] | None = None, client_factory: Callable[[dict[str, Any]
     print(f"now {started.astimezone(JST).strftime('%Y-%m-%d %H:%M JST')}: {period.replace('_', '-')} prices")
     if args.dry_run:
         return 0
+    if config.get("status") == "not_run":
+        print(f"error: {args.config} is marked not run: {config.get('status_note', '')}", file=sys.stderr)
+        return 2
 
     git = git_info(root)
     decision = config["decision_record"]

@@ -30,6 +30,7 @@ REQ = httpx.Request("POST", "https://api.deepseek.com/chat/completions")
 
 def _config(tmp_path, judge="deepseek", **overrides):
     config = json.loads((rc.ROOT / f"configs/judge_crosscheck_{judge}.json").read_text())
+    config.pop("status", None)  # the kept Gemini code is still exercised; the real config is not run
     config.update({"workers": 2, "retry_wait_s": 0, "balance_wait_s": 0, **overrides})
     path = tmp_path / f"crosscheck_config_{judge}.json"
     path.write_text(json.dumps(config))
@@ -567,3 +568,15 @@ def test_panel_end_to_end(judged_runs, tmp_path, monkeypatch):  # noqa: F811
     text = (out / "judge_panel.json").read_text() + (out / "judge_panel.md").read_text()
     for word in (SECRET_PASSAGE_TEXT, SECRET_KEY, GEMINI_KEY, THOUGHT_SENTINEL, REASONING_SENTINEL):
         assert word not in text
+
+
+def test_gemini_config_is_marked_not_run_and_refused(judged_runs, tmp_path, monkeypatch):  # noqa: F811
+    real = json.loads((rc.ROOT / "configs/judge_crosscheck_gemini.json").read_text())
+    assert real["status"] == "not_run" and "HTTP 402" in real["status_note"]
+    monkeypatch.setenv("GEMINI_API_KEY", GEMINI_KEY)
+    key_path, _ = _sheet_and_key(judged_runs, tmp_path)
+    _, gm_path = _config(tmp_path, "gemini", status="not_run", status_note="cancelled")
+    sdk = FakeGemini(_gemini_script())
+    assert _gmain(judged_runs, key_path, gm_path, tmp_path / "gm", sdk, "--dry-run") == 0  # dry run still allowed
+    assert _gmain(judged_runs, key_path, gm_path, tmp_path / "gm", sdk) == 2
+    assert not sdk.calls and not (tmp_path / "gm").exists()

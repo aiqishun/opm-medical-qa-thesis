@@ -7,6 +7,8 @@
         [--out-dir experiments/scores/test_v1] [--name judge_panel]
 
 Decision record: docs/decisions/2026-12-02_judge_crosscheck_deepseek.md (amendment 1).
+Not run: the Gemini judge was cancelled before any Gemini judgment (amendment 2), so this
+script was never applied to the thesis data. It is kept with its tests.
 
 Each measure is given for all rows and without ``--exclude`` (the rows discussed
 with the AI assistant before labelling). Judgments: support with three classes,

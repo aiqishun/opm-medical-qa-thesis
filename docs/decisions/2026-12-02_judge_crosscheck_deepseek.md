@@ -1,4 +1,4 @@
-# Decision: cross-check of the judge with non-OpenAI models (DeepSeek; Gemini added in amendment 1)
+# Decision: cross-check of the judge with non-OpenAI models (DeepSeek; Gemini added in amendment 1, not run per amendment 2)
 
 Recorded 2026-12-02 22:05 JST, before the cross-check was run and before any
 DeepSeek output was seen. When this was decided, the frozen judge's test
@@ -9,6 +9,8 @@ Amendment 1 at the end adds a second judge, Gemini. It was written at
 2026-12-02 22:35 JST, after the DeepSeek results had been seen and before any
 Gemini call. The sections before it describe the DeepSeek judge; they also
 apply to Gemini where the amendment says so.
+
+Amendment 2 (2026-12-02 22:40 JST) records that Gemini was not run.
 
 ## Purpose
 
@@ -275,3 +277,33 @@ are also reported.
 This applies to Gemini as well. The results will not lead to any change in
 the prompts, the appended paragraph, the model or the parameters, and the run
 will not be repeated.
+
+## Amendment 2: Gemini not run (2026-12-02 22:40 JST)
+
+- **Plan.** As amended in amendment 1, the cross-check was planned with two
+  non-OpenAI judges, DeepSeek and Gemini.
+- **What happened.** Gemini was not run. Its first call, the output-mode probe
+  at 22:36 JST, was refused with HTTP 402 (RESOURCE_EXHAUSTED: the Gemini
+  project's prepaid credits were depleted). The probe contains no evaluation
+  item. As a result:
+  - no evaluation item was sent to Gemini, and no Gemini judgment exists;
+  - no run directory was created;
+  - nothing was charged.
+- **Decision.** The author cancelled the Gemini judge for budget reasons: the
+  minimum prepaid top-up is far above the cost of this experiment. The author
+  states that this decision is unrelated to the results.
+- **Timeline.** The DeepSeek results were committed (`533edfb`, 22:15 JST) and
+  reported to the author before amendment 1 and before this decision.
+- **Consequences.**
+  - The cross-check consists of the DeepSeek judge only. Its run and results
+    stand as reported.
+  - The results in amendment 1 that need Gemini are not computed: Gemini vs
+    the author, the judge pairs that include Gemini, the majority label of the
+    three judges, and Gemini's leniency count.
+  - The Gemini code and config are kept and marked as not run:
+    - `configs/judge_crosscheck_gemini.json` has `"status": "not_run"`;
+    - `scripts/run_judge_crosscheck.py` refuses to call the API with a config
+      marked so;
+    - `scripts/score_judge_panel.py` is kept but unused.
+  - A later Gemini run would be a new decision and would be recorded
+    separately.
