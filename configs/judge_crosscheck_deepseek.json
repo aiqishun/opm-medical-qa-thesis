@@ -1,0 +1,40 @@
+{
+  "purpose": "Post hoc cross-check of the frozen judge (gpt-6.2-astra) with a non-OpenAI model on the manual-evaluation sample. Not part of the frozen configuration; changes no frozen configuration or result.",
+  "decision_record": "docs/decisions/2026-12-02_judge_crosscheck_deepseek.md",
+  "provider": "DeepSeek",
+  "base_url": "https://api.deepseek.com",
+  "api_key_env": "DEEPSEEK_API_KEY",
+  "model": "deepseek-v4-pro",
+  "request": {
+    "response_format": {"type": "json_object"}
+  },
+  "not_sent": {
+    "thinking": "not sent; API default: thinking enabled",
+    "reasoning_effort": "not sent; API default: high",
+    "max_tokens": "not sent; API default in thinking mode: 64K",
+    "sampling_parameters": "none sent (temperature, top_p, presence_penalty, frequency_penalty)"
+  },
+  "tasks": ["support", "restatement"],
+  "appendix_template": "\nResponse format: output a single JSON object and nothing else. The response schema is the following JSON Schema; use exactly these fields and, for \"label\", exactly one of the listed values.\n{{schema}}Example of the format (placeholders in angle brackets): {\"label\": \"<label>\", \"reason\": \"<one sentence>\"}\n",
+  "appendix_note": "Appended to the end of the frozen system prompt; {{schema}} is replaced by the frozen schema file of the task, verbatim. The user prompt is unchanged.",
+  "expected_sha256": {
+    "support": {"appended_text": "58c1f5e15d38850a0ded96942cad304a2c4849fdf3f7469b01a0e09bf531cad4",
+                "system_prompt": "fd2cd3629e1ba78b85b34700d493d8a793034824e0c62d402636e7e714fcbe62"},
+    "restatement": {"appended_text": "d29d12d2381bb131d198ef5317a6d565990f1f31a851b0894b62a9e4cdcea37c",
+                    "system_prompt": "d3a8e6a38961e9f76d9dfce8751798ff435fb8598e6447b3da62920c3262d4e4"}
+  },
+  "prices_usd_per_million": {
+    "off_peak": {"input_cache_hit": 0.022, "input_cache_miss": 0.66, "output": 1.98},
+    "peak": {"input_cache_hit": 0.044, "input_cache_miss": 1.32, "output": 3.96}
+  },
+  "peak_hours_utc": {"weekdays": [0, 1, 2, 3, 4], "hours": [[1, 4], [6, 10]]},
+  "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (checked 2026-12-02): off-peak rates are half of the peak rates; peak hours are 01:00-04:00 and 06:00-10:00 UTC (10:00-13:00 and 15:00-19:00 JST), Monday to Friday, excluding Chinese public holidays (not modelled: such hours are priced as peak)",
+  "max_cost_usd": 3.0,
+  "reserve_output_tokens": 65536,
+  "reserve_note": "Per-call reservation at peak prices: UTF-8 bytes of the prompts + 2048 input tokens, and 65536 output tokens (the API's default max_tokens in thinking mode is 64K).",
+  "workers": 8,
+  "timeout_s": 900,
+  "retry_wait_s": 20,
+  "redact_ngram": 12,
+  "balance_wait_s": 60
+}

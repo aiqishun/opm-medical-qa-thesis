@@ -76,3 +76,26 @@ tag.
   discussed with it before their labels were decided.
 - Committed: `experiments/scores/test_v1/manual_agreement.{json,md}`, which
   contain no passage text and no rater notes.
+
+## 6. Judge cross-check with DeepSeek (post hoc)
+
+Decision record: `docs/decisions/2026-12-02_judge_crosscheck_deepseek.md`
+(committed before the run). This checks whether the judge's labels depend on
+the vendor; no frozen configuration or result changes.
+
+- `scripts/run_judge_crosscheck.py` sends the 166 manual-evaluation rows to
+  `deepseek-v4-pro` (`configs/judge_crosscheck_deepseek.json`).
+  - The inputs are the frozen judge's, re-rendered and checked against their
+    input sha256.
+  - The prompts are the frozen prompts plus one appended format paragraph,
+    whose sha256 is pinned in the config.
+  - The request uses JSON mode, the API's default thinking mode, and no
+    sampling parameters.
+  - Outputs are validated locally against the frozen schema.
+  - The output goes to `experiments/judge_crosscheck/<run_id>/`, written once,
+    without textbook text.
+- `scripts/score_judge_crosscheck.py` compares DeepSeek with the author and
+  with gpt-6.2-astra, both on all rows and without the five discussed rows.
+  It reports a three-way comparison, a leniency count, and every DeepSeek–author
+  disagreement. The output is
+  `experiments/scores/test_v1/judge_crosscheck_deepseek.{json,md}`.
