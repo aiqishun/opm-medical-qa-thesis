@@ -46,10 +46,11 @@ def _response(content, finish_reason="stop", reasoning=REASONING_SENTINEL + " " 
 class FakeSDK:
     """Stands in for openai.OpenAI: records every create() call; ``script`` returns a response or raises."""
 
-    def __init__(self, script):
+    def __init__(self, script, listed=("deepseek-flash", "deepseek-v4-pro")):
         self.calls = []
         self.script = script
         self.chat = SimpleNamespace(completions=SimpleNamespace(create=self._create))
+        self.models = SimpleNamespace(list=lambda: [SimpleNamespace(id=m) for m in listed])
 
     def _create(self, **kwargs):
         self.calls.append(kwargs)
@@ -264,3 +265,31 @@ def test_crosscheck_stops_at_the_cost_cap(judged_runs, tmp_path, monkeypatch):  
     [run_dir] = list(out.iterdir())
     complete = json.loads((run_dir / "complete.json").read_text())
     assert not sdk.calls and complete["calls"] == 0 and complete["stopped_at_cost_cap"]
+
+
+def test_crosscheck_refuses_an_unlisted_model(judged_runs, tmp_path, monkeypatch):  # noqa: F811
+    monkeypatch.setenv("DEEPSEEK_API_KEY", SECRET_KEY)
+    key_path, _ = _sheet_and_key(judged_runs, tmp_path)
+    _, config_path = _config(tmp_path)
+    sdk = FakeSDK(_deepseek_script, listed=("deepseek-flash",))
+    out = tmp_path / "crosscheck"
+    assert _main(judged_runs, key_path, config_path, out, sdk) == 2
+    assert not sdk.calls and not out.exists()
+
+
+def test_crosscheck_aborts_when_the_request_itself_is_rejected(judged_runs, tmp_path, monkeypatch):  # noqa: F811
+    monkeypatch.setenv("DEEPSEEK_API_KEY", SECRET_KEY)
+    key_path, _ = _sheet_and_key(judged_runs, tmp_path)
+    _, config_path = _config(tmp_path, workers=1)
+
+    def rejected(kwargs, n):
+        raise openai.BadRequestError("response_format is not supported", body=None,
+                                     response=httpx.Response(400, request=REQ))
+    sdk = FakeSDK(rejected)
+    out = tmp_path / "crosscheck"
+    assert _main(judged_runs, key_path, config_path, out, sdk) == 0
+    [run_dir] = list(out.iterdir())
+    complete = json.loads((run_dir / "complete.json").read_text())
+    assert len(sdk.calls) == 1 and complete["calls"] == 1 and complete["planned_calls"] > 1
+    assert complete["aborted"].startswith("HTTP 400") and not complete["stopped_at_cost_cap"]
+    assert complete["invalid_reasons"] == {"api_error": 1}

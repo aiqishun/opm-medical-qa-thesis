@@ -108,6 +108,14 @@ exploratory sensitivity analysis.
 - Content problems are never retried. A call is retried at most once, and only
   after a network error or a rate-limit error (HTTP 429). A call that still
   fails is recorded as invalid (`api_error`).
+- Two safeguards protect the single run against a configuration or account
+  error. Neither makes a judgment call. Both were added before the run (see
+  git history).
+  - Before the run, the model must appear in the API's model list
+    (`GET /models`).
+  - If the API rejects a request itself (HTTP 400, 401, 402, 403, 404 or 422),
+    no further calls are started and the run is recorded as aborted. In that
+    case no judgment exists, and the author decides how to proceed.
 
 ## Records
 

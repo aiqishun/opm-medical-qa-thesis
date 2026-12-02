@@ -36,6 +36,11 @@ are never retried; a call is retried at most once, and only after a network
 or rate-limit error. A call that still fails is recorded as invalid
 (api_error). Nothing is re-run.
 
+Safeguards that make no judgment call: before the run, the model must be
+listed by GET /models (if the listing works); and if the API rejects a request
+itself (HTTP 400, 401, 402, 403, 404, 422: configuration or account), no
+further calls are started and complete.json records the run as aborted.
+
 Records (write-once): ``experiments/judge_crosscheck/<run_id>/``
 
     manifest.json   model, endpoint, parameters sent and not sent, prompt provenance (frozen prompt and schema
@@ -93,6 +98,7 @@ TASKS = ("support", "restatement")
 COLLECT_TASKS = ("support", "restatement", "path", "coverage")  # collect() builds path tasks too (never called)
 JST = timezone(timedelta(hours=9))
 REDACTED = "[passage text removed]"
+ABORT_STATUS = {400, 401, 402, 403, 404, 422}  # the request itself is rejected: no judgment was made
 _WORD = re.compile(r"\S+")
 _EDGE = ".,;:!?\"'()[]{}“”‘’"
 
@@ -276,6 +282,13 @@ class DeepSeekChatClient:
         self._retry_wait_s = float(config["retry_wait_s"])
         self._retryable = (openai.APIConnectionError, openai.RateLimitError)  # APITimeoutError ⊂ APIConnectionError
 
+    def available_models(self) -> list[str] | None:
+        """Model ids from GET /models (no judgment call); None if the listing fails."""
+        try:
+            return [m.id for m in self._client.models.list()]
+        except Exception:  # noqa: BLE001  (the chat calls report their own errors)
+            return None
+
     def scrub(self, text: str) -> str:
         if self._secret:
             text = text.replace(self._secret, "[redacted]")
@@ -411,10 +424,11 @@ def run_calls(run_dir, run_id, order, rows, plan, judge_tasks, passage_texts, cl
     cap_units = math.floor(cap * 1_000_000)
     total = total_peak = reserved = done = next_index = 0
     invalid: Counter = Counter()
+    aborted: str | None = None
     pending: dict[Any, tuple[int, dict[str, Any], int]] = {}
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        while next_index < len(order) or pending:
-            while next_index < len(order) and len(pending) < workers:
+        while (next_index < len(order) and not aborted) or pending:
+            while not aborted and next_index < len(order) and len(pending) < workers:
                 row = by_hash[order[next_index]]
                 system = plan[row["task"]]["system_prompt"]
                 user = judge_tasks[row["task"]].request(row["values"]).user_prompt
@@ -442,15 +456,21 @@ def run_calls(run_dir, run_id, order, rows, plan, judge_tasks, passage_texts, cl
                 done += 1
                 if not record["parse"]["valid"]:
                     invalid[record["parse"]["reason"].split(":")[0]] += 1
+                status = (record["error"] or {}).get("status_code")
+                if not record["api_ok"] and status in ABORT_STATUS and not aborted:
+                    aborted = (f"HTTP {status} ({record['error']['type']}) on call {index}: the request itself was "
+                               "rejected (configuration or account), so no further calls were started")
+                    print(f"aborting: {aborted}", flush=True)
                 if done % 20 == 0 or done == len(order):
                     print(f"[{done}/{len(order)}] cost ${total / 1e6:.4f}, invalid {sum(invalid.values())}",
                           flush=True)
-    stopped = done < len(order)
+    stopped = done < len(order) and not aborted
     if stopped:
         print(f"stopping at the cost cap: ${total / 1e6:.4f} of ${cap:.2f} after {done} calls", flush=True)
     return {"calls": done, "planned_calls": len(order), "invalid": sum(invalid.values()),
             "invalid_reasons": dict(invalid), "cost_usd": round(total / 1e6, 4),
-            "cost_usd_at_peak": round(total_peak / 1e6, 4), "cost_cap_usd": cap, "stopped_at_cost_cap": stopped}
+            "cost_usd_at_peak": round(total_peak / 1e6, 4), "cost_cap_usd": cap, "stopped_at_cost_cap": stopped,
+            "aborted": aborted}
 
 
 def summarize_calls(run_dir: Path) -> dict[str, Any]:
@@ -535,6 +555,10 @@ def main(argv: list[str] | None = None, client_factory: Callable[[dict[str, Any]
         print(f"error: {config['api_key_env']} is not set in the environment", file=sys.stderr)
         return 2
     client = (client_factory or (lambda c, s: DeepSeekChatClient(c, secret=s)))(config, secret)
+    listed = client.available_models()
+    if listed is not None and config["model"] not in listed:
+        print(f"error: {config['model']} is not among the models the API lists: {listed}", file=sys.stderr)
+        return 2
     reader = balance_reader or (lambda c, s: read_balance(c["base_url"], s) if s else None)
     before = reader(config, secret)
     if before is not None and not before["is_available"]:
@@ -554,7 +578,8 @@ def main(argv: list[str] | None = None, client_factory: Callable[[dict[str, Any]
         "config": {"path": str(args.config.relative_to(ROOT)) if ROOT in args.config.parents else str(args.config),
                    "sha256": sha256_file(args.config), "content": config},
         "provider": config["provider"], "base_url": config["base_url"], "endpoint": "POST /chat/completions",
-        "model": config["model"], "parameters_sent": ["model", "messages", "response_format"],
+        "model": config["model"], "model_listed_by_api": None if listed is None else config["model"] in listed,
+        "parameters_sent": ["model", "messages", "response_format"],
         "response_format": config["request"]["response_format"], "not_sent": config["not_sent"],
         "api_key": f"read from the environment variable {config['api_key_env']}; never stored",
         "prompts": {t: {k: v for k, v in p.items() if k != "system_prompt"} for t, p in plan.items()},
