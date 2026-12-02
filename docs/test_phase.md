@@ -140,3 +140,23 @@ the majority label (the ordinal median) vs the author, and leniency on the
 author's partially/not rows. It also reports, for each cross-check judge, a
 three-way comparison and its disagreements with the author. The output is
 `experiments/scores/test_v1/judge_panel.{json,md}`.
+
+## 7. Post hoc diagnostics (`scripts/posthoc_diagnostics.py`)
+
+The decision record (`docs/decisions/2026-12-03_posthoc_diagnostics.md`) was
+committed before the run. Only the stored test outputs and the frozen judge
+are used. All results are in `experiments/scores/test_v1/`.
+
+- Item 0, no API (`posthoc_0_numbers`): support-path grounding, repair
+  counts and literal matching.
+- Item 1, frozen support judge (`posthoc_1_source_audit`): the evidence
+  sources of the 55 unsourced C4 path relations, judged against `E_q` and
+  then against a targeted BM25 query.
+- Item 2, frozen path judge with the answer label masked
+  (`posthoc_2_masked_path`).
+- Item 3, no API (`posthoc_3_by_correctness`): item 0(a) split by
+  correctness. Answers are read only by `score_run.py`. The output holds
+  aggregates only, plus the author's two-question exception.
+
+Run `20261202T233847Z_posthoc_test_8a5ed4a`: 156 judge calls, 0 invalid,
+3.02 USD.
