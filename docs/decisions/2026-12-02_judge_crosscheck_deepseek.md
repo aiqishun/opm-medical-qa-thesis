@@ -1,9 +1,14 @@
-# Decision: cross-check of the judge with a non-OpenAI model (DeepSeek)
+# Decision: cross-check of the judge with non-OpenAI models (DeepSeek; Gemini added in amendment 1)
 
 Recorded 2026-12-02 22:05 JST, before the cross-check was run and before any
 DeepSeek output was seen. When this was decided, the frozen judge's test
 results and its agreement with the author's manual evaluation
 (`experiments/scores/test_v1/manual_agreement.*`) were already known.
+
+Amendment 1 at the end adds a second judge, Gemini. It was written at
+2026-12-02 22:35 JST, after the DeepSeek results had been seen and before any
+Gemini call. The sections before it describe the DeepSeek judge; they also
+apply to Gemini where the amendment says so.
 
 ## Purpose
 
@@ -172,3 +177,101 @@ The results will not lead to any change in the prompts (including the appended
 paragraph), the model or the parameters, and the run will not be repeated.
 Invalid outputs are reported as they are. The cross-check changes no frozen
 configuration and no reported result.
+
+## Amendment 1: a second non-OpenAI judge, Gemini (2026-12-02 22:35 JST)
+
+This amendment was written after the DeepSeek run and its results
+(`experiments/scores/test_v1/judge_crosscheck_deepseek.*`) had been seen, and
+before any Gemini call. The author decided to make the cross-check one
+experiment with two non-OpenAI judges. Nothing above changes: the DeepSeek run
+is not repeated, and its prompts, parameters and results stand.
+
+### Gemini
+
+- Model `gemini-3.8-flash` (stable model code), called through the official
+  Python SDK `google-genai`, version 2.34.0 (recorded in the run manifest). The
+  SDK's default Gemini API endpoint is used.
+- The API key is read only from `GEMINI_API_KEY`. It is never printed, logged
+  or committed.
+- Thinking: `thinking_config.thinking_level = "medium"`.
+- Not sent:
+  - sampling parameters (`temperature`, `top_p`, `top_k`, `seed`,
+    `candidate_count`);
+  - `max_output_tokens`, so the API default applies (the model's output limit
+    of 65,536 tokens, thinking included);
+  - any request for thought text.
+- Output mode: Gemini supports JSON-schema output. The frozen schema of each
+  task is therefore passed unchanged as `response_json_schema`, with
+  `response_mime_type = "application/json"`.
+  - Before the run, a probe request checks that the API accepts both frozen
+    schemas. The probe contains no evaluation item.
+  - If the API rejects them (HTTP 400), JSON mode (`response_mime_type` only)
+    is used instead.
+  - The mode used and the probe results are recorded.
+  - In both modes the output is validated locally against the frozen schema,
+    because the API does not enforce `maxLength`.
+- The returned model name (`model_version`) is recorded for every call.
+- The SDK's own automatic retries are disabled. The retry rule above applies:
+  at most one retry, and only after a network error or HTTP 429.
+
+### Same prompt text
+
+Both judges receive exactly the same text:
+- the frozen system prompt plus the same appended paragraph, with the sha256
+  values shown in the table above;
+- the unchanged user prompt.
+
+The Gemini config pins the same hashes. The scoring checks, row by row, that
+DeepSeek and Gemini received identical system and user prompts.
+
+### Additional safeguards for the Gemini run
+
+- Rate limits for this model are not published, so request starts are spaced
+  by at least 6.5 s.
+- If HTTP 429 persists after the retry (quota or spend limit), no further
+  calls are started, as for a rejected request.
+- The rows without any model output may then be completed by a resume at the
+  same commit and configuration. A row that has an output, valid or invalid,
+  is never called again.
+
+### Cost
+
+There is one cap for the whole experiment: 3 USD. DeepSeek used 0.17 USD
+(token-based), so the Gemini run is capped at 2.80 USD. Gemini's paid-tier
+list prices, valid through 2026-12-31, are:
+
+| Item | USD per 1M tokens |
+|---|---:|
+| input | 0.75 |
+| cached input | 0.075 |
+| output, thinking included | 3.75 |
+
+### Additional results (`scripts/score_judge_panel.py`)
+
+Every result is reported twice: for all rows, and without S001, S007, S022,
+S024 and S032.
+
+- Each judge (gpt-6.2-astra, DeepSeek, Gemini) vs the author: raw agreement
+  and Cohen's kappa for support (three classes, and supported vs other) and
+  for restatement. These are given on each judge's valid rows, and on the rows
+  where all three judges are valid.
+- Every pair of judges: Cohen's kappa and raw agreement.
+- The majority label of the three judges vs the author:
+  - per row, the majority label is the label that at least two judges give;
+  - for support with three different labels, it is the middle label,
+    partially_supported (the ordinal median);
+  - rows with any invalid output are left out.
+- Among the rows the author labelled partially_supported or not_supported (23
+  rows, or 21 without the 5 rows): how many each judge, and the majority,
+  labelled supported.
+
+For Gemini, the results listed for DeepSeek under "Comparison" (items 1–5)
+are also reported.
+
+### Commitments
+
+「不根据结果修改 prompt，不重跑。」
+
+This applies to Gemini as well. The results will not lead to any change in
+the prompts, the appended paragraph, the model or the parameters, and the run
+will not be repeated.

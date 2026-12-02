@@ -114,3 +114,22 @@ on 2026-12-02, off-peak):
 - The account is billed in CNY. When the balance was read 60 s after the last
   call, it had fallen by ¥0.67. The gap from the token-based amount is
   probably a delay before all usage was booked; this has not been verified.
+
+Second judge (amendment 1 of the decision record, written after the DeepSeek
+results and before any Gemini call): `gemini-3.8-flash` through the official
+`google-genai` SDK (`configs/judge_crosscheck_gemini.json`).
+- It receives the same prompt text and the same 166 inputs as DeepSeek.
+- Thinking level is medium, and no sampling parameters are sent.
+- Output uses the frozen schema as `response_json_schema` if a probe without
+  any evaluation item accepts it, and plain JSON mode otherwise. Outputs are
+  always validated locally.
+- Requests are paced, and the SDK's own retries are off.
+- If HTTP 429 persists after the retry, the run stops. A resume
+  (`--resume RUN_DIR`) then calls only the rows without model output.
+
+`scripts/score_judge_panel.py` compares the three judges (gpt-6.2-astra,
+DeepSeek, Gemini). It reports each judge vs the author, every pair of judges,
+the majority label (the ordinal median) vs the author, and leniency on the
+author's partially/not rows. It also reports, for each cross-check judge, a
+three-way comparison and its disagreements with the author. The output is
+`experiments/scores/test_v1/judge_panel.{json,md}`.

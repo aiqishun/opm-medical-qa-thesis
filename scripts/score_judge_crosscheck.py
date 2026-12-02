@@ -58,10 +58,13 @@ VERSIONS = {"all_rows": "all rows", "excluding_discussed_rows": "excluding the 5
 
 
 def read_crosscheck(run_dir: Path) -> dict[str, dict[str, Any]]:
-    records = {}
+    """input hash -> call record; a record with model output is kept over an API error (a resume adds it later)."""
+    records: dict[str, dict[str, Any]] = {}
     for path in sorted((run_dir / "calls").glob("*.json")):
         record = json.loads(path.read_text(encoding="utf-8"))
-        records[record["input_sha256"]] = record
+        current = records.get(record["input_sha256"])
+        if current is None or not current["api_ok"]:
+            records[record["input_sha256"]] = record
     return records
 
 

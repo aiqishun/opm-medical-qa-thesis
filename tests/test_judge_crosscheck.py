@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from datetime import datetime, timezone
 from decimal import Decimal
 from types import SimpleNamespace
@@ -27,10 +28,10 @@ PEAK = datetime(2026, 12, 2, 2, 0, tzinfo=timezone.utc)        # Wednesday 11:00
 REQ = httpx.Request("POST", "https://api.deepseek.com/chat/completions")
 
 
-def _config(tmp_path, **overrides):
-    config = json.loads((rc.ROOT / "configs/judge_crosscheck_deepseek.json").read_text())
+def _config(tmp_path, judge="deepseek", **overrides):
+    config = json.loads((rc.ROOT / f"configs/judge_crosscheck_{judge}.json").read_text())
     config.update({"workers": 2, "retry_wait_s": 0, "balance_wait_s": 0, **overrides})
-    path = tmp_path / "crosscheck_config.json"
+    path = tmp_path / f"crosscheck_config_{judge}.json"
     path.write_text(json.dumps(config))
     return config, path
 
@@ -97,7 +98,8 @@ def test_client_sends_only_allowed_parameters_and_retries_only_network_errors(tm
     sdk = FakeSDK(flaky)
     result = rc.DeepSeekChatClient(config, sdk_client=sdk, secret=SECRET_KEY).complete("deepseek-v4-pro", "S json", "U")
     assert result.ok and result.attempts == 2 and len(sdk.calls) == 2
-    assert result.reasoning_chars == len(REASONING_SENTINEL + " " + SECRET_PASSAGE_TEXT)
+    assert result.reasoning == {"returned": True, "chars": len(REASONING_SENTINEL + " " + SECRET_PASSAGE_TEXT),
+                                "stored": False}
     for kwargs in sdk.calls:
         assert set(kwargs) == {"model", "messages", "response_format"}
         assert kwargs["response_format"] == {"type": "json_object"}
@@ -300,3 +302,268 @@ def test_matrix_header_names_the_raters():
     a = manual_agreement.agreement([("supported", "supported")], sc.SUPPORT_LABELS)
     assert manual_agreement._matrix_md(a, sc.SUPPORT_LABELS)[0].startswith("| manual \\ judge |")  # unchanged
     assert manual_agreement._matrix_md(a, sc.SUPPORT_LABELS, "astra", "deepseek")[0].startswith("| astra \\ deepseek |")
+
+
+# --------------------------------------------------------------------------- Gemini
+
+genai_errors = pytest.importorskip("google.genai.errors")
+THOUGHT_SENTINEL = "THOUGHT-SENTINEL"
+GEMINI_KEY = "AIzaFAKE-GEMINI-KEY-0123456789abcdefghijk"
+
+
+def _gemini_response(text, finish="STOP", thought=THOUGHT_SENTINEL + " " + SECRET_PASSAGE_TEXT):
+    parts = ([SimpleNamespace(text=thought, thought=True)] if thought else []) + \
+            ([SimpleNamespace(text=text, thought=None)] if text is not None else [])
+    usage = SimpleNamespace(prompt_token_count=1000, cached_content_token_count=100, candidates_token_count=60,
+                            thoughts_token_count=400, total_token_count=1460)
+    candidate = SimpleNamespace(content=SimpleNamespace(parts=parts), finish_reason=SimpleNamespace(value=finish))
+    return SimpleNamespace(candidates=[candidate], usage_metadata=usage, model_version="gemini-3.8-flash-fake",
+                           response_id="gem-fake", prompt_feedback=None)
+
+
+def _client_error(code, status="RESOURCE_EXHAUSTED"):
+    body = {"error": {"code": code, "message": f"{status} for key {GEMINI_KEY}", "status": status}}
+    return (genai_errors.ClientError if code < 500 else genai_errors.ServerError)(code, body)
+
+
+class FakeGemini:
+    """Stands in for genai.Client: models.generate_content(model, contents, config) and models.get(model)."""
+
+    def __init__(self, script, known=True):
+        self.calls, self.script, self.known = [], script, known
+        self.models = SimpleNamespace(generate_content=self._generate, get=self._get)
+
+    def _get(self, model):
+        if not self.known:
+            raise _client_error(404, "NOT_FOUND")
+        return SimpleNamespace(name=f"models/{model}")
+
+    def _generate(self, model, contents, config):
+        self.calls.append({"model": model, "contents": contents, "config": config, "t": time.monotonic()})
+        return self.script(self.calls[-1], len(self.calls))
+
+
+def _gemini(config, sdk):
+    return rc.GeminiClient(config, sdk_client=sdk, secret=GEMINI_KEY)
+
+
+def test_both_judges_get_the_same_prompt_text():
+    ds = json.loads((rc.ROOT / "configs/judge_crosscheck_deepseek.json").read_text())
+    gm = json.loads((rc.ROOT / "configs/judge_crosscheck_gemini.json").read_text())
+    assert gm["appendix_template"] == ds["appendix_template"] and gm["expected_sha256"] == ds["expected_sha256"]
+    assert gm["decision_record"] == ds["decision_record"] and gm["thinking_level"] == "medium"
+
+
+def test_gemini_request_retries_pacing_and_no_thought_text(tmp_path):
+    config, _ = _config(tmp_path, "gemini", min_interval_s=0.05)
+    schema = json.loads((rc.ROOT / "schemas/judge_support.schema.json").read_text())
+    ok = json.dumps({"label": "supported", "reason": "Fine."})
+    sdk = FakeGemini(lambda call, n: _gemini_response(ok))
+    client = _gemini(config, sdk)
+    client.output_mode = "json_schema"
+    result = client.complete("gemini-3.8-flash", "SYS json", "USR", schema)
+    assert result.ok and result.content == ok and result.finish_reason == "stop"
+    assert result.model == "gemini-3.8-flash-fake" and result.usage["thinking_tokens"] == 400
+    assert result.reasoning["returned"] and THOUGHT_SENTINEL not in json.dumps(result.reasoning)
+    [call] = sdk.calls
+    assert call["model"] == "gemini-3.8-flash" and call["contents"] == "USR"
+    assert call["config"] == {"system_instruction": "SYS json", "thinking_config": {"thinking_level": "medium"},
+                              "response_mime_type": "application/json", "response_json_schema": schema}
+    client.output_mode = "json"
+    client.complete("gemini-3.8-flash", "SYS json", "USR", schema)
+    assert "response_json_schema" not in sdk.calls[-1]["config"]
+    assert sdk.calls[-1]["t"] - sdk.calls[-2]["t"] >= 0.05  # paced
+    # cost: (1000 - 100) input + 100 cached + (60 + 400) output at the configured prices
+    assert rc.call_cost(config, "standard", result.usage) == pytest.approx((900 * 0.75 + 100 * 0.075 + 460 * 3.75) / 1e6)
+
+    def flaky(call, n):
+        if n == 1:
+            raise httpx.ConnectError("network down")
+        return _gemini_response(ok)
+    sdk = FakeGemini(flaky)
+    assert _gemini(config, sdk).complete("m", "S", "U").attempts == 2 and len(sdk.calls) == 2
+    for code, expected_calls in ((429, 2), (500, 1), (503, 1), (400, 1)):
+        sdk = FakeGemini(lambda call, n, code=code: (_ for _ in ()).throw(_client_error(code)))
+        result = _gemini(config, sdk).complete("m", "S", "U")
+        assert not result.ok and result.error["status_code"] == code and len(sdk.calls) == expected_calls
+        assert GEMINI_KEY not in json.dumps(result.error) and GEMINI_KEY not in json.dumps(result.attempt_errors)
+
+
+def test_gemini_output_mode_probe(tmp_path):
+    config, _ = _config(tmp_path, "gemini", min_interval_s=0)
+    schemas = {t: json.loads((rc.ROOT / f"schemas/judge_{t}.schema.json").read_text()) for t in rc.TASKS}
+    probe_ok = json.dumps({"label": "correct", "reason": "configuration check"})
+    sdk = FakeGemini(lambda call, n: _gemini_response(probe_ok, thought=None))
+    mode, probes = _gemini(config, sdk).choose_output_mode("gemini-3.8-flash", schemas)
+    assert mode == "json_schema" and [p["accepted"] for p in probes] == [True, True]
+    assert all(c["config"]["system_instruction"] == rc.PROBE_SYSTEM and c["contents"] == rc.PROBE_USER for c in sdk.calls)
+
+    def no_schema(call, n):
+        if "response_json_schema" in call["config"]:
+            raise _client_error(400, "INVALID_ARGUMENT")
+        return _gemini_response(probe_ok, thought=None)
+    mode, probes = _gemini(config, FakeGemini(no_schema)).choose_output_mode("gemini-3.8-flash", schemas)
+    assert mode == "json" and [(p["mode"], p["accepted"]) for p in probes] == [
+        ("json_schema", False), ("json", True), ("json", True)]
+    overloaded = FakeGemini(lambda call, n: (_ for _ in ()).throw(_client_error(503, "UNAVAILABLE")))
+    assert _gemini(config, overloaded).choose_output_mode("gemini-3.8-flash", schemas)[0] is None
+
+
+def _gemini_script(fail_from=None, flag=None):
+    def script(call, n):
+        system, user = call["config"]["system_instruction"], call["contents"]
+        if system == rc.PROBE_SYSTEM:
+            return _gemini_response(json.dumps({"label": "correct", "reason": "configuration check"}), thought=None)
+        if fail_from is not None and n >= fail_from and not flag.get("lifted"):
+            raise _client_error(429)  # quota exhausted
+        if "restate" in system:
+            return _gemini_response(json.dumps({"label": "incorrect", "reason": "Adds a cause."}))
+        pid = re.search(r"\[([^\]\n]+)\]\n", user).group(1)
+        return _gemini_response(json.dumps({"label": "supported", "reason": "x" * 201 if pid.endswith("1") else
+                                            f"Says {SECRET_PASSAGE_TEXT} {pid}."}))
+    return script
+
+
+def _gmain(judged_runs, key, config_path, out, sdk, *extra):  # noqa: F811
+    return rc.main(["--key", str(key), "--config", str(config_path), "--out-dir", str(out), "--allow-dirty",
+                    "--runs-dir", str(judged_runs["c2"].parent), "--runs-dir", str(judged_runs["c3"].parent), *extra],
+                   client_factory=lambda c, s: rc.GeminiClient(c, sdk_client=sdk, secret=s), now=lambda: PEAK)
+
+
+def test_gemini_end_to_end_same_prompts_as_deepseek(judged_runs, tmp_path, monkeypatch):  # noqa: F811
+    monkeypatch.setenv("DEEPSEEK_API_KEY", SECRET_KEY)
+    monkeypatch.setenv("GEMINI_API_KEY", GEMINI_KEY)
+    key_path, _ = _sheet_and_key(judged_runs, tmp_path)
+    _, ds_path = _config(tmp_path, "deepseek", redact_ngram=2)
+    assert _main(judged_runs, key_path, ds_path, tmp_path / "ds", FakeSDK(_deepseek_script)) == 0
+    _, gm_path = _config(tmp_path, "gemini", redact_ngram=2, min_interval_s=0)
+    assert _gmain(judged_runs, key_path, gm_path, tmp_path / "gm", FakeGemini(_gemini_script(), known=False)) == 2
+    sdk = FakeGemini(_gemini_script())
+    assert _gmain(judged_runs, key_path, gm_path, tmp_path / "gm", sdk) == 0  # peak hours do not apply to Gemini
+    [ds_run], [gm_run] = list((tmp_path / "ds").iterdir()), list((tmp_path / "gm").iterdir())
+    manifest = json.loads((gm_run / "manifest.json").read_text())
+    complete = json.loads((gm_run / "complete.json").read_text())
+    assert manifest["output_mode"] == "json_schema" and manifest["sdk"]["name"] == "google-genai"
+    assert [p["accepted"] for p in manifest["output_mode_probe"]] == [True, True]
+    assert "response_json_schema" in manifest["parameters_sent"]["config"] and complete["balance"] is None
+
+    def prompts(run):
+        return {r["input_sha256"]: (r["system_prompt_sha256"], r["user_prompt_sha256"])
+                for r in (json.loads(p.read_text()) for p in (run / "calls").glob("*.json"))}
+    assert prompts(gm_run) == prompts(ds_run)  # identical prompt text for every row
+    records = [json.loads(p.read_text()) for p in sorted((gm_run / "calls").glob("*.json"))]
+    assert {r["model_returned"] for r in records} == {"gemini-3.8-flash-fake"}
+    assert complete["thinking_used"] == len(records) and complete["invalid_reasons"].get("schema_violation", 0) >= 0
+    judged = [c for c in sdk.calls if c["config"]["system_instruction"] != rc.PROBE_SYSTEM]
+    assert all(c["config"]["response_json_schema"]["properties"]["label"]["enum"] for c in judged)
+    text = "\n".join(p.read_text() for p in gm_run.rglob("*.json"))
+    for word in (GEMINI_KEY, SECRET_PASSAGE_TEXT, THOUGHT_SENTINEL, GOLD_SENTINEL):
+        assert word not in text
+
+
+def test_gemini_quota_abort_then_resume(judged_runs, tmp_path, monkeypatch):  # noqa: F811
+    monkeypatch.setenv("GEMINI_API_KEY", GEMINI_KEY)
+    key_path, _ = _sheet_and_key(judged_runs, tmp_path)
+    _, gm_path = _config(tmp_path, "gemini", workers=1, min_interval_s=0)
+    flag = {}
+    sdk = FakeGemini(_gemini_script(fail_from=5, flag=flag))  # probes are calls 1-2; judgments 1-2 succeed
+    out = tmp_path / "gm"
+    assert _gmain(judged_runs, key_path, gm_path, out, sdk) == 0
+    [run_dir] = list(out.iterdir())
+    complete = json.loads((run_dir / "complete.json").read_text())
+    assert complete["aborted"].startswith("HTTP 429") and complete["calls"] == 3
+    first = [json.loads(p.read_text()) for p in sorted((run_dir / "calls").glob("*.json"))]
+    done = {r["input_sha256"] for r in first if r["api_ok"]}
+    assert len(done) == 2 and sum(not r["api_ok"] for r in first) == 1
+
+    flag["lifted"] = True
+    before = len(sdk.calls)
+    assert _gmain(judged_runs, key_path, gm_path, out, sdk, "--resume", str(run_dir)) == 0
+    resume = json.loads((run_dir / "resumes/01.json").read_text())
+    manifest = json.loads((run_dir / "manifest.json").read_text())
+    assert resume["calls"] == len(manifest["rows"]) - 2 and not resume["aborted"]
+    resumed_users = [rc.sha256_text(c["contents"]) for c in sdk.calls[before:]]
+    first_users = {r["input_sha256"]: r["user_prompt_sha256"] for r in first if r["api_ok"]}
+    assert not set(resumed_users) & set(first_users.values())  # rows with output are never called again
+    records = [json.loads(p.read_text()) for p in (run_dir / "calls").glob("*.json")]
+    assert {r["input_sha256"] for r in records if r["api_ok"]} == {r["input_sha256"] for r in manifest["rows"]}
+    assert all(r.get("resume") == 1 for r in records if r["call_index"] > 3)
+
+
+def test_summary_counts_failed_calls():
+    failed = {"model_returned": None, "finish_reason": None, "price_period": "standard", "reasoning": {"stored": False},
+              "attempts": 2, "api_ok": False, "redacted_passage_spans": {"raw_text": 0, "reason": 0}, "usage": {}}
+    ok = dict(failed, model_returned="m", finish_reason="stop", api_ok=True, usage={"prompt_tokens": 3})
+    summary = rc.summarize_calls([failed, ok])
+    assert summary["models_returned"] == {"(none)": 1, "m": 1} and summary["api_errors"] == 1
+    json.dumps(summary, sort_keys=True)  # serializable with sorted keys
+
+
+# --------------------------------------------------------------------------- three-judge panel
+
+def test_majority_rule_is_the_median_and_matches_the_binary_majority():
+    import itertools
+
+    import score_judge_panel as sp
+    s, p, n = "supported", "partially_supported", "not_supported"
+    assert sp.majority_label([s, p, n], "support") == p           # all differ: middle label
+    assert sp.majority_label([s, s, n], "support") == s
+    assert sp.majority_label([n, p, n], "support") == n
+    assert sp.majority_label([s, None, s], "support") is None      # complete cases only
+    assert sp.majority_label(["correct", "incorrect", "correct"], "restatement") == "correct"
+    for labels in itertools.product((s, p, n), repeat=3):          # binary(median) == majority of binaries
+        binaries = [sc.binary(x) for x in labels]
+        assert sc.binary(sp.majority_label(list(labels), "support")) == max(set(binaries), key=binaries.count)
+
+
+def test_panel_end_to_end(judged_runs, tmp_path, monkeypatch):  # noqa: F811
+    import score_judge_panel as sp
+    from score_judge import _read_calls
+    monkeypatch.setenv("DEEPSEEK_API_KEY", SECRET_KEY)
+    monkeypatch.setenv("GEMINI_API_KEY", GEMINI_KEY)
+    key_path, sheet = _sheet_and_key(judged_runs, tmp_path)
+    key = json.loads(key_path.read_text())
+    _, ds_path = _config(tmp_path, "deepseek", redact_ngram=2)
+    assert _main(judged_runs, key_path, ds_path, tmp_path / "ds", FakeSDK(_deepseek_script)) == 0
+    _, gm_path = _config(tmp_path, "gemini", redact_ngram=2, min_interval_s=0)
+    assert _gmain(judged_runs, key_path, gm_path, tmp_path / "gm", FakeGemini(_gemini_script())) == 0
+    code, _, [judge_run] = _run_judge(judged_runs)
+    assert code == 0
+    astra = {r["row"]: _read_calls(judge_run)[r["judge_input_sha256"]]["judgment"]["label"] for r in key["rows"]}
+    flip = next(r for r in astra if r.startswith("S"))
+    author = dict(astra, **{flip: "not_supported" if astra[flip] != "not_supported" else "supported"})
+    wb = openpyxl.load_workbook(sheet)
+    for name in ("support", "question"):
+        header = [c.value for c in wb[name][1]]
+        for cells in wb[name].iter_rows(min_row=2):
+            cells[header.index("label")].value = author[cells[0].value]
+    wb.save(sheet.with_name("test_v1_manual_eval_annotated.xlsx"))
+    [ds_run], [gm_run] = list((tmp_path / "ds").iterdir()), list((tmp_path / "gm").iterdir())
+    out = tmp_path / "scores"
+    assert sp.main(["--judge-run", str(judge_run), "--crosscheck", f"deepseek={ds_run}", "--crosscheck",
+                    f"gemini={gm_run}", "--key", str(key_path), "--exclude", flip, "--out-dir", str(out)]) == 0
+    result = json.loads((out / "judge_panel.json").read_text())
+    assert result["identical_prompts_across_crosscheck_judges"] is True
+    rows = result["rows"]
+    # every judge vs the author: agreement counts follow from the per-row labels
+    for judge in ("astra", "deepseek", "gemini"):
+        a = result["all_rows"]["per_judge_vs_author"][judge]["support_three_class"]
+        rows_valid = [r for r in rows if r["task"] == "support" and r[judge] is not None]
+        assert (a["n"], a["agree"]) == (len(rows_valid), sum(r[judge] == r["author"] for r in rows_valid))
+    pair = result["all_rows"]["pairwise"]["deepseek_vs_gemini"]["restatement"]
+    both = [r for r in rows if r["task"] == "restatement" and r["deepseek"] and r["gemini"]]
+    assert (pair["n"], pair["agree"]) == (len(both), sum(r["deepseek"] == r["gemini"] for r in both))
+    maj = result["all_rows"]["majority_vs_author"]["support_three_class"]
+    common = [r for r in rows if r["task"] == "support" and all(r[j] for j in ("astra", "deepseek", "gemini"))]
+    assert (maj["n"], maj["agree"]) == (len(common), sum(r["majority"] == r["author"] for r in common))
+    lenient = result["all_rows"]["leniency"]["author_partially_or_not__judge_supported"]
+    other = [r for r in rows if r["task"] == "support" and r["author"] != "supported"]
+    assert lenient["rows"] == len(other)
+    assert lenient["gemini"]["count"] == sum(r["gemini"] == "supported" for r in other)
+    assert result["excluding_discussed_rows"]["per_judge_vs_author"]["astra"]["support_three_class"]["n"] == \
+        result["all_rows"]["per_judge_vs_author"]["astra"]["support_three_class"]["n"] - 1
+    assert result["judges"]["gemini"]["output_mode"] == "json_schema"
+    assert result["judges"]["deepseek"]["models_returned"] == {"deepseek-v4-pro-fake": len(key["rows"])}
+    text = (out / "judge_panel.json").read_text() + (out / "judge_panel.md").read_text()
+    for word in (SECRET_PASSAGE_TEXT, SECRET_KEY, GEMINI_KEY, THOUGHT_SENTINEL, REASONING_SENTINEL):
+        assert word not in text

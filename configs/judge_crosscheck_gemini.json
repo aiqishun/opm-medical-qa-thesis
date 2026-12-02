@@ -1,0 +1,47 @@
+{
+  "purpose": "Post hoc cross-check of the frozen judge (gpt-6.2-astra) with a second non-OpenAI model on the manual-evaluation sample (same experiment as the DeepSeek cross-check). Not part of the frozen configuration; changes no frozen configuration or result.",
+  "decision_record": "docs/decisions/2026-12-02_judge_crosscheck_deepseek.md",
+  "provider": "Google",
+  "sdk": "google-genai (official Python SDK), version recorded in the run manifest",
+  "api_key_env": "GEMINI_API_KEY",
+  "model": "gemini-3.8-flash",
+  "thinking_level": "medium",
+  "output_mode_rule": "json_schema (response_mime_type application/json + response_json_schema = the frozen schema of the task) if the API accepts the frozen schemas in a probe request that contains no evaluation item; otherwise json (response_mime_type application/json only). The output is validated locally against the frozen schema in both modes (the API does not enforce maxLength).",
+  "not_sent": {
+    "sampling_parameters": "none sent (temperature, top_p, top_k, seed, candidate_count)",
+    "max_output_tokens": "not sent; API default (model output limit 65,536 tokens, thinking included)",
+    "include_thoughts": "not sent; no thought text is requested"
+  },
+  "tasks": [
+    "support",
+    "restatement"
+  ],
+  "appendix_template": "\nResponse format: output a single JSON object and nothing else. The response schema is the following JSON Schema; use exactly these fields and, for \"label\", exactly one of the listed values.\n{{schema}}Example of the format (placeholders in angle brackets): {\"label\": \"<label>\", \"reason\": \"<one sentence>\"}\n",
+  "appendix_note": "Appended to the end of the frozen system prompt; {{schema}} is replaced by the frozen schema file of the task, verbatim. The user prompt is unchanged.",
+  "expected_sha256": {
+    "support": {
+      "appended_text": "58c1f5e15d38850a0ded96942cad304a2c4849fdf3f7469b01a0e09bf531cad4",
+      "system_prompt": "fd2cd3629e1ba78b85b34700d493d8a793034824e0c62d402636e7e714fcbe62"
+    },
+    "restatement": {
+      "appended_text": "d29d12d2381bb131d198ef5317a6d565990f1f31a851b0894b62a9e4cdcea37c",
+      "system_prompt": "d3a8e6a38961e9f76d9dfce8751798ff435fb8598e6447b3da62920c3262d4e4"
+    }
+  },
+  "prices_usd_per_million": {
+    "input": 0.75,
+    "cached_input": 0.075,
+    "output": 3.75
+  },
+  "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing (now served at aistudio.google.com/docs/pricing; checked 2026-12-02): gemini-3.8-flash, paid tier, standard, prices through 2026-12-31; output price includes thinking tokens. On the free tier the calls are free of charge.",
+  "max_cost_usd": 2.8,
+  "cost_note": "The cross-check experiment has one cap of 3 USD in total; the DeepSeek run used 0.1719 USD (token-based), so the Gemini run is capped at 2.80 USD.",
+  "reserve_output_tokens": 65536,
+  "reserve_note": "Per-call reservation: UTF-8 bytes of the prompts + 2048 input tokens and 65536 output tokens (the model's output limit, thinking included).",
+  "workers": 4,
+  "min_interval_s": 6.5,
+  "pacing_note": "Request starts are spaced by at least 6.5 s (at most about 9 per minute), because the rate limits for this model are not published.",
+  "timeout_s": 600,
+  "retry_wait_s": 60,
+  "redact_ngram": 12
+}
