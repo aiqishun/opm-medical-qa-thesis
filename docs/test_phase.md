@@ -99,3 +99,18 @@ the vendor; no frozen configuration or result changes.
   It reports a three-way comparison, a leniency count, and every DeepSeek–author
   disagreement. The output is
   `experiments/scores/test_v1/judge_crosscheck_deepseek.{json,md}`.
+
+Run `20261202T130821Z_crosscheck_deepseek-v4-pro_86749a9` (22:08–22:12 JST
+on 2026-12-02, off-peak):
+- 166 calls, with no API error and no retry. Every call returned the model
+  name `deepseek-v4-pro` and had thinking on.
+- Two outputs were invalid, both because the reason was longer than the
+  schema's 200 characters (S039, S058). As pre-registered, they are excluded
+  and were not retried.
+- Cost from the token counts:
+  - $0.1719 at DeepSeek's USD off-peak prices ($0.3439 at peak prices);
+  - about ¥1.17 at the CNY off-peak prices (¥0.15 / ¥4.5 / ¥13.5 per 1M
+    cache-hit / cache-miss / output tokens).
+- The account is billed in CNY. When the balance was read 60 s after the last
+  call, it had fallen by ¥0.67. The gap from the token-based amount is
+  probably a delay before all usage was booked; this has not been verified.
