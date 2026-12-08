@@ -1,0 +1,100 @@
+{
+  "counts": {
+    "comparison_items_total": 1442,
+    "comparison_set_sizes": {
+      "dev_pool": 167,
+      "inherited_pool": 935,
+      "pilot": 20,
+      "test_candidates": 51,
+      "test_set_v0.2": 28
+    },
+    "exhibit_flags": 42,
+    "exhibit_flags_by_batch": {
+      "1": 9,
+      "2": 13,
+      "3": 7,
+      "4": 9,
+      "5": 4
+    },
+    "exhibit_flags_old_pattern": 37,
+    "near_duplicate_pairs": 2,
+    "near_duplicate_pairs_by_other_sets": {
+      "reserve": 1,
+      "test_candidates,quarantine_v0.2": 1
+    },
+    "quarantined": [
+      {
+        "id": "mq_f5ad9d4f1e250929fbfca1637bce6b4621d1c02016c2993e2c58616be9086e0d",
+        "review_batch": 3,
+        "review_rank": 292
+      }
+    ],
+    "reserve_candidates": 456,
+    "reserve_candidates_with_near_duplicate": 3,
+    "reserve_candidates_with_same_stem": 0
+  },
+  "decision_record": "docs/decisions/2026-12-08_evaluation_extension.md",
+  "exhibit_pattern": {
+    "flags": "case-insensitive",
+    "new": "\\b(?:figure|figures|image|photograph|diagram|radiograph|picture)\\b|\\bshown (?:above|below)\\b",
+    "old_thesis_v0_1": "\\b(?:figure|image|photograph|diagram|radiograph)\\b|\\bshown (?:above|below)\\b",
+    "use": "prompts manual inspection only"
+  },
+  "files": {
+    "near_duplicate_pairs.csv": "b1ea980ece75834d32be30e34ac5629c974ec12c7bd840ccb32b7a8eb80aef4e",
+    "reserve_flags.csv": "a6ebcd4b681c1f788c3307c0cae7c7cbbbfec27e44b9f900c8a12d2be692747a"
+  },
+  "flag_script_sha256": "f5b6a99a9e0b92030c98b98340156cfb58c637e60e8e30c2b48126e6fa3a97bf",
+  "inputs_sha256": {
+    "data/review/thesis-v0.3/reserve_candidates.jsonl": "ce3935e798192d117cc0d0d743849b056d25110823b02c20ca215a3f05075ef0",
+    "data/versions/thesis-v0.1/inputs/prospective_test_questions.jsonl": "90c30126fb0922902ea9ab9a92814383233ba36be05ef81bc5b7853d7285ae11",
+    "data/versions/thesis-v0.2/inputs/pilot_questions.jsonl": "9278e0de8beda332475b8fb110f6ee754bc86215c5f6168a252ad7172a3ffff4",
+    "data/versions/thesis-v0.2/inputs/reviewed_train_questions.jsonl": "109907e775a01ca957736d0504f735c19fd2fc9635a7cf2abdfca3a511fd654d",
+    "data/versions/thesis-v0.2/inputs/test_questions.jsonl": "3dfced534efac5ff9d750e1ab13b0e0a6dedfc25264dd6fec104fead83c7d158",
+    "data/versions/thesis-v0.2/quarantine/never_evaluate_ids.json": "8a01335c5d4c902839569ef22d40d550bacc2ff072faa3bb76a9b094c3aa741f",
+    "medqa_opm_task/data/processed/medqa_cardiology_llm_relevant.jsonl": "761d9dfcfa08674f4ff7e19434a82489b20025df54e66f8ac4629699a0546055",
+    "medqa_opm_task/data/processed/medqa_cardiology_real_high_confidence.jsonl": "436d9acb9203cb743f294cf7879fba06f276fbf7a3a766301922c3583292ed9c"
+  },
+  "near_duplicate": {
+    "code": "scripts/build_thesis_dataset.py: near_pairs (unchanged)",
+    "identical_stems": "reported in same_stem_as, not as near-duplicate pairs",
+    "length_ratio_min": 0.85,
+    "sequence_similarity_min": 0.92,
+    "token_jaccard_min": 0.9,
+    "use": "prompts manual review only"
+  },
+  "notes": [
+    "No answer field is read; inherited records are reduced to question, options and split when parsed.",
+    "The recheck of the 51 test candidates is reported only; thesis-v0.2 is unchanged."
+  ],
+  "quarantine": {
+    "auto_exclusion_reason": "near_duplicate_across_source_splits",
+    "sent_for_review": false,
+    "source": "data/versions/thesis-v0.2/quarantine/never_evaluate_ids.json"
+  },
+  "shared_code_sha256": {
+    "scripts/build_reserve_candidates.py": "706a58fc7b5134abef83c57ad62580b9e122676febbfdf4406f650010bba0aa8",
+    "scripts/build_thesis_dataset.py": "0044190588c6ca9ba736d7e75c801db582570dcacb177777fa451f6542fad3fb"
+  },
+  "stage": "reserve_flags",
+  "test_candidate_exhibit_recheck": {
+    "flagged_only_by_new_pattern": [
+      {
+        "id": "mq_0bbe56b9e72c1c880f8ff630f058ec70f0588169ea6fe44d5cddd34198ea8e17",
+        "matched_terms": [
+          "picture"
+        ]
+      },
+      {
+        "id": "mq_feaf429a06673f42a43b9ff46275bca66e7f3e9d2fc302710bd9202d3ad6510c",
+        "matched_terms": [
+          "figures"
+        ]
+      }
+    ],
+    "flagged_only_by_old_pattern": [],
+    "new_pattern_flags": 11,
+    "old_pattern_flags": 9
+  },
+  "version": "thesis-v0.3"
+}
