@@ -18,7 +18,9 @@ import math
 import os
 import random
 import struct
+import sys
 import time
+from array import array
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Protocol, Sequence
@@ -26,6 +28,9 @@ from typing import Any, Callable, Protocol, Sequence
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG_PATH = ROOT / "configs/retrieval_v2_medcpt.json"
 MODEL_KEYS = ("article_encoder", "query_encoder", "cross_encoder")
+INCOMPLETE_SUFFIX = ".incomplete"  # a run directory is renamed without it only when complete and verified
+REENCODE_SAMPLE = 20
+REENCODE_MIN_COSINE = 0.999
 
 
 @dataclass(frozen=True)
@@ -87,6 +92,8 @@ class VectorWriter:
             self.rows += 1
 
     def close(self) -> dict[str, Any]:
+        self._handle.flush()
+        os.fsync(self._handle.fileno())
         self._handle.close()
         return {"rows": self.rows, "dim": self.dim, "dtype": "float32", "byte_order": "little",
                 "layout": "row-major, no header", "bytes": self.rows * self.dim * 4,
@@ -100,6 +107,75 @@ def read_vectors(path: Path, dim: int) -> list[tuple[float, ...]]:
     if len(data) % row.size:
         raise ValueError(f"{path}: {len(data)} bytes is not a whole number of {dim}-dim float32 rows")
     return [row.unpack_from(data, offset) for offset in range(0, len(data), row.size)]
+
+
+def read_rows(path: Path, dim: int, positions: Sequence[int]) -> list[tuple[float, ...]]:
+    """The rows at ``positions`` of a vector file."""
+    row = struct.Struct(f"<{dim}f")
+    rows = []
+    with path.open("rb") as handle:
+        for position in positions:
+            handle.seek(position * row.size)
+            data = handle.read(row.size)
+            if len(data) != row.size:
+                raise ValueError(f"{path}: no row {position}")
+            rows.append(row.unpack(data))
+    return rows
+
+
+def scan_vectors(path: Path, dim: int) -> dict[str, Any]:
+    """Row count, non-finite values (NaN, +-Inf) and the range of the finite rows' L2 norms."""
+    row_bytes = 4 * dim
+    size = path.stat().st_size
+    if size % row_bytes:
+        raise ValueError(f"{path}: {size} bytes is not a whole number of {dim}-dim float32 rows")
+    non_finite, rows_with_non_finite = 0, 0
+    min_norm, max_norm = math.inf, 0.0
+    with path.open("rb") as handle:
+        while chunk := handle.read(row_bytes * 4096):
+            values = array("f")
+            values.frombytes(chunk)
+            if sys.byteorder != "little":
+                values.byteswap()
+            for start in range(0, len(values), dim):
+                row = values[start:start + dim]
+                bad = sum(1 for x in row if not math.isfinite(x))
+                if bad:
+                    non_finite += bad
+                    rows_with_non_finite += 1
+                    continue
+                norm = math.sqrt(sum(x * x for x in row))
+                min_norm, max_norm = min(min_norm, norm), max(max_norm, norm)
+    return {"rows": size // row_bytes, "non_finite_values": non_finite, "rows_with_non_finite": rows_with_non_finite,
+            "min_l2_norm": round(min_norm, 4) if min_norm != math.inf else None,
+            "max_l2_norm": round(max_norm, 4) if min_norm != math.inf else None}
+
+
+def verify_vectors(vectors_path: Path, ids_path: Path, dim: int, expected_ids: list[str],
+                   reencode: Callable[[list[int]], list[list[float]]], seed: int) -> dict[str, Any]:
+    """The checks a run must pass before it is renamed to its final directory.
+
+    ``expected_ids`` must come from a fresh read of the passage file, and
+    ``reencode(rows)`` must encode the passages of those rows from that read
+    with a freshly loaded model, so that a shifted or mixed-up row is detected.
+    """
+    scan = scan_vectors(vectors_path, dim)
+    stored_ids = json.loads(ids_path.read_text(encoding="utf-8"))
+    positions = sorted(random.Random(seed).sample(range(len(expected_ids)), min(REENCODE_SAMPLE, len(expected_ids))))
+    diff = compare_vectors(read_rows(vectors_path, dim, positions), reencode(positions))
+    checks = {
+        "rows_equal_passages": scan["rows"] == len(expected_ids),
+        "no_nan_or_inf": scan["non_finite_values"] == 0,
+        "ids_equal_passage_file_order": stored_ids == expected_ids,
+        "ids_unique": len(set(stored_ids)) == len(stored_ids),
+        "reencoded_rows_match": diff["non_finite_pairs"] == 0 and diff["min_cosine_similarity"] >= REENCODE_MIN_COSINE,
+    }
+    return {"passed": all(checks.values()), "checks": checks, "expected_rows": len(expected_ids), "scan": scan,
+            "reencode": {"seed": seed, "rows": positions, "ids": [expected_ids[p] for p in positions],
+                         "max_abs_difference": float(f"{diff['max_abs_difference']:.3g}"),
+                         "min_cosine_similarity": round(diff["min_cosine_similarity"], 8),
+                         "non_finite_pairs": diff["non_finite_pairs"], "threshold": REENCODE_MIN_COSINE,
+                         "rule": "every re-encoded row and stored row finite, and cosine similarity >= threshold"}}
 
 
 OnBatch = Callable[[int, list[list[float]], float], None]  # (first row index, rows, seconds)
@@ -123,14 +199,22 @@ def encode_batches(encoder: Encoder, inputs: Sequence[Any], batch_size: int, wri
     return seconds
 
 
-def compare_vectors(a: Sequence[Sequence[float]], b: Sequence[Sequence[float]]) -> dict[str, float]:
-    """Largest absolute difference and lowest cosine similarity between paired vectors."""
-    max_abs, min_cos = 0.0, 1.0
+def compare_vectors(a: Sequence[Sequence[float]], b: Sequence[Sequence[float]]) -> dict[str, Any]:
+    """Largest absolute difference and lowest cosine similarity between paired vectors.
+
+    A pair with a NaN or infinite value is not measured but counted in ``non_finite_pairs``.
+    """
+    max_abs, min_cos, non_finite = 0.0, 1.0, 0
     for x, y in zip(a, b, strict=True):
-        max_abs = max(max_abs, max(abs(p - q) for p, q in zip(x, y, strict=True)))
+        if len(x) != len(y):
+            raise ValueError("paired vectors differ in length")
+        if not all(map(math.isfinite, x)) or not all(map(math.isfinite, y)):
+            non_finite += 1
+            continue
+        max_abs = max(max_abs, max(abs(p - q) for p, q in zip(x, y)))
         norm = math.sqrt(sum(p * p for p in x)) * math.sqrt(sum(q * q for q in y))
         min_cos = min(min_cos, sum(p * q for p, q in zip(x, y)) / norm if norm else 0.0)
-    return {"max_abs_difference": max_abs, "min_cosine_similarity": min_cos}
+    return {"max_abs_difference": max_abs, "min_cosine_similarity": min_cos, "non_finite_pairs": non_finite}
 
 
 def pick_device(torch: Any) -> str:

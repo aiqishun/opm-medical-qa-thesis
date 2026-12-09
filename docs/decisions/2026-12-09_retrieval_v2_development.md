@@ -449,6 +449,66 @@ exactly. The sha256 in the manifest identifies the vectors that are used.
 The full encoding (`--all`) starts only after the author has seen the trial
 and confirmed it.
 
+### 2026-12-09 22:53 JST: step 2, the full encoding (completion and checks)
+
+Recorded before the full run.
+
+**Trial result and confirmation.**
+- The trial `20261209T134339Z_medcpt-article_trial200_9c5fd39`:
+  - steady rate 31.2 passages/s;
+  - estimate for all 85,073 passages: 45.5 min;
+  - MPS against the CPU: largest difference 3.8e-06, lowest cosine 1.0.
+- The author confirmed the full run, on two conditions:
+  1. the result may not look complete before it is;
+  2. the vectors are checked after the run.
+
+**Atomic completion.**
+- The run writes into `data/corpus/medqa-textbooks-en-v1/medcpt/<run_id>.incomplete/`.
+  - It starts with `run.json`, which says that the directory is not a result.
+  - `article_vectors.f32` and `ids.json` follow.
+- Only after encoding and every check below have passed:
+  - `complete.json` is written (vector and id sha256, rows);
+  - the directory is renamed to `<run_id>/` in one `os.rename`, in the same
+    parent directory;
+  - the committed manifest `experiments/medcpt_encodings/<run_id>/manifest.json`
+    is written after the rename.
+- If the run is interrupted, only the `.incomplete` directory is left, without
+  `complete.json` and without a manifest. Such a directory is never used.
+- There is no resume: a new run starts from the beginning under a new run id.
+- If a check fails:
+  - `verification_failed.json` goes into the `.incomplete` directory;
+  - the script exits with status 1;
+  - there is no rename and no manifest.
+
+**Checks** (`evidence.medcpt.verify_vectors`):
+- The number of rows equals the number of passages: 85,073.
+- No value is NaN or infinite. The range of the row L2 norms is recorded.
+- `ids.json` equals the ids of `passages.jsonl` in file order.
+  - The file is read again from disk for this check, independently of the
+    list that was encoded.
+  - The ids are unique.
+- The manifest records:
+  - the sha256 of the id list (ids joined by `\n` in row order, UTF-8);
+  - the sha256 of `ids.json`.
+- 20 rows are encoded again:
+  - drawn with `random.Random(20261209).sample` over the rows;
+  - their inputs come from the fresh read;
+  - the model is loaded again, on the same device.
+  - Pass: every value is finite, and the lowest cosine similarity to the
+    stored rows is at least 0.999.
+  - The lowest cosine and the largest absolute difference are reported.
+
+**Running.**
+- In the background from a clean working tree, under `caffeinate -is`, so the
+  machine does not sleep. The machine is on mains power and the lid stays
+  open.
+- While it runs, the code and tests of step 3 are written:
+  - hybrid retrieval, RRF, cross-encoder reranking, the score cache;
+  - tests with fake encoders only.
+- Not during the run: no change to the encoding code, and no retrieval.
+- After the run, only the manifest is committed, and work stops until the
+  author has seen the times and the check results.
+
 ## Commitments
 
 - No evaluation question is used for query planning, retrieval, judging or
