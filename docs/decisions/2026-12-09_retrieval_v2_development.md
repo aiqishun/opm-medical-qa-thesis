@@ -509,6 +509,127 @@ Recorded before the full run.
 - After the run, only the manifest is committed, and work stops until the
   author has seen the times and the check results.
 
+### 2026-12-09 23:12 JST: step 3, hybrid retrieval and reranking (implementation)
+
+Recorded before any v2 retrieval. Written while the corpus was being encoded;
+nothing here uses the vectors.
+
+**Code.**
+- `src/evidence/hybrid.py`: channels, fusion, reranking, score cache, input
+  checks.
+- `src/evidence/rerank.py`: the Cross-Encoder.
+- `scripts/retrieve_evidence_v2.py`.
+- `configs/retrieval_v2_hybrid.json`.
+- Tests with fake models only: `tests/test_retrieve_evidence_v2.py`.
+
+**One run, all 12 variants.**
+- The channels of each question are computed once. Each channel keeps its
+  top 100, the largest k_c, and a variant uses the first k_c of them.
+- Variant names: `kc<k_c>-<orig|noorig>-<max|concept>`.
+- Output directories:
+  `experiments/retrieval/medqa-textbooks-en-v1__hybrid-v2-<name>_k10/`.
+
+**Channels.**
+- Original query: the stem and the option texts A–D, as built by
+  `scripts/retrieve_evidence.py`.
+  - BM25 over the passage text, with the tokenizer and parameters of the v1
+    `E_q`.
+  - Before any model is loaded, the run checks that this channel's top 10
+    equals the v1 `E_q` of every pilot question: ids, ranks and scores. If it
+    does not, the run stops.
+- Planned queries:
+  - BM25 as above;
+  - MedCPT: the Query Encoder (max_length 64, [CLS], fp32, MPS) against the
+    Article Encoder vectors of step 2. The score is the inner product,
+    computed as `math.fsum` of the products of the float32 values: each
+    product is exact, and the sum is correctly rounded.
+- Ties within a channel go to the lower corpus position.
+
+**Fusion.**
+- RRF as recorded, summed exactly with fractions, so equal sums are equal.
+- Ties go to the lower corpus position. This matters only when the reranker
+  scores tie as well.
+
+**Reranking.**
+- Pair: [query text, `<book>. <passage text>`]. This is the passage in the
+  form given to the Article Encoder ([book, text]), written as one string, as
+  MedCPT writes an article: title, then abstract.
+- `only_second` truncation at 512 tokens. The score is the logit of the
+  single output; fp32, eval mode, no gradients, MPS.
+- Pairs scored, for each question with a valid plan:
+  - passages: the union of all its channels' top 100, the original channel
+    included;
+  - texts: each planned query, and then the tested concept.
+
+  This covers every variant; a variant uses only its own candidates.
+- Order: question, then query (tested concept last), then corpus position.
+  Batches of 32. Each (query text, passage) pair is scored once.
+
+**Score cache.**
+- The file `data/corpus/medqa-textbooks-en-v1/medcpt/cross_scores/<16 hex>.jsonl`
+  is gitignored.
+- Its first line is the setting:
+  - the model provenance (revision, device, library versions);
+  - the passage format;
+  - the batch size;
+  - the corpus sha256.
+- Every further line is one score, appended and never changed.
+- A file made with another setting is not used.
+- An interrupted run keeps the scores already written, and the next run
+  scores only the rest.
+
+**Outputs.**
+- `pilot.jsonl`, per question:
+  - the v1 fields: rank, passage id, and score (the reranker score, to 6
+    decimals);
+  - the RRF score;
+  - the rank in every used channel, within its k_c;
+  - the number of candidates;
+  - the source: `hybrid-v2`, or `bm25-v1-fallback` with the reason.
+- `manifest.json`:
+  - the variant, the method, and the config files with their sha256;
+  - the plan run: id, sha256 of its manifest and plan files, fallback
+    questions;
+  - the vector manifest, with the sha256 of the manifest, the vectors and the
+    ids;
+  - both model provenances;
+  - the v1 `E_q` (sha256) and the result of the original-channel check;
+  - the cache counts: pairs needed, taken from the cache, and scored;
+  - the number of planned queries over 64 tokens and of pairs over 512
+    tokens, i.e. truncated;
+  - the times, git and the code sha256.
+- The 12 directories are written as `<name>.incomplete` and renamed when all
+  12 are complete. The run refuses to start if any of them exists.
+
+**Inputs, checked before any model is loaded.**
+- Plans come only from a planning run that:
+  - has `complete.json` and no `superseded.json`;
+  - planned the pilot split, with the same question ids and the same
+    question-file sha256.
+
+  A question without a plan file, or with an invalid plan, keeps the v1
+  `E_q`.
+- Vectors come only through the committed manifest of an encoding of the
+  whole corpus that passed its checks. Moreover:
+  - the Article Encoder revision equals the configuration's;
+  - the vector directory is not `.incomplete` and has `complete.json`;
+  - the sha256 of `ids.json` and of the vector file are checked again;
+  - the ids equal the corpus order.
+
+**Models.** The Query Encoder and the Cross-Encoder are not in the local
+Hugging Face cache yet. They are downloaded at the pinned revisions, with
+telemetry off, before the first run.
+
+**Running.**
+- The step-3 run starts only after the author has seen the result of the full
+  encoding and confirmed it.
+- It makes no API call.
+- Expected time:
+  - the BM25 index and the channels: a few minutes;
+  - the Cross-Encoder: about 20,000–70,000 pairs, depending on the overlap
+    of the channels. At the Article Encoder's rate (31 per second) that is
+    10–40 minutes.
+
 ## Commitments
 
 - No evaluation question is used for query planning, retrieval, judging or
