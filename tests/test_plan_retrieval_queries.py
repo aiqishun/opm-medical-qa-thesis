@@ -179,7 +179,9 @@ def test_only_the_pilot_split_can_be_planned(pilot):
 def test_estimate_makes_no_call_and_writes_nothing(pilot, capsys):
     code = prq.main(["--estimate", "--plans-dir", str(pilot / "retrieval_plans")], client_factory=_no_client)
     out = capsys.readouterr().out
-    assert code == 0 and "3 call(s), one per question of the pilot split" in out and "$0.180" in out
+    assert code == 0 and "3 call(s), one per question (3 of 3 pilot questions)" in out and "$0.180" in out
+    assert prq.main(["--estimate", "--limit", "1"], client_factory=_no_client) == 0
+    assert "1 call(s), one per question (1 of 3 pilot questions)" in capsys.readouterr().out
     assert not (pilot / "retrieval_plans").exists()
 
 
@@ -240,6 +242,30 @@ def test_one_call_per_question_written_once_with_hashes_tokens_and_cost(pilot):
     sent = "".join(r.system_prompt + r.user_prompt for r in client.requests)
     written = "".join(p.read_text() for p in run_dir.rglob("*.json"))
     assert TEST_SPLIT_MARKER not in sent + written
+
+
+def test_limit_plans_the_first_questions_and_resume_plans_the_rest_of_the_split(pilot, capsys):
+    code, client = _run(pilot, "--limit", "1")
+    run_dir = _run_dir(pilot)
+    assert code == 0 and len(client.requests) == 1 and "Stem zero" in client.requests[0].user_prompt
+    manifest = json.loads((run_dir / "manifest.json").read_text())
+    assert manifest["question_ids"] == ["p0", "p1", "p2"] and manifest["limit"] == 1
+    complete = json.loads((run_dir / "complete.json").read_text())
+    assert complete["deferred_questions"] == ["p1", "p2"] and complete["counts"]["planned"] == 1
+    assert complete["stopped_at_cost_cap"] is False and complete["not_started_questions"] == []
+    assert f"2 question(s) deferred by --limit; plan them with --resume {run_dir}" in capsys.readouterr().out
+    before = _snapshot(run_dir)
+
+    client = FakeClient(_responder())
+    assert prq.main(["--max-cost-usd", "1", "--resume", str(run_dir)], client_factory=lambda: client) == 0
+    assert [r.user_prompt.split("\n")[2] for r in client.requests] == [q["question"] for q in QUESTIONS[1:]]
+    after = _snapshot(run_dir)
+    assert all(after[name] == content for name, content in before.items())  # nothing rewritten
+    assert set(after) - set(before) == {"calls/0002_p1.json", "calls/0003_p2.json", "plans/p1.json",
+                                        "plans/p2.json", "resumes/01.json"}
+    resume = json.loads((run_dir / "resumes/01.json").read_text())
+    assert resume["filled_questions"] == ["p1", "p2"] and resume["deferred_questions"] == []
+    assert resume["run_cost_usd"] == pytest.approx(3 * COST_PER_FAKE_CALL)
 
 
 def test_invalid_content_is_recorded_and_never_planned_again(pilot):

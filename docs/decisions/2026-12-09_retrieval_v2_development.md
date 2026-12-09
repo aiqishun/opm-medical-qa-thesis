@@ -272,6 +272,38 @@ Recorded before any query-planning call.
   call, one plan per question, `complete.json`). They contain no textbook
   text and are committed.
 
+### 2026-12-09 22:20 JST: step 1, the run in two parts
+
+Recorded before any query-planning call.
+
+- The author confirmed the run (cap 1 USD) and the four decisions of the
+  previous entry. The author also asked that one question be planned first,
+  to confirm that the API accepts the schema (including `minItems` and
+  `maxItems`), and the other 19 only after that.
+- `--limit N` now plans only the first N questions. The run (`question_ids`
+  in its manifest) still covers all 20 pilot questions, and `--resume` plans
+  the others in the same run, at the same commit. Each question is planned
+  once, and the 1 USD cap covers both parts.
+- Part 1: `--limit 1`. Part 2 (`--resume`, 19 calls) starts only if that call
+  completed, which shows that the API accepted the schema. Otherwise nothing
+  more is sent and the outcome is reported to the author; a schema change
+  would be recorded here first.
+- An API failure in part 2 does not stop the run; its question is planned
+  with a further `--resume`.
+- After the run, step 2 does not start. The author first sees:
+  - the tested concept and the queries of all 20 questions;
+  - the number of valid plans;
+  - the number of questions that keep the v1 `E_q`;
+  - the number of plans that single out an option;
+  - the cost.
+
+  The author then decides whether to continue or to revise the prompt on
+  the pilot.
+- If the prompt is revised, the revision is recorded here before it is
+  made. All 20 pilot questions are then planned again with the final version,
+  in a new run. Retrieval v2 uses the plans of that final run; earlier runs
+  stay in the repository as development records.
+
 ## Commitments
 
 - No evaluation question is used for query planning, retrieval, judging or

@@ -28,6 +28,11 @@ at the same commit and with the same configuration, prompts, schema and
 questions, and records the attempt in ``resumes/<nn>.json``. A plan whose
 content is invalid is never planned again.
 
+``--limit N`` plans only the first N questions now. The run still covers the
+whole split (``question_ids`` in the manifest) and ``--resume`` plans the
+others, so a first call can show that the API accepts the schema before the
+rest is sent; every question is still planned once.
+
 Cost cap (``--max-cost-usd``, required): before each call, RESERVE_INPUT_TOKENS
 input tokens plus max_output_tokens output tokens at the model's prices must
 fit under the cap minus the cost of every call of the run so far, earlier
@@ -71,7 +76,8 @@ CHARS_PER_TOKEN = 4  # rough size of an English token, for --estimate only
 def parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--split", default="pilot", choices=ALLOWED_SPLITS)
-    parser.add_argument("--limit", type=int, help="plan only the first N questions of the split (file order)")
+    parser.add_argument("--limit", type=int,
+                        help="plan only the first N questions now (file order); --resume plans the rest of the split")
     parser.add_argument("--estimate", action="store_true", help="print the number of calls and the cost; no call")
     parser.add_argument("--max-cost-usd", type=float, help="hard cost cap for the whole run (required)")
     parser.add_argument("--allow-dirty", action="store_true",
@@ -88,7 +94,7 @@ def reserve_per_call(config: PlannerConfig, prices: dict[str, float]) -> float:
 
 
 def print_estimate(planner: QueryPlanner, questions: list[data.Question], prices: dict[str, float],
-                   split: str) -> None:
+                   split: str, split_size: int) -> None:
     schema_text = json.dumps(planner.schema)
     sizes = []
     for question in questions:
@@ -98,8 +104,8 @@ def print_estimate(planner: QueryPlanner, questions: list[data.Question], prices
     n = len(questions)
     input_tokens = sum(chars for chars, _ in sizes) / CHARS_PER_TOKEN
     config = planner.config
-    print(f"{n} call(s), one per question of the {split} split ({config.model}, "
-          f"reasoning effort {config.reasoning_effort}); --estimate makes no call")
+    print(f"{n} call(s), one per question ({n} of {split_size} {split} questions); {config.model}, "
+          f"reasoning effort {config.reasoning_effort}; --estimate makes no call")
     print(f"input: about {input_tokens:,.0f} tokens in all (characters / {CHARS_PER_TOKEN}, schema included); "
           f"largest prompt {max(b for _, b in sizes):,} UTF-8 bytes")
     for output_tokens in ESTIMATE_OUTPUT_TOKENS:
@@ -140,11 +146,13 @@ def main(argv: list[str] | None = None,
         return 2
     question_path = data.question_file(args.split)
     questions = data.load_questions(question_path)
+    split_ids = [q.id for q in questions]  # a run always covers the whole split; --limit only defers questions
     if args.limit is not None and args.resume is None:
         questions = questions[:args.limit]
+    deferred = split_ids[len(questions):]
 
     if args.estimate:
-        print_estimate(planner, questions, prices, args.split)
+        print_estimate(planner, questions, prices, args.split, len(split_ids))
         return 0
     if args.max_cost_usd is None:
         print("error: --max-cost-usd is required", file=sys.stderr)
@@ -201,7 +209,7 @@ def main(argv: list[str] | None = None,
             **planner.provenance(),
             "inputs": {"questions": {"path": rel(question_path), "sha256": question_sha}},
             "limit": args.limit,
-            "question_ids": [q.id for q in questions],
+            "question_ids": split_ids,
             "git": git,
             "allow_dirty": args.allow_dirty,
             "max_cost_usd": args.max_cost_usd,
@@ -260,7 +268,7 @@ def main(argv: list[str] | None = None,
                "cost_usd": round(spent - spent_before, 6), "run_cost_usd": round(spent, 6),
                "max_cost_usd": args.max_cost_usd, "reserve_per_call_usd": round(reserve, 6),
                "stopped_at_cost_cap": bool(not_started), "api_failed_questions": failed,
-               "not_started_questions": not_started}
+               "not_started_questions": not_started, "deferred_questions": deferred}
     if args.resume is not None:
         write_once_json(run_dir / "resumes" / f"{attempt[-2:]}.json",
                         {**summary, "git": git, "attempted_questions": [q.id for q in questions],
@@ -268,6 +276,8 @@ def main(argv: list[str] | None = None,
     else:
         write_once_json(run_dir / "complete.json", summary)
     print(f"plans written to {run_dir} (this attempt ${spent - spent_before:.4f}, run ${spent:.4f})")
+    if deferred:
+        print(f"{len(deferred)} question(s) deferred by --limit; plan them with --resume {run_dir}")
     return 0
 
 
