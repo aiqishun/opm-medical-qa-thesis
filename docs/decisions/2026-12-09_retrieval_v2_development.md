@@ -382,6 +382,73 @@ Revised `system.md`: sha256
   answers (the trade-off above). It is a diagnostic, not a test of a
   hypothesis.
 
+### 2026-12-09 22:42 JST: step 2, MedCPT encoding (implementation and trial)
+
+Recorded before the trial.
+
+**Outcome of the step-1 review.** The rerun
+`20261209T133313Z_plan_pilot_7b9081a` showed no problem:
+- 20 valid plans;
+- no tested concept begins with "The/This question";
+- the verbatim diagnostic flags #1 and #13, but each flagged query names all
+  four options, in other wording;
+- by meaning, no query mentions only some of the options;
+- cost 0.0655 USD (step 1 in total: 0.1220 USD).
+
+So step 2 starts, as recorded at 22:32 JST.
+
+**Environment.**
+- A separate virtual environment, `.venv-retrieval` (Python 3.11.3,
+  gitignored), installed from `requirements-retrieval.txt`: the test
+  requirements plus torch 2.15.0, transformers 5.27.0, tokenizers 0.23.3,
+  huggingface_hub 2.6.0, safetensors 0.8.0 and numpy 2.4.6.
+- CI and the environment of the v1 experiments do not install it. The tests
+  use fake encoders; `src/evidence/medcpt.py` imports torch only when a real
+  model is loaded.
+
+**Models.** Pinned in `configs/retrieval_v2_medcpt.json` to Hugging Face
+commit hashes (each last changed on 2023-12-03):
+- `ncbi/MedCPT-Article-Encoder` `d05a736da4bb84ee4057b7f7999485be6ed85465`
+- `ncbi/MedCPT-Query-Encoder` `d83a36cc6b8e3a5c5e9d9d6ba156808c1643dcbc`
+- `ncbi/MedCPT-Cross-Encoder` `71caf65d4927987813984f54c284405a13fcca49`
+
+The weights go to the local Hugging Face cache, outside the repository, with
+telemetry off.
+
+**Encoding** (`scripts/encode_corpus_medcpt.py`):
+- Input per passage: the text pair [`book` field as stored, passage text].
+- Truncation: `longest_first` at 512 tokens. Passages have at most 200
+  words, so truncation is rare.
+- Vector: the [CLS] vector of the last hidden state, fp32, eval mode, no
+  gradients.
+- Device: MPS if available, otherwise CPU.
+- Batches of 32, in corpus order (no sorting by length).
+
+**Outputs.**
+- Vectors: `data/corpus/medqa-textbooks-en-v1/medcpt/<run_id>/`, with
+  `article_vectors.f32` (float32, little-endian, row-major, no header) and
+  `ids.json`. Gitignored and never committed.
+- Manifest: `experiments/medcpt_encodings/<run_id>/manifest.json`,
+  committed. It contains no text and no vectors: the model revision and
+  library versions, the device, the batch size, the passage count, the
+  dimension, the sha256 of the vector, id and passage files, and the times.
+
+**Trial** (`--trial 200`):
+- 200 passages drawn with `random.Random(20261209).sample` over the corpus
+  positions, encoded in corpus order.
+- Estimate for the full run: the model load time plus 85,073 passages at
+  the steady rate (every batch but the first). The model is downloaded
+  before the trial, so the load time does not include the download.
+- Device check on MPS: the first batch is also encoded on the CPU. The
+  largest absolute difference and the lowest cosine similarity are
+  recorded.
+
+**Reproducibility.** Encoding again on MPS may not reproduce the vector bytes
+exactly. The sha256 in the manifest identifies the vectors that are used.
+
+The full encoding (`--all`) starts only after the author has seen the trial
+and confirmed it.
+
 ## Commitments
 
 - No evaluation question is used for query planning, retrieval, judging or
