@@ -170,8 +170,22 @@ def _main(judged_runs, key, config_path, out, sdk, *extra, now=OFF_PEAK, balance
                    balance_reader=lambda c, s: balances.pop(0) if balances else None, now=lambda: now)
 
 
-def test_crosscheck_end_to_end(judged_runs, tmp_path, monkeypatch):  # noqa: F811
+def _pin_runner_clock(monkeypatch, when):
+    """The runner's datetime.now() returns ``when``: each call's request_started_at, and so its price period, no
+    longer depends on the time the tests run."""
+
+    class FixedDatetime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls.fromtimestamp(when.timestamp(), tz)
+
+    monkeypatch.setattr(rc, "datetime", FixedDatetime)
+
+
+@pytest.mark.parametrize(("period", "clock"), [("off_peak", OFF_PEAK), ("peak", PEAK)], ids=["off_peak", "peak"])
+def test_crosscheck_end_to_end(judged_runs, tmp_path, monkeypatch, period, clock):  # noqa: F811
     monkeypatch.setenv("DEEPSEEK_API_KEY", SECRET_KEY)
+    _pin_runner_clock(monkeypatch, clock)
     key_path, sheet = _sheet_and_key(judged_runs, tmp_path)
     key = json.loads(key_path.read_text())
     config, config_path = _config(tmp_path, redact_ngram=2)
@@ -189,7 +203,8 @@ def test_crosscheck_end_to_end(judged_runs, tmp_path, monkeypatch):  # noqa: F81
 
     balances = [{"is_available": True, "total": {"USD": Decimal("10.00")}},
                 {"is_available": True, "total": {"USD": Decimal("9.50")}}]
-    assert _main(judged_runs, key_path, config_path, out, sdk, balances=balances) == 0
+    allow_peak = ["--allow-peak"] if period == "peak" else []
+    assert _main(judged_runs, key_path, config_path, out, sdk, *allow_peak, now=clock, balances=balances) == 0
     [run_dir] = list(out.iterdir())
     manifest = json.loads((run_dir / "manifest.json").read_text())
     complete = json.loads((run_dir / "complete.json").read_text())
@@ -216,8 +231,12 @@ def test_crosscheck_end_to_end(judged_runs, tmp_path, monkeypatch):  # noqa: F81
                            for r in invalid)
     assert complete["invalid"] == len(invalid) and complete["models_returned"] == {"deepseek-v4-pro-fake": len(records)}
     assert complete["reasoning_returned"] == len(records) and complete["balance"]["spent"] == {"USD": "0.50"}
-    assert complete["cost_usd"] == pytest.approx(len(records) * rc.call_cost(config, "off_peak", records[0]["usage"]),
-                                                 abs=1e-4)
+    # each call is priced by the period of its own start time
+    assert [r["price_period"] for r in records] == [
+        rc.price_period(config, datetime.fromisoformat(r["request_started_at"])) for r in records]
+    assert {r["price_period"] for r in records} == {period}  # the pinned clock reached every call
+    assert complete["cost_usd"] == pytest.approx(sum(rc.call_cost(config, r["price_period"], r["usage"])
+                                                     for r in records), abs=1e-4)
 
     # nothing secret or copyrighted is stored
     text = "\n".join(p.read_text() for p in run_dir.rglob("*.json"))
