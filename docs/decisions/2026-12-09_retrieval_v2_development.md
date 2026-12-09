@@ -235,6 +235,43 @@ variant's paired difference from BM25.
 Every further development decision is appended to this record with its time,
 and committed before the step that depends on it is run.
 
+### 2026-12-09 22:14 JST: step 1, query planning
+
+Recorded before any query-planning call.
+
+- Files (sha256):
+  - `prompts/retrieval_query_plan/system.md` `b2e8a7b4d65134ef69d3002b84092bd714d824ffcbbe2cc3e2b1f73b3bf396f9`
+  - `prompts/retrieval_query_plan/user.md` `a02d544b2b235ad799c0734b7c40d501bd5697c8d748f90aa397881cbc190bbd`
+  - `schemas/retrieval_query_plan.json` `908d0fc7f2f57fdd90d9f3c0e8e96ed4d60dcb0c5b0dd770dacc5a56e9700150`
+  - `configs/retrieval_query_plan.json` `be2e00ada6659bfee62cefbc09840d7ffe5aa1bb26747f4d3081ebe07e62b0f9`
+    (`gpt-6.2-sol`, reasoning effort medium, 16,000 max output tokens,
+    at most 30 words per query)
+  - code: `src/evidence/query_plan.py`, `scripts/plan_retrieval_queries.py`.
+- The schema limits `tested_concept` to 200 characters and `queries` to two
+  to four strings. The word limit is checked locally, not in the schema.
+- A plan is valid if the call completed, its output is JSON that matches the
+  schema, the tested concept is not blank and every query has 1 to 30 words
+  (whitespace-separated). Invalid plans are neither retried nor repaired, and
+  their number is reported.
+- A question without a valid plan (invalid content, or an API failure that
+  `--resume` could not fill) keeps its BM25 top 10, the v1 `E_q`, in every v2
+  variant.
+- Diagnostic only, without effect on validity: for each query, the options
+  whose whole text it contains (case-insensitive, at word boundaries). A plan
+  *singles out* an option if one of its queries contains the text of at least
+  one option but not of all four. Paraphrases are not detected. The count is
+  reported with the plans.
+- One run: 20 calls, one per pilot question. Before each call, 10,000 input
+  plus 16,000 output tokens at 2 / 10 USD per million (0.18 USD) must fit
+  under the 1 USD cap minus the cost of all calls of the run so far. The
+  largest planning prompt is 3,789 bytes, well below 10,000 tokens. A call
+  that fails after the client's single retry on a network or rate-limit error
+  is planned again with `--resume` at the same commit; a plan with invalid
+  content is never planned again.
+- Outputs: `experiments/retrieval_plans/<run_id>/` (manifest, one record per
+  call, one plan per question, `complete.json`). They contain no textbook
+  text and are committed.
+
 ## Commitments
 
 - No evaluation question is used for query planning, retrieval, judging or
