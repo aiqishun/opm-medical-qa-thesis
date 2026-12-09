@@ -304,6 +304,84 @@ Recorded before any query-planning call.
   in a new run. Retrieval v2 uses the plans of that final run; earlier runs
   stay in the repository as development records.
 
+### 2026-12-09 22:32 JST: step 1, prompt revision; design trade-off; a diagnostic analysis for experiment 2
+
+Recorded before the prompt is changed.
+
+**Review of the first run** (`20261209T132102Z_plan_pilot_aa62d74`, reviewed
+by the author):
+- all 20 plans are valid;
+- the verbatim diagnostic flags 2 plans (#13, #16), in both cases because the
+  option texts are worded differently; both queries name all four options;
+- by meaning, one query covers only 2 of the 4 options: #5
+  (`mq_b4c1b4472d00`), query 2;
+- 5 tested concepts begin with "The question tests" or "This question tests".
+
+**Prompt revision.** Only `prompts/retrieval_query_plan/system.md` changes;
+the user prompt, the schema and the config stay as they are. Exactly two
+sentences change:
+1. Item 1 of "Return" becomes: "`tested_concept`: the medical concept the
+   question tests, in one sentence of at most 200 characters. State the
+   concept itself; do not begin with phrases such as "The question tests" or
+   "This question tests"."
+2. The second rule becomes: "Never write one option into a query as the
+   answer. An option counts as mentioned when a query uses its wording, a
+   synonym or a more specific concept that falls under it (for example, one
+   particular disease for an option that names a class of diseases). If the
+   queries mention one option in this sense, they must mention all four in
+   the same way."
+
+Revised `system.md`: sha256
+`b5e5f43603ae8a7cc7a354a52957dcd2038cf47ff5aa25d921bf33f577d387b4` (was
+`b2e8a7b4…`).
+
+**Rerun.**
+- All 20 pilot questions are planned again with the revised prompt, in one
+  new run: cap 1 USD; the reservation and the validity rule are unchanged.
+- The first run is kept as a superseded development record. A file
+  `superseded.json` is added to its directory and names the new run; no
+  existing file changes.
+- Retrieval v2 uses the plans of the new run, unless a further revision is
+  recorded here.
+- Reported to the author after the rerun:
+  - the number of valid plans;
+  - the number of tested concepts that begin with "The question" or "This
+    question" (case-insensitive; the target is 0);
+  - the number of plans that single out an option (verbatim diagnostic),
+    with a check by meaning;
+  - the new plans of #5 and #13;
+  - the cost.
+- If none of these shows a problem, step 2 starts.
+
+**Design trade-off (deliberately not changed).**
+- The planned queries describe the key findings of the case and the
+  mechanisms that explain them. They can therefore point the retrieval
+  toward one option without naming it. In the first run, for example:
+  - #12, query 3 ("venous stasis, postoperative hypercoagulability");
+  - #16, query 3 ("myocardial viability");
+  - #9, query 3 ("ventricular preload").
+- This is intended: the gain in precision comes from it.
+- The consequence: v2 evidence reflects the planner's understanding of the
+  case. If that understanding is wrong, the retrieval can find "support"
+  for a wrong hypothesis. The thesis reports this as a limitation of
+  experiment 2.
+
+**Pre-registered diagnostic analysis for experiment 2.**
+- The support metrics of experiment 2 are reported separately for the
+  correctly and the incorrectly answered questions, by the method of item 3
+  of the post hoc diagnostics (`docs/decisions/2026-12-03_posthoc_diagnostics.md`).
+- Metrics, per condition:
+  - per unit, the label shares and the strict supported-element rate, as
+    computed by `scripts/score_judge.py`;
+  - the support-path grounding of item 3: paths all / partly / not grounded,
+    path relations, and of these the relations with grounding none.
+- Correctness comes only from `scripts/score_run.py`, called in-process.
+- Only aggregate numbers for the two groups are output. No answer letter and
+  no per-question correctness appear.
+- Purpose: to show whether v2 evidence also appears to support wrong
+  answers (the trade-off above). It is a diagnostic, not a test of a
+  hypothesis.
+
 ## Commitments
 
 - No evaluation question is used for query planning, retrieval, judging or

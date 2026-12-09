@@ -108,6 +108,10 @@ def test_planner_files_follow_the_decision_record():
     assert sorted(re.findall(r"\{\{([a-z_]+)\}\}", user)) == ["options", "question"]
     assert "at most 200 characters" in system and f"at most {config['max_words_per_query']} English words" in system
     assert "Do not decide which option is correct" in system and "patient-specific values" in system
+    # revision of 2026-12-09 22:32 JST (decision record): no boilerplate opening; options by meaning
+    assert 'do not begin with phrases such as "The question tests" or "This question tests"' in system
+    assert "a synonym or a more specific concept that falls under it" in system
+    assert "they must mention all four in the same way" in system
 
 
 def test_request_contains_only_the_question_and_options():
