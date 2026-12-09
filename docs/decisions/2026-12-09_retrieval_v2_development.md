@@ -1,0 +1,244 @@
+# Decision: retrieval v2, developed on the pilot split only
+
+Recorded 2026-12-09 22:01 JST, before any part of retrieval v2 was
+implemented or run. At that time no query plan, MedCPT encoding, v2 retrieval
+or relevance judgment existed.
+
+## Supervisor's feedback
+
+Date and occasion: not recorded. The supervisor's own words were not recorded
+either. The author's summary of the feedback (verbatim):
+
+```text
+我老师觉得如果只有bm25的话检索出来的内容也并没有很精准，想要更精准一些的内容数据，这样的话后续构建opm的元素也更加准确
+```
+
+English translation: my supervisor felt that with BM25 alone, the retrieved
+content is not very precise, and wanted more precise content data, so that the
+OPM elements built afterwards are also more accurate.
+
+## Background (the author's brief, verbatim)
+
+```text
+- 实验 2 只换 E_q：C1–C3 和 judge 的 prompt、schema、模型设置都和 thesis-test-v1 完全相同。这样 BM25 与 v2 之间的差别只来自检索。
+- 我们的事后审计显示，瓶颈主要在查询：用整道题去查，找不到支持各个推理步骤的段落；换成聚焦的短查询就能找到。所以 v2 先做查询规划，再做混合检索和重排。
+```
+
+## Timing
+
+Retrieval v2 was decided after the author had seen the results of
+`thesis-test-v1` on the 28 test questions. The decision is therefore not blind
+to the test results.
+
+When this was decided, the following were already known:
+- all results of `thesis-test-v1` on the 28 test questions;
+- the judge's agreement with the author's manual evaluation, and the DeepSeek
+  cross-check;
+- the post hoc diagnostics (`2026-12-03_posthoc_diagnostics.md`), including
+  item 1, the source audit with focused BM25 queries.
+
+What does not depend on any test output:
+- development, parameter selection and every check use only the 20 pilot
+  questions;
+- the candidates and the selection rule below are fixed before any v2
+  retrieval or relevance judgment exists, and they use retrieval metrics only.
+
+## Scope: the pilot only
+
+- Questions: `data/versions/thesis-v0.2/inputs/pilot_questions.jsonl`
+  (20 questions, sha256 `9278e0de…`). Only `id`, `question` and `options` are
+  read.
+- No model call, query planning or retrieval is run on any evaluation
+  question: neither on the 28 test questions of `thesis-v0.2` nor on any
+  question added to the evaluation set later (`thesis-v0.3`).
+- The corpus `medqa-textbooks-en-v1` (85,073 passages) is encoded as a whole;
+  this involves no question.
+- No git tag is created.
+
+## Retrieval v2
+
+### 1. Query planning
+
+- Model and settings as C1–C3: `gpt-6.2-sol`, reasoning effort medium,
+  max output tokens 16,000, no sampling parameters, strict structured output.
+  Prompts in `prompts/retrieval_query_plan/`, schema
+  `schemas/retrieval_query_plan.json`.
+- Input: `id`, `question` and `options` only.
+- Output:
+  - `tested_concept`: one sentence, at most 200 characters;
+  - `queries`: 2–4 short queries, each at most 30 English words, for
+    retrieving textbook passages that explain the tested concept and the
+    related mechanisms.
+- The prompt instructs:
+  - do not decide which option is correct;
+  - describe the tested concept, the key findings of the case, and the
+    mechanisms that need to be explained;
+  - never write one option into a query as the answer; if options are
+    mentioned, all of them are treated equally;
+  - no patient-specific values in the queries.
+- One call per question. The plans are written once to
+  `experiments/retrieval_plans/<run_id>/`, with the prompt and schema hashes,
+  the token counts and the cost. Every variant uses the same plans.
+- The original query (the stem and the four option texts, as for the BM25
+  `E_q`) is kept as the *original* channel.
+
+### 2. MedCPT encoding
+
+- Models: `ncbi/MedCPT-Article-Encoder`, `ncbi/MedCPT-Query-Encoder` and
+  `ncbi/MedCPT-Cross-Encoder`, each pinned to a recorded Hugging Face revision
+  (commit hash).
+- Passages: the Article Encoder with the input [textbook name, passage text],
+  max_length 512, the [CLS] vector, fp32, eval mode. MPS if available,
+  otherwise CPU.
+- Queries: the Query Encoder with max_length 64 (MedCPT's setting), for the
+  planned queries only. The original query is too long and uses BM25 only.
+- The vectors stay in a local, gitignored directory next to `passages.jsonl`.
+  Only a manifest is committed: model revisions, device, batch size, passage
+  count, vector dimension, sha256 of the vector and passage files, time.
+- A trial on 200 passages estimates the time of the full run before the full
+  run starts.
+
+### 3. Hybrid retrieval and reranking
+
+For each question:
+- **Channels.** The original query: BM25 only. Each planned query: BM25 and
+  MedCPT (inner product). BM25 is `src/evidence/bm25.py` with the parameters
+  and tokenizer of the existing `E_q` (k1 = 1.5, b = 0.75).
+- **Fusion.** The top k_c of every channel, fused with RRF:
+  score = Σ 1 / (60 + rank), rank from 1. Ties are broken by corpus position.
+- **Reranking.** The MedCPT Cross-Encoder scores every fused candidate (the
+  union of the channels' top k_c). An over-long pair is truncated on the
+  passage side only. The 10 highest reranker scores form `E_q` (v2); ties go to
+  the higher RRF score, then to corpus position.
+- **Reranker scoring.**
+  - *max*: a passage's score is its highest score over the planned queries;
+  - *concept*: the score for `tested_concept` alone.
+- **Score cache.** Cross-Encoder scores are cached by (sha256 of the query
+  text, passage id), so that the variants do not compute the same score twice.
+  The cache holds one model revision and setting; it is kept in a local,
+  gitignored directory and never committed.
+- **Output.** The format of the BM25 retrieval (passage ids and scores only),
+  plus every channel's ranks, in
+  `experiments/retrieval/medqa-textbooks-en-v1__hybrid-v2-<variant>_k10/`, with
+  the configuration, the model revisions, the vector sha256 and the run id of
+  the query plans.
+- **Reproducibility.** The same inputs give exactly the same id sequence; a
+  test checks this with a fake encoder and a fake cross-encoder.
+
+## Retrieval quality on the pilot
+
+### Relevance judge
+
+- Model and settings as the frozen judge: `gpt-6.2-astra`, reasoning effort
+  medium, max output tokens 16,000, no sampling parameters, strict structured
+  output. New prompt and schema (`prompts/retrieval_relevance_judge/`); the
+  frozen judge's files are not changed.
+- Input: the question and the options (no answer) and one passage.
+- Labels:
+  - `mechanism`: states a fact or mechanism needed to answer the question or
+    to explain its key findings;
+  - `topical`: on the topic, but does not state what is needed;
+  - `irrelevant`: not relevant.
+- Reason: at most 200 characters.
+- One call per (question id, passage id), over the union of the top 10 of all
+  13 retrievals (12 variants and BM25). The order is shuffled with seed
+  20261209.
+- An invalid output is not retried and counts as `irrelevant`. Invalid outputs
+  are reported.
+
+### Metrics (`scripts/score_retrieval.py`)
+
+Computed per question, then averaged over the 20 questions:
+- **mechanism@10**: mechanism passages in the top 10, divided by 10;
+- **P@10**: mechanism or topical passages in the top 10, divided by 10;
+- **nDCG@10**: gains 2 / 1 / 0 for mechanism / topical / irrelevant;
+  DCG = Σ_{r=1..10} gain_r / log2(r + 1). The ideal DCG uses the 10 highest
+  gains among all judged passages of the question (all 13 retrievals);
+  nDCG = 0 when the ideal DCG is 0;
+- **questions with at least one mechanism passage** in the top 10.
+
+Question-level bootstrap as in `scripts/stats_test.py`: 10,000 replicates,
+seed 20261129, 95% percentile intervals, for each retrieval and for each
+variant's paired difference from BM25.
+
+### Manual check
+
+- 60 judged pairs, drawn with seed 20261209. The sheet does not show the
+  judge's label.
+- The sheet contains textbook text, so it is written to a local directory
+  outside the repository and not committed. The committed key holds the seed,
+  the pairs and the input hashes.
+- After the author has labelled it: raw agreement and Cohen's kappa
+  (unweighted) between the author and the judge.
+
+## Candidates and selection rule
+
+- **Candidates:** k_c ∈ {30, 50, 100} × original channel {kept, dropped} ×
+  reranker scoring {max, concept}: 12 variants. Baseline: BM25, the existing
+  `E_q` (`experiments/retrieval/medqa-textbooks-en-v1__bm25_k10`).
+- **Rule:**
+  1. the highest mean mechanism@10 on the pilot;
+  2. if tied, the higher mean nDCG@10;
+  3. if still tied, the smaller k_c;
+  4. if still tied, the first in the order: original channel kept before
+     dropped, then *max* before *concept*.
+- Only these retrieval metrics count. No downstream result (C1–C3 outputs,
+  accuracy, judge results) is used.
+- **Order of work:** query planning (20 calls) → 13 retrievals → relevance
+  judge (the deduplicated top-10 pairs of all 13) → scores → selected variant.
+
+## Experiment 2: only E_q changes
+
+- C1–C3 and the judge keep the prompts, schemas, configs and model settings of
+  `thesis-test-v1`, byte for byte (`configs/FROZEN.json`,
+  `scripts/freeze_config.py --check`). The agent, LLM client and judge code
+  does not change.
+- **Choosing E_q in a run.** The retrieval directory is not set in any config:
+  `scripts/run_condition.py` reads it from `src/experiment/inputs.py`
+  (`RETRIEVAL_DIR`, the BM25 `E_q`). The runner gets a command-line option
+  `--retrieval-dir`, whose default is that directory. The run manifest already
+  records the retrieval path and its sha256. No prompt, schema or config hash
+  changes.
+  - With `--retrieval-dir`, the runner refuses to start, before any call,
+    unless (a) the corpus sha256 recorded in the directory's retrieval
+    manifest matches the current corpus manifest and passage file, and
+    (b) every question of the split has a non-empty retrieval record.
+  - Without the option, the runner behaves exactly as before; a test checks
+    this.
+  - `scripts/rerun_verifier.py` is not changed.
+- **Pipeline check** (not evidence): with the selected v2 `E_q`, C1, C2 and C3
+  run once each on the pilot, to confirm that the outputs are valid and the
+  cost is normal. The judge is not run, and the outputs are not used for any
+  choice.
+- **Freeze preparation:** `configs/FROZEN_v2.json` with the v1 hashes
+  (identical to `FROZEN.json`), the prompt and schema hashes of the query
+  planning and the relevance judge, the v2 retrieval configuration and model
+  revisions, and the sha256 of the vector and passage files. No tag.
+
+## Cost caps (pilot, OpenAI)
+
+- Query planning: 1 USD. Relevance judge: 15 USD. Pipeline check: 6 USD.
+- Before each call, a reservation at the model's prices must fit under the
+  cap, as in the existing runners.
+- Before every API run, the number of calls and the estimated cost are
+  reported to the author. Nothing is called before the author confirms.
+
+## Records
+
+- No textbook text, no vector derived from it, and no file containing passage
+  text is committed; only ids, scores, manifests and sha256.
+- API keys are read only from environment variables. Raw outputs are written
+  once.
+
+## Further decisions
+
+Every further development decision is appended to this record with its time,
+and committed before the step that depends on it is run.
+
+## Commitments
+
+- No evaluation question is used for query planning, retrieval, judging or
+  selection.
+- The variant is chosen by the rule above, from the pilot retrieval metrics
+  only.
+- The prompts, schemas and configs of C1–C3 and the judge do not change.
