@@ -1177,6 +1177,67 @@ With the old runs' numbers of calls and output tokens:
 - for C3: the calls per question and the stop reasons;
 - the total cost against the cap.
 
+### 2026-12-10 18:00 JST: step 6 confirmed; outputs outside the repository; the threshold for `supports_options` counts the union
+
+Recorded before any call of step 6, and before the author labels the sheet.
+
+**The author's decisions (verbatim).**
+
+```text
+三点都确认：
+1. 第 6 步按你的估算和运行方式进行：C1 → C2 → C3，总上限 6 美元，停下的条件照你写的。
+2. 输出放在仓库外的 ../opm-medical-qa-thesis-local/pipeline_check_runs/，只提交 manifest.json、complete.json 和 sha256 清单。（实验 2 正式运行时的提交方式以后再定。）
+3. "两边合计少于 10 个"改为按并集计算：至少一边标了"支持"的判断数少于 10 个时，写明验证依据不足。请在记录里改正这一点。你对读表规则和 label 计数表的解释都同意。
+先把这些写进记录并 commit，然后开始调用。跑完告诉我：每次运行的有效输出数、实际费用和用时，以及和 BM25 时的 pilot 运行相比有没有异常。之后停在第 7 步（冻结准备）之前。
+```
+
+**1. Step 6 runs as planned at 17:50 JST.**
+- C1, then C2, then C3, with a cap of 6 USD for the three together and the
+  stop rules recorded there.
+- "At most 1.5 times its estimate" means at most 0.315 USD for C1 and at most
+  0.87 USD for C2.
+
+**2. Where the outputs go.**
+- Every run uses `--runs-dir ../opm-medical-qa-thesis-local/pipeline_check_runs`,
+  outside the repository.
+- For each run, only these are committed, in
+  `experiments/retrieval_pipeline_check/<run_id>/`:
+  - its `manifest.json` and `complete.json`, copied byte for byte;
+  - `files.sha256`: one line per file of the run directory,
+    `<sha256>  <path relative to the run directory>`, sorted by path (the
+    format of `shasum -a 256`).
+- Everything else stays local, including `resumes/` and `api_failures/` if
+  there are any. The list covers them.
+- How the formal runs of experiment 2 are committed is decided later.
+
+**3. The threshold for `supports_options` counts the union.**
+- This replaces the 17:40 JST rule, which added the author's and the judge's
+  "yes" judgments together.
+- New rule: if fewer than 10 of the 240 judgments are marked "yes" by at
+  least one side, the record and the thesis state that the manual check gives
+  too little ground to validate this diagnostic. The agreement on
+  `supports_options`, and the two secondary metrics built on it, are then
+  reported as exploratory only.
+- The reading rules of the sheet and the tables of counts for `label` stand
+  as recorded at 17:40 JST.
+
+**What is compared with the BM25 pilot runs.**
+- These quantities are fixed before the runs. They are reported side by side
+  with the BM25 runs named in the 17:50 JST estimate.
+- No threshold is set, and nothing is chosen from them.
+- For each run:
+  - the predictions, and the valid, invalid and abstaining outputs;
+  - the API failures, and the responses whose status is not `completed`;
+  - the calls;
+  - the input, output and reasoning tokens (mean and largest);
+  - the cost and the wall time.
+- C1: cited passage ids that are not in the question's E_q.
+- C2: the outputs that pass all validator checks
+  (`extra.validation.all_passed`), the failures per check, and
+  `support_path_valid`.
+- C3: the calls per question, the stop reasons, the repair rounds used, and
+  whether the final round passes all validator checks.
+
 ## Commitments
 
 - No evaluation question is used for query planning, retrieval, judging or
