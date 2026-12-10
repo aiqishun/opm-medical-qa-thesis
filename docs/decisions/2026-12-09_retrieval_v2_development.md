@@ -1238,6 +1238,72 @@ Recorded before any call of step 6, and before the author labels the sheet.
 - C3: the calls per question, the stop reasons, the repair rounds used, and
   whether the final round passes all validator checks.
 
+### 2026-12-10 18:55 JST: step 6, the outcome of the pipeline check
+
+Recorded after the three runs. No decision.
+
+**The runs.**
+- Made at `e51e666`, with
+  `--retrieval-dir experiments/retrieval/medqa-textbooks-en-v1__hybrid-v2-kc30-noorig-concept_k10`.
+- Written to `../opm-medical-qa-thesis-local/pipeline_check_runs/`.
+- Committed in `experiments/retrieval_pipeline_check/<run_id>/`: the
+  `manifest.json`, the `complete.json` and the `files.sha256` of each run. The
+  lists were checked against the local files.
+
+| run | valid outputs | calls | cost (USD) | estimate (USD) | wall time |
+|---|---|---|---|---|---|
+| C1 `20261210T090047Z_C1_pilot_e51e666` | 20 of 20 | 20 | 0.2080 | 0.21 | 2.4 min |
+| C2 `20261210T090327Z_C2_pilot_e51e666` | 20 of 20 | 20 | 0.5552 | 0.58 | 8.1 min |
+| C3 `20261210T091144Z_C3_pilot_e51e666` | 20 of 20 | 112 | 2.9060 | 2.77 | 41.0 min |
+| total | 60 of 60 | 152 | 3.6692 | 3.56 | 51.5 min |
+
+**The stop rules.**
+- C1 and C2 each had 20 predictions and no invalid output.
+- Their costs stayed under the limits of 0.315 and 0.87 USD.
+- So each next run started.
+- There was no API failure and no `--resume`, and the cap did not stop C3.
+
+**Against the BM25 pilot runs.** These are the quantities fixed at
+18:00 JST.
+- In both: no invalid or abstaining output, no API failure, and every
+  response `completed`.
+- C1: 60 cited ids against 35. Neither run cites an id outside the
+  question's E_q.
+- C2:
+  - all validator checks passed in 20 of 20 outputs, against 18 of 20 (BM25:
+    two `state_ownership` failures);
+  - `support_path_valid` in 20 of 20 in both.
+- C3:
+  - 112 calls against 108;
+  - questions with 3, 5 and 7 calls: 2, 10 and 8, against 3, 10 and 7;
+  - the same stop reasons: no progress 14, accepted 3, budget exhausted 3;
+  - repair rounds used 0, 1 and 2: 2, 10 and 8 questions, against 3, 10 and
+    7;
+  - the final round passed all validator checks in 20 of 20 in both.
+- Tokens, C1 / C2 / C3:
+  - input mean 3,540 / 6,213 / 6,444, against 3,673 / 6,346 / 6,448;
+  - output mean 332 / 1,533 / 1,306, against 304 / 1,609 / 1,257.
+- Wall time: 1.3 to 1.5 times longer. The tokens were similar, but the API
+  was slower:
+  - the mean latency per call was 7.1, 24.3 and 22.0 s, against 4.7, 19.3
+    and 15.8 s;
+  - the median output tokens per second were 47, 65 and 62, against 65, 83
+    and 78.
+
+**On the estimate.**
+- The total cost was 3% above the estimate, because C3 made 4 more calls and
+  wrote longer outputs.
+- The input of C1 and C2 was 133 tokens shorter on average, where the
+  estimate assumed about 90 tokens longer. The v2 passages have more
+  characters but fewer tokens.
+
+**Use of the outputs.**
+- The outputs were used for no choice.
+- Neither the judge nor `scripts/score_run.py` was run, and no answer was
+  read.
+
+Work stops before step 7, the freeze preparation.
+
 ## Commitments
 
 - No evaluation question is used for query planning, retrieval, judging or
