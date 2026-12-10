@@ -1273,6 +1273,13 @@ Recorded after the three runs. No decision.
   - all validator checks passed in 20 of 20 outputs, against 18 of 20 (BM25:
     two `state_ownership` failures);
   - `support_path_valid` in 20 of 20 in both.
+  - Added at 19:05 JST, at the author's request: the 18 of 20 of the BM25
+    run is the verdict of the `state_ownership` check as it was at that time.
+    The current validators give 20 of 20 (thesis Table 6.1), so this
+    difference does not come from retrieval v2. The BM25 run was made at
+    `97b571a`, before the rule was relaxed in `c1a1353`. Re-run offline on
+    the stored outputs, the current validators pass all checks in 20 of 20
+    outputs of each run.
 - C3:
   - 112 calls against 108;
   - questions with 3, 5 and 7 calls: 2, 10 and 8, against 3, 10 and 7;
@@ -1303,6 +1310,111 @@ Recorded after the three runs. No decision.
   read.
 
 Work stops before step 7, the freeze preparation.
+
+### 2026-12-10 19:05 JST: step 7, freeze preparation: `FROZEN_v2.json`; the order up to the tag
+
+Recorded before `configs/FROZEN_v2.json` is written. No tag is created.
+
+**The author's words (verbatim).**
+
+```text
+第 6 步结果确认。请在 18:55 的记录里补一句：BM25 时 C2 的 18/20，是当时旧版 state_ownership 校验器的判定；按现在的校验器重算是 20/20（论文表 6.1），所以这一项的差别不是检索 v2 造成的。
+
+可以开始第 7 步，但只做冻结准备，不打 tag：
+1. 生成 configs/FROZEN_v2.json，用 --check 确认其中 v1 部分（C1–C3 和 judge 的 prompt、schema、config）的 hash 与 FROZEN.json 完全一致。
+2. 在记录里写明打 tag 的顺序：v0.3 冻结 → 实验 1 扩展 → eval-ext-v0.3 和 retrieval-v2 都合并进 main → 在 FROZEN_v2 中补上 v0.3 输入文件的 hash → 打 tag thesis-test-v2 → 运行实验 2。在这之前，不在任何评测题上做查询规划、检索或运行。
+3. 论文的修改清单不用列，我已经另外写好了补丁。补丁文件在 [填写本地路径，例如 ~/Downloads/论文更新补丁_2026-12-10.md]，请只读、不要提交，对照决策记录和打分结果，核对其中关于检索 v2 和评测集扩充的事实与数字，有出入的地方列出来。
+做完后 commit、push，然后停下来汇报。
+```
+
+The sentence for the 18:55 JST entry is added there, marked with its time.
+
+**`configs/FROZEN_v2.json`.**
+- It is written once, by `scripts/freeze_config_v2.py --write`.
+- `scripts/freeze_config_v2.py --check` recomputes everything and exits 1 on
+  any difference.
+- `scripts/freeze_config.py` and `configs/FROZEN.json` do not change.
+
+Its parts:
+- `v1`: the content of `configs/FROZEN.json`, unchanged. It covers:
+  - C1–C3 and the judge: prompts, schemas, configs and model settings;
+  - key findings v1, the BM25 retrieval, the v0.2 question inputs and the
+    corpus manifest.
+
+  `--write` refuses unless every hash in it matches the current files.
+  `--check` confirms that `v1` equals `FROZEN.json` and that its hashes match
+  the current files. It reports the prompt, schema and config files of C1–C3
+  and the judge on a line of their own.
+- `v1_code`: the code of the agents, the LLM client, the validators and the
+  judge must not differ from the tag `thesis-test-v1`.
+  - Paths: `src/agents`, `src/llm`, `src/evidence_graph`, `src/judge`,
+    `scripts/run_judge.py` and `scripts/score_judge.py`.
+  - `--check` fails on any difference from the tag, and on any untracked file
+    in these paths.
+  - This checks the commitment of 2026-12-09 that this code does not change.
+- `retrieval_v2`, with the sha256 of every file:
+  - query planning: `prompts/retrieval_query_plan/`,
+    `schemas/retrieval_query_plan.json` and `configs/retrieval_query_plan.json`,
+    with the model settings;
+  - relevance judge: `prompts/retrieval_relevance_judge/`,
+    `schemas/retrieval_relevance_judge.json` and
+    `configs/retrieval_relevance_judge.json`, with the model settings;
+  - retrieval configuration:
+    - `configs/retrieval_v2_hybrid.json` and `configs/retrieval_v2_medcpt.json`;
+    - the selected variant `kc30-noorig-concept`: k_c 30, original channel
+      dropped, *concept* scoring, RRF k 60, top 10, BM25 k1 1.5 and b 0.75;
+  - the selection: the step-5 `scores.json`, its rule and the judge run it
+    scored;
+  - the pilot E_q of the selected variant (`manifest.json` and `pilot.jsonl`),
+    used in step 6;
+  - models:
+    - the three MedCPT repositories and revisions;
+    - the weights `pytorch_model.bin`, loaded with `use_safetensors=False` and
+      `HF_HUB_OFFLINE=1`;
+    - the weight check `experiments/retrieval_checks/medcpt_weight_files.json`;
+  - the vector file and its encoding manifest, and the passage file. The two
+    data files are local and are not committed; `--check` reads them where
+    they lie.
+  - code: `scripts/plan_retrieval_queries.py`, `scripts/retrieve_evidence_v2.py`,
+    `scripts/judge_retrieval_relevance.py`, `scripts/score_retrieval.py`,
+    `scripts/run_condition.py`, and `src/evidence/` (`bm25`, `corpus`,
+    `hybrid`, `medcpt`, `query_plan`, `relevance`, `rerank`).
+    - `FROZEN.json` records no code. These hashes are added because the code
+      of retrieval v2 is new since `thesis-test-v1`.
+    - The pilot retrieval was made at `20b57d9`. Since then, `f315fb8`
+      (step 4) changed `scripts/retrieve_evidence_v2.py`,
+      `src/evidence/medcpt.py` and `src/evidence/rerank.py`: they now check
+      `HF_HUB_OFFLINE` and load the weights with `use_safetensors=False`.
+      These changes load the same weights (16:25 JST entry).
+    - `bm25`, `corpus` and `hybrid` are unchanged since the pilot retrieval.
+    - The hashes here are those of the current files.
+- `evaluation_inputs_v0_3`: pending.
+  - The hashes of the v0.3 input files are added before the tag (below).
+  - `--check` reports this part as pending, not as a difference.
+- `planned_tag`: `thesis-test-v2`. No tag exists yet.
+
+**The order up to the tag.** The author's decision, quoted above:
+1. v0.3 is frozen.
+2. Experiment 1 is extended.
+3. `eval-ext-v0.3` and `retrieval-v2` are both merged into `main`.
+4. The hashes of the v0.3 input files are added to `FROZEN_v2.json`.
+5. The tag `thesis-test-v2` is created.
+6. Experiment 2 is run.
+
+Rules up to the tag:
+- Until then, no query planning, retrieval or run is made on any evaluation
+  question.
+- `--check` must pass before the tag.
+- If a recorded file changes before then (for example in a merge), the check
+  shows it. The file is hashed again only after an entry in this record.
+
+**The author's patch of the thesis.**
+- The patch is read only and is not committed.
+- Its facts and numbers on retrieval v2 and on the expanded evaluation set are
+  checked against the decision records and the committed scores.
+- The differences are reported to the author.
+- No list of thesis changes is written here, because the author wrote the
+  patch.
 
 ## Commitments
 
