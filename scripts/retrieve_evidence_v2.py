@@ -15,8 +15,9 @@ and the step-3 entry); the method is in ``evidence.hybrid``. One run:
 2. computes every channel of every question once (its top max(k_c)), and
    checks that the original channel's top 10 is the v1 E_q;
 3. scores, with the Cross-Encoder, every needed (query text, passage) pair
-   that is not in the score cache yet, in a fixed order;
-4. writes the 12 variants:
+   that is not in the score cache yet, in a fixed order; a copy of an
+   identical passage (same book and text) is scored under its first copy;
+4. writes the 12 variants, one passage per content in each E_q:
 
     experiments/retrieval/<corpus>__hybrid-v2-<variant>_k10/pilot.jsonl   ids, scores, RRF scores, channel ranks
     experiments/retrieval/<corpus>__hybrid-v2-<variant>_k10/manifest.json
@@ -133,6 +134,8 @@ def main(argv: list[str] | None = None,
         return fail(f"{args.passages} does not match the sha256 in {corpus_manifest_path}")
     passages = load_passages(args.passages)
     passage_ids = [p.id for p in passages]
+    group = hybrid.content_groups((p.book, p.text) for p in passages)
+    later_copies = [position for position, first in enumerate(group) if first != position]
 
     run_id = "_".join([started.strftime("%Y%m%dT%H%M%SZ"), "hybrid-v2", args.split, git["short"]])
     all_variants = variants(config)
@@ -160,6 +163,10 @@ def main(argv: list[str] | None = None,
                                              medcpt_config["article_encoder"]["revision"])
     except ValueError as error:
         return fail(str(error))
+    differing = hybrid.copies_with_other_vectors(index, group)
+    if differing:
+        return fail(f"{len(differing)} copies of identical passages have another vector than their first copy, "
+                    f"e.g. {passage_ids[differing[0]]}")
     planned = [q for q in questions if plans[q.id] is not None]
     print(f"{run_id}: {len(questions)} questions, {len(planned)} with a valid plan; "
           f"{len(passages):,} passages; indexing BM25 ...", flush=True)
@@ -211,7 +218,7 @@ def main(argv: list[str] | None = None,
     passage_format = config["cross_encoder_passage_format"]
     setting = {"model": cross.provenance(), "passage_format": passage_format,
                "batch_size": config["cross_encoder_batch_size"], "corpus_passages_sha256": passages_sha,
-               "key": "(sha256 of the query text, passage id)"}
+               "key": "(sha256 of the query text, passage id of the first copy of the passage's content)"}
     cache_dir = args.cache_dir or args.passages.parent / "medcpt" / "cross_scores"
     cache = ScoreCache(cache_dir / ScoreCache.file_name(setting), setting)
 
@@ -219,7 +226,7 @@ def main(argv: list[str] | None = None,
         return passage_format.format(book=passages[position].book, text=passages[position].text)
 
     since = time.perf_counter()
-    pairs = needed_pairs([(plans[q.id], channels[q.id]) for q in planned])
+    pairs = needed_pairs([(plans[q.id], channels[q.id]) for q in planned], group)
     keyed = [(sha256_text(text), passage_ids[pos], text, pos) for text, pos in pairs]
     missing = [item for item in keyed if (item[0], item[1]) not in cache]
     over_length = sum(n > cross.spec.max_length for start in range(0, len(pairs), 1024)
@@ -266,8 +273,15 @@ def main(argv: list[str] | None = None,
             "cross_encoder_passage_format": passage_format,
             "top_k": top_k,
             "tie_breaks": "rerank: higher score, then higher RRF score, then lower corpus position",
-            "fallback": "a question without a valid plan keeps its v1 E_q (BM25 top 10) unchanged",
+            "duplicates": "passages with the same book and text count as one passage: walking down the reranked "
+                          "list, a later copy of a passage already in E_q is skipped and E_q is filled from further "
+                          "down; the first copy (lowest corpus position) is kept. The Cross-Encoder scores each "
+                          "content once, under the first copy's id. Channels keep every copy at its own rank.",
+            "fallback": "a question without a valid plan keeps its BM25 ranking (the original channel, whose top 10 "
+                        "is the v1 E_q), one passage per content",
         },
+        "corpus_copies": {"groups_with_copies": len({group[position] for position in later_copies}),
+                          "later_copies": len(later_copies), "copies_have_identical_vectors": True},
         "config_files": {name: {"path": rel(path), "sha256": sha256_file(path)}
                          for name, path in (("hybrid", HYBRID_CONFIG), ("medcpt", MEDCPT_CONFIG))},
         "query_plans": {"path": rel(args.plans_run), **plan_info},
@@ -290,24 +304,29 @@ def main(argv: list[str] | None = None,
         "software": {"python": platform.python_version(), "platform": platform.platform()},
     }
 
+    all_records = {variant: [hybrid_record(q.id, plans[q.id], channels[q.id], variant, cache, passage_ids, group,
+                                           top_k, config["rrf_k"])
+                             if plans[q.id] is not None else
+                             fallback_record(q.id, original[q.id], passage_ids, group, top_k,
+                                             plan_info["fallback_questions"][q.id])
+                             for q in questions]
+                   for variant in all_variants}  # every record before any directory, so an error leaves none
     work_dirs = {}
-    for variant in all_variants:
-        records = [hybrid_record(q.id, plans[q.id], channels[q.id], variant, cache, passage_ids, top_k,
-                                 config["rrf_k"])
-                   if plans[q.id] is not None else
-                   fallback_record(v1[q.id], plan_info["fallback_questions"][q.id])
-                   for q in questions]
+    for variant, records in all_records.items():
         work = targets[variant].with_name(targets[variant].name + INCOMPLETE_SUFFIX)
         work.mkdir(parents=True)
         with (work / f"{args.split}.jsonl").open("x", encoding="utf-8") as handle:
             handle.write("".join(json.dumps(r, sort_keys=True) + "\n" for r in records))
         candidates = [r["candidates"] for r in records if r["source"] == "hybrid-v2"]
+        skipped = [len(r["skipped_duplicates"]) for r in records]
         write_once_json(work / "manifest.json", {
             "run": targets[variant].name, "variant": variant.describe(), **common,
             "records": {"path": f"{args.split}.jsonl", "sha256": sha256_file(work / f"{args.split}.jsonl")},
             "counts": {"questions": len(records), "hybrid": len(candidates), "fallback": len(records) - len(candidates),
                        "candidates": ({"min": min(candidates), "median": statistics.median(candidates),
-                                       "max": max(candidates)} if candidates else None)}})
+                                       "max": max(candidates)} if candidates else None),
+                       "skipped_duplicates": sum(skipped),
+                       "questions_with_skipped_duplicates": sum(n > 0 for n in skipped)}})
         work_dirs[variant] = work
     for variant, work in work_dirs.items():
         os.rename(work, targets[variant])

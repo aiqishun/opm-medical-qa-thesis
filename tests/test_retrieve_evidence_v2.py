@@ -19,6 +19,7 @@ import encode_corpus_medcpt as enc
 import retrieve_evidence as v1_script
 import retrieve_evidence_v2 as rev2
 from evidence import hybrid, medcpt
+from evidence.bm25 import BM25Index, tokenize
 from evidence.hybrid import Channel, Plan, QuestionChannels, ScoreCache, Variant
 from experiment import inputs as data
 from experiment.records import sha256_file, sha256_text
@@ -46,6 +47,7 @@ PLANS = {
                        "irregular rhythm rate"]},
 }
 TEST_MARKER = "TEST-SPLIT-QUESTION-NEVER-READ"
+NO_COPIES = range(1000)  # every passage is its own first copy
 
 
 def words(text: str) -> list[str]:
@@ -95,18 +97,24 @@ def fake_cross_score(query: str, passage: str) -> float:
     return float(len(set(words(query)) & set(words(passage))))
 
 
+def distinct_cross_score(query: str, passage: str) -> float:
+    """As fake_cross_score, plus a fraction that differs between passage texts, so different contents never tie."""
+    return fake_cross_score(query, passage) + int(hashlib.sha256(passage.encode()).hexdigest()[:6], 16) % 997 / 1000
+
+
 class FakeCrossEncoder:
-    def __init__(self, spec, device=None, log=None, crash_at_batch=None):
+    def __init__(self, spec, device=None, log=None, crash_at_batch=None, distinct=False):
         self.spec, self.device = spec, device or "mps"
         self.log = log if log is not None else []
         self.crash_at_batch, self.calls = crash_at_batch, 0
+        self.function = distinct_cross_score if distinct else fake_cross_score
 
     def score(self, pairs):
         self.calls += 1
         if self.calls == self.crash_at_batch:
             raise RuntimeError("interrupted")
         self.log.append(list(pairs))
-        return [fake_cross_score(q, p) for q, p in pairs]
+        return [self.function(q, p) for q, p in pairs]
 
     def pair_lengths(self, pairs):
         return [len(q.split()) + len(p.split()) * 20 for q, p in pairs]
@@ -131,9 +139,19 @@ def _passage_text(i: int) -> str:
 
 @pytest.fixture
 def world(tmp_path, monkeypatch):
+    return _make_world(tmp_path, monkeypatch)
+
+
+@pytest.fixture
+def world_copies(tmp_path, monkeypatch):
+    """Passages 20-39 are copies of passages 0-19: the same book (by parity) and the same text."""
+    return _make_world(tmp_path, monkeypatch, copies=True)
+
+
+def _make_world(tmp_path, monkeypatch, copies=False):
     corpus = tmp_path / "corpus/passages.jsonl"
     _write_jsonl(corpus, [{"id": f"{BOOKS[i % 2]}:{i:06d}", "book": BOOKS[i % 2], "index": i,
-                           "text": _passage_text(i)} for i in range(40)])
+                           "text": _passage_text(i - 20 if copies and i >= 20 else i)} for i in range(40)])
     (corpus.parent / "manifest.json").write_text(json.dumps({"corpus_version": "fake-v1",
                                                              "passages_sha256": sha256_file(corpus)}))
     dataset = tmp_path / "dataset"
@@ -230,8 +248,8 @@ def test_rrf_is_exact_and_ties_go_to_the_lower_position():
                 Channel("c", ((2, 3.0), (7, 2.0), (5, 1.0)))]
     fused = hybrid.rrf_scores(channels, 3, 60)
     assert fused[5] == fused[2] == fused[7] == Fraction(1, 61) + Fraction(1, 62) + Fraction(1, 63)
-    ranked = hybrid.rerank(fused, lambda position: 1.0, 3)
-    assert [p for p, _ in ranked] == [2, 5, 7]
+    ranked, skipped = hybrid.rerank(fused, lambda position: 1.0, 3, NO_COPIES)
+    assert [p for p, _ in ranked] == [2, 5, 7] and skipped == []
     assert hybrid.rrf_scores(channels, 1, 60) == {5: Fraction(1, 61), 7: Fraction(1, 61), 2: Fraction(1, 61)}
     assert hybrid.channel_ranks(channels, 2) == {5: {"a": 1, "b": 2}, 2: {"a": 2, "c": 1}, 7: {"b": 1, "c": 2}}
 
@@ -239,9 +257,9 @@ def test_rrf_is_exact_and_ties_go_to_the_lower_position():
 def test_rerank_orders_by_score_then_rrf_then_position():
     fused = {4: Fraction(1, 61), 9: Fraction(1, 61), 2: Fraction(1, 62), 3: Fraction(1, 70)}
     scores = {4: 0.5, 9: 0.5, 2: 0.5, 3: 0.9}
-    assert hybrid.rerank(fused, scores.__getitem__, 3) == [(3, 0.9), (4, 0.5), (9, 0.5)]
+    assert hybrid.rerank(fused, scores.__getitem__, 3, NO_COPIES) == ([(3, 0.9), (4, 0.5), (9, 0.5)], [])
     with pytest.raises(ValueError, match="non-finite"):
-        hybrid.rerank(fused, lambda position: math.nan, 2)
+        hybrid.rerank(fused, lambda position: math.nan, 2, NO_COPIES)
 
 
 def test_vector_index_is_exact_breaks_ties_by_position_and_loads_with_its_sha256(tmp_path):
@@ -264,7 +282,7 @@ def test_needed_pairs_cover_every_variant_once_in_a_fixed_order():
                                 (Channel("q1:bm25", ((3, 2.0),)), Channel("q1:medcpt", ((1, 0.3),)),
                                  Channel("q2:bm25", ((8, 1.0),)), Channel("q2:medcpt", ((1, 0.1),))))
     other = Plan("q one", ("q one", "q three"))  # a repeated text is scored once per passage
-    assert hybrid.needed_pairs([(plan, channels), (other, channels)]) == [
+    assert hybrid.needed_pairs([(plan, channels), (other, channels)], NO_COPIES) == [
         (text, p) for text in ("q one", "q two", "concept text") for p in (1, 3, 8)] + [("q three", p) for p in (1, 3, 8)]
 
 
@@ -282,14 +300,65 @@ def test_hybrid_record_max_and_concept(tmp_path):
              ("first query", 4): 0.5, ("second query", 4): 0.5, ("the concept", 4): 4.0,
              ("first query", 5): 1.0, ("second query", 5): 1.0, ("the concept", 5): 1.0}
     cache.add([(sha256_text(text), ids[p], value) for (text, p), value in table.items()])
-    record = hybrid.hybrid_record("q", plan, channels, Variant(2, True, "max"), cache, ids, 3, 60)
+    record = hybrid.hybrid_record("q", plan, channels, Variant(2, True, "max"), cache, ids, NO_COPIES, 3, 60)
     assert [(p["passage_id"], p["score"]) for p in record["passages"]] == [(ids[3], 3.0), (ids[2], 2.0), (ids[5], 1.0)]
     assert record["candidates"] == 6 and record["passages"][0]["channel_ranks"] == {"q1:bm25": 2, "q1:medcpt": 1}
-    concept = hybrid.hybrid_record("q", plan, channels, Variant(2, True, "concept"), cache, ids, 3, 60)
+    assert record["skipped_duplicates"] == []
+    concept = hybrid.hybrid_record("q", plan, channels, Variant(2, True, "concept"), cache, ids, NO_COPIES, 3, 60)
     assert [p["passage_id"] for p in concept["passages"]] == [ids[0], ids[4], ids[2]]  # 1.0 ties: 2 has the higher RRF
-    dropped = hybrid.hybrid_record("q", plan, channels, Variant(1, False, "concept"), cache, ids, 3, 60)
+    dropped = hybrid.hybrid_record("q", plan, channels, Variant(1, False, "concept"), cache, ids, NO_COPIES, 3, 60)
     assert [p["passage_id"] for p in dropped["passages"]] == [ids[2], ids[3], ids[5]]
     assert all("original:bm25" not in p["channel_ranks"] for p in dropped["passages"])
+
+
+# --------------------------------------------------------------------------- copies of identical passages
+
+def test_content_groups_name_each_group_by_its_first_copy():
+    keys = [("A", "x"), ("A", "y"), ("A", "x"), ("B", "x"), ("A", "y"), ("A", "x")]
+    assert hybrid.content_groups(keys) == [0, 1, 0, 3, 1, 0]
+
+
+def test_first_distinct_skips_later_copies_and_fills_from_further_down():
+    group = [0, 1, 0, 3, 1, 5]  # 2 is a copy of 0, 4 a copy of 1
+    assert hybrid.first_distinct([0, 2, 1, 4, 3, 5], group, 3) == ([0, 1, 3], [(2, 0), (4, 1)])
+    assert hybrid.first_distinct([0, 1, 2, 3], group, 2) == ([0, 1], [])  # a copy after the list is full is not met
+    with pytest.raises(ValueError, match="before the first copy"):
+        hybrid.first_distinct([2, 0, 1, 3], group, 3)
+    with pytest.raises(ValueError, match="before the first copy"):
+        hybrid.first_distinct([4, 3, 5], group, 2)  # its first copy is not among the candidates at all
+    with pytest.raises(ValueError, match="only 2 distinct"):
+        hybrid.first_distinct([0, 2, 1, 4], group, 3)
+
+
+def test_a_copy_takes_its_first_copy_score_and_is_skipped(tmp_path):
+    ids = [f"B:{i:06d}" for i in range(6)]
+    group = [0, 1, 2, 3, 2, 5]  # 4 is a copy of 2
+    plan = Plan("the concept", ("first query",))
+    channels = QuestionChannels(Channel("original:bm25", ((2, 5.0), (4, 5.0), (0, 1.0))),
+                                (Channel("q1:bm25", ((2, 3.0), (4, 3.0), (1, 2.0))),
+                                 Channel("q1:medcpt", ((1, 0.9), (2, 0.5), (4, 0.5)))))
+    pairs = hybrid.needed_pairs([(plan, channels)], group)
+    assert pairs == [(text, p) for text in ("first query", "the concept") for p in (0, 1, 2)]  # 4 is not scored
+    cache = ScoreCache(tmp_path / "c.jsonl", {"s": 1})
+    table = {0: 0.1, 1: 0.5, 2: 0.9}
+    cache.add([(sha256_text(text), ids[p], table[p]) for text, p in pairs])
+    record = hybrid.hybrid_record("q", plan, channels, Variant(3, True, "max"), cache, ids, group, 3, 60)
+    assert [(p["passage_id"], p["score"]) for p in record["passages"]] == [(ids[2], 0.9), (ids[1], 0.5), (ids[0], 0.1)]
+    assert record["skipped_duplicates"] == [{"passage_id": ids[4], "same_as": ids[2]}]
+
+
+def test_a_fallback_keeps_the_bm25_ranking_with_one_passage_per_content():
+    ids = [f"B:{i:06d}" for i in range(6)]
+    original = Channel("original:bm25", ((3, 9.0), (5, 9.0), (1, 4.25), (0, 2.0), (2, 1.0)))  # 5 is a copy of 3
+    record = hybrid.fallback_record("q", original, ids, [0, 1, 2, 3, 4, 3], 3, "invalid plan: x")
+    assert record == {"id": "q", "source": "bm25-v1-fallback", "fallback_reason": "invalid plan: x",
+                      "passages": [{"rank": 1, "passage_id": ids[3], "score": 9.0},
+                                   {"rank": 2, "passage_id": ids[1], "score": 4.25},
+                                   {"rank": 3, "passage_id": ids[0], "score": 2.0}],
+                      "skipped_duplicates": [{"passage_id": ids[5], "same_as": ids[3]}]}
+    without = hybrid.fallback_record("q", original, ids, NO_COPIES, 3, "r")
+    assert [p["passage_id"] for p in without["passages"]] == [ids[3], ids[5], ids[1]]
+    assert without["skipped_duplicates"] == []
 
 
 # --------------------------------------------------------------------------- score cache
@@ -405,6 +474,7 @@ def test_run_writes_twelve_variants_with_ids_and_scores_only(world, capsys):
         records = _records(path)
         assert [r["id"] for r in records] == ["p0", "p1", "p2"]
         assert records[2]["source"] == "bm25-v1-fallback" and records[2]["passages"] == v1["p2"]["passages"]
+        assert all(r["skipped_duplicates"] == [] for r in records)
         for record in records[:2]:
             assert record["source"] == "hybrid-v2" and [p["rank"] for p in record["passages"]] == [1, 2]
             k_c = int(name.split("-kc")[1].split("-")[0])
@@ -419,6 +489,9 @@ def test_run_writes_twelve_variants_with_ids_and_scores_only(world, capsys):
         assert manifest["counts"]["fallback"] == 1 and manifest["bm25_v1"]["original_channel_top_k_equal"]
         assert manifest["query_encoder_inputs"] == {"queries": 5, "max_length": 64, "over_max_length": 1}
         assert manifest["score_cache"]["pairs_scored"] == manifest["score_cache"]["pairs_needed"] > 0
+        assert manifest["corpus_copies"] == {"groups_with_copies": 0, "later_copies": 0,
+                                             "copies_have_identical_vectors": True}
+        assert manifest["counts"]["skipped_duplicates"] == manifest["counts"]["questions_with_skipped_duplicates"] == 0
     assert sum(map(len, logs["cross"])) == json.loads((path / "manifest.json").read_text())["score_cache"]["pairs_needed"]
     assert all(TEST_MARKER not in str(batch) for batch in logs["query"])
     assert "error" not in capsys.readouterr().err
@@ -482,6 +555,49 @@ def _swap_v1_ranks(path: Path) -> None:
     first = records[0]["passages"]
     first[0]["passage_id"], first[1]["passage_id"] = first[1]["passage_id"], first[0]["passage_id"]
     path.write_text("".join(json.dumps(r) + "\n" for r in records))
+
+
+def test_copies_count_once_and_the_first_copy_is_kept(world_copies):
+    assert _run(world_copies, cross_options={"distinct": True})[0] == 0
+    corpus = [json.loads(line) for line in world_copies["corpus"].read_text().splitlines()]
+    first_copy: dict[tuple[str, str], str] = {}
+    group = {p["id"]: first_copy.setdefault((p["book"], p["text"]), p["id"]) for p in corpus}
+    assert sum(group[i] != i for i in group) == 20
+    bm25 = BM25Index([tokenize(p["text"]) for p in corpus])
+    fallback = [corpus[i]["id"] for i, _ in bm25.top_k(tokenize(v1_script.build_query(QUESTIONS[2])), 40) if i < 20][:2]
+    hybrid_skips = 0
+    for path in _outputs(world_copies).values():
+        manifest = json.loads((path / "manifest.json").read_text())
+        assert manifest["corpus_copies"] == {"groups_with_copies": 20, "later_copies": 20,
+                                             "copies_have_identical_vectors": True}
+        records = _records(path)
+        for record in records:
+            kept = [p["passage_id"] for p in record["passages"]]
+            assert len(kept) == 2 and all(group[i] == i for i in kept)  # one per content, always the first copy
+            assert all(s["same_as"] in kept and group[s["passage_id"]] == s["same_as"]
+                       for s in record["skipped_duplicates"])
+        assert [p["passage_id"] for p in records[2]["passages"]] == fallback
+        skipped = [len(r["skipped_duplicates"]) for r in records]
+        assert manifest["counts"]["skipped_duplicates"] == sum(skipped)
+        assert manifest["counts"]["questions_with_skipped_duplicates"] == sum(n > 0 for n in skipped)
+        hybrid_skips += sum(skipped[:2])
+    assert hybrid_skips > 0
+    [cache_file] = list((world_copies["tmp"] / "cache").iterdir())
+    scored = {json.loads(line)["p"] for line in cache_file.read_text().splitlines()[1:]}
+    assert scored and all(group[i] == i for i in scored)  # the Cross-Encoder saw first copies only
+
+
+def test_refuses_copies_with_different_vectors_before_any_model_is_loaded(world_copies, capsys):
+    manifest = json.loads(world_copies["vectors_manifest"].read_text())
+    path = Path(manifest["vectors"]["path"])
+    vectors = bytearray(path.read_bytes())
+    vectors[25 * DIM * 4] ^= 1  # passage 25, a copy of passage 5
+    path.write_bytes(bytes(vectors))
+    manifest["vectors"]["sha256"] = hashlib.sha256(bytes(vectors)).hexdigest()
+    world_copies["vectors_manifest"].write_text(json.dumps(manifest))
+    code, logs = _run(world_copies)
+    assert code == 2 and "another vector than their first copy" in capsys.readouterr().err
+    assert logs == {"query": [], "cross": []}
 
 
 def test_refuses_a_dirty_tree_and_any_split_but_pilot(world, monkeypatch, capsys):

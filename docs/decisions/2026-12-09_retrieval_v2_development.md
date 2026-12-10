@@ -630,6 +630,115 @@ telemetry off, before the first run.
     of the channels. At the Article Encoder's rate (31 per second) that is
     10–40 minutes.
 
+### 2026-12-10 13:30 JST: step 3, copies of identical passages; the run
+
+Recorded before any v2 retrieval.
+
+**Full encoding.** The run `20261209T135712Z_medcpt-article_all_a96a1d8`
+passed every check. The author has seen the result and confirmed it.
+
+**Confirmed by the author.**
+- The three implementation points of the 23:12 JST entry:
+  - the Cross-Encoder's passage side `<book>. <passage text>`;
+  - the run stops unless the original channel's top 10 equals the v1 `E_q`;
+  - one run computes all 12 variants, and the (query text, passage) scores
+    are cached.
+- The Query Encoder and the Cross-Encoder may be downloaded at the pinned
+  revisions, with telemetry off.
+
+**Copies of identical passages.** In the corpus, 24 groups of passages have
+the same book and the same text. 27 passages are a later copy of an earlier
+one. They were found when the vectors were checked. The author's rule:
+- v2 keeps one passage per content when it picks the final top 10. Passages
+  with the same book and the same text count as one passage.
+  - Walking down the reranked list, a passage whose content is already in
+    the list is skipped. The list is filled from further down.
+  - Of the copies, the one with the lowest corpus position is kept.
+- Not affected:
+  - the ranking within each channel: a copy keeps its own rank there, and
+    RRF uses those ranks;
+  - the check of the original channel's top 10 against the v1 `E_q`.
+- Reported: for each of the 12 variants, the number of copies skipped on
+  the pilot.
+- v1 does not change. Only the copies in its `E_q` are counted (see below).
+
+**Implementation.** The rule relies on these details.
+- **Reranker scores.** The Cross-Encoder scores each (query text, content)
+  pair once, under the passage id of the first copy (the lowest corpus
+  position). The other copies take that score, so copies have equal reranker
+  scores by construction.
+  - Scored separately, copies could get slightly different scores: on MPS
+    the padding of a batch can change the rounding. The order of the copies
+    would then depend on rounding.
+- **Channel scores.** Copies also have equal channel scores.
+  - BM25 reads the same text.
+  - Their vectors are identical. This is checked again before any model is
+    loaded, and the run stops if a copy's vector differs from that of its
+    first copy.
+- **Why the first copy is kept.** Ties go to the lower corpus position in
+  every channel. So whenever a channel's top k_c holds a later copy, it also
+  holds the first copy, at a better rank. The first copy therefore has the
+  higher RRF score, and in the reranked list it comes before its other
+  copies. The run stops with an error if this ever fails.
+- **Too few distinct passages.** The run stops if a question has fewer than
+  10 distinct passages among its candidates.
+- **Questions without a valid plan.** The same rule applies to their BM25
+  ranking: the original channel, whose top 10 is the v1 `E_q`. Without a copy
+  in that top 10, the result is exactly the v1 `E_q`.
+  - This replaces "keeps its BM25 top 10, the v1 `E_q`" in the 22:14 JST
+    entry.
+  - It does not affect the pilot, where all 20 plans are valid.
+- **Outputs.**
+  - Each record lists its skipped copies (`skipped_duplicates`): the passage
+    id of the copy skipped and of the copy kept.
+  - Each manifest counts the copies skipped and the questions with at least
+    one.
+
+**Copies in the v1 `E_q`** (`scripts/count_duplicate_passages.py`).
+- **Inputs.**
+  - The v1 `E_q` records `pilot.jsonl` (20 questions) and `test.jsonl`
+    (28 questions) in
+    `experiments/retrieval/medqa-textbooks-en-v1__bm25_k10`. Only the
+    passage ids and ranks are read.
+  - The passage file.
+  - No question file and no answer is read.
+- **Counted per split.**
+  - The passages in a question's top 10 whose content equals that of a
+    passage ranked higher in the same top 10. These are the passages the
+    rule above would skip.
+  - The number of questions with at least one such passage.
+- **Output.** Only these counts, with the sha256 of the inputs, in
+  `experiments/retrieval_checks/v1_bm25_k10_duplicates.json`. It contains
+  no question id and no passage id.
+
+**The run.**
+- **Models.**
+  - The two models are downloaded at the pinned revisions, with telemetry
+    off.
+  - Both are then loaded once offline (`HF_HUB_OFFLINE=1`), to check the
+    download. The Cross-Encoder scores one made-up pair; no corpus text and
+    no question is used.
+- **One run.**
+  - `scripts/retrieve_evidence_v2.py` runs from a clean working tree, with:
+    - the final plans `20261209T133313Z_plan_pilot_7b9081a`;
+    - the vectors of `20261209T135712Z_medcpt-article_all_a96a1d8`.
+  - It runs in the background, under `caffeinate -is`, with
+    `HF_HUB_OFFLINE=1`. The machine is on mains power and the lid stays open.
+  - It makes no API call.
+- **After the run.**
+  - The 12 output directories (ids and scores only) are committed.
+  - Reported to the author:
+    - the time;
+    - the copies skipped in each variant;
+    - the copies in the v1 `E_q`;
+    - the result of the original-channel check;
+    - for each variant, the mean number of passage ids its top 10 shares
+      with the v1 `E_q`, over the 20 questions.
+- **Before step 4.** Work then stops. The author is told the number of
+  relevance-judge calls (the distinct (question, passage) pairs in the top 10
+  of all 13 retrievals) and the cost estimate. Nothing is called before the
+  author confirms.
+
 ## Commitments
 
 - No evaluation question is used for query planning, retrieval, judging or

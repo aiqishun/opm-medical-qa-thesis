@@ -10,7 +10,13 @@ For each question with a valid query plan:
 - reranking: the Cross-Encoder scores every fused candidate. *max*: a
   passage's highest score over the planned queries; *concept*: its score for
   the tested concept. The ``top_k`` highest scores form E_q; ties go to the
-  higher RRF score, then to the lower corpus position.
+  higher RRF score, then to the lower corpus position;
+- copies: passages with the same book and text count as one passage. Walking
+  down the reranked list, a copy of a passage already in E_q is skipped and
+  E_q is filled from further down; the first copy (the lowest corpus
+  position) is kept. The Cross-Encoder scores each content once, under the
+  first copy's id, so copies have equal scores everywhere. The channels keep
+  every copy at its own rank.
 
 The MedCPT inner product is ``math.fsum`` over the products of the float32
 values: each product is exact in double precision, so the score is the
@@ -136,6 +142,58 @@ class VectorIndex:
             raise ValueError("a non-finite inner product")
         return [(i, scores[i]) for i in heapq.nsmallest(k, range(len(scores)), key=lambda i: (-scores[i], i))]
 
+    def row_bytes(self, position: int) -> bytes:
+        return self.values[position * self.dim:(position + 1) * self.dim].tobytes()
+
+
+# --------------------------------------------------------------------------- copies of identical passages
+
+def content_groups(keys: Iterable[tuple[str, str]]) -> list[int]:
+    """corpus position -> the lowest corpus position with the same (book, text).
+
+    Passages with the same book and the same text are copies of one another. A
+    group of copies is named by its first copy, which maps to itself.
+    """
+    first: dict[tuple[str, str], int] = {}
+    return [first.setdefault(key, position) for position, key in enumerate(keys)]
+
+
+def copies_with_other_vectors(index: VectorIndex, group: Sequence[int]) -> list[int]:
+    """Later copies whose vector is not byte-identical to their first copy's (there should be none)."""
+    return [position for position, first in enumerate(group)
+            if first != position and index.row_bytes(position) != index.row_bytes(first)]
+
+
+def first_distinct(order: Iterable[int], group: Sequence[int], top_k: int) -> tuple[list[int], list[tuple[int, int]]]:
+    """The first ``top_k`` passages of ``order`` with distinct content, and the copies skipped on the way.
+
+    A later copy whose first copy is already in the list is skipped, and the
+    list is filled from further down. Copies have equal channel and reranker
+    scores, and ties go to the lower corpus position, so a first copy always
+    comes before its later copies; a later copy met before its first copy is
+    an error. Returns the positions kept, best first, and (skipped position,
+    kept position) pairs.
+    """
+    kept: list[int] = []
+    skipped: list[tuple[int, int]] = []
+    for position in order:
+        if len(kept) == top_k:
+            break
+        first = group[position]
+        if first == position:
+            kept.append(position)
+        elif first in kept:
+            skipped.append((position, first))
+        else:
+            raise ValueError(f"corpus position {position} comes before the first copy of its content ({first})")
+    if len(kept) < top_k:
+        raise ValueError(f"only {len(kept)} distinct passages among the candidates; {top_k} are needed")
+    return kept, skipped
+
+
+def skipped_json(skipped: Iterable[tuple[int, int]], passage_ids: Sequence[str]) -> list[dict[str, str]]:
+    return [{"passage_id": passage_ids[position], "same_as": passage_ids[first]} for position, first in skipped]
+
 
 # --------------------------------------------------------------------------- fusion and reranking
 
@@ -157,27 +215,35 @@ def channel_ranks(channels: Iterable[Channel], k_c: int) -> dict[int, dict[str, 
     return ranks
 
 
-def rerank(fused: Mapping[int, Fraction], score: Callable[[int], float], top_k: int) -> list[tuple[int, float]]:
-    """The ``top_k`` candidates by reranker score; ties go to the higher RRF score, then the lower position."""
+def rerank(fused: Mapping[int, Fraction], score: Callable[[int], float], top_k: int, group: Sequence[int]
+           ) -> tuple[list[tuple[int, float]], list[tuple[int, int]]]:
+    """The ``top_k`` candidates by reranker score, one per content (``first_distinct``).
+
+    Order: higher reranker score, then higher RRF score, then lower corpus
+    position. Returns the (corpus position, score) pairs kept, best first, and
+    the copies skipped.
+    """
     scored = {position: score(position) for position in fused}
     bad = [position for position, value in scored.items() if not math.isfinite(value)]
     if bad:
         raise ValueError(f"non-finite reranker scores for corpus positions {sorted(bad)[:5]}")
-    best = sorted(fused, key=lambda position: (-scored[position], -fused[position], position))[:top_k]
-    return [(position, scored[position]) for position in best]
+    order = sorted(fused, key=lambda position: (-scored[position], -fused[position], position))
+    kept, skipped = first_distinct(order, group, top_k)
+    return [(position, scored[position]) for position in kept], skipped
 
 
-def needed_pairs(questions: Sequence[tuple[Plan, QuestionChannels]]) -> list[tuple[str, int]]:
+def needed_pairs(questions: Sequence[tuple[Plan, QuestionChannels]], group: Sequence[int]) -> list[tuple[str, int]]:
     """(query text, corpus position) pairs that some variant needs, each once.
 
     For each question: its planned queries, then its tested concept, each paired
-    with every passage of every channel in corpus order. This covers the
+    with every passage of every channel in corpus order. A copy is scored under
+    its first copy (``group``), so each content is scored once. This covers the
     candidates of all variants (the largest k_c with the original channel kept).
     """
     seen: set[tuple[str, int]] = set()
     pairs: list[tuple[str, int]] = []
     for plan, channels in questions:
-        positions = sorted(channels.all_positions())
+        positions = sorted({group[position] for position in channels.all_positions()})
         for text in (*plan.queries, plan.tested_concept):
             for position in positions:
                 if (text, position) not in seen:
@@ -187,29 +253,43 @@ def needed_pairs(questions: Sequence[tuple[Plan, QuestionChannels]]) -> list[tup
 
 
 def hybrid_record(question_id: str, plan: Plan, channels: QuestionChannels, variant: Variant,
-                  cache: "ScoreCache", passage_ids: Sequence[str], top_k: int, rrf_k: int) -> dict[str, Any]:
+                  cache: "ScoreCache", passage_ids: Sequence[str], group: Sequence[int], top_k: int,
+                  rrf_k: int) -> dict[str, Any]:
     used = channels.for_variant(variant)
     fused = rrf_scores(used, variant.k_c, rrf_k)
     ranks = channel_ranks(used, variant.k_c)
+
+    def cached(key: str, position: int) -> float:
+        return cache.score(key, passage_ids[group[position]])  # a copy takes its first copy's score
+
     if variant.scoring == "max":
         keys = [sha256_text(query) for query in plan.queries]
         def score(position: int) -> float:
-            return max(cache.score(key, passage_ids[position]) for key in keys)
+            return max(cached(key, position) for key in keys)
     else:
         concept_key = sha256_text(plan.tested_concept)
         def score(position: int) -> float:
-            return cache.score(concept_key, passage_ids[position])
-    best = rerank(fused, score, top_k)
+            return cached(concept_key, position)
+    best, skipped = rerank(fused, score, top_k, group)
     return {"id": question_id, "source": "hybrid-v2", "candidates": len(fused), "passages": [
         {"rank": rank, "passage_id": passage_ids[position], "score": round(value, 6),
          "rrf": round(float(fused[position]), 8), "channel_ranks": ranks[position]}
-        for rank, (position, value) in enumerate(best, 1)]}
+        for rank, (position, value) in enumerate(best, 1)], "skipped_duplicates": skipped_json(skipped, passage_ids)}
 
 
-def fallback_record(v1_record: Mapping[str, Any], reason: str) -> dict[str, Any]:
-    """A question without a valid plan keeps its BM25 top 10 (the v1 E_q) unchanged."""
-    return {"id": v1_record["id"], "source": "bm25-v1-fallback", "fallback_reason": reason,
-            "passages": [dict(p) for p in v1_record["passages"]]}
+def fallback_record(question_id: str, original: Channel, passage_ids: Sequence[str], group: Sequence[int],
+                    top_k: int, reason: str) -> dict[str, Any]:
+    """A question without a valid plan keeps its BM25 ranking, one passage per content.
+
+    The ranking is the original channel, whose top ``top_k`` is the v1 E_q; without
+    a copy in that top ``top_k``, the record has exactly the passages of the v1 E_q.
+    """
+    scores = dict(original.hits)
+    kept, skipped = first_distinct((position for position, _ in original.hits), group, top_k)
+    return {"id": question_id, "source": "bm25-v1-fallback", "fallback_reason": reason,
+            "passages": [{"rank": rank, "passage_id": passage_ids[position], "score": round(scores[position], 6)}
+                         for rank, position in enumerate(kept, 1)],
+            "skipped_duplicates": skipped_json(skipped, passage_ids)}
 
 
 # --------------------------------------------------------------------------- score cache
