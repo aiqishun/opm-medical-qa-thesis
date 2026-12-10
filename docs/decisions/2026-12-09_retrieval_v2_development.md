@@ -1060,6 +1060,123 @@ The rows are matched through the committed key.
   optimistic. The retrieval quality on held-out questions is taken from the
   relevance evaluation of experiment 2 on the evaluation questions.
 
+### 2026-12-10 17:50 JST: step 6, the pipeline check: `--retrieval-dir`, the plan and the estimate
+
+Recorded before any call of step 6. Nothing is called before the author
+confirms the number of calls and the estimated cost.
+
+**`--retrieval-dir` in `scripts/run_condition.py`.** Implemented as recorded
+on 2026-12-09 under "Experiment 2: only E_q changes":
+- Without the option, E_q is the v1 BM25 retrieval and the run is as before:
+  the manifest has the same keys and the same retrieval entry. A test checks
+  this.
+- With `--retrieval-dir DIR`, E_q comes from `DIR/<split>.jsonl`. The runner
+  refuses before it creates the client, so before any call, unless:
+  - `DIR/manifest.json` and `DIR/<split>.jsonl` exist;
+  - the `corpus_passages_sha256` in `DIR/manifest.json` equals both the
+    sha256 of the current passage file and the `passages_sha256` of the
+    current corpus manifest;
+  - a `corpus_manifest_sha256` in `DIR/manifest.json`, if present, equals the
+    sha256 of the current corpus manifest;
+  - every question of the split, not only the first `--limit`, has a
+    non-empty retrieval record.
+- The run manifest records the path and sha256 of the retrieval file and of
+  its manifest, as before. No key is added.
+- `--resume` refuses if the run used another retrieval file.
+- Tests: `tests/test_runner_retrieval_dir.py`, 11 tests. With the runner
+  before this change, 10 of them fail, and the one that checks the run
+  without the option passes.
+- No prompt, schema, config or agent code changes.
+  `scripts/freeze_config.py --check`: all hashes match.
+- `scripts/rerun_verifier.py` is not changed. It reads the v1 E_q, so it
+  applies only to runs made without `--retrieval-dir`. Step 6 does not use
+  it.
+- The selected directory,
+  `experiments/retrieval/medqa-textbooks-en-v1__hybrid-v2-kc30-noorig-concept_k10`,
+  passes the checks for the pilot: 20 records of 10 passages each.
+
+**The run.** C1, C2 and C3, once each, on the 20 pilot questions:
+- `scripts/run_condition.py --condition <C> --split pilot --retrieval-dir <the selected directory> --max-cost-usd <the rest of the cap>`,
+  with the frozen `configs/c1.json`, `c2.json` and `c3.json`;
+- from a clean working tree at the commit of the entry that records the
+  author's confirmation, with `OPENAI_API_KEY` from the environment, under
+  `caffeinate -is`.
+- Order: C1, then C2, then C3.
+- Cap: 6 USD for the three runs together. Each run gets `--max-cost-usd`
+  equal to 6 minus the recorded cost of the runs before it.
+  - Before each question the runner reserves 0.24 USD for C1 and C2, and
+    1.68 USD for C3: 7 calls of 40,000 input and 16,000 output tokens, at
+    2 and 10 USD per million.
+  - So the cap can stop C3 early only once C3 has spent more than about
+    3.5 USD (6 − 0.79 for C1 and C2 − 1.68). The estimate below is 2.77 USD
+    for all of C3.
+- The next run starts only if the run before it:
+  - has a prediction for all 20 questions and no invalid output; and
+  - cost at most 1.5 times its estimate below.
+
+  Otherwise nothing more is sent, and the author is told.
+- An API failure is filled by `--resume` at the same commit, with the same
+  `--retrieval-dir`, under the same cap. An invalid output is not retried.
+- If the cap stops C3, the questions not started are reported, and nothing
+  more is sent.
+- Neither the judge nor `scripts/score_run.py` is run, and no answer is read.
+  The outputs are used for no choice.
+
+**Where the outputs go: for the author to decide.**
+- The runner writes the raw outputs: `calls/` with `raw_text`, and
+  `predictions/` with the answers, explanations and graphs.
+- The v1 runs in `experiments/runs/` were committed with them.
+- The schemas cite passages by id and quote only the question, but free text
+  can still repeat a passage's wording.
+
+Proposed:
+- `--runs-dir ../opm-medical-qa-thesis-local/pipeline_check_runs/`, outside
+  the repository;
+- committed, in `experiments/retrieval_pipeline_check/<run_id>/`:
+  - the run's `manifest.json` and `complete.json`, byte for byte (ids,
+    configuration, hashes, counts, cost);
+  - `files.sha256`, with the sha256 of every file of the run.
+
+The alternative is the v1 layout: everything in `experiments/runs/<run_id>/`,
+committed.
+
+**Estimate.** Based on the pilot runs with the frozen prompts and the BM25
+E_q:
+- The runs: C1 `20261128T150205Z_C1_pilot_97b571a`, C2
+  `20261128T145539Z_C2_pilot_97b571a`, C3 `20261129T075234Z_C3_pilot_9a3e258`.
+- Their C1 and C2 prompts were rendered again exactly: 20 of 20 hashes match
+  for each.
+- Costs are counted as the runner counts them: 2 and 10 USD per million input
+  and output tokens, with cached input not discounted.
+
+Passage length:
+- The v2 passage block is on average 332 characters longer than the BM25
+  block: 12,026 against 11,695 characters, from 2,100 shorter to 2,511 longer
+  per question.
+- At 3.711 characters per token, the input of each call grows by about 90
+  tokens on average. This rate was fitted on the old C1 and C2 calls, with one
+  intercept per condition.
+
+With the old runs' numbers of calls and output tokens:
+
+| run | calls | cost (USD) | old run (USD) | time of the old run |
+|---|---|---|---|---|
+| C1 | 20 | 0.21 | 0.21 | 2 min |
+| C2 | 20 | 0.58 | 0.58 | 6 min |
+| C3 | 108 (60–140 possible) | 2.77 | 2.75 | 29 min |
+| total | 148 | 3.56 | 3.53 | 37 min |
+
+- Upper bound for C3: 7 calls for every question (140), each at the largest
+  input and output tokens of its role in the old run. That is 5.01 USD,
+  5.80 USD in all.
+- The cap of 6 USD holds in any case.
+
+**After the run.** Work stops before step 7. The author is told:
+- for each run: the calls, the cost, the input and output tokens, the valid,
+  invalid and abstaining predictions, and the API failures;
+- for C3: the calls per question and the stop reasons;
+- the total cost against the cap.
+
 ## Commitments
 
 - No evaluation question is used for query planning, retrieval, judging or
