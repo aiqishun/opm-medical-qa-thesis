@@ -984,6 +984,82 @@ under `caffeinate -is`.
   - the selected variant;
   - where the sheet is.
 
+### 2026-12-10 17:40 JST: step 5 confirmed; agreement measures of the manual check; limitations
+
+Recorded before the author labels the sheet of the manual check, so before
+any label of the author exists, and before step 6 is prepared.
+
+**The author's decisions.**
+1. The step-5 result stands: `kc30-noorig-concept` is the selected variant,
+   chosen by the recorded rule.
+2. The agreement measures of the manual check are fixed now, before the
+   author starts labelling (below).
+3. Three limitations are recorded (below).
+4. Step 6 is prepared. The number of calls and the estimated cost are
+   reported to the author, and nothing is called before the author confirms.
+
+The author's words for items 2 and 3 (verbatim):
+
+```text
+1. 人工抽查的一致性标准，请在我开始标注之前写进决策记录：
+   - label：三分类的原始一致率和 Cohen's κ；mechanism 对其他的二分类，也报告一次。
+   - supports_options：(a) 60 对中字母集合完全相同的比例；(b) 拆成 240 个是非判断，报告 2×2 表、原始一致率和 Cohen's κ，同时报告两边各标了多少个"支持"。
+   - 如果两边合计标为"支持"的判断少于 10 个，就写明对这个诊断的验证依据不足，只作为探索性结果。
+2. 在决策记录里补三条局限：(a) 选中变体在 mechanism@10 上与 kc30-orig-max 打平，nDCG 只高 0.0007，是按规则机械选出的；(b) k_c = 30 位于网格边界，不扩展网格；(c) pilot 同时用于选参和报告，选中变体在 pilot 上的指标偏乐观，held-out 的检索质量以实验 2 在评测题上的相关性评估为准。
+```
+
+**Agreement measures of the manual check.** They compare the author's labels
+in the sheet `relevance_check_20261210T072842Z_relevance_pilot_9e36ec8.xlsx`
+with the judge's outputs for the same 60 pairs in
+`experiments/retrieval_relevance/20261210T072842Z_relevance_pilot_9e36ec8/`.
+The rows are matched through the committed key.
+- `label`:
+  - three classes (mechanism, topical, irrelevant): the raw agreement (the
+    share of the 60 pairs with the same label) and Cohen's kappa, unweighted;
+  - two classes, mechanism against topical or irrelevant: the raw agreement
+    and Cohen's kappa;
+  - with the 3 × 3 and 2 × 2 tables of counts.
+- `supports_options`:
+  - (a) the share of the 60 pairs in which the author's and the judge's sets
+    of letters are identical. Two empty sets are identical.
+  - (b) each pair is split into four yes/no judgments, one per option A–D:
+    "the passage supports this option as the answer". This gives 240
+    judgments. Reported: the 2 × 2 table, the raw agreement, Cohen's kappa,
+    and the number of "yes" judgments of the author and of the judge, each.
+  - If the "yes" judgments of both sides number fewer than 10 together (the
+    author's count plus the judge's count, so a judgment that both mark "yes"
+    counts twice), the record and the thesis state that the manual check
+    gives too little ground to validate this diagnostic. The agreement on
+    `supports_options`, and the two secondary metrics built on it
+    (correct-option and distractor evidence@10), are then reported as
+    exploratory only.
+- Reading the sheet:
+  - every row must have one of the three labels;
+  - `supports_options` is read as a set: the letters A–D, separated by commas
+    or spaces, case ignored. An empty cell is the empty set.
+  - Any other content stops the comparison, and the author is asked about the
+    cell. Only the author changes a cell.
+- Cohen's kappa is reported as undefined when the expected agreement is 1
+  (both sides use one category throughout).
+- The notes column is not compared.
+- The comparison script, and which of its outputs are committed, are recorded
+  before it is run.
+
+**Limitations.** For the thesis:
+- (a) The selected variant ties `kc30-orig-max` on mechanism@10 (129/200
+  each), and its nDCG@10 is higher by only 0.0007 (0.8485 against 0.8478). It
+  was chosen mechanically by the recorded rule. The pilot does not show that
+  it retrieves better than `kc30-orig-max`.
+- (b) k_c = 30 is the smallest value of the grid, so the selected variant lies
+  on the boundary of the grid. With *concept* scoring, mechanism@10 rose as
+  k_c fell: at k_c = 100, 50 and 30 it was 0.545, 0.605 and 0.630 with the
+  original channel kept, and 0.540, 0.615 and 0.645 with it dropped. With
+  *max* scoring it stayed between 0.630 and 0.645. The grid is not extended.
+- (c) The pilot is used both to select the variant and to report its
+  retrieval quality, so the selected variant's metrics on the pilot are
+  optimistic. The retrieval quality on held-out questions is taken from the
+  relevance evaluation of experiment 2 on the evaluation questions.
+
 ## Commitments
 
 - No evaluation question is used for query planning, retrieval, judging or
