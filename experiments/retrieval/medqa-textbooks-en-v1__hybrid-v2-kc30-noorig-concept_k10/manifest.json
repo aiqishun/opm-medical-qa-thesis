@@ -1,0 +1,214 @@
+{
+  "allow_dirty": false,
+  "bm25_v1": {
+    "manifest_sha256": "a7c536db4af39ef030868989d24b3fd8ee23504574dc0c9004307ecf8e4aaf01",
+    "original_channel_top_k_equal": true,
+    "path": "experiments/retrieval/medqa-textbooks-en-v1__bm25_k10",
+    "records_sha256": "d93d12636eca9b609017762cdd40c8da52b7035feab207fe3daf556f76d3f7d0"
+  },
+  "code_sha256": {
+    "scripts/retrieve_evidence_v2.py": "9c84fdcfe0087964e7b08c889dca5e8b910fdbbbaf72cb7eabae509da6f5dc5e",
+    "src/evidence/bm25.py": "bc1d2bcef54d170499f2d2f01c0c0338abdd451586a63413a139245e76e0312e",
+    "src/evidence/corpus.py": "642a7e638f0e78ec8f054af2b2be1e11ff4ee5d73e6165145c396419ad941907",
+    "src/evidence/hybrid.py": "8acc5917f408dfdb2f90439348de48d6579813e03b255b71507b07881200e905",
+    "src/evidence/medcpt.py": "84ba268685d66d4444ef9f84cc19a94827ea68aea0d4424f540390309715be81",
+    "src/evidence/rerank.py": "94848e3b13b7bb233a0f1ef42272fa899bad4b51cf34a7443b8ad2b1e4c7d103"
+  },
+  "config_files": {
+    "hybrid": {
+      "path": "configs/retrieval_v2_hybrid.json",
+      "sha256": "987d88e81938f95435e2ee47b5d1f341a072f3fe8585bdaa5bf9467b1ad72838"
+    },
+    "medcpt": {
+      "path": "configs/retrieval_v2_medcpt.json",
+      "sha256": "063a3789037f23c818e13d363631f90e43d14aade5622ea87f5c5d527d663b27"
+    }
+  },
+  "corpus_copies": {
+    "copies_have_identical_vectors": true,
+    "groups_with_copies": 24,
+    "later_copies": 27
+  },
+  "corpus_manifest_sha256": "988a28b5723ec438b35aad9a355c9bc038d333a4ac5cfe0da2f33bb647327daa",
+  "corpus_passages_sha256": "7677b9b95e94de154b763df0f18191aa3cdba216b91d2c8d36da3bbc413c252b",
+  "corpus_version": "medqa-textbooks-en-v1",
+  "counts": {
+    "candidates": {
+      "max": 198,
+      "median": 142.5,
+      "min": 111
+    },
+    "fallback": 0,
+    "hybrid": 20,
+    "questions": 20,
+    "questions_with_skipped_duplicates": 0,
+    "skipped_duplicates": 0
+  },
+  "dataset_version": "thesis-v0.2",
+  "finished_at": "2026-12-10T05:10:55.711023+00:00",
+  "git": {
+    "branch": "retrieval-v2",
+    "commit": "20b57d9115961938936583b8f9ef33acc6a3f1d8",
+    "dirty": false,
+    "modified_tracked": [],
+    "short": "20b57d9",
+    "tag": null,
+    "untracked_code_files": []
+  },
+  "method": {
+    "bm25": {
+      "b": 0.75,
+      "index": "passage text",
+      "k1": 1.5,
+      "tokenizer": "src/evidence/bm25.py tokenize (as the v1 E_q)"
+    },
+    "channels": "original query (stem + option texts A-D, as the v1 E_q): BM25 only; each planned query: BM25 and MedCPT inner product; each channel ranks the whole corpus, ties to the lower corpus position, and keeps its top 100; a variant uses its first k_c",
+    "cross_encoder_passage_format": "{book}. {text}",
+    "dense": "MedCPT Query Encoder [CLS] of the planned query against the Article Encoder vectors; inner product = math.fsum of the float32 products (exact, correctly rounded)",
+    "duplicates": "passages with the same book and text count as one passage: walking down the reranked list, a later copy of a passage already in E_q is skipped and E_q is filled from further down; the first copy (lowest corpus position) is kept. The Cross-Encoder scores each content once, under the first copy's id. Channels keep every copy at its own rank.",
+    "fallback": "a question without a valid plan keeps its BM25 ranking (the original channel, whose top 10 is the v1 E_q), one passage per content",
+    "fusion": "RRF: sum over the channels of 1 / (60 + rank), rank from 1, exact fractions",
+    "rerank": "MedCPT Cross-Encoder logit for [query text, passage]; candidates: all fused passages; max: highest score over the planned queries; concept: score for the tested concept",
+    "tie_breaks": "rerank: higher score, then higher RRF score, then lower corpus position",
+    "top_k": 10
+  },
+  "models": {
+    "cross_encoder": {
+      "device": "mps",
+      "dtype": "float32",
+      "max_length": 512,
+      "mode": "eval, no gradients",
+      "output": "logit of the single output",
+      "repo": "ncbi/MedCPT-Cross-Encoder",
+      "revision": "71caf65d4927987813984f54c284405a13fcca49",
+      "torch": "2.15.0",
+      "transformers": "5.27.0",
+      "truncation": "only_second"
+    },
+    "query_encoder": {
+      "device": "mps",
+      "dtype": "float32",
+      "max_length": 64,
+      "mode": "eval, no gradients",
+      "pooling": "[CLS] of the last hidden state",
+      "repo": "ncbi/MedCPT-Query-Encoder",
+      "revision": "d83a36cc6b8e3a5c5e9d9d6ba156808c1643dcbc",
+      "torch": "2.15.0",
+      "transformers": "5.27.0",
+      "truncation": "longest_first"
+    }
+  },
+  "purpose": "retrieval v2, step 3: one of the 12 candidate variants of the hybrid retrieval (docs/decisions/2026-12-09_retrieval_v2_development.md)",
+  "query_encoder_inputs": {
+    "max_length": 64,
+    "over_max_length": 0,
+    "queries": 63
+  },
+  "query_plans": {
+    "complete_sha256": "401eeb2930e595db637168257b18272de33e1fbf6cfa2cdfcf2c75ed91f82ece",
+    "fallback_questions": {},
+    "manifest_sha256": "b87e32bec3ef83552938f18442534faa8132f8d750359a4bbfc20c8c52e5f171",
+    "path": "experiments/retrieval_plans/20261209T133313Z_plan_pilot_7b9081a",
+    "plan_files_sha256": {
+      "mq_1f491476867b7a387d05dd57fc761ef8a1063019c7fd6d3cfda3c13e6cabe9cf": "b56c98201199df1dd28d2ec97ad2de59a08bb90bb3a57445097a0584d2963060",
+      "mq_2e6b301045ec5e1de14a50cd4ef35211334b464083763fd8b4fb1336a9d83ac8": "914e4624a19cb474052bed181f86b14d242766c7dcd4c2f5e763ae5a296b07ca",
+      "mq_3fcd8a6f86d5e17a7d4e03005fc409e14461a08bf371475a43546f076007e1c0": "b6b9743c6d9931fd61c49bc2a927cfd4a55a84446201f775d2802f17905143b2",
+      "mq_414d830c6b8b392665b2244ba24d85ad6c4b1f7f07acf6f4a6c0e0fcfcba30e6": "6b5063c9dbe9dc1a2a0b93d893e89f801b5a58ff37968fe6d0dcc79c8a356c43",
+      "mq_47eddb8c1ef111f8ab49f71f3e74f74d5e1fcc9642140582cb3ce5bf9ef2fe57": "85c39b2929ef84f771f9cdf2208c6b10d85bf989f19ca3749b78c805365cbba0",
+      "mq_4c5d7f4ef7161b001e562846b40bce93b523df78eae3a69250764ab0d498e593": "a4c52d5b37cb61a6d3eb691068a0b39a96745c443205273a10dcdac2ea65cd72",
+      "mq_5918b9786d5f58e11c2ef448e75336c4a0e33a653e3da2024e830a0b23d17ff3": "6fd2f6dcb1e6047287ec764e00eec0060a75f1cba912ba39299a420f482d6aad",
+      "mq_92d7e0deff35732b723ccb1cd7fb77e7f88d9c2ea5752247710e0d86711407d2": "56d1c0bc1fa7bae078e6fa2f321d212de8ddc0f35a780e6f036da8c7d369f441",
+      "mq_9319cc7af1469ec1446a27646a3fcf908ed573f6a1c641661050b27e9a655961": "cf8f669efba23ea6726f169a6c742e68d152a1d9c89cf58a62cf348306a345fe",
+      "mq_97be471ffc66d9164e1887916c0e12fc74490ca7271daf4a5dd4c87f8939b405": "9fc72f9491872d950251b09fbe5c235241807eebee07c158a0e45670c2187501",
+      "mq_9eed9dc111e3ed9c8aa8b3704df00e8560d3fd29fccbaba4c9508df0c9a5cfac": "4143834f829caf94a4843e30506529855561ea5283a923336d5223ea0b607176",
+      "mq_a113f615c62b63f81a8f3884c0db9018a2abe72c7d3c74cd0286ee2d506157d4": "5ab296727e565fc4336bbdc9b48ee3cd587a9bc66fef842904813d5f96b6b646",
+      "mq_aedeb42cd0996b60a1b68b2963cc1818b0520f374615867fc807391552323bf1": "c01e458d40f0309d53d4ce1542ab2a572ef1abe7c41f8f3cb30876200560f56c",
+      "mq_b4c1b4472d00f975f8e8529c07f9602b883ce161f858419d985c3bbde400177d": "16bb8765c92881c808ce9695790008ead4a8cc35301c2a8f056e546e9a9044b1",
+      "mq_bc1defbfe9631047b557ef5e3b96edfbe24805d776189eb3ed4c6448cf03cf88": "95fc4562a1932f2b730e200d9be6dd9e83a4f8e63a2ad71783fe440f4b605068",
+      "mq_cb2080145674d4b2e286ef9051c2cf6f001b29a4a33de037fcfe8852c1c38f5b": "bba28fe8513e60a4880508bd1ae1cf976f2b722375f8047d3664234f58721d38",
+      "mq_d0dbcbb478f3548638334d83780af44bdc4844c7c72d5b502a8ec4170481ef2f": "df29da79903bc7f1af258aa27e932ca8c3c4b9ee75b98de6d0d45b97fff21fa3",
+      "mq_da504f2df5c1baa3c6d7dcfdfd1ffd469fb624ce6516d2a3b149e0ca49b8763c": "c153689a8b4a42efbd17a5375b5ab0211022fdf5828c6bd9a020341cbb4c2f20",
+      "mq_ecad4a40c12f2e404e0d9b2c4a56a16772950858eb96da6b2b978a3fd244d09c": "6f23cb0834b2d69ab331ecd64da6c199e09ecc320c1f0405629a4bd5588b5c82",
+      "mq_f695f91b4e9e76bafba22043becd2a46a85fe4575688c4bb149299edb8699cf3": "9c734eef1761326a2b8a1bbb19dd6e07470725f097ad5d907a71336218982027"
+    },
+    "run_id": "20261209T133313Z_plan_pilot_7b9081a"
+  },
+  "question_files": {
+    "pilot": {
+      "path": "data/versions/thesis-v0.2/inputs/pilot_questions.jsonl",
+      "questions": 20,
+      "sha256": "9278e0de8beda332475b8fb110f6ee754bc86215c5f6168a252ad7172a3ffff4"
+    }
+  },
+  "records": {
+    "path": "pilot.jsonl",
+    "sha256": "ef643a067b581742774504f848bdbd266226442342b11f2c3f0d4027663dd942"
+  },
+  "run": "medqa-textbooks-en-v1__hybrid-v2-kc30-noorig-concept_k10",
+  "run_id": "20261210T043835Z_hybrid-v2_pilot_20b57d9",
+  "score_cache": {
+    "file": "455d33492e7f8b33.jsonl",
+    "pairs_from_cache": 0,
+    "pairs_needed": 41726,
+    "pairs_over_max_length": 345,
+    "pairs_scored": 41726,
+    "setting": {
+      "batch_size": 32,
+      "corpus_passages_sha256": "7677b9b95e94de154b763df0f18191aa3cdba216b91d2c8d36da3bbc413c252b",
+      "key": "(sha256 of the query text, passage id of the first copy of the passage's content)",
+      "model": {
+        "device": "mps",
+        "dtype": "float32",
+        "max_length": 512,
+        "mode": "eval, no gradients",
+        "output": "logit of the single output",
+        "repo": "ncbi/MedCPT-Cross-Encoder",
+        "revision": "71caf65d4927987813984f54c284405a13fcca49",
+        "torch": "2.15.0",
+        "transformers": "5.27.0",
+        "truncation": "only_second"
+      },
+      "passage_format": "{book}. {text}"
+    }
+  },
+  "software": {
+    "platform": "macOS-15.7.7-arm64-arm-64bit",
+    "python": "3.11.3"
+  },
+  "started_at": "2026-12-10T04:38:35.784978+00:00",
+  "timing": {
+    "bm25_index_s": 3.494,
+    "channels_s": 114.234,
+    "cross_encoder_load_s": 0.468,
+    "cross_encoder_s": 1821.078,
+    "query_encoder_load_s": 2.511,
+    "wall_clock_s": 1939.902
+  },
+  "variant": {
+    "k_c": 30,
+    "name": "kc30-noorig-concept",
+    "original_channel": "dropped",
+    "reranker_scoring": "concept"
+  },
+  "vectors": {
+    "article_encoder": {
+      "device": "mps",
+      "dtype": "float32",
+      "max_length": 512,
+      "mode": "eval, no gradients",
+      "pooling": "[CLS] of the last hidden state",
+      "repo": "ncbi/MedCPT-Article-Encoder",
+      "revision": "d05a736da4bb84ee4057b7f7999485be6ed85465",
+      "torch": "2.15.0",
+      "transformers": "5.27.0",
+      "truncation": "longest_first"
+    },
+    "dim": 768,
+    "ids_sha256": "2e0b58f487f28b831ced7c3b171093e2243712a778952895e8e0c9033f3c647d",
+    "manifest": "experiments/medcpt_encodings/20261209T135712Z_medcpt-article_all_a96a1d8/manifest.json",
+    "manifest_sha256": "b136f17232906a4c4494cefb9171b60995b3013ee294aa70e24ef2442037c719",
+    "rows": 85073,
+    "run_id": "20261209T135712Z_medcpt-article_all_a96a1d8",
+    "vectors_sha256": "9ddcf9b5421d46c61a444cfd99db1380750f9f0c2c9d60265bd304c43702ae37"
+  }
+}
