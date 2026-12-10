@@ -739,6 +739,142 @@ one. They were found when the vectors were checked. The author's rule:
   of all 13 retrievals) and the cost estimate. Nothing is called before the
   author confirms.
 
+### 2026-12-10 16:05 JST: step 4, the relevance judge with supported options; secondary metrics; MedCPT weight files
+
+Recorded before any step-4 code is written and before any relevance-judge
+call.
+
+**Step 3.** The author has seen the result of the run (`84151ef`) and
+confirmed it.
+
+**The author's decisions.**
+1. The relevance judge still sees no answer. Besides `label` and `reason` it
+   returns `supports_options`: the letters of the options that the passage
+   directly supports or explains. The list may be empty or hold several
+   letters. The prompt says clearly that the judge goes only by what the
+   passage states, not by its own medical knowledge.
+2. `scripts/score_retrieval.py` reads the pilot reference answers from
+   `evaluator_only/`, only when scoring, and outputs only aggregate numbers.
+   It adds two secondary metrics, with the same bootstrap:
+   - correct-option evidence@10: the passages whose `supports_options`
+     contains the correct option;
+   - distractor evidence@10: the passages whose `supports_options` is not
+     empty but does not contain the correct option.
+3. The selection rule does not change: mechanism@10, then the recorded tie
+   rules. The new metrics are a diagnostic only and do not enter the
+   selection.
+4. The fallback keeps the copy rule of the 13:30 JST entry.
+5. The three MedCPT models are loaded with `use_safetensors=False`, from the
+   pinned `pytorch_model.bin` only. Every formal run sets `HF_HUB_OFFLINE=1`.
+
+**Judge input and output.** Model, settings, labels, pairs, order and
+invalid outputs as recorded under "Relevance judge". In addition:
+- Files: `prompts/retrieval_relevance_judge/system.md` and `user.md`,
+  `schemas/retrieval_relevance_judge.json`,
+  `configs/retrieval_relevance_judge.json` (the frozen judge's model,
+  settings and prices; seed 20261209). Their sha256 are recorded before the
+  run.
+- Input:
+  - the question stem;
+  - the options, one per line (`A. <text>`), as C1–C3 receive them;
+  - the passage as C1–C3 receive it: `[<passage id>]`, then the text. The id
+    names the textbook.
+  - Nothing about the retrievals that returned the passage.
+- Output (strict structured output):
+  - `label`: `mechanism`, `topical` or `irrelevant`;
+  - `supports_options`: at most 4 letters, each A–D; may be empty;
+  - `reason`: at most 200 characters.
+- The prompt says:
+  - judge only what the passage states. The judge's own medical knowledge is
+    not evidence. The question and the options show what is relevant; the
+    facts must come from the passage;
+  - list an option only if the passage itself states a fact that supports it
+    as the answer, or explains it with respect to what the question asks. A
+    mention of the option is not enough;
+  - leave an option out if connecting it to the passage needs a medical fact
+    that neither the passage nor the question states.
+- `supports_options` is read as a set: the order carries no meaning and a
+  repeated letter counts once. The schema does not forbid a repeat; the
+  number of outputs with one is reported.
+- A judgment is valid if the call completed and the output is JSON that
+  matches the schema. An invalid output is not retried. It counts as
+  `irrelevant`, with no option.
+
+**Records of the judge run.**
+- Committed, in `experiments/retrieval_relevance/<run_id>/`:
+  - `manifest.json`: the configuration, the prompt and schema hashes, the
+    sha256 of the question file, the passage file and the 13 retrieval
+    files, git, the cap;
+  - `pairs.json`: the pairs in the order of the calls;
+  - `judgments/<nnnn>.json`, one per call: the ids, the validity and the kind
+    of an invalid output, the label, `supports_options`, the tokens, the
+    cost, and the sha256 of the rendered prompts and of the local record;
+  - `complete.json`: counts and cost.
+- Not committed: the reason and the error messages, since they can quote the
+  passage. Each call's full record, with the raw output, is written once to
+  the gitignored `data/corpus/medqa-textbooks-en-v1/relevance_judge/<run_id>/`.
+- An API failure (after the client's single retry) leaves the pair without a
+  judgment. `--resume` fills it at the same commit, as in step 1. No pair is
+  judged twice.
+
+**Secondary metrics.**
+- Per question, over the top 10. Both are counts (0–10), not divided by 10:
+  - correct-option evidence@10;
+  - distractor evidence@10.
+- Averaged over the 20 questions, with the bootstrap recorded above, on the
+  same replicates as the other metrics: intervals for each retrieval and for
+  each variant's paired difference from BM25.
+- They do not depend on the label. An invalid output lists no option.
+- The answers are read only through `score_run.load_gold`, for the pilot
+  split only, and kept in memory. The output holds only means, intervals and
+  paired differences: no answer letter and no per-question value of these
+  two metrics.
+
+**Scoring.**
+- `scripts/score_retrieval.py` refuses to score unless:
+  - every pair in the top 10 of the 13 retrievals has a judgment;
+  - the retrieval files have the sha256 recorded in the judge manifest.
+- Ties are exact. mechanism@10 is compared as a fraction. nDCG@10 is compared
+  as computed: the same code, in the same order, gives the same value for
+  the same labels.
+- Output: `experiments/retrieval_scores/<judge run_id>/scores.json`, with
+  aggregate numbers only.
+
+**MedCPT weight files.**
+- What the pinned revisions hold (the Hub's file list, read today; nothing
+  downloaded):
+  - Article Encoder and Query Encoder: `pytorch_model.bin` and
+    `model.safetensors`;
+  - Cross-Encoder: `pytorch_model.bin` only.
+- So steps 2 and 3 loaded the `model.safetensors` of the Article and Query
+  Encoders: transformers prefers that file, and the local cache holds no
+  `.bin` of these two. They loaded the Cross-Encoder's `pytorch_model.bin`.
+- From now on, all three loaders:
+  - pass `use_safetensors=False`;
+  - refuse to load unless `HF_HUB_OFFLINE=1` is set. Offline, transformers
+    5.27 starts no format conversion and asks the Hub nothing.
+- The manifests record both settings. The Cross-Encoder's score cache is
+  keyed by its setting, which now includes them, so a later run starts a new
+  cache file.
+- **Check before the switch.** No API call and no corpus text.
+  - Download the `pytorch_model.bin` of the Article and Query Encoders at the
+    pinned revisions, with telemetry off. Its sha256 must equal the Hub's LFS
+    sha256.
+  - Compare each `.bin` with the `model.safetensors` of the same revision:
+    tensor names, shapes, dtypes and values, exactly.
+  - Load each model both ways, offline, and compare the state dicts exactly.
+  - Commit the result as `experiments/retrieval_checks/medcpt_weight_files.json`
+    (sha256 and outcomes only).
+  - If any tensor differs, the step-2 vectors and the step-3 query vectors
+    came from weights other than the `.bin`. The author then decides before
+    anything else runs with these models.
+- The step-2 vectors and the step-3 outputs are not recomputed.
+
+**Before the judge run.** The author sees the full prompt, the schema and a
+cost estimate from the actual prompt lengths. Nothing is called before the
+author confirms. The entry for the run then records the file hashes, the
+number of calls and the cap.
+
 ## Commitments
 
 - No evaluation question is used for query planning, retrieval, judging or
