@@ -1488,6 +1488,71 @@ Also reported, but not part of the pass:
 - Each difference is reported with the item of the patch, its sentence, and
   what the record says.
 
+### 2026-12-10 22:48 JST: step 7, the outcome of the reproduction check; the patch is not found
+
+**Outcome: passed.** Committed:
+`experiments/retrieval_checks/reproduction_kc30-noorig-concept_pilot.json`.
+- The selected variant kc30-noorig-concept, all 20 questions:
+  - the passage ids of E_q are identical, in the same order;
+  - every reranker score equals the score of step 3. The largest difference
+    is 0 at 6 decimal places; the criterion allowed 1e-6.
+  - Also identical in all 20 questions: the RRF scores, the channel ranks, the
+    candidate counts and the skipped duplicates.
+- The other 11 variants are identical in the same respects, in all 20
+  questions each.
+- The raw Cross-Encoder scores:
+  - all 41,726 pairs of the re-run are in the step-3 cache, and all 41,726
+    scores are equal;
+  - the settings of the two caches differ only in three provenance fields
+    added at step 4: `model.hf_hub_offline`, `model.use_safetensors` and
+    `model.weights_file`;
+  - so the new cache file has another name: `9d8acea6dacc3802.jsonl`, not
+    `455d33492e7f8b33.jsonl`.
+
+**The run.**
+- Run id `20261210T131209Z_hybrid-v2_pilot_8670f3e`: commit 8670f3e, clean
+  tree, `HF_HUB_OFFLINE=1`, MPS.
+- The score cache was a new, empty directory: `pairs_from_cache` 0,
+  `pairs_scored` 41,726.
+- Wall clock 2,005 s (step 3: 1,940 s). Cross-Encoder 1,879 s (step 3:
+  1,821 s).
+- The outputs stay in `../opm-medical-qa-thesis-local/reproduction_check/`.
+  The committed result holds the sha256 of their files.
+
+**The frozen code.**
+- `scripts/freeze_config_v2.py --check` passed twice:
+  - at 22:08 JST, when `FROZEN_v2.json` was written;
+  - at 22:18 JST, during the run (at e3e1dc4).
+- It was not run again between the commit of the plan and the start of the
+  run. In that interval only this record changed (8670f3e), and
+  `FROZEN_v2.json` names the record but does not hash it.
+- The six code files that the run's manifest lists have the hashes of
+  `retrieval_v2.code` in `FROZEN_v2.json`.
+- No frozen file was changed. `--check` passes after the check as well.
+
+**How the comparison was made.**
+- `scripts/compare_retrieval_runs.py` and its tests were committed (e3e1dc4)
+  while the run was going, before the comparison.
+- Only the selected variant decides; everything else is reported.
+- The result was written once, at e3e1dc4 with a clean tree.
+
+**A time in the plan entry.** The plan entry above is headed 22:15 JST. It was
+committed at 22:12:02 JST (8670f3e), seven seconds before the run started at
+22:12:09 JST. The record therefore came before the run, as required, but the
+time in its heading is three minutes late. The heading is left as written.
+
+**The patch is not found.**
+- `mdfind -name` finds nothing for "论文更新补丁", "论文更新", "更新补丁",
+  "补丁" or "2026-12-10.md". Spotlight is working: it finds a known file in
+  `~/Downloads`.
+- Spotlight lists no `.md` file created since 2026-12-09 outside the
+  repositories.
+- `find` finds no name containing 补丁 or 论文更新 in the home directory, in
+  `~/Library` (including iCloud Drive, `Containers` and `Group Containers`), or
+  in the Trash.
+- `~/Downloads` and `~/Desktop` hold no file newer than 2 December.
+- Nothing in the patch is checked yet. The author is asked where the file is.
+
 ## Commitments
 
 - No evaluation question is used for query planning, retrieval, judging or
