@@ -93,3 +93,24 @@ def test_the_scripts_refuse_before_any_work_unless_hf_hub_offline_is_1(monkeypat
     assert "HF_HUB_OFFLINE=1" in capsys.readouterr().err
     assert enc.main(["--trial", "1"]) == 2
     assert "HF_HUB_OFFLINE=1" in capsys.readouterr().err
+
+
+def test_the_weight_file_check_refuses_unless_hf_hub_offline_is_1(monkeypatch, tmp_path):
+    import check_medcpt_weight_files as chk
+
+    monkeypatch.delenv("HF_HUB_OFFLINE", raising=False)
+    assert chk.main(["--output", str(tmp_path / "out.json")]) == 2
+    assert not (tmp_path / "out.json").exists()
+
+
+def test_the_weight_file_check_requires_the_same_names_dtypes_shapes_and_values():
+    torch = pytest.importorskip("torch")
+    import check_medcpt_weight_files as chk
+
+    first = {"w": torch.ones(2, 3), "b": torch.zeros(3)}
+    assert chk.compare_tensors(first, {name: t.clone() for name, t in first.items()})["identical"]
+    for second in ({"w": torch.ones(2, 3), "b": torch.zeros(3, dtype=torch.float64)},
+                   {"w": torch.ones(3, 2), "b": torch.zeros(3)},
+                   {"w": torch.ones(2, 3), "b": torch.tensor([0.0, 0.0, 1e-30])},
+                   {"w": torch.ones(2, 3)}):
+        assert not chk.compare_tensors(first, second)["identical"]
