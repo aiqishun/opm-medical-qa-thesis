@@ -1,0 +1,38 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "label",
+    "supports_options",
+    "reason"
+  ],
+  "properties": {
+    "label": {
+      "type": "string",
+      "enum": [
+        "mechanism",
+        "topical",
+        "irrelevant"
+      ]
+    },
+    "supports_options": {
+      "type": "array",
+      "maxItems": 4,
+      "description": "The letters of the options that the passage directly supports or explains; empty if none.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      }
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "One sentence (at most 200 characters)."
+    }
+  }
+}

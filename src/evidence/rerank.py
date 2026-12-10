@@ -10,7 +10,7 @@ from __future__ import annotations
 import os
 from typing import Any, Sequence
 
-from evidence.medcpt import ModelSpec, pick_device
+from evidence.medcpt import WEIGHTS, ModelSpec, offline_problem, pick_device
 
 
 class HFCrossEncoder:
@@ -22,6 +22,9 @@ class HFCrossEncoder:
     truncation = "only_second"
 
     def __init__(self, spec: ModelSpec, device: str | None = None) -> None:
+        problem = offline_problem()
+        if problem:
+            raise RuntimeError(problem)
         os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
         import torch
         import transformers
@@ -31,8 +34,8 @@ class HFCrossEncoder:
         self.spec = spec
         self.device = device or pick_device(torch)
         self.tokenizer = AutoTokenizer.from_pretrained(spec.repo, revision=spec.revision)
-        self.model = AutoModelForSequenceClassification.from_pretrained(spec.repo, revision=spec.revision,
-                                                                        dtype=torch.float32)
+        self.model = AutoModelForSequenceClassification.from_pretrained(
+            spec.repo, revision=spec.revision, dtype=torch.float32, use_safetensors=WEIGHTS["use_safetensors"])
         if self.model.config.num_labels != 1:
             raise ValueError(f"{spec.repo}: expected one output, found {self.model.config.num_labels}")
         self.model.to(self.device).eval()
@@ -54,4 +57,4 @@ class HFCrossEncoder:
     def provenance(self) -> dict[str, Any]:
         return {"repo": self.spec.repo, "revision": self.spec.revision, "max_length": self.spec.max_length,
                 "device": self.device, "dtype": "float32", "output": "logit of the single output",
-                "mode": "eval, no gradients", "truncation": self.truncation, **self._versions}
+                "mode": "eval, no gradients", "truncation": self.truncation, **WEIGHTS, **self._versions}

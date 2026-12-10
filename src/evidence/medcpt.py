@@ -31,6 +31,19 @@ MODEL_KEYS = ("article_encoder", "query_encoder", "cross_encoder")
 INCOMPLETE_SUFFIX = ".incomplete"  # a run directory is renamed without it only when complete and verified
 REENCODE_SAMPLE = 20
 REENCODE_MIN_COSINE = 0.999
+# Decision record, 2026-12-10 16:05 JST: only the pinned pytorch_model.bin, and only from the local cache.
+WEIGHTS = {"weights_file": "pytorch_model.bin", "use_safetensors": False, "hf_hub_offline": True}
+
+
+def offline_problem() -> str | None:
+    """Why no model may be loaded now, or None. Models come only from the local cache (HF_HUB_OFFLINE=1).
+
+    Offline, transformers asks the Hub nothing and starts no format conversion.
+    """
+    if os.environ.get("HF_HUB_OFFLINE") != "1":
+        return ("set HF_HUB_OFFLINE=1: MedCPT models are loaded only from the local Hugging Face cache "
+                "(download the pinned files first)")
+    return None
 
 
 @dataclass(frozen=True)
@@ -229,6 +242,9 @@ class HFEncoder:
     """
 
     def __init__(self, spec: ModelSpec, device: str | None = None) -> None:
+        problem = offline_problem()
+        if problem:
+            raise RuntimeError(problem)
         os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
         import torch
         import transformers
@@ -238,7 +254,8 @@ class HFEncoder:
         self.spec = spec
         self.device = device or pick_device(torch)
         self.tokenizer = AutoTokenizer.from_pretrained(spec.repo, revision=spec.revision)
-        self.model = AutoModel.from_pretrained(spec.repo, revision=spec.revision, dtype=torch.float32)
+        self.model = AutoModel.from_pretrained(spec.repo, revision=spec.revision, dtype=torch.float32,
+                                               use_safetensors=WEIGHTS["use_safetensors"])
         self.model.to(self.device).eval()
         self.dim = int(self.model.config.hidden_size)
         self._versions = {"torch": torch.__version__, "transformers": transformers.__version__}
@@ -258,4 +275,4 @@ class HFEncoder:
     def provenance(self) -> dict[str, Any]:
         return {"repo": self.spec.repo, "revision": self.spec.revision, "max_length": self.spec.max_length,
                 "device": self.device, "dtype": "float32", "pooling": "[CLS] of the last hidden state",
-                "mode": "eval, no gradients", "truncation": "longest_first", **self._versions}
+                "mode": "eval, no gradients", "truncation": "longest_first", **WEIGHTS, **self._versions}

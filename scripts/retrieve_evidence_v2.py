@@ -114,6 +114,10 @@ def main(argv: list[str] | None = None,
         print(f"error: {message}", file=sys.stderr)
         return 2
 
+    if query_encoder_factory is HFEncoder or cross_encoder_factory is HFCrossEncoder:
+        problem = medcpt.offline_problem()  # before any work; the model loaders check again
+        if problem:
+            return fail(problem)
     config = hybrid.load_config(HYBRID_CONFIG)
     medcpt_config = medcpt.load_config(MEDCPT_CONFIG)
     git = git_info(root)

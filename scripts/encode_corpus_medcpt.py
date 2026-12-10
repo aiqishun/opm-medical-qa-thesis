@@ -62,7 +62,7 @@ if str(ROOT / "src") not in sys.path:
 from evidence.corpus import load_passages  # noqa: E402
 from evidence.medcpt import (CONFIG_PATH, INCOMPLETE_SUFFIX, Encoder, HFEncoder, ModelSpec,  # noqa: E402
                              VectorWriter, article_pair, compare_vectors, encode_batches, load_config,
-                             model_spec, trial_positions, verify_vectors)
+                             model_spec, offline_problem, trial_positions, verify_vectors)
 from experiment import inputs as data  # noqa: E402
 from experiment.records import CODE_DIRS, git_info, sha256_file, sha256_text, write_once_json  # noqa: E402
 
@@ -100,6 +100,11 @@ def main(argv: list[str] | None = None,
          encoder_factory: Callable[..., Encoder] = HFEncoder,
          root: Path = ROOT) -> int:
     args = parse_args(argv)
+    if encoder_factory is HFEncoder:
+        problem = offline_problem()  # before any work; the model loader checks again
+        if problem:
+            print(f"error: {problem}", file=sys.stderr)
+            return 2
     config = load_config(CONFIG_PATH)
     spec: ModelSpec = model_spec(config, "article_encoder")
     batch_size = args.batch_size or config["batch_size"]
