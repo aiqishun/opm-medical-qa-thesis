@@ -1416,6 +1416,78 @@ Rules up to the tag:
 - No list of thesis changes is written here, because the author wrote the
   patch.
 
+### 2026-12-10 22:15 JST: step 7, a reproduction check of the selected variant; finding the patch
+
+Recorded before the reproduction run.
+
+**The author's words (verbatim).**
+
+```text
+两处超出计划的做法都确认（v1_code 检查，以及记录检索 v2 的 12 个代码文件哈希）。另外请补一个复现检查，先写进记录再做：用现在冻结的代码、关闭 cross-encoder 打分缓存，离线把选中变体 kc30-noorig-concept 在 pilot 上重跑一遍，确认 20 题的段落 ID 顺序与第 3 步的输出完全一致，分数在 6 位小数内一致。如果不一致，停下来告诉我，不要改冻结文件。
+
+论文补丁：我已经把文件「论文更新补丁_2026-12-10.md」下载到电脑上了。请用 mdfind -name "论文更新补丁" 找到它（找不到就在我的主目录下用 find 搜索），只读、不提交。对照本分支的决策记录和 scores.json 核对检索 v2 的事实和数字，再对照 opm-medical-qa-thesis-evalext 里的决策记录核对评测集扩充的部分，不读答案文件。有出入的地方列出来：写明补丁的第几项、原句是什么、记录里是怎么写的。
+做完后 commit 复现检查的结果并 push，然后停下来汇报。
+```
+
+The two additions of 19:05 JST are confirmed: the `v1_code` check, and the
+hashes of the 12 code files of retrieval v2.
+
+**The reproduction check.**
+- Code and data:
+  - the frozen code at the commit of this entry; before the run,
+    `scripts/freeze_config_v2.py --check` passes;
+  - the same query plans, vectors and device (MPS) as step 3.
+- No frozen file is changed.
+- The command, with `HF_HUB_OFFLINE=1` and under `caffeinate -is`:
+
+  ```text
+  .venv-retrieval/bin/python scripts/retrieve_evidence_v2.py
+      --plans-run experiments/retrieval_plans/20261209T133313Z_plan_pilot_7b9081a
+      --vectors-manifest experiments/medcpt_encodings/20261209T135712Z_medcpt-article_all_a96a1d8/manifest.json
+      --output-root ../opm-medical-qa-thesis-local/reproduction_check/outputs
+      --cache-dir ../opm-medical-qa-thesis-local/reproduction_check/cross_scores
+  ```
+- The score cache:
+  - The script has no switch that turns the cache off, and the frozen code is
+    not changed.
+  - The run therefore uses a new, empty cache directory. No score from an
+    earlier run is read, and every needed pair is scored in this run.
+  - Step 3 also started from an empty cache: its manifests report
+    `pairs_from_cache` 0.
+- The script writes all 12 variants; it cannot write one alone. The outputs
+  stay outside the repository.
+- About 32 minutes are expected (step 3: 1,940 s).
+
+**What is compared.** The selected variant against the step-3 output
+`experiments/retrieval/medqa-textbooks-en-v1__hybrid-v2-kc30-noorig-concept_k10/pilot.jsonl`,
+for each of the 20 questions. The check passes only if:
+- the passage ids of E_q are identical, in the same order; and
+- every reranker score (`score`) differs by at most 1e-6, that is, agrees to
+  6 decimal places.
+
+Also reported, but not part of the pass:
+- the RRF scores, the channel ranks and the candidate counts;
+- the same comparison for the other 11 variants.
+
+**After the check.**
+- If the selected variant does not pass, work stops and the author is told.
+  No frozen file is changed.
+- Committed: `experiments/retrieval_checks/reproduction_kc30-noorig-concept_pilot.json`. It holds:
+  - the comparison: counts and largest differences, no text;
+  - the re-run's run id, commit and settings;
+  - the sha256 of the re-run's files.
+
+**The patch.**
+- It is found with `mdfind -name "论文更新补丁"`. If that finds nothing,
+  `find` searches the home directory.
+- It is read only and not committed.
+- Retrieval v2 is checked against this record and `scores.json`.
+- The expanded evaluation set is checked against the decision records in
+  `../opm-medical-qa-thesis-evalext` (branch `eval-ext-v0.3`). No answer file
+  is read.
+- Each difference is reported with the item of the patch, its sentence, and
+  what the record says.
+
 ## Commitments
 
 - No evaluation question is used for query planning, retrieval, judging or
