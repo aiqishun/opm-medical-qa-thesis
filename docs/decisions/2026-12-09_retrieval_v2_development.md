@@ -875,6 +875,115 @@ cost estimate from the actual prompt lengths. Nothing is called before the
 author confirms. The entry for the run then records the file hashes, the
 number of calls and the cap.
 
+### 2026-12-10 16:25 JST: step 4, supported options as the answer only; the run; step 5
+
+Recorded before any relevance-judge call.
+
+**The author's decisions.**
+1. `supports_options` lists only the options that what the passage states
+   supports as the answer. The other half of the 16:05 JST rule, "or explains
+   it with respect to what the question asks", is dropped.
+   - The author's reason: a passage that shows why a distractor does not fit
+     is useful evidence for ruling it out. It should not count as distractor
+     evidence.
+   - A passage that supports several options as candidate answers may still
+     list several letters.
+2. Confirmed as recorded at 16:05 JST:
+   - the reason stays local;
+   - the two secondary metrics are counts (0–10);
+   - `supports_options` is read as a set, and the number of outputs with a
+     repeated letter is reported.
+3. The run goes in two parts (below), with a cap of 15 USD in all.
+4. After the run, step 5 follows without a further confirmation: the scores
+   and the selection by the recorded rule. The sheet of 60 pairs for the
+   manual check is made at the same time.
+5. Work then stops before step 6, the pipeline check of C1–C3 on the pilot.
+
+**Prompt and schema.** Changes from the version the author saw:
+- `system.md`, opening sentence: "which options the passage directly
+  supports or explains" becomes "which options the passage supports as the
+  answer".
+- `system.md`, item 2 of "Return", now reads: "`supports_options`: the
+  letters of the options that the passage supports as the answer. An option
+  counts only if what the passage states supports that option as the answer
+  to the question. A mere mention of the option is not enough, and a passage
+  that shows why an option does not fit does not support it. Leave an option
+  out if connecting it to the passage needs a medical fact that neither the
+  passage nor the question states. The list may be empty, and it may contain
+  several letters if the passage supports several options as candidate
+  answers."
+  - The clause on a passage that shows why an option does not fit states the
+    author's reason in the prompt.
+- Schema: the description of `supports_options` becomes "The letters of the
+  options that the passage supports as the answer; empty if none."
+- `user.md` and the configuration do not change.
+- Files (sha256):
+  - `prompts/retrieval_relevance_judge/system.md` `c39bceb2bdfead0787782bfbaefc512d42494c6ed14bce1102701070f220e358`
+  - `prompts/retrieval_relevance_judge/user.md` `e3e898e2959c3563781f93024368f069d711d32ccef4131a503ff4abf67584f0`
+  - `schemas/retrieval_relevance_judge.json` `3df02407fc1a033507b9fa3a40c50264af7ad0648558cdc27ce43c770ad0e0df`
+  - `configs/retrieval_relevance_judge.json` `ac019ef0ddab6a7532036f471b1d58385d84d6dbb4737a708938f4805efac578`
+
+**MedCPT weight files: the result of the check.** In
+`experiments/retrieval_checks/medcpt_weight_files.json`, run offline at
+`f0bdd94`:
+- Article and Query Encoders:
+  - the pinned `pytorch_model.bin` and `model.safetensors` match the Hub's
+    LFS sha256;
+  - their 199 tensors agree in name, dtype, shape and value;
+  - loaded with `use_safetensors` False and True, the state dicts are
+    identical.
+- Cross-Encoder: the pinned `pytorch_model.bin` matches its sha256 and loads
+  with `use_safetensors=False`.
+- So `use_safetensors=False` changes no weight that steps 2 and 3 used. The
+  step-2 vectors and the step-3 outputs stand.
+- Every formal run sets `HF_HUB_OFFLINE=1`. The three model loaders and the
+  two MedCPT scripts refuse to start without it.
+
+**The run.** `scripts/judge_retrieval_relevance.py`, from a clean working
+tree at the commit of this entry, with `OPENAI_API_KEY` from the environment,
+under `caffeinate -is`.
+- Part 1, `--limit 10 --max-cost-usd 15`: the first 10 pairs of the shuffled
+  order.
+- Part 2, `--resume <run> --max-cost-usd 15`: the other 583 pairs, at the
+  same commit. It starts only if:
+  - all 10 calls of part 1 returned a valid output; and
+  - the cost of part 1, divided by 10 and multiplied by 593, is at most
+    12 USD.
+
+  Otherwise nothing more is sent, and the outcome is reported to the author.
+- The cap of 15 USD covers both parts, with a reservation of 0.72 USD before
+  each call.
+- An API failure in part 2 is filled by a further `--resume` at the same
+  commit.
+
+**Step 5, after the run.**
+- The judge outputs, without reasons, are committed.
+- `scripts/score_retrieval.py` scores the 13 retrievals and selects the
+  variant by the recorded rule. Its output is committed.
+- The manual check (`scripts/make_relevance_check_sheet.py`):
+  - 60 pairs, drawn with `random.Random(20261209).sample` from all judged
+    pairs sorted by (question id, passage id). The rows keep the order in
+    which they were drawn.
+  - Each row has the question stem, the options and the passage as the judge
+    saw it. It also has empty columns for the label and for
+    `supports_options`, and a notes column.
+  - A definitions sheet copies, verbatim, the prompt's rule paragraph ("Judge
+    only what the passage states. …") and items 1 and 2 of its "Return".
+  - The sheet shows no judge label, reason, `supports_options`, retrieval or
+    answer.
+  - The sheet contains textbook text, so it goes to a local directory outside
+    the repository, next to it:
+    `../opm-medical-qa-thesis-local/retrieval_relevance_check/`.
+  - Committed: the key in `experiments/manual_eval_keys/`, with the seed, the
+    60 pairs, the judge run with its hashes and the sheet's sha256.
+  - The agreement measure for `supports_options` is recorded before the
+    author's labels are compared with the judge's.
+- Work then stops before step 6. The author is told:
+  - the cost and the number of invalid outputs;
+  - the metric table of the 13 retrievals with the bootstrap intervals;
+  - the selected variant;
+  - where the sheet is.
+
 ## Commitments
 
 - No evaluation question is used for query planning, retrieval, judging or

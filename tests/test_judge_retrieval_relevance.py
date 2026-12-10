@@ -83,12 +83,18 @@ def test_the_request_holds_the_question_the_options_and_the_passage_only():
 def test_the_prompt_states_the_rules_of_the_decision_record():
     system = (relevance.PROMPT_DIR / "system.md").read_text(encoding="utf-8")
     for phrase in ("You are not told which option is correct", "Judge only what the passage states",
-                   "Your own medical knowledge is not evidence", "directly supports or explains",
+                   "Your own medical knowledge is not evidence",
+                   "An option counts only if what the passage states supports that option as the answer",
                    "A mere mention of the option is not enough",
+                   "a passage that shows why an option does not fit does not support it",
                    "needs a medical fact that neither the passage nor the question states",
-                   "The list may be empty, and it may contain several letters", "at most 200 characters"):
+                   "it may contain several letters if the passage supports several options as candidate answers",
+                   "at most 200 characters"):
         assert phrase in system
+    assert "explain" not in system.split("2. `supports_options`")[1].split("3. `reason`")[0]  # 16:25 JST entry
     schema = json.loads((ROOT / "schemas/retrieval_relevance_judge.json").read_text(encoding="utf-8"))
+    assert schema["properties"]["supports_options"]["description"] == \
+        "The letters of the options that the passage supports as the answer; empty if none."
     assert schema["required"] == ["label", "supports_options", "reason"]
     assert schema["properties"]["label"]["enum"] == list(relevance.LABELS)
     assert schema["properties"]["supports_options"]["items"]["enum"] == ["A", "B", "C", "D"]
