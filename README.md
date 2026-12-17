@@ -4,11 +4,11 @@ An English-language master's thesis project on evidence-grounded cardiology ques
 
 **Working thesis title:** *An OPM-Guided Multi-Agent Framework for Evidence-Grounded Cardiology Question Answering*.
 
-**Planning date:** 11 November 2026, Asia/Tokyo. **Target:** a complete English manuscript for supervisor review by **25 November 2026**. The fourteen execution days below run from 12–25 November; 11 November is the planning/setup day. The dates are a work plan, not a statement that experiments or integration are already complete.
+**[Held-out results](experiments/scores/test_v1/report.md)** · [Test protocol](docs/test_phase.md) · [Offline reproduction](#11-offline-reproduction-and-baseline-demo) · [Manuscript](paper/README.md)
 
 Repository: [aiqishun/opm-medical-qa-thesis](https://github.com/aiqishun/opm-medical-qa-thesis). Source project: [opm-medical-qa](https://github.com/aiqishun/opm-medical-qa).
 
-## 1. Current implementation and two-week scope
+## 1. Current implementation
 
 Status as of 17 December 2026, branch `main`.
 
@@ -16,24 +16,26 @@ Status as of 17 December 2026, branch `main`.
 | --- | --- |
 | Independent thesis repository and preserved original project | Established; baseline tag `thesis-start-2026-11-11` |
 | Rule-based topic matching, predefined answers/graphs, JSON/Mermaid export | Implemented in the inherited code |
-| Tests | 506 tests (287 at initialization); GitHub Actions passes on `main` |
+| Tests | 539 tests as of 17 December (287 at initialization), including offline reproduction of the held-out report. [GitHub Actions](https://github.com/aiqishun/opm-medical-qa-thesis/actions/workflows/tests.yml?query=branch%3Amain) |
 | Existing MedQA task, schemas, labels, and evaluation tools | Included; its inherited data limitations remain documented |
-| Development data and evaluation set | `thesis-v0.1`: 20 pilot questions and 51 test candidates. `thesis-v0.2`: 28 of the candidates frozen as the evaluation set on 28 November 2026 (`data/versions/thesis-v0.2/README.md`) |
+| Development data and evaluation set | `thesis-v0.1`: 20 pilot questions and 51 test candidates. `thesis-v0.2`: 28 of the candidates frozen as the evaluation set on 28 November 2026 ([review decisions](data/versions/thesis-v0.2/README.md)) |
 | Evidence, reasoning, and verification agents | Implemented as condition C3 (`src/agents/c3.py`) with a deterministic controller and at most two repair rounds; single-call baselines C1 and C2 in `src/agents/`. Developed on the pilot only; configuration frozen as tag `thesis-test-v1` on 1 December 2026 |
 | Evidence-linked graph contract | Implemented: output schemas in `schemas/`, deterministic validators in `src/evidence_graph/`, per-question Mermaid export in `scripts/render_graph.py` |
 | OPCloud handoff package (Section 5) | Not implemented; the Mermaid export is the current starting point for manual modeling |
 | OPCloud account, native format, import path, and image export | No inspection result recorded yet; the import test is still marked open in Chapter 4 |
-| Experiments on the evaluation set | Complete: C1, C2 and C3 run once each with the frozen configuration; C4 is round 0 of C3. Results in `experiments/scores/test_v1/report.md` |
+| Experiments on the evaluation set | Complete: C1, C2 and C3 run once each with the frozen configuration; C4 is round 0 of C3. [Results and uncertainty](experiments/scores/test_v1/report.md) |
 | Evaluation of explanations | Complete: frozen LLM judge on the test split, the author's manual evaluation and its agreement with the judge, an exploratory cross-check with a second judge (DeepSeek; Gemini not run), and pre-registered post hoc diagnostics |
 | Reviewed OPCloud figures | Pending; `paper/figures/` is still empty |
 
-The two-week core is one fixed model, three agent roles, a bounded repair loop, a small set of controlled comparisons, selected OPCloud models, and a complete English manuscript. Broader model sweeps, fine-tuning, reinforcement learning, clinical deployment, and a general-purpose OPCloud connector are stretch work outside this core.
+The [manuscript](paper/README.md) is a draft. Chapters 4–6 still contain planning text and pilot results. For the completed experiment, use the [frozen configuration](configs/FROZEN.json) and [test protocol](docs/test_phase.md).
+
+Two follow-up studies are on separate branches. [Retrieval v2](https://github.com/aiqishun/opm-medical-qa-thesis/blob/retrieval-v2/docs/decisions/2026-12-09_retrieval_v2_development.md) reproduced the selected retrieval method on the pilot. The [evaluation extension](https://github.com/aiqishun/opm-medical-qa-thesis/blob/eval-ext-v0.3/data/review/thesis-v0.3/README.md) has a candidate review queue. The results on this page use the original 28 questions and BM25 retrieval.
 
 ## 2. Research question and intended contribution
 
-**Research question:** Under comparable model and inference-budget conditions, does evidence-linked OPM construction and targeted verification improve explanation support and answer–graph consistency, while preserving useful answer accuracy?
+**Research question.** With a fixed model and the same evidence, how do OPM construction and targeted verification affect explanation support, answer–graph consistency, answer accuracy and cost?
 
-The inherited reasoner selects a topic and returns its stored answer and graph. The thesis extension will investigate question-specific graph construction, evidence attribution, and localized correction. The intended contributions are an evidence-linked OPM representation, a bounded verification/repair mechanism, and controlled evaluation of their effects. These remain research hypotheses; the results must establish their value.
+The inherited reasoner selects a topic and returns its stored answer and graph. The thesis system constructs a graph for each question, links its elements to evidence and directs repairs to specific findings. The conditions share a model and a passage set, but use different numbers of model calls.
 
 Medical multi-agent collaboration and graph-assisted reasoning already have substantial related work. Start with [MedAgents](https://aclanthology.org/2024.findings-acl.33/), [MedRAG/MIRAGE](https://aclanthology.org/2024.findings-acl.372/), [KACR](https://aclanthology.org/2025.emnlp-main.687/), and [GraphDx](https://aclanthology.org/2026.findings-acl.1092/). Define the contribution against these methods rather than treating agent count as novelty. Distinguish evidence support and consistency from stronger claims about internal reasoning, as discussed in the [faithful-explanation survey](https://aclanthology.org/2024.cl-2.6/).
 
@@ -41,50 +43,40 @@ Medical multi-agent collaboration and graph-assisted reasoning already have subs
 
 ```mermaid
 flowchart TD
-    Q[Versioned question and allowed evidence] --> E[Evidence Agent: retrieve and cite passages]
-    E --> R[OPM Reasoning Agent: candidate answer and typed graph]
-    R --> V[Verification Agent and deterministic validators]
-    V -->|Missing evidence; within budget| E
-    V -->|Localized graph issue; within budget| R
-    V -->|Accepted or budget exhausted| RAW[Freeze raw machine output and trace]
-    RAW --> MET[Independent evaluation and experiment tables]
-    RAW --> PACK[Prepare OPCloud modeling package]
-    PACK --> HANDOFF[Use a deployment-verified import or guided construction route]
-    HANDOFF --> HUMAN[Human reviews semantics and layout in OPCloud]
-    HUMAN --> FIG[Save editable model, OPL, image and change log]
-    FIG --> PAPER[English thesis figures and case studies]
+    Q[Question and options] --> B[Fixed BM25 top 10 passages]
+    B --> E[Evidence Agent runs once in round 0]
+    E --> R[Reasoning Agent proposes an answer and a typed graph]
+    R --> V[Deterministic validators and Verification Agent]
+    V --> D{Controller}
+    D -->|Repair with the same passages, at most twice| R
+    D -->|Stop| RAW[Save all rounds and select the final output]
+    RAW --> MET[Score stored outputs and compare conditions]
+    RAW --> GRAPH[Export Mermaid diagrams]
+    GRAPH -.-> PACK[Planned OPCloud handoff and human review]
+    PACK -.-> PAPER[Thesis figures and case studies]
     MET --> PAPER
 ```
 
-This is a workflow diagram for the README, not a formal Object-Process Diagram (OPD). Formal thesis OPDs will be created/reviewed in OPCloud.
+This diagram follows [condition C3](docs/conditions/C3.md). All three agents see the same ten passages. The controller stops on acceptance, lack of progress, an exhausted budget or certain invalid outputs. It prefers rounds with valid verification and selects the valid output with the fewest findings, breaking ties in favor of the earlier round.
 
-Bulk experimental evaluation operates on frozen raw outputs. OPCloud is used for a selected set of reviewed system models and case diagrams; the batch evaluation must not depend on manually opening every question in a browser.
+Dashed arrows mark planned work. Scores use the stored machine outputs. OPCloud review is reserved for selected figures and case studies.
 
 ## 4. Agent responsibilities and interfaces
 
 | Role | Inputs and tools | Required outputs |
 | --- | --- | --- |
-| Evidence Agent | Question, versioned corpus, retrieval tool | Tested concept, relevant question spans, source IDs, retrieved passages, evidence gaps |
+| Evidence Agent | Question, options and ten fixed passages | Tested concept, quoted findings, recommended passage IDs with notes and evidence gaps |
 | OPM Reasoning Agent | Question and allowed evidence | Selected option, concise explanation, objects/processes/states, typed relations, evidence references |
 | Verification Agent | Candidate answer/graph, evidence, validation tools | Schema/structure findings, unsupported claims, case-applicability issues, answer–graph conflicts, localized repair requests |
 | Deterministic controller | Agent state and budgets | Execution order, at most two repair rounds, stop reason, actual call/token/latency records |
 
-Use one model version initially. Pin prompts and decoding settings. A separate model for every role is unnecessary for the initial study. The verifier combines programmatic checks with semantic review; neither a validator pass nor an agent's approval establishes medical correctness.
+C1–C3 use `gpt-6.2-sol`. A separate judge, `gpt-6.2-astra`, evaluates the stored outputs with [task-specific prompts](prompts/judge/). A validator pass or a verifier's approval alone cannot establish medical correctness.
 
 The word “Agent” in the software architecture does not automatically determine the corresponding formal OPM link type. Model each participant's role using the chosen OPM semantics during review.
 
 ## 5. Graph contract and OPCloud modeling package
 
-The current `src/graph/exporter.py` writes a project-specific JSON graph. It is **not a verified OPCloud native file**. The current graph also represents states as labels without explicit owning-object IDs. Resolve ownership and typed semantics before conversion; do not infer ambiguous ownership solely from a label.
-
-The proposed intermediate representation needs:
-
-- Stable case, run, diagram, node, state, and relation IDs.
-- Object/process types, state ownership, and explicit transition endpoints.
-- A documented relation vocabulary with valid endpoint constraints.
-- Evidence references, question applicability, and verifier findings.
-- A selected answer linked to the graph elements that support it.
-- Separate layout metadata, so positioning changes do not silently alter semantics.
+The inherited [JSON exporter](src/graph/exporter.py) represents states as labels. The [C2 and C3 graph format](docs/conditions/C2.md) includes typed relations, state owners, an answer element, a support path and grounding for each item. The [validators](src/evidence_graph/) check structure and references. The [Mermaid renderer](scripts/render_graph.py) produces diagrams for review. Native OPCloud import remains unverified.
 
 For each selected case, the planned exporter will assemble:
 
@@ -138,7 +130,7 @@ An OPCloud-specific plugin was not returned by the available plugin-directory se
 | Verified native-file adapter | Only after a genuine exported sample and successful semantic round-trip test | Import into a separate model, inspect, then save/reopen |
 | Guided UI construction | Default baseline while API/file compatibility is unresolved | Construct from the element/relation tables and review every ambiguous mapping |
 
-The guided route is already semi-automated in design: the system prepares typed elements, evidence, candidate OPL, and ordered modeling actions; a human performs/reviews the OPCloud operations. If an enabled browser-control surface becomes available, repetitive visible UI actions may be assisted after the exact controls are observed. Human-guided steps remain the fallback.
+The planned guided route would prepare element and relation tables, candidate OPL and construction steps for a human reviewer. Until the exporter exists, reviewers can inspect the raw JSON and Mermaid diagrams.
 
 OPCAT compatibility is a possible future route, not evidence that we can generate valid OPCAT files today. Do not fabricate native schemas, treat generic JSON as native, write directly to undocumented backend storage, or rely on unverified OPL paste behavior.
 
@@ -172,28 +164,24 @@ Semantic edits made in OPCloud are human assistance. Keep both the raw and revie
 
 ## 8. Data and experiment protocol
 
-The first reproducible preparation version is available at [data/versions/thesis-v0.1](data/versions/thesis-v0.1/README.md), with a [preparation guide](docs/DATA_PREPARATION.md). It traces 1,481 inherited source occurrences to 935 distinct cases in the 11,451-row local raw file, quarantines the two relevance-label conflicts, and separates answer-free model inputs from evaluator references. The 20-question pilot uses consistent positive source-train cases. The 51 new source-test candidates still require scope, visual-material and duplicate review before evaluation. Inherited annotation values are preserved; their reviewer qualifications have not been independently verified.
+The [data audit](docs/DATA_AUDIT.md) found 12 repeated questions across the inherited dev/test splits and two conflicting cardiology labels. The [first preparation](data/versions/thesis-v0.1/README.md) traced 1,481 source occurrences to 935 distinct cases, separated model inputs from evaluator references and produced a 20-question development pilot and 51 test candidates. The [review](data/versions/thesis-v0.2/README.md) retained 28 candidates for evaluation. System development used the pilot. The model's prior exposure to public questions is unknown.
 
-The inherited dev/test task has 12 duplicate questions across splits and two conflicting cardiology labels; see [the data audit](docs/DATA_AUDIT.md). Preserve the original files, adjudicate conflicts with documented evidence, and create versioned partitions using original identities and content-based duplicate groups. The existing `qNNNN` strings are not global IDs across candidate lists.
+The [held-out report](experiments/scores/test_v1/report.md) compares the following conditions. Costs are estimates from system tokens, excluding the independent judge.
 
-Use already inspected examples for development. Freeze a held-out evaluation set, evidence corpus, prompts, and evaluation rules before final experiments. Keep gold labels and question-solution pages out of agent inputs and retrieval. Preventing project-level leakage does not establish that public questions were absent from a model's pretraining.
+| Condition | Correct | Model calls | Cost (USD) |
+| --- | ---: | ---: | ---: |
+| C1 · Single agent, text explanation | 24/28 | 28 | 0.2972 |
+| [C2](docs/conditions/C2.md) · Single agent, explanation and graph | 22/28 | 28 | 0.8225 |
+| C4 · C3 before repair, scored from round 0 | 25/28 | 84 | 1.8265 |
+| [C3](docs/conditions/C3.md) · Three agents with bounded repair | 25/28 | 160 | 4.0495 |
 
-Minimum controlled comparisons:
+C3 includes the calls and cost shown for C4. Repair changed no selected answers. The strict support rate for graph elements fell from 68.8% to 65.0% after repair. The paired difference was −3.8 percentage points (95% bootstrap interval −6.8 to −1.1). The comparisons are exploratory given the sample size and multiple tests.
 
-| Condition | Purpose |
-| --- | --- |
-| Single-agent evidence QA with textual explanation | Basic evidence-grounded baseline |
-| Single-agent evidence QA with OPM construction/checking | Test the representation under similar tools and budget |
-| Three-agent OPM system with verification/repair | Test role separation and targeted correction |
-| Full system without verification/repair, if budget permits | Attribute correction benefit and measure saved compute |
+The [test protocol](docs/test_phase.md) describes the frozen judge, the [author's blind item review](experiments/scores/test_v1/manual_agreement.md), the [DeepSeek cross-check](experiments/scores/test_v1/judge_crosscheck_deepseek.md) and the [post hoc diagnostics](docs/decisions/2026-12-03_posthoc_diagnostics.md). The manual review measured agreement on sampled items. No independent clinical panel reviewed the graphs.
 
-Keep the backbone model and allowed evidence comparable. For attribution experiments, hold retrieved passages fixed; adaptive retrieval can be a separate analysis. Report actual calls/tokens/time and budget-matched comparisons. The inherited rule-based method remains a reference; report answer-option accuracy for it only if a valid answer-option interface is defined.
+## 9. Original fourteen-day execution plan
 
-Measure answer-option accuracy, supported relation/claim rate, explanation completeness, answer–graph consistency, repair success and regressions, structural validity, latency, and token usage. Include coverage/completeness so deleting difficult relations cannot trivially improve support precision. Keep cardiology-screening F1 separate from QA accuracy. Count abstentions, invalid records, and missing predictions explicitly.
-
-Use independent human review of a prespecified sample, preferably with two suitably qualified reviewers. If this is unavailable, document the actual reviewer qualifications and limits; do not claim expert or inter-rater validation that did not occur. The producing verifier is not the independent evaluator. Report uncertainty and avoid interpreting a small pilot as a conclusive performance study.
-
-## 9. Fourteen-day execution plan
+This schedule records the plan made on 11 November 2026 in Tokyo. Section 1 tracks actual progress beyond the original 25 November target.
 
 | Day / date (JST) | Main work | Deliverable / checkpoint |
 | --- | --- | --- |
@@ -215,7 +203,7 @@ Use independent human review of a prespecified sample, preferably with two suita
 
 Write and maintain references daily from Day 1. Do not postpone all writing until experiments finish. If native OPCloud automation is unresolved on Day 2, use guided construction; if experimentation expands, cut optional models/ablations before sacrificing reproducibility or inventing results. Report an inconclusive or negative finding honestly.
 
-## 10. Figure and evidence inventory
+## 10. Planned figures and evidence
 
 | Figure ID | Content | Source and treatment |
 | --- | --- | --- |
@@ -228,50 +216,52 @@ Write and maintain references daily from Day 1. Do not postpone all writing unti
 
 Maintain one figure manifest linking each image/caption to the source model, commit, run, case and review record. OPCloud diagrams and numerical charts serve different purposes and should be generated by the appropriate tools.
 
-## 11. Run the existing baseline now
+## 11. Offline reproduction and baseline demo
 
-These commands refer to code that exists today. They do not run the proposed agents or connect to OPCloud.
+Use Python 3.11 from the repository root. After installing the dependencies, these checks need no API key, textbook download or OPCloud account.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
+```
+
+For just the frozen-file checks and the 28-question analysis, run `python -m pytest -q tests/test_frozen_replay.py`. It recomputes the report and six JSON files in a temporary directory and compares them byte for byte with the archive. See the [reproduction commands](docs/test_phase.md#reproduce-the-archived-report-offline) to keep a separate copy.
+
+To inspect the archived C3 graphs and try the inherited baseline locally, run
+
+```bash
+python scripts/render_graph.py experiments/runs/20261201T082650Z_C3_test_8cce9b9
 python scripts/run_qa.py --question "What causes myocardial infarction?"
 python scripts/run_qa.py --question "What causes myocardial infarction?" --export-graph outputs/graphs/baseline_demo.json
 python run_inference.py --dry-run
 ```
 
-The last command checks the inherited 100-question inference mapping without calling a model. The QA demo uses the existing topic knowledge base; it is not a new thesis result. Optional model calls use environment credentials; keep them outside version control.
+The renderer writes Markdown to `outputs/graphs/<run_id>/`. The QA demo uses the inherited topic knowledge base. The last command checks the inherited 100-question inference mapping without calling a model.
 
 ## 12. Repository map and implementation backlog
 
 | Path | Purpose |
 | --- | --- |
-| `src/`, `scripts/`, `tests/` | Existing implementation and future thesis extensions |
+| `src/`, `scripts/`, `tests/` | Baselines, agents, validators, evaluators and tests |
 | `data/`, `annotations/` | Knowledge/sample data, contracts and inherited annotation material |
 | `medqa_opm_task/` | Existing task, evaluator references and historical traces; observe its participant/evaluator separation |
-| `experiments/`, `outputs/` | New experiment artifacts; generated results are currently ignored by default |
+| `experiments/`, `outputs/` | Versioned runs and scores in `experiments/`, local graph exports in `outputs/` |
 | `paper/` | English thesis source and figures |
 | `models/opcloud/` | Proposed location for reviewed editable models and associated review records |
 | `references/conference/` | Inherited papers/reports; exact correspondence to the final published version still needs checking |
-| `docs/` | Origin, data audit and initial planning records |
+| `docs/` | Origin, data audit, methods, test protocol and decisions |
 
-Planned implementation tasks, in dependency order:
+### Remaining work for the manuscript and figures
 
-- [ ] Confirm account access, model/API budget, manuscript template and review support.
-- [x] Build a reproducible audited development version and prospective evaluation review queues.
-- [ ] Complete candidate review and freeze a separate final evaluation version.
-- [ ] Define and validate evidence-linked graph and agent-output contracts.
-- [ ] Implement the single-agent evidence baseline.
-- [ ] Implement evidence/reasoning/verification roles and the bounded controller.
-- [ ] Implement OPCloud handoff-package generation.
-- [ ] Demonstrate the neutral model's save/reopen and any import/export route.
-- [ ] Freeze and run comparisons; complete independent evaluation.
-- [ ] Complete selected OPCloud OPDs, captions and figure provenance.
-- [ ] Complete and render the English thesis.
+- [ ] Reconcile the Chapter 4 freeze status and the planned OPCloud workflow with the implementation.
+- [ ] Update Chapter 5 with the actual manual sample and paired tests. Separate the pilot and held-out results in Chapter 6.
+- [ ] Verify the neutral model's save/reopen and import/export options before choosing an OPCloud route.
+- [ ] Prepare selected cases, review the OPDs and record figure provenance.
+- [ ] Complete the discussion, conclusion, abstract and acknowledgments, verify citations and render the English thesis.
 
-The current `.gitignore` excludes generated output trees. Preserve the actual experiment artifacts in a deliberate versioned results location or reproducible external archive and commit its manifest/checksums. Do not rely on ignored local files as the only copy of thesis evidence. Small final figures/native models can be tracked where appropriate; model files containing credentials or deployment-specific private metadata must be sanitized first.
+Keep the local environment, textbook text, derived vectors, full retrieval judge calls and manual evaluation spreadsheets outside version control. Share the manifests, passage IDs and aggregate scores needed to verify the analysis.
 
 ## 13. Thesis structure and provenance
 

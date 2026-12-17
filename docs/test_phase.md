@@ -5,6 +5,35 @@ The configuration was frozen on 2026-12-01 and tagged `thesis-test-v1`
 hashes). No prompt, schema or config of C1, C2 or C3 changed after its last
 pilot run; `FROZEN.json` lists the last commit that changed each file.
 
+## Reproduce the archived report offline
+
+From the repository root, install `requirements-dev.txt` with Python 3.11.
+Run `python3 -m pytest -q tests/test_frozen_replay.py` to verify the frozen
+file hashes, recompute the 10,000 bootstrap samples and compare all seven
+outputs with the archive. The test uses the committed predictions and judge
+records. It needs neither API credentials nor the local textbook passages.
+
+To keep a fresh copy for inspection, run the following commands in Bash or Zsh.
+
+```bash
+out="$(mktemp -d)" &&
+python3 scripts/stats_test.py \
+  --run C1=experiments/runs/20261201T081217Z_C1_test_8cce9b9 \
+  --run C2=experiments/runs/20261201T081545Z_C2_test_8cce9b9 \
+  --run C3=experiments/runs/20261201T082650Z_C3_test_8cce9b9 \
+  --judge experiments/judge/20261201T092437Z_judge_test_0d2cdce \
+  --out-dir "$out" &&
+diff -u experiments/scores/test_v1/report.md "$out/report.md"
+```
+
+The scorer checks the system runs against the judge's recorded run IDs,
+manifest hashes and views. It rejects mismatched question samples and missing
+judge calls. Use `scripts/score_judge.py` to inspect a partial run. A
+successful comparison prints no diff. These
+commands reproduce the [primary report](../experiments/scores/test_v1/report.md).
+The manual agreement analysis, second judge and post hoc analyses have their
+own inputs, described in Sections 5–7.
+
 ## 1. System runs (`scripts/run_condition.py`)
 
 - C1, C2 and C3 run once each on the test split with `--i-confirm-config-frozen`,
