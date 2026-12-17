@@ -22,7 +22,7 @@ API failures: if any call of a question still fails after the retry policy
 (``api_ok`` false), no prediction is written for that question; the failure is
 recorded in ``api_failures/<qid>__<attempt>.json``. ``--resume RUN_DIR`` runs
 only the questions of that run that have no prediction yet, with the same
-commit, configuration and prompt hashes, and appends new files only
+commit, configuration, prompts and input hashes, and appends new files only
 (``resumes/<nn>.json`` records what was attempted and filled). Questions that
 already have a prediction are never re-run.
 
@@ -37,8 +37,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import platform
 import sys
+from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
@@ -77,6 +79,15 @@ def rel(path: Path) -> str:
         return str(path.resolve().relative_to(data.ROOT))
     except ValueError:
         return str(path)
+
+
+def passages_match(corpus_manifest: Path, retrieval_manifest: Path) -> bool:
+    """Check the local, untracked text against each available passage checksum."""
+    expected = {
+        json.loads(corpus_manifest.read_text(encoding="utf-8")).get("passages_sha256"),
+        json.loads(retrieval_manifest.read_text(encoding="utf-8")).get("corpus_passages_sha256"),
+    } - {None}
+    return not expected or expected == {sha256_file(data.CORPUS_PASSAGES)}
 
 
 def parse_args(argv: list[str] | None) -> argparse.Namespace:
@@ -148,6 +159,9 @@ def main(argv: list[str] | None = None,
     if args.split == "test" and args.max_cost_usd is None:
         print("error: --split test requires --max-cost-usd", file=sys.stderr)
         return 2
+    if args.max_cost_usd is not None and (not math.isfinite(args.max_cost_usd) or args.max_cost_usd < 0):
+        print("error: --max-cost-usd must be finite and non-negative", file=sys.stderr)
+        return 2
 
     condition_cls = get_condition(args.condition)
     config = resolve_config(args)
@@ -158,6 +172,18 @@ def main(argv: list[str] | None = None,
 
     question_path = data.question_file(args.split)
     retrieval_path = data.RETRIEVAL_DIR / f"{args.split}.jsonl"
+    retrieval_manifest = data.RETRIEVAL_DIR / "manifest.json"
+    corpus_manifest = data.CORPUS_PASSAGES.parent / "manifest.json"
+    if not passages_match(corpus_manifest, retrieval_manifest):
+        print("error: passages.jsonl does not match the corpus or retrieval manifest", file=sys.stderr)
+        return 2
+    model_config = {**asdict(config), "sampling_parameters": "none (not sent)"}
+    inputs = {
+        "questions": {"path": rel(question_path), "sha256": sha256_file(question_path)},
+        "retrieval": {"path": rel(retrieval_path), "sha256": sha256_file(retrieval_path),
+                      "manifest_sha256": sha256_file(retrieval_manifest)},
+        "corpus_manifest_sha256": sha256_file(corpus_manifest),
+    }
     questions = data.load_questions(question_path)
     if args.limit is not None and args.resume is None:
         questions = questions[:args.limit]
@@ -177,9 +203,15 @@ def main(argv: list[str] | None = None,
         for key, value in agent.provenance().items():
             if manifest.get(key) != json.loads(json.dumps(value)):
                 problems.append(f"provenance {key!r} differs")
-        if manifest["model_config"]["model"] != config.model or \
-                manifest["model_config"]["max_output_tokens"] != config.max_output_tokens:
+        if manifest.get("model_config") != model_config:
             problems.append("model configuration differs")
+        recorded = manifest.get("inputs", {})
+        for name in ("questions", "retrieval"):
+            for key, digest in inputs[name].items():
+                if key != "path" and recorded.get(name, {}).get(key) != digest:
+                    problems.append(f"{name} {key} differs")
+        if recorded.get("corpus_manifest_sha256") != inputs["corpus_manifest_sha256"]:
+            problems.append("corpus manifest differs")
         if problems:
             print("error: cannot resume: " + "; ".join(problems), file=sys.stderr)
             return 2
@@ -208,18 +240,11 @@ def main(argv: list[str] | None = None,
             "condition": args.condition,
             "split": args.split,
             "started_at": started.isoformat(),
-            "model_config": {"model": config.model, "reasoning_effort": config.reasoning_effort,
-                             "max_output_tokens": config.max_output_tokens, "sampling_parameters": "none (not sent)",
-                             "options": config.options},
+            "model_config": model_config,
             "config_file": rel(args.config or CONFIGS_DIR / f"{args.condition.lower()}.json"),
             "retry_policy": "at most 1 retry, only on network or rate-limit errors; SDK auto-retry disabled",
             **agent.provenance(),
-            "inputs": {
-                "questions": {"path": rel(question_path), "sha256": sha256_file(question_path)},
-                "retrieval": {"path": rel(retrieval_path), "sha256": sha256_file(retrieval_path),
-                              "manifest_sha256": sha256_file(data.RETRIEVAL_DIR / "manifest.json")},
-                "corpus_manifest_sha256": sha256_file(data.CORPUS_PASSAGES.parent / "manifest.json"),
-            },
+            "inputs": inputs,
             "limit": args.limit,
             "question_ids": [q.id for q in questions],
             "passage_ids": {q.id: [p.passage_id for p in evidence[q.id]] for q in questions},

@@ -429,6 +429,19 @@ def test_lost_question_findings():
     assert score_run.lost_question_findings(before, after)["removed"] == ["o1: systolic murmur"]
 
 
+def test_lost_question_findings_show_the_closest_match_with_stable_ties():
+    before = reasoning_output(0)
+    after = copy.deepcopy(before)
+    finding = after["graph"]["objects"][0]
+    finding.update(label="diastolic murmur", question_quote="loud systolic murmur")
+    result = score_run.lost_question_findings(before, after)
+    assert result["pending_review"] == ["o1: systolic murmur ~ loud systolic murmur"]
+
+    finding["label"] = "soft systolic murmur"
+    result = score_run.lost_question_findings(before, after)
+    assert result["pending_review"] == ["o1: systolic murmur ~ soft systolic murmur"]
+
+
 # --------------------------------------------------------------------------- finding matching and selection rule
 
 from evidence_graph.finding_match import compare_rounds, normalize_label, text_similarity, target_descriptor  # noqa: E402

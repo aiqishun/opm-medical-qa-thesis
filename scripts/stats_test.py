@@ -5,7 +5,7 @@
         --judge experiments/judge/<test judge run> [--boot 10000] [--seed 20261129] --out-dir <dir>
 
 C4 is C3 round 0, scored offline from the C3 run. C3 uses the fewest-findings
-selection rule.
+selection rule. The judge must have evaluated these exact test runs and views.
 
 - Accuracy: paired exact McNemar tests (two-sided binomial test on the
   discordant pairs) for C1 vs C2, C2 vs C4 and C4 vs C3.
@@ -44,9 +44,11 @@ for sub in ("src", "scripts"):
 
 import score_judge  # noqa: E402
 import score_run  # noqa: E402
+from experiment.records import sha256_file  # noqa: E402
 
 PAIRS = (("C1", "C2"), ("C2", "C4"), ("C4", "C3"))
-ORDER = ("C1", "C2", "C4", "C3")
+VIEWS = {"C1": ("C1", "final"), "C2": ("C2", "final"), "C4": ("C3", "round0"), "C3": ("C3", "fewest")}
+ORDER = tuple(VIEWS)
 UNITS = ("sentence", "element", "relation")
 
 
@@ -63,7 +65,7 @@ def mcnemar_exact(a: list[bool], b: list[bool]) -> dict[str, Any]:
             "both_wrong": neither, "discordant": n, "p_value_exact_two_sided": p}
 
 
-def judge_tallies(judge_dir: Path) -> dict[str, dict[str, dict[str, list[float]]]]:
+def judge_tallies(judge_dir: Path, questions: set[str]) -> dict[str, dict[str, dict[str, list[float]]]]:
     """Per condition, metric and question: [numerator, denominator] from a judge run."""
     items = score_judge.read_json(judge_dir / "items.json")
     calls = score_judge._read_calls(judge_dir)
@@ -76,10 +78,12 @@ def judge_tallies(judge_dir: Path) -> dict[str, dict[str, dict[str, list[float]]
 
     for o in items["occurrences"]:
         cond, qid, unit = o["condition"], o["question_id"], o["unit"]
+        if cond not in VIEWS or qid not in questions:
+            raise ValueError("judge items include a condition or question outside the test runs")
         record = calls.get(o.get("input_hash")) if o.get("input_hash") else None
         judgment = record["judgment"] if record else None
         if o.get("task") and record is None:
-            continue  # not judged
+            raise ValueError("missing judge call for a test item; use score_judge.py for partial runs")
         if unit in UNITS:
             label = score_judge.item_class(o, judgment)
             add(cond, f"{unit}_strict", qid, label in ("supported", "question_correct"), 1)
@@ -149,21 +153,54 @@ def bootstrap(tallies: dict[str, dict[str, dict[str, list[float]]]], questions: 
     return result
 
 
-def system_scores(runs: dict[str, Path]) -> tuple[dict[str, dict[str, Any]], dict[str, list[bool]], list[str]]:
+def validate_manifests(runs: dict[str, Path], judge: dict[str, Any] | None = None) -> None:
+    """Check run identities before combining system answers with the judge's metrics."""
+    sources = {}
+    for label, run_dir in runs.items():
+        path = run_dir / "manifest.json"
+        manifest = score_run.read_json(path)
+        if manifest.get("condition") != label or manifest.get("split") != "test" or not manifest.get("run_id"):
+            raise ValueError(f"{path} must identify a {label} test run")
+        sources[label] = (manifest["run_id"], sha256_file(path))
+
+    if judge is None:
+        return
+    if judge.get("split") != "test" or not judge.get("run_id"):
+        raise ValueError("the judge manifest must identify a test run")
+    entries = judge.get("judged_runs", [])
+    judged = {entry.get("label"): entry for entry in entries}
+    if len(entries) != len(VIEWS) or judged.keys() != VIEWS.keys():
+        raise ValueError("the judge manifest must contain exactly one entry for each of C1, C2, C3 and C4")
+    for label, (source, view) in VIEWS.items():
+        entry = judged[label]
+        if entry.get("view") != view:
+            raise ValueError(f"the judge must use the {view} view for {label}")
+        if (entry.get("run_id"), entry.get("manifest_sha256")) != sources[source]:
+            raise ValueError(f"judge entry {label} does not match the run ID or manifest hash of {source}")
+
+
+def system_scores(
+    runs: dict[str, Path], judge: dict[str, Any] | None = None,
+) -> tuple[dict[str, dict[str, Any]], dict[str, list[bool]], list[str]]:
     """Redacted scores for the report, and per-question correctness (kept in memory only)."""
-    specs = {"C1": (runs["C1"], None), "C2": (runs["C2"], None), "C4": (runs["C3"], 0), "C3": (runs["C3"], None)}
+    validate_manifests(runs, judge)
     scores, correct = {}, {}
-    questions: list[str] | None = None
-    for cond, (run_dir, round_) in specs.items():
-        full = score_run.score_run(run_dir, round_=round_, select="fewest", redact=False)
+    questions: list[str] = []
+    for cond, (source, view) in VIEWS.items():
+        full = score_run.score_run(runs[source], round_=0 if view == "round0" else None, select="fewest", redact=False)
         ids = [e["question_id"] for e in full["per_question"]]
-        if questions is None:
+        if not questions:
             questions = ids
+            if not ids or len(ids) != len(set(ids)):
+                raise ValueError("test runs must contain a nonempty list of unique question IDs")
         if ids != questions:
             raise ValueError("runs cover different questions")
         correct[cond] = [bool(e["correct"]) for e in full["per_question"]]
         scores[cond] = score_run.redact_answers(full)
-    return scores, correct, questions or []
+    sample = judge.get("question_sample") if judge else None
+    if sample and set(sample.get("question_ids", [])) != set(questions):
+        raise ValueError("judge sample does not cover the test runs; use score_judge.py for partial runs")
+    return scores, correct, questions
 
 
 def _pct(x: float | None) -> str:
@@ -175,18 +212,20 @@ def _ci(entry: dict[str, Any] | None, pct: bool = True) -> str:
         return "—"
     f = _pct if pct else (lambda v: f"{v:+.3f}")
     lo, hi = entry["ci95"]["low"], entry["ci95"]["high"]
+    if lo is None or hi is None:
+        return "—"
     if pct and "numerator" not in entry:  # a difference
         return f"{entry['estimate'] * 100:+.1f} pp [{lo * 100:+.1f}, {hi * 100:+.1f}]"
     return f"{f(entry['estimate'])} [{f(lo)}, {f(hi)}]"
 
 
 def report(scores: dict[str, dict[str, Any]], judge: dict[str, Any], stats: dict[str, Any],
-           costs: dict[str, Any]) -> str:
+           costs: dict[str, Any], frozen_tag: str) -> str:
     """Markdown report: system summary, judge tables as in the pilot report, statistics, cost."""
     conds = [c for c in ORDER if c in scores]
     head = "| | " + " | ".join(conds) + " |\n|---|" + "---:|" * len(conds)
     lines = ["# Held-out test split: results (exploratory)", "",
-             f"{stats['questions']} questions. Frozen configuration `thesis-test-v1`. C4 = C3 round 0 (offline); "
+             f"{stats['questions']} questions. Frozen configuration `{frozen_tag}`. C4 = C3 round 0 (offline); "
              "C3 = fewest-findings selection. All statistics are **exploratory**: no correction for multiple "
              "comparisons. Reference answers do not appear in this report.", "",
              "## Answers and outputs", "", head]
@@ -281,21 +320,27 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--seed", type=int, default=20261129)
     parser.add_argument("--out-dir", type=Path, required=True)
     args = parser.parse_args(argv)
+    if args.boot <= 0:
+        parser.error("--boot must be positive")
     runs = dict((label, Path(path)) for label, _, path in (r.partition("=") for r in args.run))
-    if set(runs) != {"C1", "C2", "C3"}:
-        parser.error("give --run C1=..., C2=..., C3=...")
+    if len(args.run) != 3 or set(runs) != {"C1", "C2", "C3"}:
+        parser.error("give --run C1=..., C2=..., C3=... exactly once each")
 
-    scores, correct, questions = system_scores(runs)
-    tallies = judge_tallies(args.judge)
+    try:
+        judge_manifest = score_judge.read_json(args.judge / "manifest.json")
+        scores, correct, questions = system_scores(runs, judge_manifest)
+        tallies = judge_tallies(args.judge, set(questions))
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
     for cond in ORDER:
         tallies[cond]["accuracy"] = {q: [float(c), 1.0] for q, c in zip(questions, correct[cond])}
     stats = {
-        "note": "EXPLORATORY: 28 held-out questions; no correction for multiple comparisons.",
+        "note": f"EXPLORATORY: {len(questions)} held-out questions; no correction for multiple comparisons.",
         "questions": len(questions),
         "mcnemar": {f"{a} vs {b}": mcnemar_exact(correct[a], correct[b]) for a, b in PAIRS},
         "bootstrap": {"replicates": args.boot, "seed": args.seed, "unit": "question",
                       "interval": "95% percentile", **bootstrap(tallies, questions, args.boot, args.seed)},
-        "judge_run": args.judge.name,
+        "judge_run": judge_manifest["run_id"],
         "runs": {c: str(p) for c, p in runs.items()},
     }
     args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -312,7 +357,8 @@ def main(argv: list[str] | None = None) -> int:
     costs["judge (all calls)"] = judge["judge"]["cost_usd"]
     costs["total (C1 + C2 + C3 + judge)"] = sum(scores[c]["cost"]["estimated_cost_usd"] for c in ("C1", "C2", "C3")) \
         + judge["judge"]["cost_usd"]
-    (args.out_dir / "report.md").write_text(report(scores, judge, stats, costs), encoding="utf-8")
+    frozen_tag = judge_manifest.get("frozen_tag") or "unrecorded"
+    (args.out_dir / "report.md").write_text(report(scores, judge, stats, costs, frozen_tag), encoding="utf-8")
     for pair, m in stats["mcnemar"].items():
         print(f"McNemar {pair}: discordant {m['only_first_correct']}/{m['only_second_correct']}, "
               f"p = {m['p_value_exact_two_sided']:.3f}")
