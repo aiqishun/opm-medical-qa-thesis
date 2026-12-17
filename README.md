@@ -10,17 +10,22 @@ Repository: [aiqishun/opm-medical-qa-thesis](https://github.com/aiqishun/opm-med
 
 ## 1. Current implementation and two-week scope
 
+Status as of 17 December 2026, branch `main`.
+
 | Component | Current status |
 | --- | --- |
 | Independent thesis repository and preserved original project | Established; baseline tag `thesis-start-2026-11-11` |
 | Rule-based topic matching, predefined answers/graphs, JSON/Mermaid export | Implemented in the inherited code |
-| Existing tests | 287 passed locally at initialization; the initial GitHub Actions runs also passed |
+| Tests | 506 tests (287 at initialization); GitHub Actions passes on `main` |
 | Existing MedQA task, schemas, labels, and evaluation tools | Included; its inherited data limitations remain documented |
-| Audited development data and prospective evaluation queue | Built as `thesis-v0.1`: 20 pilot questions, 51 pending test candidates; final test not frozen |
-| Evidence, reasoning, and verification agents | Proposed; not implemented yet |
-| Evidence-linked graph contract and OPCloud handoff package | Proposed; not implemented yet |
-| OPCloud account, native format, import path, and image export | Pending inspection in the user's actual deployment |
-| New thesis experiments, results, and reviewed OPCloud figures | Pending |
+| Development data and evaluation set | `thesis-v0.1`: 20 pilot questions and 51 test candidates. `thesis-v0.2`: 28 of the candidates frozen as the evaluation set on 28 November 2026 (`data/versions/thesis-v0.2/README.md`) |
+| Evidence, reasoning, and verification agents | Implemented as condition C3 (`src/agents/c3.py`) with a deterministic controller and at most two repair rounds; single-call baselines C1 and C2 in `src/agents/`. Developed on the pilot only; configuration frozen as tag `thesis-test-v1` on 1 December 2026 |
+| Evidence-linked graph contract | Implemented: output schemas in `schemas/`, deterministic validators in `src/evidence_graph/`, per-question Mermaid export in `scripts/render_graph.py` |
+| OPCloud handoff package (Section 5) | Not implemented; the Mermaid export is the current starting point for manual modeling |
+| OPCloud account, native format, import path, and image export | No inspection result recorded yet; the import test is still marked open in Chapter 4 |
+| Experiments on the evaluation set | Complete: C1, C2 and C3 run once each with the frozen configuration; C4 is round 0 of C3. Results in `experiments/scores/test_v1/report.md` |
+| Evaluation of explanations | Complete: frozen LLM judge on the test split, the author's manual evaluation and its agreement with the judge, an exploratory cross-check with a second judge (DeepSeek; Gemini not run), and pre-registered post hoc diagnostics |
+| Reviewed OPCloud figures | Pending; `paper/figures/` is still empty |
 
 The two-week core is one fixed model, three agent roles, a bounded repair loop, a small set of controlled comparisons, selected OPCloud models, and a complete English manuscript. Broader model sweeps, fine-tuning, reinforcement learning, clinical deployment, and a general-purpose OPCloud connector are stretch work outside this core.
 
