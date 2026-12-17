@@ -4,7 +4,7 @@ An English-language master's thesis project on evidence-grounded cardiology ques
 
 **Working thesis title:** *An OPM-Guided Multi-Agent Framework for Evidence-Grounded Cardiology Question Answering*.
 
-**[Held-out results](experiments/scores/test_v1/report.md)** · [Test protocol](docs/test_phase.md) · [Offline reproduction](#11-offline-reproduction-and-baseline-demo) · [Manuscript](paper/README.md)
+**[Held-out results](experiments/scores/test_v1/report.md)** · [Test protocol](docs/test_phase.md) · [Offline reproduction](#11-offline-reproduction-and-baseline-demo) · **[Thesis PDF · 17 December 2026](paper/thesis-draft-2026-12-17.pdf)** · [LaTeX source](paper/README.md)
 
 Repository: [aiqishun/opm-medical-qa-thesis](https://github.com/aiqishun/opm-medical-qa-thesis). Source project: [opm-medical-qa](https://github.com/aiqishun/opm-medical-qa).
 
@@ -21,13 +21,13 @@ Status as of 17 December 2026, branch `main`.
 | Development data and evaluation set | `thesis-v0.1`: 20 pilot questions and 51 test candidates. `thesis-v0.2`: 28 of the candidates frozen as the evaluation set on 28 November 2026 ([review decisions](data/versions/thesis-v0.2/README.md)) |
 | Evidence, reasoning, and verification agents | Implemented as condition C3 (`src/agents/c3.py`) with a deterministic controller and at most two repair rounds; single-call baselines C1 and C2 in `src/agents/`. Developed on the pilot only; configuration frozen as tag `thesis-test-v1` on 1 December 2026 |
 | Evidence-linked graph contract | Implemented: output schemas in `schemas/`, deterministic validators in `src/evidence_graph/`, per-question Mermaid export in `scripts/render_graph.py` |
-| OPCloud handoff package (Section 5) | Not implemented; the Mermaid export is the current starting point for manual modeling |
-| OPCloud account, native format, import path, and image export | No inspection result recorded yet; the import test is still marked open in Chapter 4 |
+| OPCloud modeling | [Chapter 4, Section 4.7](paper/chapters/ch4_method.tex) documents manual construction and comparison with OPL. The study used no native file import. |
 | Experiments on the evaluation set | Complete: C1, C2 and C3 run once each with the frozen configuration; C4 is round 0 of C3. [Results and uncertainty](experiments/scores/test_v1/report.md) |
 | Evaluation of explanations | Complete: frozen LLM judge on the test split, the author's manual evaluation and its agreement with the judge, an exploratory cross-check with a second judge (DeepSeek; Gemini not run), and pre-registered post hoc diagnostics |
-| Reviewed OPCloud figures | Pending; `paper/figures/` is still empty |
+| OPCloud figures | Five [JPEGs](paper/figures/) in Chapters 2, 4 and 7, including the before-and-after pair for Case 2 |
+| Manuscript | [79-page draft](paper/thesis-draft-2026-12-17.pdf) with an abstract, eight chapters and references. The cover fields and acknowledgments remain unfinished. |
 
-The [manuscript](paper/README.md) is a draft. Chapters 4–6 still contain planning text and pilot results. For the completed experiment, use the [frozen configuration](configs/FROZEN.json) and [test protocol](docs/test_phase.md).
+[Chapter 6](paper/chapters/ch6_results.tex) reports the pilot and the 28-question evaluation separately. [Chapter 7](paper/chapters/ch7_discussion.tex) examines three cases, and [Chapter 8](paper/chapters/ch8_conclusion.tex) discusses the conclusions and future work. The [test protocol](docs/test_phase.md) links the analysis to the [frozen configuration](configs/FROZEN.json).
 
 Two follow-up studies are on separate branches. [Retrieval v2](https://github.com/aiqishun/opm-medical-qa-thesis/blob/retrieval-v2/docs/decisions/2026-12-09_retrieval_v2_development.md) reproduced the selected retrieval method on the pilot. The [evaluation extension](https://github.com/aiqishun/opm-medical-qa-thesis/blob/eval-ext-v0.3/data/review/thesis-v0.3/README.md) has a candidate review queue. The results on this page use the original 28 questions and BM25 retrieval.
 
@@ -52,14 +52,14 @@ flowchart TD
     D -->|Stop| RAW[Save all rounds and select the final output]
     RAW --> MET[Score stored outputs and compare conditions]
     RAW --> GRAPH[Export Mermaid diagrams]
-    GRAPH -.-> PACK[Planned OPCloud handoff and human review]
+    RAW -.-> PACK[Manual OPCloud modeling of selected cases]
     PACK -.-> PAPER[Thesis figures and case studies]
     MET --> PAPER
 ```
 
 This diagram follows [condition C3](docs/conditions/C3.md). All three agents see the same ten passages. The controller stops on acceptance, lack of progress, an exhausted budget or certain invalid outputs. It prefers rounds with valid verification and selects the valid output with the fewest findings, breaking ties in favor of the earlier round.
 
-Dashed arrows mark planned work. Scores use the stored machine outputs. OPCloud review is reserved for selected figures and case studies.
+Dashed arrows mark the manual illustration workflow. Scores use the stored machine outputs. The OPCloud figures illustrate selected cases.
 
 ## 4. Agent responsibilities and interfaces
 
@@ -95,72 +95,15 @@ For each selected case, the planned exporter will assemble:
 
 These files and their exporter are planned deliverables, not currently available commands. Existing raw JSON must remain unchanged when the handoff package is created.
 
-Begin OPCloud testing with a neutral model: **Document**, states **draft/reviewed**, and process **Reviewing**. Candidate review sentences are “Document can be draft or reviewed.” and “Reviewing changes Document from draft to reviewed.” They express the intended test semantics, not a claim that the deployment accepts pasted OPL.
+## 6. OPCloud workflow used in the thesis
 
-## 6. Semi-automated OPCloud integration
+The author built the diagrams manually in OPCloud. For selected cases, the author checked the generated OPL against the stored elements and relations, including their types and directions. The images in Chapter 7 come from exported model reports. The quantitative comparison uses the raw outputs throughout.
 
-### 6.1 Confirmed facts and open questions
+The [original integration plan](https://github.com/aiqishun/opm-medical-qa-thesis/blob/3dfd8af3fd2fc7c73b07eeeafb55a243dee9d5f5/README.md#6-semi-automated-opcloud-integration) describes possible future import and export routes. Native import and automatic model creation remain unverified.
 
-The [official OPCloud site](https://www.opcloud.tech/) describes web-based collaborative OPM modeling, graphical/natural-language representations, and OPCAT backward compatibility. Its [features page](https://www.opcloud.tech/features) describes modeling, checking, and simulation. These statements do not establish that our JSON can be imported, that arbitrary OPL can generate a model, or that a public model-creation API is available.
+## 7. System and case diagrams
 
-An OPCloud-specific plugin was not returned by the available plugin-directory search on 11 November 2026. That search is not exhaustive; more integrations may be available in the [plugin directory](https://chatgpt.com/plugins). No authenticated OPCloud session has been inspected for this project.
-
-| Capability to inspect in the actual account | Status |
-| --- | --- |
-| Create/save/reopen an editable model | Must be demonstrated in the deployment |
-| Native model import/export format and version | Unverified |
-| API for creating/editing models | No usable public contract established in this review |
-| Editable OPL or text-to-model input | Unverified; generated OPL does not imply reverse conversion |
-| Image/diagram export formats and scope | Unverified; inspect current export options |
-| Browser automation availability in this environment | Not established; the earlier browser connection was unavailable |
-
-### 6.2 Day-1/2 integration decision
-
-1. Record the user's actual OPCloud URL, account/deployment, access rights, and available model menus. The user handles login and any MFA.
-2. Create and save the neutral Document/Reviewing model in a new test workspace. Verify that it can be reopened without losing states or links.
-3. Inspect the actual native export and import options. If a native editable file can be exported, use that small user-created file to establish the schema/version and permissible conversion route.
-4. Test the chosen route on a duplicate model. Save, reopen, and compare element types, state ownership, endpoints, transitions, labels, and any generated OPL. Successful upload alone is not a successful semantic round trip.
-5. Record supported image export formats and whether export covers a selected diagram or the whole model. Set a two-day time box; retain guided construction if no stable import route is established.
-
-### 6.3 Route selection
-
-| Route | When to use | Human checkpoint |
-| --- | --- | --- |
-| Documented API | Only after obtaining and testing a supported API contract for this deployment | Review a new test model before applying it to thesis cases |
-| Verified native-file adapter | Only after a genuine exported sample and successful semantic round-trip test | Import into a separate model, inspect, then save/reopen |
-| Guided UI construction | Default baseline while API/file compatibility is unresolved | Construct from the element/relation tables and review every ambiguous mapping |
-
-The planned guided route would prepare element and relation tables, candidate OPL and construction steps for a human reviewer. Until the exporter exists, reviewers can inspect the raw JSON and Mermaid diagrams.
-
-OPCAT compatibility is a possible future route, not evidence that we can generate valid OPCAT files today. Do not fabricate native schemas, treat generic JSON as native, write directly to undocumented backend storage, or rely on unverified OPL paste behavior.
-
-### 6.4 Human review and return to the repository
-
-For each model, review object/process classification, state ownership, relation meaning, direction, evidence support, and applicability to the question. Record unresolved issues rather than silently completing a mechanism.
-
-Save the editable model using the actual supported format and record its stable URL/identifier if available. Preserve OPCloud-generated OPL using an available export or reviewed text copy. Export SVG/PDF if supported; otherwise use the highest practical resolution PNG or an explicitly labeled screenshot fallback. Check labels and linework at final thesis size.
-
-Proposed return artifacts:
-
-```text
-paper/figures/FIG03_case_<id>.<supported-image-extension>
-paper/figures/FIG03_caption.md
-models/opcloud/FIG03/                         # Exported editable source, if supported
-models/opcloud/FIG03/opl.reviewed.txt
-models/opcloud/FIG03/review_log.csv
-models/opcloud/FIG03/figure_metadata.json
-```
-
-Record the native extension/format, deployment/version if visible, model ID, source commit, run/case IDs, raw-output hash, reviewer/date, and whether edits changed layout or meaning. Use a stable project figure ID when OPCloud does not expose stable element IDs.
-
-## 7. Two distinct OPCloud model families
-
-1. **System/method models:** a top-level OPD for the research system and a detailed OPD for verification/repair. These explain how the proposed system works.
-2. **Question-specific mechanism models:** selected successful, repaired, and unresolved cases. These explain what the method produced for a question.
-
-Start with four to six final OPDs: system overview, repair detail, a supported success case, a before/after repair pair, and an optional failure case. A before/after pair counts as two figures if presented separately. Freeze selection criteria before final diagram polishing and retain failures to explain limitations.
-
-Semantic edits made in OPCloud are human assistance. Keep both the raw and reviewed versions. Quantitative claims about the automated method use raw outputs; a separate human-assisted analysis may evaluate the reviewed models and report editing time. Improving a paper figure must not retrospectively improve the automated system's score.
+[Figure 4.1](paper/figures/architecture.jpg) shows the processing stages and the repair loop. [Figure 7.1](paper/figures/case1_r0.jpg) illustrates an evidence gap in Case 1. Figure 7.2 compares [round 0](paper/figures/case2_r0.jpg) with [selected round 2](paper/figures/case2_r2.jpg) for Case 2. The [discussion](paper/chapters/ch7_discussion.tex) explains why adding relations did not necessarily improve grounding.
 
 ## 8. Data and experiment protocol
 
@@ -203,18 +146,15 @@ This schedule records the plan made on 11 November 2026 in Tokyo. Section 1 trac
 
 Write and maintain references daily from Day 1. Do not postpone all writing until experiments finish. If native OPCloud automation is unresolved on Day 2, use guided construction; if experimentation expands, cut optional models/ablations before sacrificing reproducibility or inventing results. Report an inconclusive or negative finding honestly.
 
-## 10. Planned figures and evidence
+## 10. Figures in the December draft
 
-| Figure ID | Content | Source and treatment |
+| Figure | Description | Source |
 | --- | --- | --- |
-| FIG01 | System-level OPM workflow | Human-reviewed OPCloud system model |
-| FIG02 | Verification and repair detail | Human-reviewed OPCloud detail model |
-| FIG03 | Evidence-supported success case | Raw output plus separately tracked OPCloud review |
-| FIG04–05 | Before/after repair | Preserve actual machine versions and any later human edits |
-| FIG06, optional | Unresolved failure | Document why repair or evidence was insufficient |
-| Additional charts | Accuracy, support, repair, time/token comparisons | Generated from frozen experiment outputs with plotting scripts |
-
-Maintain one figure manifest linking each image/caption to the source model, commit, run, case and review record. OPCloud diagrams and numerical charts serve different purposes and should be generated by the appropriate tools.
+| 2.1 | Minimal OPM example | [OPCloud diagram](paper/figures/opm_example.jpg) and OPL in [Chapter 2](paper/chapters/ch2_related_work.tex) |
+| 3.1 | Development pilot and evaluation pool | TikZ in [Chapter 3](paper/chapters/ch3_problem_and_data.tex) |
+| 4.1 | System architecture | [OPCloud diagram](paper/figures/architecture.jpg) |
+| 7.1 | Case 1 | [Round 0](paper/figures/case1_r0.jpg) |
+| 7.2 | Case 2 | [Round 0](paper/figures/case2_r0.jpg) and [round 2](paper/figures/case2_r2.jpg) |
 
 ## 11. Offline reproduction and baseline demo
 
@@ -253,13 +193,11 @@ The renderer writes Markdown to `outputs/graphs/<run_id>/`. The QA demo uses the
 | `references/conference/` | Inherited papers/reports; exact correspondence to the final published version still needs checking |
 | `docs/` | Origin, data audit, methods, test protocol and decisions |
 
-### Remaining work for the manuscript and figures
+### Remaining manuscript checks
 
-- [ ] Reconcile the Chapter 4 freeze status and the planned OPCloud workflow with the implementation.
-- [ ] Update Chapter 5 with the actual manual sample and paired tests. Separate the pilot and held-out results in Chapter 6.
-- [ ] Verify the neutral model's save/reopen and import/export options before choosing an OPCloud route.
-- [ ] Prepare selected cases, review the OPDs and record figure provenance.
-- [ ] Complete the discussion, conclusion, abstract and acknowledgments, verify citations and render the English thesis.
+- [ ] Fill in the Japanese title, author, supervisor and other required cover fields.
+- [ ] Write the acknowledgments and check references marked for review in [ref.bib](paper/ref.bib).
+- [ ] Check the final page numbering, cross-references, tables and figures in the submission build.
 
 Keep the local environment, textbook text, derived vectors, full retrieval judge calls and manual evaluation spreadsheets outside version control. Share the manifests, passage IDs and aggregate scores needed to verify the analysis.
 

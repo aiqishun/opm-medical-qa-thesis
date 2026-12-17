@@ -2,7 +2,7 @@
 \label{chap:results}
 \updateheader{Chapter 6. Results}
 
-\todo{Progress draft: the evaluation set has not been run. Section~\ref{sec:pilot_results} reports development-pilot results of all conditions. The remaining sections will report the comparisons on the evaluation set planned in Chapter~\ref{chap:setup}.}
+This chapter first summarizes the development pilot (Section~\ref{sec:pilot_results}) and then reports the results on the 28 evaluation questions, which were run once with the frozen configuration \texttt{thesis-test-v1}. All comparisons are exploratory (Section~\ref{sec:statistics}): estimates are given with 95\% bootstrap intervals over questions, and no correction for multiple comparisons is applied. Rates are pooled over all items of all questions; the intervals resample questions.
 
 %==============================================================================
 % 写作时间：Day 4。只写"是什么"，解释"为什么"放到 Ch7。
@@ -87,25 +87,263 @@ The full system cost \$2.75 for the 20 questions, \$0.053 to \$0.221 per questio
 
 \section{Main Comparison}
 \label{sec:main_results}
-\todo{Main table: accuracy, support, consistency, cost for C1--C4 with confidence intervals.}
+
+All four conditions produced a valid output for every evaluation question; there were no abstentions, invalid outputs, or API failures. Every cited passage belonged to $E_q$, every question span was found verbatim in the stem, and every graph of C2, C3, and C4 passed all structural checks and contained a valid support path. Table~\ref{tab:main} summarizes the main measures.
+
+\begin{table}[H]
+\centering
+\caption{Results on the 28 evaluation questions. Supported-element rates are strict (Section~\ref{sec:metrics}). Brackets give 95\% bootstrap intervals over questions.}
+\label{tab:main}
+\small
+\begin{tabular}{l c c c c}
+\toprule
+ & C1 & C2 & C4 & C3 \\
+\midrule
+Accuracy & 24/28 & 22/28 & 25/28 & 25/28 \\
+ & {\footnotesize [71.4, 96.4]} & {\footnotesize [64.3, 92.9]} & {\footnotesize [78.5, 100]} & {\footnotesize [78.5, 100]} \\
+Supported sentences (\%) & 59.0 & 57.1 & 57.6 & 58.2 \\
+ & {\footnotesize [50.9, 67.2]} & {\footnotesize [50.0, 64.7]} & {\footnotesize [51.0, 64.5]} & {\footnotesize [51.7, 64.8]} \\
+Supported elements (\%) & -- & 68.7 & 68.8 & 65.0 \\
+ & & {\footnotesize [60.7, 76.8]} & {\footnotesize [61.1, 76.2]} & {\footnotesize [57.5, 72.1]} \\
+Supported relations (\%) & -- & 34.2 & 30.2 & 28.4 \\
+ & & {\footnotesize [23.3, 45.9]} & {\footnotesize [21.0, 39.9]} & {\footnotesize [20.1, 37.0]} \\
+Key-finding coverage (\%) & 62.0 & 67.1 & 71.8 & 71.8 \\
+ & {\footnotesize [54.7, 69.3]} & {\footnotesize [60.6, 73.9]} & {\footnotesize [65.1, 78.8]} & {\footnotesize [65.1, 78.8]} \\
+Answer--graph consistency & -- & 28/28 & 28/28 & 28/28 \\
+Cost per question (USD) & 0.011 & 0.029 & 0.065 & 0.145 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Accuracy ranged from 78.6\% (C2) to 89.3\% (C3 and C4). The differences were small and rested on a few questions (Table~\ref{tab:mcnemar}): C1 answered two questions correctly that C2 answered incorrectly, C3 and C4 each answered three questions correctly that C2 answered incorrectly, and C3 and C4 gave the same answers. None of the exact McNemar tests indicated a difference, and every paired bootstrap interval for accuracy included zero at one end or both.
+
+\begin{table}[H]
+\centering
+\caption{Paired comparison of accuracy (exact two-sided McNemar test).}
+\label{tab:mcnemar}
+\small
+\begin{tabular}{l c c c c c}
+\toprule
+Pair & Both correct & Only first & Only second & Both wrong & $p$ \\
+\midrule
+C1 vs.\ C2 & 22 & 2 & 0 & 4 & 0.50 \\
+C2 vs.\ C3 & 22 & 0 & 3 & 3 & 0.25 \\
+C2 vs.\ C4 & 22 & 0 & 3 & 3 & 0.25 \\
+C4 vs.\ C3 & 25 & 0 & 0 & 3 & 1.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Evidence Support and Answer--Graph Consistency}
 \label{sec:support_results}
-\todo{Write this section.}
+
+Table~\ref{tab:grounding_test} shows how the outputs were grounded, and Table~\ref{tab:paired} the paired differences that correspond to the research questions.
+
+\begin{table}[H]
+\centering
+\caption{Grounding profile on the evaluation set: share (\%) of items grounded in the question / in passages / in neither, with the number of items.}
+\label{tab:grounding_test}
+\small
+\begin{tabular}{l c c c c}
+\toprule
+ & C1 & C2 & C4 & C3 \\
+\midrule
+Sentences & 30 / 30 / 39 & 32 / 29 / 40 & 32 / 28 / 40 & 32 / 28 / 40 \\
+ & {\footnotesize $n=122$} & {\footnotesize $n=133$} & {\footnotesize $n=144$} & {\footnotesize $n=146$} \\
+Elements & -- & 45 / 25 / 31 & 46 / 24 / 31 & 43 / 23 / 35 \\
+ & & {\footnotesize $n=281$} & {\footnotesize $n=301$} & {\footnotesize $n=331$} \\
+Relations & -- & 5 / 35 / 60 & 4 / 32 / 64 & 4 / 29 / 67 \\
+ & & {\footnotesize $n=193$} & {\footnotesize $n=199$} & {\footnotesize $n=229$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Paired differences in percentage points with 95\% bootstrap intervals (10{,}000 resamples of questions). The RQ2 comparison C3 $-$ C2 is decomposed into C4 $-$ C2 (separation of roles) and C3 $-$ C4 (repair, RQ3). Intervals that exclude zero are marked with an asterisk.}
+\label{tab:paired}
+\small
+\begin{tabular}{l c c c c}
+\toprule
+ & RQ1 & RQ2 & \multicolumn{2}{c}{Decomposition of RQ2} \\
+\cmidrule(lr){4-5}
+Measure & C2 $-$ C1 & C3 $-$ C2 & C4 $-$ C2 & C3 $-$ C4 (RQ3) \\
+\midrule
+Accuracy & $-7.1$ {\footnotesize [$-17.9$, 0.0]} & $+10.7$ {\footnotesize [0.0, 25.0]} & $+10.7$ {\footnotesize [0.0, 25.0]} & 0.0 \\
+Supported sentences & $-1.9$ {\footnotesize [$-6.7$, 2.8]} & $+1.1$ {\footnotesize [$-3.5$, 5.4]} & $+0.5$ {\footnotesize [$-4.3$, 5.0]} & $+0.6$ {\footnotesize [$-0.9$, 2.4]} \\
+Supported elements & -- & $-3.7$ {\footnotesize [$-10.0$, 2.4]} & $+0.1$ {\footnotesize [$-5.2$, 5.4]} & $-3.8$ {\footnotesize [$-6.8$, $-1.1$]}* \\
+Supported relations & -- & $-5.8$ {\footnotesize [$-13.9$, 1.9]} & $-4.0$ {\footnotesize [$-12.0$, 3.5]} & $-1.8$ {\footnotesize [$-5.6$, 2.0]} \\
+Key-finding coverage & $+5.1$ {\footnotesize [1.4, 9.3]}* & $+4.6$ {\footnotesize [1.3, 8.9]}* & $+4.6$ {\footnotesize [1.3, 8.9]}* & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Explanation sentences (RQ1).} About 40\% of the explanation sentences cited no source in every condition, and the share of supported sentences was between 57\% and 59\%. Adding the graph (C2) did not change the grounding of the explanation ($-1.9$ points, interval including zero).
+
+\paragraph{Graph relations (RQ2).} In all graph conditions, most relations were grounded as \emph{none}: 60\% in C2, 64\% in C4, and 67\% in C3. Only 28--34\% of the relations were supported by their cited passages. The full system did not increase this share over the single agent (C3 $-$ C2: $-5.8$ points, interval including zero), and neither of its two parts did: the separation of roles changed it by $-4.0$ points and repair by $-1.8$ points, both with intervals including zero. For graph elements, the full system was 3.7 points below the single agent; this difference came entirely from repair.
+
+\paragraph{Passages that were cited.} When an item cited passages, the judge almost always labeled it \emph{supported}: \emph{not supported} was assigned to no sentence and to at most 1.6\% of the relations of any condition, and \emph{partially supported} to at most 5\%. The unsupported content of the outputs was thus content without a cited source, not content with a wrong citation.
+
+\paragraph{Coverage.} Key-finding coverage was the only measure that increased consistently: from 62.0\% (C1) to 67.1\% (C2) and 71.8\% (C3 and C4), and both increases had intervals that excluded zero. The gain of the full system over the single agent (4.6 points) came entirely from the separation of roles: C3 and C4 covered exactly the same findings.
+
+\paragraph{Answer--graph consistency.} For all 84 graphs, the judge named the system's own answer as the option that the support path supported best, without seeing that answer. Because the answer element at the end of the path usually names the selected option, this result alone says little about the reasoning on the path; Section~\ref{sec:posthoc_results} examines it further. Together with the structural checks, this measure did not distinguish the conditions.
 
 \section{Effect of Verification and Repair}
 \label{sec:repair_results}
-% C3 vs C4：修复成功数、回退数（修复后反而变差）、额外成本。
-\todo{Write this section.}
+
+Every evaluation question entered repair: the Verification Agent raised at least one finding for each round-0 graph, whereas 3 of the 20 pilot questions had been accepted at round 0. Table~\ref{tab:repair_test} summarizes the repair loop.
+
+\begin{table}[H]
+\centering
+\caption{Verification and repair on the evaluation set (C3, 28 questions).}
+\label{tab:repair_test}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.5\linewidth} >{\raggedright\arraybackslash}X}
+\toprule
+Item & Result \\
+\midrule
+Stopping reason & accepted 6, no progress 18, budget exhausted 4 \\
+Repair rounds used (1 / 2) & 18 / 10 \\
+Findings per question in round 0 / 1 / 2 & 2.71 / 2.32 / 2.30 \\
+Questions without findings in round 0 / 1 / 2 & 0 of 28 / 5 of 28 / 1 of 10 \\
+Selected round (0 / 1 / 2) & 13 / 10 / 5 \\
+Answer changes (correct $\to$ incorrect / incorrect $\to$ correct) & 0 / 0 \\
+Invalid agent outputs & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Repair reduced the mean number of findings from 2.71 to about 2.3 and resolved all findings for six questions, but it changed no answer. Under the selection rule, the round-0 output was returned for 13 questions. Where a repaired graph was returned, it tended to contain more ungrounded content: the share of elements grounded as \emph{none} rose from 30.9\% (C4) to 34.7\% (C3), and the supported-element rate fell by 3.8 points, the only difference between C3 and C4 whose interval excluded zero. The share of \emph{none} relations rose from 64.3\% to 66.8\%. In absolute numbers, summed over the 28 questions, repair reduced the verifier's findings in the returned outputs from 76 to 47 and increased the number of strictly supported relations from 60 to 65, but it increased the number of relations without any source from 128 to 153. Repair thus resolved some of the problems that the verifier reported, but most of the relations it added had no source, so that the graphs became larger rather than better grounded.
+
+Scored with the last round as output (Section~\ref{sec:controller}), C3 answered 24 of the 28 questions correctly instead of 25: in one question, a repair round changed a correct answer to an incorrect one, and the selection rule returned an earlier round. Under the last-round rule, 36.5\% of the elements and 66.1\% of the relations were grounded as \emph{none}, against 34.7\% and 66.8\% under the selection rule. From round 0 to round 1, 59 findings were resolved, 14 persisted, and 48 were new; from round 1 to round 2, the numbers were 20, 6, and 17. Three pairs remained pending (Section~\ref{sec:metrics}). Most new findings concerned relation semantics (35), followed by evidence support (17) and answer consistency (13). Against the repair instructions, the returned output of one question no longer contained a question finding (a cardiac murmur); under the last-round rule, this happened in two questions. No add-evidence finding lacked candidate passages or named a passage outside $E_q$, and no contribution of the Evidence Agent was flagged as copied.
 
 \section{Cost and Latency}
 \label{sec:cost_results}
-\todo{Write this section.}
+
+Table~\ref{tab:cost_test} reports the cost of each condition per question. Latency is the sum of the latencies of the calls, which were made one after another.
+
+\begin{table}[H]
+\centering
+\caption{Mean cost per evaluation question.}
+\label{tab:cost_test}
+\small
+\begin{tabular}{l c c c c}
+\toprule
+ & C1 & C2 & C4 & C3 \\
+\midrule
+Model calls & 1 & 1 & 3 & 5.7 \\
+Input tokens & 3{,}656 & 6{,}329 & 16{,}494 & 37{,}148 \\
+Output tokens (incl.\ reasoning) & 330 & 1{,}671 & 3{,}224 & 7{,}033 \\
+Latency (s) & 7.3 & 22.6 & 56.6 & 120.9 \\
+Cost (USD) & 0.011 & 0.029 & 0.065 & 0.145 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The full system cost about 14 times as much as C1 and 5 times as much as C2 per question, and repair alone more than doubled the cost of C4. The system runs on the evaluation set cost \$5.17 in total, and the judge \$11.85 for 1{,}596 calls.
 
 \section{Human Evaluation}
 \label{sec:human_results}
-\todo{Write this section.}
+
+The author labeled 136 passage-grounded items and 30 question-grounded items from 10 evaluation questions, following the protocol of Section~\ref{sec:human_eval}. Table~\ref{tab:agreement} reports the agreement with the judge, and Table~\ref{tab:confusion} the confusion matrix for support.
+
+\begin{table}[H]
+\centering
+\caption{Agreement between the author and the judge. The second block excludes the five support items that were discussed with an AI assistant before labeling.}
+\label{tab:agreement}
+\small
+\begin{tabular}{l c c c}
+\toprule
+Task & $n$ & Raw agreement & Cohen's $\kappa$ \\
+\midrule
+Support, three labels & 136 & 88.2\% & 0.53 \\
+Support, supported vs.\ other & 136 & 89.0\% & 0.55 \\
+Restatement & 30 & 93.3\% & 0.00 \\
+\midrule
+Support, three labels (excl.\ discussed) & 131 & 89.3\% & 0.56 \\
+Support, supported vs.\ other (excl.\ discussed) & 131 & 89.3\% & 0.55 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Support labels of the author (rows) and the judge (columns), all 136 items.}
+\label{tab:confusion}
+\small
+\begin{tabular}{l c c c c}
+\toprule
+ & Supported & Partially & Not supported & Total \\
+\midrule
+Supported & 109 & 3 & 1 & 113 \\
+Partially supported & 10 & 10 & 1 & 21 \\
+Not supported & 1 & 0 & 1 & 2 \\
+\midrule
+Total & 120 & 13 & 3 & 136 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Raw agreement on support was 88--89\%, with $\kappa$ of about 0.55, which indicates moderate agreement beyond chance. Excluding the five discussed items changed these values by at most 0.03. The disagreements had a direction: of the 16 items on which the labels differed, the judge was more lenient in 11 (mostly \emph{supported} where the author chose \emph{partially supported}) and stricter in 4. The author labeled 83\% of the items \emph{supported}, the judge 88\%. The judge's support rates may therefore be slightly too high; because the same judge was applied to all conditions, this affects comparisons between them less than the absolute rates. Several of the lenient judgments concerned relations that the passages described as a manifestation or an association rather than as cause and effect, for example right ventricular overload listed among the findings of pulmonary hypertension.
+
+For restatement, the judge labeled all 30 items \emph{correct}, while the author labeled two of them \emph{incorrect}, so that $\kappa$ is zero by definition despite 93\% raw agreement. This sample cannot show whether the judge detects incorrect restatements.
+
+\paragraph{Cross-provider check.} DeepSeek-V4-Pro returned a valid judgment for 164 of the 166 items; two responses exceeded the length limit of the reason field and were excluded. Table~\ref{tab:crosscheck} compares the three raters on the 134 support items with a valid judgment from both models.
+
+\begin{table}[H]
+\centering
+\caption{Agreement among the author and the two judges on 134 support items (three labels). The second column excludes the five items discussed with an AI assistant.}
+\label{tab:crosscheck}
+\small
+\begin{tabular}{l c c}
+\toprule
+Pair & All items ($n=134$) & Excl.\ discussed ($n=129$) \\
+\midrule
+gpt-6.2-astra vs.\ author & 88.1\% ($\kappa = 0.53$) & 89.1\% ($\kappa = 0.56$) \\
+DeepSeek-V4-Pro vs.\ author & 87.3\% ($\kappa = 0.57$) & 88.4\% ($\kappa = 0.59$) \\
+gpt-6.2-astra vs.\ DeepSeek-V4-Pro & 91.8\% ($\kappa = 0.68$) & 91.5\% ($\kappa = 0.66$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The second judge agreed with the author about as well as the first, and the two judges agreed more with each other than either did with the author. All three raters agreed on 112 of the 134 items. On 11 items, the two judges agreed with each other against the author; on 5, only DeepSeek agreed with the author, and on 6, only gpt-6.2-astra. Of the 23 items that the author did not label \emph{supported}, DeepSeek labeled 8 \emph{supported}, all of them among the 11 that gpt-6.2-astra had accepted. In the other direction, DeepSeek was stricter than gpt-6.2-astra: of the 111 items that the author labeled \emph{supported}, it labeled 8 otherwise, against 4 for gpt-6.2-astra, mostly relations, either because the relation type claims more than the passage states (for example, that a pulmonary embolism changes the lungs) or because a detail taken from the question was not in the passage, which the instructions exempt. For restatement, DeepSeek also labeled all 30 items \emph{correct}. The check cost about \$0.17.
+
+\section{Post-hoc Diagnostic Analyses}
+\label{sec:posthoc_results}
+
+The analyses in this section were not planned before the experiments. They were specified in a decision record before they were run, use only the stored outputs and the frozen judge, and are exploratory.
+
+\paragraph{Support along the answer path.} Each graph marks a support path from a question finding to the answer element. Counting each relation on this path once and applying the strict labels of the judge, only 2 of the 28 support paths of C3 were supported in every relation, 15 in some relations, and 11 in none; for C4 the numbers were 2, 14, and 12. The pattern was the same for correct answers: of the 25 questions that C3 answered correctly, 2 paths were fully supported, 13 partly, and 10 not at all. Of the 94 relations on the support paths of C4, 55 cited no source.
+
+\paragraph{Where the evidence for uncited relations is.} For each of these 55 relations, the frozen support judge was asked, first, whether any of the ten passages retrieved for the question supported it, and, for the remaining relations, whether any of the ten passages retrieved from the whole corpus with the relation's own wording as the query supported it. Table~\ref{tab:source_audit} shows the result.
+
+\begin{table}[H]
+\centering
+\caption{Evidence for the 55 relations on the support paths of C4 that cited no source.}
+\label{tab:source_audit}
+\small
+\begin{tabular}{l c c c}
+\toprule
+Category & Relations & Supported & Partially supported \\
+\midrule
+Support among the ten retrieved passages, not cited & 22 & 4 & 18 \\
+Support found only with a query built from the relation & 29 & 19 & 10 \\
+No support found & 4 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For 22 relations, the retrieved passages contained at least partial support, but mostly only partial: a passage named the drug class but not the drug, or described the complication but not its cause. For 29 relations, a query built from the relation found support that the query built from the whole question had missed; in 31 of the 33 relations that reached this step, the newly retrieved passages did not overlap with the original ten. Only 4 relations found no support, and in at least two of them the relation itself was modeled incorrectly, for example the left ventricle as the instrument of an echocardiogram. These labels come from the same judge that was found to be somewhat lenient (Section~\ref{sec:human_results}), and they were not checked by a human; the strictly supported counts (4 and 19) are the more conservative reading.
+
+\paragraph{Answer--graph consistency without the answer label.} To test whether the judge identified the answer only from the label of the answer element, the path judgments were repeated with this label replaced by a placeholder. The judge still named the system's answer for 76 of the 84 graphs (C2: 24, C4: 26, C3: 26); for the other 8, it named no option, and it never named a different option. For comparison, a simple word overlap between the label of the answer element and the four options, without any model, identified the selected option for 74 of the 84 graphs. The answer label alone thus suffices to recover the answer in most graphs, but the rest of the path also points to it.
+
+\paragraph{The two cases of Chapter~\ref{chap:discussion}.} The question of Case~1 was answered correctly in all conditions, and the question of Case~2 incorrectly in all conditions.
 
 \section{Chapter Summary}
 \label{sec:ch6_summary}
-\todo{Write this section.}
+
+On the 28 evaluation questions, all conditions answered 79--89\% of the questions correctly, with no difference that the sample could establish. All outputs were structurally valid, and every graph's support path pointed to the system's answer. About 40\% of the explanation sentences and 60--67\% of the graph relations cited no source; cited passages, in contrast, nearly always supported what they were cited for. The graph and the separation of roles each increased the coverage of key findings by about five points, but neither increased the share of supported content. Repair changed no answer, slightly reduced the grounding of the graph elements, and more than doubled the cost. The judge agreed moderately with the author and tended to be more lenient. A post-hoc audit found at least partial support for 51 of the 55 uncited relations on the answer paths of C4: 22 among the retrieved passages and 29 only with a query built from the relation itself. These results are interpreted in Chapter~\ref{chap:discussion}.
+% 数字来源：experiments/scores/test_v1/{report.md, stats.json, score_C*.json, manual_agreement.json}（main 26d0a85）。
+% 事后诊断：docs/decisions（8a5ed4a），结果 c92daa5（experiments/scores/test_v1/posthoc_*）。字面对照按仓库停用词表为 74/84。
+% C3 − C2 的区间：用 scripts/stats_test.py 的 judge_tallies/bootstrap（同一种子 20261129、同一题目顺序）补算；
+% C4 − C2 复现结果与 stats.json 完全一致。待 Claude Code 把 (C2, C3) 加进 PAIRS 后提交。

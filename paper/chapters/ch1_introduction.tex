@@ -3,8 +3,9 @@
 \updateheader{Chapter 1. Introduction}
 
 %==============================================================================
-% 进度稿版本（2026-11-28）。实验结果出来后需要更新 1.6 Contributions。
-% 会议论文的数字（0.398 等）是作者的前期工作，引用时必须注明出处。
+% 2026-12-02：1.6 Contributions 已按测试结果更新。会议论文引用仍是 TODO。
+% 2026-12-04：会议论文正式版（MLMI 2026）报告的是 200 例人工审核和 20 例元素级审核；
+% 543 张图、0.398 等数字来自会议项目的草稿和自动审核，正式版里没有，正文已注明"未收入正式论文"。
 %==============================================================================
 
 \section{Background}
@@ -16,9 +17,9 @@ Retrieval-augmented generation addresses part of this problem by giving the mode
 
 A second line of work structures the reasoning process itself. Multi-agent frameworks assign different roles to several LLM instances, for example domain experts who discuss a question~\cite{tang_medagents_2024}, or agents that combine knowledge retrieval with collaborative reasoning~\cite{li_kacr_2025,tan_graphdx_2026}. These systems can improve accuracy and expose intermediate steps, but the number of agents is not in itself a guarantee that each step is supported or that the final answer is consistent with the stated reasoning.
 
-Explanations in cardiology often describe a mechanism: a cause leads to a pathological process, which changes the state of an organ and produces the findings in the question. The Object-Process Methodology (OPM) is a conceptual modeling language that represents systems through \emph{objects}, \emph{processes} that transform them, and the \emph{states} that objects can take~\cite{dori_opm_2016,iso_19450_2015}. Its graphical diagrams are paired with equivalent natural-language sentences. These properties make OPM a candidate representation for medical explanations that can be read by humans and checked by programs. For example, an aortic valve (object) can be linked to a calcification process that changes it from \emph{normal} to \emph{stenotic} (states), and the stenotic valve can in turn be linked to the obstruction of left ventricular outflow.
+Explanations in cardiology often describe a mechanism: a cause leads to a pathological process, which changes the state of an organ and produces the findings in the question. The Object-Process Methodology (OPM) is a conceptual modeling language that represents systems through \emph{objects}, \emph{processes} that transform them, and the \emph{states} that objects can take~\cite{dori_opm_2016,iso_19450_2015}. Its graphical diagrams are paired with equivalent natural-language sentences. These properties make OPM a candidate representation for medical explanations that can be read by humans and checked by programs, and OPM has recently been combined with LLMs for question answering~\cite{kang_ncai_2025}. For example, an aortic valve (object) can be linked to a calcification process that changes it from \emph{normal} to \emph{stenotic} (states), and the stenotic valve can in turn be linked to the obstruction of left ventricular outflow.
 
-In earlier work, the author built a prototype that answers cardiology questions and exports an OPM-style graph for each answer \todo{cite the author's conference paper}. On 543 generated graphs, the graphs were structurally valid, but only about 40\% of graph labels could be matched to the text of the question, answer, explanation or knowledge entry (overall grounding rate 0.398), and answer--graph consistency was similarly moderate. A manual check of 20 cases found that most graphs were at least partially relevant, but only 4 provided a fully explanatory path, and the most frequent error was a mismatch between the question and the selected topic. These findings motivate this thesis: a well-formed graph is not yet a supported explanation.
+In earlier work~\cite{qi_opm_audit_2026}, the author built a preliminary pipeline that matches a cardiology question to a topic of a prototype OPM knowledge base and constructs an OPM-style reasoning path from that topic. In a manual audit of 200 MedQA samples, filtering the candidate topics with an LLM raised the share of samples kept as cardiology questions from 56\% to 88\%, but the share in which the selected topic matched the primary tested concept rose only from 3\% to 6\%. In an element-level audit of 20 samples, the generated objects, processes, states, and relations agreed only weakly with the expected mechanism, and not at all for processes, states, and relations when the topic did not match; relations were the hardest element. An automatic audit of 543 graphs of the same prototype, carried out during that project but not included in the published paper, found all graphs structurally valid, but only about 40\% of graph labels could be matched to the text of the question, answer, explanation, or knowledge entry (overall grounding rate 0.398). These findings motivate this thesis: a well-formed graph is not yet a supported explanation.
 
 \section{Problem Statement}
 \label{sec:problem_statement}
@@ -27,7 +28,7 @@ This thesis addresses three problems in producing explanations for cardiology qu
 
 The first problem is that \textbf{explanations are not linked to evidence}. In the earlier prototype, each graph was a stored template for a topic, and nothing in the graph indicated which source supported a given object, process, or relation. Retrieval-augmented systems can supply evidence, but without an explicit link between each explanatory element and its source, a reader cannot verify the explanation element by element.
 
-The second problem is that \textbf{the explanation may not support the selected answer}. A graph can describe a plausible mechanism that is related to the question but does not lead to the chosen option, or that leads to a different option. Such answer--graph inconsistency was the dominant failure mode in the earlier work.
+The second problem is that \textbf{the explanation may not support the selected answer}. A graph can describe a plausible mechanism that is related to the question but does not lead to the chosen option, or that leads to a different option. In the earlier work, the graph came from the topic matched to the question, and a mismatched topic was the most frequent error; a graph built for the wrong topic cannot explain the selected answer.
 
 The third problem is that \textbf{errors are difficult to locate and correct}. A single-pass generator produces the answer and its explanation at once. If one relation is unsupported or one state is attached to the wrong object, the usual remedies are to accept the error or to regenerate everything, which may introduce new errors.
 
@@ -39,7 +40,7 @@ Formally, given a multiple-choice question, its options, and a fixed evidence co
 The main research question of this thesis is:
 
 \begin{quote}
-\emph{Under comparable model and inference-budget conditions, does evidence-linked OPM construction with targeted verification improve the evidence support of explanations and the consistency between answer and graph, while preserving answer accuracy?}
+\emph{Using the same model and the same retrieved evidence, does evidence-linked OPM construction with targeted verification improve the evidence support of explanations and the consistency between answer and graph, while preserving answer accuracy?}
 \end{quote}
 
 It is divided into three sub-questions, each of which corresponds to a comparison in Chapter~\ref{chap:setup}.
@@ -78,10 +79,10 @@ Table~\ref{tab:prior_vs_thesis} separates the components inherited from the conf
 \toprule
 Inherited from the conference prototype & Developed in this thesis \\
 \midrule
-Rule-based topic matching over 21 hand-built cardiology topics & Question-specific graph construction by an LLM \\
+Topic matching over 21 hand-built cardiology topics, with LLM-supervised filtering & Question-specific graph construction by an LLM \\
 Stored answers and graphs per topic & Evidence-linked graph contract with state ownership and typed relations \\
-Heuristic graph-quality audit (structure, grounding, consistency) & Evidence, reasoning and verification agents with bounded repair \\
-20-case manual sanity check & Audited data protocol and a frozen evaluation set (Chapter~\ref{chap:problem_data}) \\
+Manual audit of topic correctness (200 samples) and of OPM elements (20 samples)~\cite{qi_opm_audit_2026}; automatic graph-quality audit (unpublished) & Evidence, reasoning and verification agents with bounded repair \\
+ & Audited data protocol and a frozen evaluation set (Chapter~\ref{chap:problem_data}) \\
 JSON and Mermaid export & Controlled comparison of four system conditions; semi-automated OPCloud modeling workflow \\
 \bottomrule
 \end{tabularx}
@@ -92,16 +93,15 @@ Results of the conference prototype are cited as prior work and are not reported
 \section{Contributions}
 \label{sec:contributions}
 
-The intended contributions of this thesis are as follows.
+The contributions of this thesis are as follows.
 
 \begin{enumerate}
   \item \textbf{An audited data protocol} for cardiology question answering on MedQA, including an audit of the inherited benchmark, content-based identifiers, answer isolation, and a frozen evaluation set selected without access to answers (Chapter~\ref{chap:problem_data}).
-  \item \textbf{An evidence-linked OPM representation} for medical explanations, with explicit state ownership, a constrained relation vocabulary, and element-level evidence references (Chapter~\ref{chap:method}).
-  \item \textbf{A bounded verification and repair mechanism} that combines deterministic validators with semantic verification and returns localized repair requests (Chapter~\ref{chap:method}).
-  \item \textbf{A controlled evaluation} that separates the effect of the representation, of role separation, and of repair, and reports cost alongside quality (Chapters~\ref{chap:setup} and~\ref{chap:results}).
+  \item \textbf{An evidence-linked OPM representation} for medical explanations, with explicit state ownership, a constrained relation vocabulary, and element-level evidence references (Chapter~\ref{chap:method}). Every graph produced in the evaluation passed all structural checks, and the representation made the absence of evidence visible for each element and relation.
+  \item \textbf{A bounded verification and repair mechanism} that combines deterministic validators with semantic verification and returns localized repair requests (Chapter~\ref{chap:method}), together with an analysis of why it did not improve grounding: its findings could be resolved by adding content for which no evidence was available (Chapter~\ref{chap:discussion}).
+  \item \textbf{A controlled evaluation} that separates the effect of the representation, of role separation, and of repair, and reports cost alongside quality (Chapters~\ref{chap:setup} and~\ref{chap:results}). It shows that the graph and role separation increased the coverage of the case findings, that none of the components increased evidence support, and that most of the reasoning rested on the model's knowledge rather than on the retrieved passages.
 \end{enumerate}
 
-\todo{Revise after the experiments: state which contributions the results support, and how strongly.}
 
 \section{Organization of the Thesis}
 \label{sec:organization}

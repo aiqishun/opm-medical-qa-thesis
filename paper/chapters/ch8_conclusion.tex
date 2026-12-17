@@ -3,18 +3,48 @@
 \updateheader{Chapter 8. Conclusion and Future Work}
 
 %==============================================================================
-% 写作时间：Day 5。参照学长 Ch6：回顾问题 → 方法 → 主要发现 → 贡献；
-% Future Work 与 Ch7 的局限一一对应。
+% 2026-12-02 初稿。Future Work 与第7章的局限一一对应。
 %==============================================================================
 
 \section{Conclusion}
 \label{sec:conclusion}
-\todo{Problem, approach, key findings, contributions.}
+
+Large language models answer medical examination questions with high accuracy, but their explanations do not show which statements rest on the question, which on a source, and which on the model's own knowledge. This thesis asked whether an explicit, evidence-linked representation of the reasoning, built and checked by separate agents, makes such explanations better supported by evidence and more consistent with the answer, without reducing accuracy.
+
+To answer this question, the thesis defined an evidence-linked OPM graph, in which every object, process, state, and relation is grounded in the question, in cited textbook passages, or explicitly in neither, and deterministic validators that check its structure. It built a full system with an Evidence Agent, a Reasoning Agent, and a Verification Agent, coordinated by a controller with at most two rounds of localized repair, and compared it with a single call that produces a free-text explanation (C1), a single call that produces the graph (C2), and the full system without repair (C4). All conditions used the same model and the same ten passages retrieved from 18 medical textbooks. The evaluation set of 28 cardiology questions from MedQA was selected and frozen before any experiment, and the outputs were assessed by deterministic checks, by an LLM judge that was validated with a negative control, and by the author on a sample.
+
+The results were as follows.
+\begin{itemize}
+  \item Accuracy was 79--89\% in all conditions, without a difference that the sample could establish.
+  \item All graphs were structurally valid, and the support path of every graph pointed to the selected answer, whereas the graphs of the earlier prototype came from stored topics that often did not match the question.
+  \item About 40\% of the explanation sentences and 60--67\% of the relations in the graphs cited no source. Cited passages, in contrast, nearly always supported what they were cited for.
+  \item The graph and the separation of roles each increased the coverage of the key findings of the case by about five percentage points, but neither increased the share of supported content.
+  \item Verification found problems in every graph, but repair changed no answer, reduced the grounding of the graph elements, and more than doubled the cost.
+  \item The judge agreed moderately with the author ($\kappa \approx 0.55$) and tended to accept a listed manifestation as support for a causal relation. A judge from another provider showed the same agreement and much of the same tendency, so the tendency is not specific to one provider.
+\end{itemize}
+
+The answer to the main research question is therefore largely negative: with the same model and the same evidence, the evidence-linked graph and targeted verification preserved accuracy and made the reasoning more complete and more transparent, but they did not make it better supported by evidence. Even for correct answers, the reasoning path from the findings to the answer was rarely supported in every step. The graph made these gaps visible element by element. A post-hoc audit of the uncited relations on the answer paths found at least partial support for 51 of 55 of them: for 29 only when the relation itself was used as the query, and for 22 among the passages that had been retrieved but not cited. The main limit therefore appears to lie in retrieval with the whole question as the query, rather than in the absence of evidence from the corpus, with uncited partial evidence as a second factor.
+
+The thesis makes four contributions. It provides an audited and documented data protocol for cardiology questions from MedQA, with an evaluation set that was frozen before any experiment. It defines an evidence-linked OPM representation whose grounding can be checked element by element, and shows that a language model can produce it reliably: every graph in the evaluation passed every structural check. It reports a controlled comparison that separates the effects of the representation, of role separation, and of repair, together with their cost. And it documents, with a development history and a negative result, why bounded self-repair driven by an LLM verifier did not improve grounding: the verifier's findings could be resolved by adding content for which no evidence was available.
 
 \section{Future Work}
 \label{sec:future_work}
-\todo{One subsection or paragraph per limitation in Chapter~\ref{chap:discussion}.}
+
+Each direction below corresponds to a limitation discussed in Chapter~\ref{chap:discussion}.
+
+\paragraph{Retrieval driven by the graph.} The most direct extension is to let the graph guide retrieval: each ungrounded relation defines a query for the mechanism it states, and the Evidence Agent searches for that mechanism rather than for the vocabulary of the whole stem. The post-hoc audit, in which such queries found support for 29 of 55 uncited relations, suggests that this could close a large part of the gap; whether it does so when the system itself issues the queries and cites the results must be tested in a new, prospectively frozen experiment.
+
+\paragraph{Repair aimed at grounding.} Repair should be rewarded for grounding, not only for resolving findings. The selection rule could prefer the round with the most supported relations, and the verifier could be restricted to findings that a passage in the evidence set can resolve, so that repair adds evidence rather than content.
+
+\paragraph{A discriminating consistency measure.} Answer--graph consistency as measured here did not distinguish the conditions. A stronger measure would ask whether the graph also explains why the most plausible alternative is wrong, as the verifier did, or whether the judge can reconstruct the answer from the graph alone.
+
+\paragraph{A larger evaluation and more models.} A larger evaluation set, drawn from the training split under the same protocol or from other specialties, repeated runs, and models from other providers for both the system and the judge would show which of the results generalize.
+
+\paragraph{Clinical evaluation.} Evaluation by clinicians would show whether the graphs are clinically correct and whether they help a reader to check an answer, which is the purpose of the representation.
+
+\paragraph{Full OPM and tool integration.} Hierarchical refinement through in-zooming, and an automatic import of the graphs into OPCloud, would allow larger mechanisms to be modeled and reviewed in the standard tool.
 
 \section{Closing Remarks}
 \label{sec:closing}
-\todo{Short closing paragraph.}
+
+A correct answer with an explanation that cannot be checked is of limited use in medicine. The evidence-linked graph developed in this thesis did not make the explanations better supported, but it made it possible to see, for every step of the reasoning, whether it was supported at all. The finding that most of the reasoning rested on the model's own knowledge, even when the answer was correct, is itself a reason to make this visible, and the representation provides a basis for future systems that search for the evidence the reasoning needs.
