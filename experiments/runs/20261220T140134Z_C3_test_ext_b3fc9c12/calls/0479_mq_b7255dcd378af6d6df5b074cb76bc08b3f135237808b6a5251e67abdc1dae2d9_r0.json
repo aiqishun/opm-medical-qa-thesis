@@ -1,0 +1,59 @@
+{
+  "agent": "reasoning",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 479,
+  "condition": "C3",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 15.656,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c3_reasoning_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c3_reasoning/system.md",
+      "sha256": "7937167caeb6e787786c1135854176b8eef81fa0b5aa675dea9dc67a4490d874"
+    },
+    "user": {
+      "path": "prompts/c3_reasoning/user.md",
+      "sha256": "e4ab67a9ea7fcdce5d7264c08023691a878ae984e4330850aca75723ddfa696f"
+    }
+  },
+  "question_id": "mq_b7255dcd378af6d6df5b074cb76bc08b3f135237808b6a5251e67abdc1dae2d9",
+  "raw_text": "{\n  \"answer\": \"C\",\n  \"explanation\": [\n    {\n      \"sentence\": \"The patient has sensorineural deafness and a history of syncope with apparent seizures.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"sensorineural deafness\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"This combination points to Jervell and Lange-Nielsen syndrome, an inherited potassium-channel disorder that causes sensorineural deafness and congenital long QT syndrome.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Delayed ventricular repolarization prolongs the QT interval and predisposes to torsades de pointes, a ventricular arrhythmia that can cause syncope.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:012168\", \"InternalMed_Harrison:012548\"]\n    },\n    {\n      \"sentence\": \"Transient cerebral hypoperfusion during an arrhythmia can produce jerking movements that mimic a seizure.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Dysfunctional potassium channels in Jervell and Lange-Nielsen syndrome\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Sensorineural deafness\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"sensorineural deafness\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"QT interval\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012132\"]\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Episodes of syncope and apparent seizures\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"episodes of syncope and what seems to be seizures\",\n        \"passage_ids\": []\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Disruption of cochlear potassium homeostasis\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Delay of ventricular repolarization\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012168\"]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Torsades de pointes\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012548\"]\n      },\n      {\n        \"id\": \"p4\",\n        \"label\": \"Transient cerebral hypoperfusion during arrhythmia\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Prolonged QT interval\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:001996\", \"InternalMed_Harrison:012168\"]\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o1\",\n        \"target_id\": \"p1\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"result\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"o2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012168\"]\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012168\", \"InternalMed_Harrison:012548\"]\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"p4\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r7\",\n        \"type\": \"result\",\n        \"source_id\": \"p4\",\n        \"target_id\": \"o4\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"answer_element_id\": \"s1\",\n    \"support_path\": [\"o2\", \"r2\", \"p1\", \"r1\", \"o1\", \"r3\", \"p2\", \"r4\", \"s1\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "7937167caeb6e787786c1135854176b8eef81fa0b5aa675dea9dc67a4490d874",
+    "user": "984358c2529eb4fef123a1256428eaaf6f8e032afb0bb3dead92f9b4a59ad88f"
+  },
+  "response_id": "resp_0987448b412fc060016b27fb044f0c87d0b62b2d356488d458",
+  "round": 0,
+  "run_id": "20261220T140134Z_C3_test_ext_b3fc9c12",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 15.656,
+  "usage": {
+    "cached_input_tokens": 3480,
+    "input_tokens": 6725,
+    "output_tokens": 1352,
+    "reasoning_tokens": 0
+  }
+}

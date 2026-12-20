@@ -1,0 +1,59 @@
+{
+  "agent": "reasoning",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 356,
+  "condition": "C3",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 27.129,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c3_reasoning_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c3_reasoning/system.md",
+      "sha256": "7937167caeb6e787786c1135854176b8eef81fa0b5aa675dea9dc67a4490d874"
+    },
+    "user": {
+      "path": "prompts/c3_reasoning/user.md",
+      "sha256": "e4ab67a9ea7fcdce5d7264c08023691a878ae984e4330850aca75723ddfa696f"
+    }
+  },
+  "question_id": "mq_425ed6935e25013b3bda23aede1372e796f2432a7728ae7c827f2c6d0cd7ab21",
+  "raw_text": "{\n  \"answer\": \"A\",\n  \"explanation\": [\n    {\n      \"sentence\": \"The patient has sudden dyspnea, pleuritic chest pain, an oxygen saturation of 87%, and a positive D-dimer.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"His current oxygen saturation is at 87% and D-dimer results are positive.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"This pattern raises suspicion for acute pulmonary embolism, but the stem does not report the CT result.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"He is wheeled in for a CT scan.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"The passages illustrate that pulmonary embolism can present with acute dyspnea, pleuritic pain, and hypoxemia and can be confirmed by CT pulmonary angiography.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Anatomy_Gray:000380\", \"Pharmacology_Katzung:002520\"]\n    },\n    {\n      \"sentence\": \"The key finding that changes management is a hemorrhagic stroke just two weeks earlier.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"2 weeks ago for a hemorrhagic stroke\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"That recent intracranial bleed makes therapeutic anticoagulation with heparin, fondaparinux, or warfarin unsafe in this exam scenario.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"If pulmonary embolism is confirmed and anticoagulation cannot be given, a Greenfield inferior vena cava filter can intercept further emboli from the lower extremities without treating the embolus already in the lungs.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Intracranial bleeding site\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Systemic anticoagulant\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Lower-extremity venous thrombus\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pharmacology_Katzung:002520\"]\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Oxygen saturation\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"oxygen saturation\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o5\",\n        \"label\": \"Greenfield inferior vena cava filter\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Intracranial rebleeding under anticoagulant exposure\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Anticoagulant suppression of thrombus propagation\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Pulmonary embolization\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Anatomy_Gray:000380\", \"Pharmacology_Katzung:002520\"]\n      },\n      {\n        \"id\": \"p4\",\n        \"label\": \"Mechanical interception of embolizing thrombus in the inferior vena cava\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Recently hemorrhagic\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"2 weeks ago for a hemorrhagic stroke\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Rebleeding\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s3\",\n        \"label\": \"At risk of propagation or embolization\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s4\",\n        \"label\": \"Propagation inhibited\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s5\",\n        \"label\": \"87%\",\n        \"owner_object_id\": \"o4\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"oxygen saturation is at 87%\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s6\",\n        \"label\": \"Embolizing fragment trapped before reaching the lungs\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"input_state\",\n        \"source_id\": \"s1\",\n        \"target_id\": \"p1\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o2\",\n        \"target_id\": \"p1\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o2\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"input_state\",\n        \"source_id\": \"s3\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s4\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r7\",\n        \"type\": \"consumption\",\n        \"source_id\": \"o3\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r8\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"s5\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pharmacology_Katzung:002520\"]\n      },\n      {\n        \"id\": \"r9\",\n        \"type\": \"input_state\",\n        \"source_id\": \"s3\",\n        \"target_id\": \"p4\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r10\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p4\",\n        \"target_id\": \"s6\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r11\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o5\",\n        \"target_id\": \"p4\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"answer_element_id\": \"o5\",\n    \"support_path\": [\"s1\", \"r1\", \"p1\", \"r3\", \"o2\", \"r4\", \"p2\", \"r5\", \"s3\", \"r9\", \"p4\", \"r11\", \"o5\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "7937167caeb6e787786c1135854176b8eef81fa0b5aa675dea9dc67a4490d874",
+    "user": "67b4de0aae9bfbeed040fb0458a539c0ce282d17f8473f5c7d0dc38ea5f0379c"
+  },
+  "response_id": "resp_0492caf0527ed410016b27f3dab63087d086ed0782832d8259",
+  "round": 0,
+  "run_id": "20261220T140134Z_C3_test_ext_b3fc9c12",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 27.129,
+  "usage": {
+    "cached_input_tokens": 3480,
+    "input_tokens": 6231,
+    "output_tokens": 2377,
+    "reasoning_tokens": 257
+  }
+}

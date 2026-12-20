@@ -1,0 +1,59 @@
+{
+  "agent": "reasoning",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 498,
+  "condition": "C3",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 24.968,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c3_reasoning_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c3_reasoning/system.md",
+      "sha256": "7937167caeb6e787786c1135854176b8eef81fa0b5aa675dea9dc67a4490d874"
+    },
+    "user": {
+      "path": "prompts/c3_reasoning/user.md",
+      "sha256": "e4ab67a9ea7fcdce5d7264c08023691a878ae984e4330850aca75723ddfa696f"
+    }
+  },
+  "question_id": "mq_a03ecef05920486932d75b501bacd02afe82ab5e08972d7851544c07b4711f36",
+  "raw_text": "{\n  \"answer\": \"A\",\n  \"explanation\": [\n    {\n      \"sentence\": \"She had an untreated sore throat three weeks earlier and now has an elevated antistreptolysin O titer, fever, and subcutaneous nodules.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"Three weeks ago, she had a sore throat that resolved without treatment.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"This presentation is consistent with acute rheumatic fever, and the apical systolic murmur and pleuritic chest pain suggest carditis during the acute episode.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"The normal post-treatment echocardiogram argues against residual valvular disease but does not exclude earlier carditis.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"For rheumatic fever with carditis but no residual valve disease, intramuscular benzathine penicillin G is given every four weeks for 10 years after the last attack or until age 21, whichever is longer.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:017497\", \"Pediatrics_Nelson:002050\"]\n    },\n    {\n      \"sentence\": \"At age 14, a 10-year course extends to about age 24, so stopping at age 21 would be too early.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Apical systolic murmur\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"A soft early systolic murmur is heard best at the apex in the left lateral position.\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Heart\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"echocardiography of the heart\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Risk of recurrent rheumatic fever\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:017497\"]\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Intramuscular benzathine penicillin G\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:002050\"]\n      },\n      {\n        \"id\": \"o5\",\n        \"label\": \"Subcutaneous nodules\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"several subcutaneous nodules on the elbows and wrist bilaterally\",\n        \"passage_ids\": []\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Acute rheumatic fever\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Acute rheumatic carditis\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Resolution of cardiac involvement\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:002050\"]\n      },\n      {\n        \"id\": \"p4\",\n        \"label\": \"Secondary prophylaxis with intramuscular benzathine penicillin every four weeks for 10 years\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:017497\", \"Pediatrics_Nelson:002050\"]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Inflamed during the acute episode\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Normal on follow-up echocardiography\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"An echocardiography of the heart done 14 days later shows no abnormalities.\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s3\",\n        \"label\": \"Elevated after acute rheumatic fever\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:017497\"]\n      },\n      {\n        \"id\": \"s4\",\n        \"label\": \"Reduced during secondary prophylaxis\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:017497\"]\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:002050\"]\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"result\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"o1\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"input_state\",\n        \"source_id\": \"s1\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:002050\"]\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:017497\"]\n      },\n      {\n        \"id\": \"r7\",\n        \"type\": \"input_state\",\n        \"source_id\": \"s3\",\n        \"target_id\": \"p4\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:017497\"]\n      },\n      {\n        \"id\": \"r8\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p4\",\n        \"target_id\": \"s4\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:017497\"]\n      },\n      {\n        \"id\": \"r9\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o4\",\n        \"target_id\": \"p4\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:017497\", \"Pediatrics_Nelson:002050\"]\n      },\n      {\n        \"id\": \"r10\",\n        \"type\": \"result\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"o5\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"answer_element_id\": \"p4\",\n    \"support_path\": [\"s2\", \"r5\", \"p3\", \"r4\", \"s1\", \"r3\", \"p2\", \"r1\", \"p1\", \"r6\", \"s3\", \"r7\", \"p4\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "7937167caeb6e787786c1135854176b8eef81fa0b5aa675dea9dc67a4490d874",
+    "user": "7be636a7c21f23fbff01ae43c503862334ce4b909ca638febcb5c6a29b3b4fa2"
+  },
+  "response_id": "resp_0a67bf67eb8c39cd016b27fc0171e887d08a9104df740389b3",
+  "round": 0,
+  "run_id": "20261220T140134Z_C3_test_ext_b3fc9c12",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 24.968,
+  "usage": {
+    "cached_input_tokens": 3480,
+    "input_tokens": 7309,
+    "output_tokens": 2153,
+    "reasoning_tokens": 148
+  }
+}

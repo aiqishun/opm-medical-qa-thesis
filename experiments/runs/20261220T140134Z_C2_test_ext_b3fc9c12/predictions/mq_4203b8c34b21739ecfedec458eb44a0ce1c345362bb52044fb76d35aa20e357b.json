@@ -1,0 +1,235 @@
+{
+  "answer": "D",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "D",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a scratchy sound best heard along the left sternal border",
+        "sentence": "The patient's chest pain worsens with deep inspiration, and auscultation reveals a scratchy sound along the left sternal border."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Surgery_Schwartz:003699"
+        ],
+        "question_quote": null,
+        "sentence": "Pleuritic chest pain and a scratchy pericardial friction rub are characteristic of acute pericarditis."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Diffuse ST elevation with PR depression reinforces the diagnosis of pericarditis."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The dilated, poorly contracting left ventricle indicates concomitant myocardial involvement, making this myopericarditis rather than isolated pericarditis."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Coxsackievirus B, an enterovirus in the picornavirus family, is the classic cause of viral myopericarditis among the listed options."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o1",
+      "objects": [
+        {
+          "grounding": "none",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Picornavirus (Coxsackievirus B)",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Left ventricle",
+          "passage_ids": [],
+          "question_quote": "left ventricular chamber enlargement with contractile dysfunction"
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": true,
+          "label": "Scratchy left sternal border sound",
+          "passage_ids": [],
+          "question_quote": "a scratchy sound best heard along the left sternal border"
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "ECG ST segments and PR interval",
+          "passage_ids": [],
+          "question_quote": "diffuse ST-elevations with depressed PR interval"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Viral infection",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Myocardial inflammation",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Pericardial inflammation",
+          "passage_ids": [
+            "Surgery_Schwartz:003699"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "Surgery_Schwartz:003699"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "o3",
+          "type": "result"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s2",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Dilated with impaired contraction",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "left ventricular chamber enlargement with contractile dysfunction"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Diffuse ST elevation with PR depression",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "diffuse ST-elevations with depressed PR interval"
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r4",
+        "p2",
+        "r2",
+        "p1",
+        "r1",
+        "o1"
+      ]
+    }
+  },
+  "question_id": "mq_4203b8c34b21739ecfedec458eb44a0ce1c345362bb52044fb76d35aa20e357b",
+  "run_id": "20261220T140134Z_C2_test_ext_b3fc9c12",
+  "validity": "valid"
+}

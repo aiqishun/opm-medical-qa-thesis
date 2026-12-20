@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 83,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 21.447,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_7668af029964e3513f5cf2ddce6c0cbba624303813a2dfd57bea2f76fd2f80ac",
+  "raw_text": "{\n  \"answer\": \"A\",\n  \"explanation\": [\n    {\n      \"sentence\": \"A midsystolic click followed by a late-systolic crescendo murmur at the apex is characteristic of mitral valve prolapse.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"First_Aid_Step1:000178\"]\n    },\n    {\n      \"sentence\": \"In this patient, standing abruptly makes the click occur earlier and the murmur louder.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"After the patient stands up suddenly, the click is heard during early systole and the intensity of the murmur increases.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Standing decreases left ventricular volume, so the mitral leaflets prolapse and tense the chordae earlier in systole.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:012921\", \"First_Aid_Step1:000178\"]\n    },\n    {\n      \"sentence\": \"Dermatan sulfate accumulation in the mitral leaflets is a feature of myxomatous degeneration, which makes the leaflets prone to prolapse.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Mitral leaflets\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step1:000178\"]\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Apical click–murmur complex\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"a mid-systolic click and a grade 3/6, late-systolic, crescendo murmur that is best heard at the cardiac apex\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Left ventricular volume\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012921\"]\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Dermatan sulfate deposition in mitral leaflets\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Myxomatous degeneration of the mitral leaflets\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step1:000178\"]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Systolic mitral leaflet prolapse with chordal tensing and regurgitation\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step1:000178\", \"Pediatrics_Nelson:001992\"]\n      },\n      {\n        \"id\": \"p4\",\n        \"label\": \"Standing-induced decrease in left ventricular filling\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012921\"]\n      },\n      {\n        \"id\": \"p5\",\n        \"label\": \"Earlier, accentuated mitral leaflet prolapse on standing\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012921\"]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Midsystolic click with late-systolic crescendo murmur\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"a mid-systolic click and a grade 3/6, late-systolic, crescendo murmur\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Earlier click and louder murmur after sudden standing\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"After the patient stands up suddenly, the click is heard during early systole and the intensity of the murmur increases.\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s3\",\n        \"label\": \"Reduced on standing\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012921\"]\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"effect\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"o1\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step1:000178\"]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step1:000178\"]\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p4\",\n        \"target_id\": \"s3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012921\"]\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p4\",\n        \"target_id\": \"p5\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012921\"]\n      },\n      {\n        \"id\": \"r7\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"p5\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r8\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p5\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"answer_element_id\": \"p1\",\n    \"support_path\": [\"s2\", \"r8\", \"p5\", \"r7\", \"p2\", \"r2\", \"p1\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "c96ec31a5793141c97ebf70b4b2db32dc8d02a8f91a87b98a9f26011ac0b70ca"
+  },
+  "response_id": "resp_0a4684852adbc4f6016b27e58abef487d0a37685496436ec7a",
+  "round": 0,
+  "run_id": "20261220T140134Z_C2_test_ext_b3fc9c12",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 21.447,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 6100,
+    "output_tokens": 1882,
+    "reasoning_tokens": 198
+  }
+}

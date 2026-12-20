@@ -1,0 +1,1085 @@
+{
+  "answer": "B",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 0,
+    "last_round": 1,
+    "repair_rounds_used": 1,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "B",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "InternalMed_Harrison:001932",
+            "InternalMed_Harrison:013098",
+            "InternalMed_Harrison:013082",
+            "InternalMed_Harrison:001942",
+            "First_Aid_Step2:000006",
+            "Surgery_Schwartz:003706",
+            "InternalMed_Harrison:012082"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage describes the abrupt halt in filling and the inspiratory fall in mitral inflow as features of constriction, but does not establish that the halt itself produces the respiratory change.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage links Kussmaul’s sign to constrictive pericarditis but does not identify the abrupt halt in early diastolic filling as its direct cause.",
+            "source": "verifier",
+            "target_id": "r4",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Pericardiectomy excises constricting pericardial tissue rather than using up the pericardium as modeled by this consumption relation.",
+            "source": "verifier",
+            "target_id": "r8",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path relies on the inspiratory fall in mitral inflow alone, which can also occur in tamponade, and omits the calcification and catheterization findings that together support chronic constriction and the choice of surgery.",
+            "source": "verifier",
+            "target_id": "p2",
+            "target_known": true
+          }
+        ],
+        "n_findings": 4,
+        "output": {
+          "answer": "B",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "he was diagnosed with pulmonary tuberculosis and is currently receiving therapy",
+              "sentence": "The patient is receiving treatment for pulmonary tuberculosis and has jugular venous distention and bilateral pretibial edema."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a 40% decrease in the velocity of peak diastolic blood flow across the mitral valve during inspiration",
+              "sentence": "His jugular venous pressure rises with inspiration, and imaging and catheterization show calcification over the cardiac silhouette, a 40% inspiratory fall in peak mitral inflow velocity, and a right ventricular dip-and-plateau waveform."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Surgery_Schwartz:003706",
+                "InternalMed_Harrison:013098"
+              ],
+              "question_quote": null,
+              "sentence": "The calcification and marked respiratory variation in mitral inflow favor constrictive pericarditis over restrictive cardiomyopathy, while the dip-and-plateau waveform reflects rapid early filling that abruptly stops."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Pericardiectomy is the definitive treatment for symptomatic chronic calcific constriction because it removes the rigid pericardium and relieves the mechanical limitation on ventricular filling."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Colchicine can treat pericardial inflammation but does not reverse established calcific constriction."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p2",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Pericardium",
+                "passage_ids": [
+                  "Surgery_Schwartz:003706"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Mitral inflow velocity",
+                "passage_ids": [],
+                "question_quote": "velocity of peak diastolic blood flow across the mitral valve"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Right ventricular diastolic pressure tracing",
+                "passage_ids": [],
+                "question_quote": "right ventricular diastolic pressure with characteristic dip-and-plateau waveform"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Jugular venous pressure",
+                "passage_ids": [],
+                "question_quote": "jugular venous pressure"
+              },
+              {
+                "grounding": "passages",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Ventricular filling",
+                "passage_ids": [
+                  "InternalMed_Harrison:013098"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Pericardial constriction abruptly limits diastolic filling",
+                "passage_ids": [
+                  "InternalMed_Harrison:013098",
+                  "Surgery_Schwartz:003706"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Pericardiectomy",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:013098",
+                  "Surgery_Schwartz:003706"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:013098"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "Surgery_Schwartz:003706"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "First_Aid_Step2:000006"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:013098"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s5",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s6",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p2",
+                "type": "consumption"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Calcific and constricting",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "Surgery_Schwartz:003706"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Peak diastolic velocity decreases 40% with inspiration",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "a 40% decrease in the velocity of peak diastolic blood flow across the mitral valve during inspiration"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Elevated diastolic pressure with a dip-and-plateau waveform",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "elevated right ventricular diastolic pressure with characteristic dip-and-plateau waveform"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Rises with inspiration",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "The jugular venous pressure rises with inspiration."
+              },
+              {
+                "grounding": "passages",
+                "id": "s5",
+                "is_question_finding": false,
+                "label": "Mechanically limited in early diastole",
+                "owner_object_id": "o5",
+                "passage_ids": [
+                  "InternalMed_Harrison:013098"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s6",
+                "is_question_finding": false,
+                "label": "Relieved of pericardial constraint",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r2",
+              "p1",
+              "r5",
+              "s5",
+              "r6",
+              "p2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s2",
+            "label": "Peak diastolic velocity decreases 40% with inspiration",
+            "question_quote": "a 40% decrease in the velocity of peak diastolic blood flow across the mitral valve during inspiration"
+          },
+          {
+            "id": "s3",
+            "label": "Elevated diastolic pressure with a dip-and-plateau waveform",
+            "question_quote": "elevated right ventricular diastolic pressure with characteristic dip-and-plateau waveform"
+          },
+          {
+            "id": "s4",
+            "label": "Rises with inspiration",
+            "question_quote": "The jugular venous pressure rises with inspiration."
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "B",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Ventricular filling is an activity, but the graph models it as the object that owns the mechanically constrained and relieved states.",
+            "source": "verifier",
+            "target_id": "o5",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The input-state relation treats a radiographic observation as the condition pericardiectomy directly changes, rather than the physical condition of the rigid, calcified pericardium.",
+            "source": "verifier",
+            "target_id": "r8",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "Surgery_Schwartz:003706"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The relation is ungrounded even though the Schwartz passage states that pericardial calcification can be visible on chest radiography.",
+            "source": "verifier",
+            "target_id": "r10",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path reaches the selected operation through the radiographic calcification finding but bypasses the mechanical limitation on ventricular filling that explains why the operation is indicated.",
+            "source": "verifier",
+            "target_id": "p2",
+            "target_known": true
+          }
+        ],
+        "n_findings": 4,
+        "output": {
+          "answer": "B",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "he was diagnosed with pulmonary tuberculosis and is currently receiving therapy",
+              "sentence": "The patient is receiving treatment for pulmonary tuberculosis and has jugular venous distention and bilateral pretibial edema."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a 40% decrease in the velocity of peak diastolic blood flow across the mitral valve during inspiration",
+              "sentence": "His jugular venous pressure rises with inspiration, and imaging and catheterization show calcification over the cardiac silhouette, a 40% inspiratory fall in peak mitral inflow velocity, and a right ventricular dip-and-plateau waveform."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Surgery_Schwartz:003706",
+                "InternalMed_Harrison:013098"
+              ],
+              "question_quote": null,
+              "sentence": "The calcification and marked respiratory variation in mitral inflow favor constrictive pericarditis over restrictive cardiomyopathy, while the dip-and-plateau waveform reflects rapid early filling that abruptly stops."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Pericardiectomy is the definitive treatment for symptomatic chronic calcific constriction because it removes the rigid pericardium and relieves the mechanical limitation on ventricular filling."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Colchicine can treat pericardial inflammation but does not reverse established calcific constriction."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p2",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Pericardium",
+                "passage_ids": [
+                  "Surgery_Schwartz:003706"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Mitral inflow velocity",
+                "passage_ids": [],
+                "question_quote": "velocity of peak diastolic blood flow across the mitral valve"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Right ventricular diastolic pressure tracing",
+                "passage_ids": [],
+                "question_quote": "right ventricular diastolic pressure with characteristic dip-and-plateau waveform"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Jugular venous pressure",
+                "passage_ids": [],
+                "question_quote": "jugular venous pressure"
+              },
+              {
+                "grounding": "passages",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Ventricular filling",
+                "passage_ids": [
+                  "InternalMed_Harrison:013098"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Pericardial constriction",
+                "passage_ids": [
+                  "InternalMed_Harrison:013098",
+                  "Surgery_Schwartz:003706"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Pericardiectomy to excise the rigid pericardium",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Fibrotic stiffening and calcification of the pericardium",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:013098",
+                  "Surgery_Schwartz:003706"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:013098"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "Surgery_Schwartz:003706"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "First_Aid_Step2:000006"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:013098"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s5",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s6",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s7",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r10",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r11",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p1",
+                "type": "invocation"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Calcification visible over the left cardiac silhouette",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "calcifications over the left cardiac silhouette"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Peak diastolic velocity decreases 40% with inspiration",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "a 40% decrease in the velocity of peak diastolic blood flow across the mitral valve during inspiration"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Elevated diastolic pressure with a dip-and-plateau waveform",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "elevated right ventricular diastolic pressure with characteristic dip-and-plateau waveform"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Rises with inspiration",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "The jugular venous pressure rises with inspiration."
+              },
+              {
+                "grounding": "passages",
+                "id": "s5",
+                "is_question_finding": false,
+                "label": "Mechanically limited in early diastole",
+                "owner_object_id": "o5",
+                "passage_ids": [
+                  "InternalMed_Harrison:013098"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s6",
+                "is_question_finding": false,
+                "label": "Relieved of pericardial constraint",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s7",
+                "is_question_finding": false,
+                "label": "Constraining calcified tissue excised",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s3",
+              "r3",
+              "p1",
+              "r11",
+              "p3",
+              "r10",
+              "s1",
+              "r8",
+              "p2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Calcification visible over the left cardiac silhouette",
+            "question_quote": "calcifications over the left cardiac silhouette"
+          },
+          {
+            "id": "s2",
+            "label": "Peak diastolic velocity decreases 40% with inspiration",
+            "question_quote": "a 40% decrease in the velocity of peak diastolic blood flow across the mitral valve during inspiration"
+          },
+          {
+            "id": "s3",
+            "label": "Elevated diastolic pressure with a dip-and-plateau waveform",
+            "question_quote": "elevated right ventricular diastolic pressure with characteristic dip-and-plateau waveform"
+          },
+          {
+            "id": "s4",
+            "label": "Rises with inspiration",
+            "question_quote": "The jugular venous pressure rises with inspiration."
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 5,
+  "output": {
+    "answer": "B",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "he was diagnosed with pulmonary tuberculosis and is currently receiving therapy",
+        "sentence": "The patient is receiving treatment for pulmonary tuberculosis and has jugular venous distention and bilateral pretibial edema."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a 40% decrease in the velocity of peak diastolic blood flow across the mitral valve during inspiration",
+        "sentence": "His jugular venous pressure rises with inspiration, and imaging and catheterization show calcification over the cardiac silhouette, a 40% inspiratory fall in peak mitral inflow velocity, and a right ventricular dip-and-plateau waveform."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Surgery_Schwartz:003706",
+          "InternalMed_Harrison:013098"
+        ],
+        "question_quote": null,
+        "sentence": "The calcification and marked respiratory variation in mitral inflow favor constrictive pericarditis over restrictive cardiomyopathy, while the dip-and-plateau waveform reflects rapid early filling that abruptly stops."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Pericardiectomy is the definitive treatment for symptomatic chronic calcific constriction because it removes the rigid pericardium and relieves the mechanical limitation on ventricular filling."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Colchicine can treat pericardial inflammation but does not reverse established calcific constriction."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p2",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Pericardium",
+          "passage_ids": [
+            "Surgery_Schwartz:003706"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Mitral inflow velocity",
+          "passage_ids": [],
+          "question_quote": "velocity of peak diastolic blood flow across the mitral valve"
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Right ventricular diastolic pressure tracing",
+          "passage_ids": [],
+          "question_quote": "right ventricular diastolic pressure with characteristic dip-and-plateau waveform"
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Jugular venous pressure",
+          "passage_ids": [],
+          "question_quote": "jugular venous pressure"
+        },
+        {
+          "grounding": "passages",
+          "id": "o5",
+          "is_question_finding": false,
+          "label": "Ventricular filling",
+          "passage_ids": [
+            "InternalMed_Harrison:013098"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Pericardial constriction abruptly limits diastolic filling",
+          "passage_ids": [
+            "InternalMed_Harrison:013098",
+            "Surgery_Schwartz:003706"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Pericardiectomy",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:013098",
+            "Surgery_Schwartz:003706"
+          ],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:013098"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "Surgery_Schwartz:003706"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "First_Aid_Step2:000006"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "InternalMed_Harrison:013098"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s5",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s5",
+          "target_id": "p2",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s6",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r8",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p2",
+          "type": "consumption"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Calcific and constricting",
+          "owner_object_id": "o1",
+          "passage_ids": [
+            "Surgery_Schwartz:003706"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Peak diastolic velocity decreases 40% with inspiration",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "a 40% decrease in the velocity of peak diastolic blood flow across the mitral valve during inspiration"
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Elevated diastolic pressure with a dip-and-plateau waveform",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "elevated right ventricular diastolic pressure with characteristic dip-and-plateau waveform"
+        },
+        {
+          "grounding": "question",
+          "id": "s4",
+          "is_question_finding": true,
+          "label": "Rises with inspiration",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "The jugular venous pressure rises with inspiration."
+        },
+        {
+          "grounding": "passages",
+          "id": "s5",
+          "is_question_finding": false,
+          "label": "Mechanically limited in early diastole",
+          "owner_object_id": "o5",
+          "passage_ids": [
+            "InternalMed_Harrison:013098"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "s6",
+          "is_question_finding": false,
+          "label": "Relieved of pericardial constraint",
+          "owner_object_id": "o5",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s2",
+        "r2",
+        "p1",
+        "r5",
+        "s5",
+        "r6",
+        "p2"
+      ]
+    }
+  },
+  "question_id": "mq_d2093843964f7684fb0b922e829fc55775d574aa67a6c80cefc2f060ecb9c1f4",
+  "run_id": "20261220T140134Z_C3_test_ext_b3fc9c12",
+  "validity": "valid"
+}

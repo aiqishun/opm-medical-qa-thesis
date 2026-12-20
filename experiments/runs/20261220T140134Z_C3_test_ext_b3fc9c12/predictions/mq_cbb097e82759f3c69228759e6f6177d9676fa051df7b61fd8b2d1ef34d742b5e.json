@@ -1,0 +1,1291 @@
+{
+  "answer": "D",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 1,
+    "last_round": 2,
+    "repair_rounds_used": 2,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "D",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "Pharmacology_Katzung:000758",
+            "Pathoma_Husain:000106",
+            "First_Aid_Step2:000030",
+            "InternalMed_Harrison:013479"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "Pathoma_Husain:000106"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "This uncited link is supported by the passage's description of incomplete coronary occlusion causing unstable angina with subendocardial ischemia.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The invocation depicts subendocardial ischemia as triggering infarction, whereas the passage describes a risk of progression rather than a transition triggered by ischemia alone.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The generic effect link does not specify the relevant change to the left ventricle: formation of a mural thrombus on its wall.",
+            "source": "verifier",
+            "target_id": "r8",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path ends at the selected chamber but bypasses the evidence that infarction usually involves the left ventricle and does not tie the regional contractile impairment and stasis to that chamber.",
+            "source": "verifier",
+            "target_id": "o3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 4,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "the symptoms began 2 hours ago and have not improved",
+              "sentence": "Her substernal chest pain has persisted for two hours after months of increasingly frequent and severe episodes."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "75% narrowing of her left main coronary artery",
+              "sentence": "The ECG shows ST-segment depression in multiple chest leads, and angiography reveals 75% left main coronary artery narrowing."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathoma_Husain:000106"
+              ],
+              "question_quote": null,
+              "sentence": "ST-segment depression is consistent with subendocardial ischemia but does not by itself establish myocardial infarction."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathoma_Husain:000106",
+                "First_Aid_Step2:000030"
+              ],
+              "question_quote": null,
+              "sentence": "If infarction occurs, it is more likely to involve the left ventricle than either atrium, and mural thrombosis is a recognized complication of infarction."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Poor contraction of an injured left ventricular segment allows blood to stagnate along the adjacent wall, making the left ventricle the most likely site of a mural thrombus."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o3",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Left main coronary artery with 75% narrowing",
+                "passage_ids": [],
+                "question_quote": "75% narrowing of her left main coronary artery"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Chest-lead ST segments",
+                "passage_ids": [],
+                "question_quote": "ST-segment depression on multiple chest leads"
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Left ventricle",
+                "passage_ids": [
+                  "Pathoma_Husain:000106"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Mural thrombus",
+                "passage_ids": [
+                  "First_Aid_Step2:000030"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Subendocardial ischemia",
+                "passage_ids": [
+                  "Pathoma_Husain:000106"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Possible progression to myocardial infarction",
+                "passage_ids": [
+                  "Pathoma_Husain:000106"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Regional contractile impairment with local blood stasis",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p4",
+                "label": "Postinfarction mural thrombosis",
+                "passage_ids": [
+                  "First_Aid_Step2:000030"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "Pathoma_Husain:000106"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "Pathoma_Husain:000106"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Pathoma_Husain:000106"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "o3",
+                "type": "effect"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "First_Aid_Step2:000030"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "o4",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "o3",
+                "type": "effect"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Depressed in multiple chest leads",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "ST-segment depression on multiple chest leads"
+              }
+            ],
+            "support_path": [
+              "o1",
+              "r1",
+              "p1",
+              "r3",
+              "p2",
+              "r5",
+              "p3",
+              "r6",
+              "p4",
+              "r8",
+              "o3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Left main coronary artery with 75% narrowing",
+            "question_quote": "75% narrowing of her left main coronary artery"
+          },
+          {
+            "id": "s1",
+            "label": "Depressed in multiple chest leads",
+            "question_quote": "ST-segment depression on multiple chest leads"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "D",
+        "findings": [
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path goes directly from 75% left main stenosis to infarction and ends at the usual site of infarction, without showing why a mural thrombus would form there if infarction occurred.",
+            "source": "verifier",
+            "target_id": "o3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "the symptoms began 2 hours ago and have not improved",
+              "sentence": "Her substernal chest pain has persisted for two hours after months of increasingly frequent and severe episodes."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "75% narrowing of her left main coronary artery",
+              "sentence": "The ECG shows ST-segment depression in multiple chest leads, and angiography reveals 75% left main coronary artery narrowing."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathoma_Husain:000106"
+              ],
+              "question_quote": null,
+              "sentence": "ST-segment depression is consistent with subendocardial ischemia but does not by itself establish myocardial infarction."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathoma_Husain:000106",
+                "First_Aid_Step2:000030"
+              ],
+              "question_quote": null,
+              "sentence": "If infarction occurs, it is more likely to involve the left ventricle than either atrium, and mural thrombosis is a recognized complication of infarction."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Poor contraction of an injured left ventricular segment allows blood to stagnate along the adjacent wall, making the left ventricle the most likely site of a mural thrombus."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o3",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Left main coronary artery with 75% narrowing",
+                "passage_ids": [],
+                "question_quote": "75% narrowing of her left main coronary artery"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Chest-lead ST segments",
+                "passage_ids": [],
+                "question_quote": "ST-segment depression on multiple chest leads"
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Left ventricle",
+                "passage_ids": [
+                  "Pathoma_Husain:000106"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Mural thrombus",
+                "passage_ids": [
+                  "First_Aid_Step2:000030"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Subendocardial ischemia",
+                "passage_ids": [
+                  "Pathoma_Husain:000106"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Myocardial infarction",
+                "passage_ids": [
+                  "Pathoma_Husain:000106"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Regional left ventricular contractile impairment with adjacent blood stasis",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p4",
+                "label": "Postinfarction mural thrombosis",
+                "passage_ids": [
+                  "First_Aid_Step2:000030"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "Pathoma_Husain:000106"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "Pathoma_Husain:000106"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Pathoma_Husain:000106"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "o3",
+                "type": "effect"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "First_Aid_Step2:000030"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "o4",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s2",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Depressed in multiple chest leads",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "ST-segment depression on multiple chest leads"
+              },
+              {
+                "grounding": "none",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Regionally hypocontractile with adjacent blood stasis",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Mural thrombus adherent to the ventricular wall",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "o1",
+              "r3",
+              "p2",
+              "r4",
+              "o3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Left main coronary artery with 75% narrowing",
+            "question_quote": "75% narrowing of her left main coronary artery"
+          },
+          {
+            "id": "s1",
+            "label": "Depressed in multiple chest leads",
+            "question_quote": "ST-segment depression on multiple chest leads"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "D",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The direct instrument link treats the observed 75% stenosis as enabling infarction itself rather than linking it to ischemia that may progress to infarction.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path bypasses the documented ischemic ECG finding and proceeds directly from stenosis to infarction, losing the explanation's distinction between demonstrated ischemia and possible infarction.",
+            "source": "verifier",
+            "target_id": "s3",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The invocation link treats impaired contraction and adjacent stasis as a direct trigger of thrombosis rather than as conditions that predispose to clot formation.",
+            "source": "verifier",
+            "target_id": "r6",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "First_Aid_Step2:000030"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The thrombus-bearing left ventricular state is uncited even though the passage describes thrombus formation in a postinfarction ventricular aneurysm.",
+            "source": "verifier",
+            "target_id": "s3",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "First_Aid_Step2:000030"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The link from postinfarction thrombosis to a thrombus-bearing left ventricle is uncited even though the passage identifies thrombus formation as a complication of postinfarction ventricular aneurysm.",
+            "source": "verifier",
+            "target_id": "r8",
+            "target_known": true
+          }
+        ],
+        "n_findings": 5,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "the symptoms began 2 hours ago and have not improved",
+              "sentence": "Her substernal chest pain has persisted for two hours after months of increasingly frequent and severe episodes."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "75% narrowing of her left main coronary artery",
+              "sentence": "The ECG shows ST-segment depression in multiple chest leads, and angiography reveals 75% left main coronary artery narrowing."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathoma_Husain:000106"
+              ],
+              "question_quote": null,
+              "sentence": "ST-segment depression is consistent with subendocardial ischemia but does not by itself establish myocardial infarction."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathoma_Husain:000106",
+                "First_Aid_Step2:000030"
+              ],
+              "question_quote": null,
+              "sentence": "If infarction occurs, it is more likely to involve the left ventricle than either atrium, and mural thrombosis is a recognized complication of infarction."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Poor contraction of an injured left ventricular segment allows blood to stagnate along the adjacent wall, making the left ventricle the most likely site of a mural thrombus."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s3",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Left main coronary artery with 75% narrowing",
+                "passage_ids": [],
+                "question_quote": "75% narrowing of her left main coronary artery"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Chest-lead ST segments",
+                "passage_ids": [],
+                "question_quote": "ST-segment depression on multiple chest leads"
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Left ventricle",
+                "passage_ids": [
+                  "Pathoma_Husain:000106"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Mural thrombus",
+                "passage_ids": [
+                  "First_Aid_Step2:000030"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Subendocardial ischemia",
+                "passage_ids": [
+                  "Pathoma_Husain:000106"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Myocardial infarction",
+                "passage_ids": [
+                  "Pathoma_Husain:000106"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Regional left ventricular contractile impairment with adjacent blood stasis",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p4",
+                "label": "Postinfarction mural thrombosis",
+                "passage_ids": [
+                  "First_Aid_Step2:000030"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "Pathoma_Husain:000106"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "Pathoma_Husain:000106"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Pathoma_Husain:000106"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "o3",
+                "type": "effect"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "First_Aid_Step2:000030"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "o4",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s2",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Depressed in multiple chest leads",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "ST-segment depression on multiple chest leads"
+              },
+              {
+                "grounding": "none",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Regionally hypocontractile with adjacent blood stasis",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Left ventricle with an adherent mural thrombus",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "o1",
+              "r3",
+              "p2",
+              "r5",
+              "p3",
+              "r6",
+              "p4",
+              "r8",
+              "s3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Left main coronary artery with 75% narrowing",
+            "question_quote": "75% narrowing of her left main coronary artery"
+          },
+          {
+            "id": "s1",
+            "label": "Depressed in multiple chest leads",
+            "question_quote": "ST-segment depression on multiple chest leads"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 2,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 7,
+  "output": {
+    "answer": "D",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "the symptoms began 2 hours ago and have not improved",
+        "sentence": "Her substernal chest pain has persisted for two hours after months of increasingly frequent and severe episodes."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "75% narrowing of her left main coronary artery",
+        "sentence": "The ECG shows ST-segment depression in multiple chest leads, and angiography reveals 75% left main coronary artery narrowing."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pathoma_Husain:000106"
+        ],
+        "question_quote": null,
+        "sentence": "ST-segment depression is consistent with subendocardial ischemia but does not by itself establish myocardial infarction."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pathoma_Husain:000106",
+          "First_Aid_Step2:000030"
+        ],
+        "question_quote": null,
+        "sentence": "If infarction occurs, it is more likely to involve the left ventricle than either atrium, and mural thrombosis is a recognized complication of infarction."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Poor contraction of an injured left ventricular segment allows blood to stagnate along the adjacent wall, making the left ventricle the most likely site of a mural thrombus."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o3",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Left main coronary artery with 75% narrowing",
+          "passage_ids": [],
+          "question_quote": "75% narrowing of her left main coronary artery"
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Chest-lead ST segments",
+          "passage_ids": [],
+          "question_quote": "ST-segment depression on multiple chest leads"
+        },
+        {
+          "grounding": "passages",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Left ventricle",
+          "passage_ids": [
+            "Pathoma_Husain:000106"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Mural thrombus",
+          "passage_ids": [
+            "First_Aid_Step2:000030"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Subendocardial ischemia",
+          "passage_ids": [
+            "Pathoma_Husain:000106"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Myocardial infarction",
+          "passage_ids": [
+            "Pathoma_Husain:000106"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p3",
+          "label": "Regional left ventricular contractile impairment with adjacent blood stasis",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p4",
+          "label": "Postinfarction mural thrombosis",
+          "passage_ids": [
+            "First_Aid_Step2:000030"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "Pathoma_Husain:000106"
+          ],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "Pathoma_Husain:000106"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p2",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "Pathoma_Husain:000106"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "o3",
+          "type": "effect"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "p4",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r7",
+          "passage_ids": [
+            "First_Aid_Step2:000030"
+          ],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "o4",
+          "type": "result"
+        },
+        {
+          "grounding": "none",
+          "id": "r8",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r9",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s2",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Depressed in multiple chest leads",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "ST-segment depression on multiple chest leads"
+        },
+        {
+          "grounding": "none",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "Regionally hypocontractile with adjacent blood stasis",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Mural thrombus adherent to the ventricular wall",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "o1",
+        "r3",
+        "p2",
+        "r4",
+        "o3"
+      ]
+    }
+  },
+  "question_id": "mq_cbb097e82759f3c69228759e6f6177d9676fa051df7b61fd8b2d1ef34d742b5e",
+  "run_id": "20261220T140134Z_C3_test_ext_b3fc9c12",
+  "validity": "valid"
+}

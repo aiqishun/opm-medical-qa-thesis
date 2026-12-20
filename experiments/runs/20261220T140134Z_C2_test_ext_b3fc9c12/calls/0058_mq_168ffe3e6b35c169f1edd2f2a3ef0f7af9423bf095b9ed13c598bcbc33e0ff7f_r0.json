@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 58,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 20.303,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_168ffe3e6b35c169f1edd2f2a3ef0f7af9423bf095b9ed13c598bcbc33e0ff7f",
+  "raw_text": "{\n  \"answer\": \"D\",\n  \"explanation\": [\n    {\n      \"sentence\": \"The patient has progressive breathlessness, with a room-air oxygen saturation of 99% but a low mixed venous oxygen saturation of 55%.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"a mixed venous oxygen saturation of 55% (N= 65–70%)\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Pulse oximetry measures the fraction of hemoglobin that is oxygenated, so a normal reading does not rule out low arterial oxygen content from anemia.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Surgery_Schwartz:001985\", \"InternalMed_Harrison:014354\"]\n    },\n    {\n      \"sentence\": \"When hemoglobin concentration falls and blood flow does not fully compensate, tissues extract a larger fraction of the delivered oxygen, lowering mixed venous oxygen saturation.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:014354\", \"InternalMed_Harrison:014355\"]\n    },\n    {\n      \"sentence\": \"Decreased hemoglobin concentration is the best fit because the tachycardia and soft early systolic murmur are consistent with a compensatory increase in blood flow.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Mixed venous oxygen saturation\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"mixed venous oxygen saturation\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Hemoglobin concentration\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:014354\"]\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Arterial blood\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:014354\"]\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Grade 2/6 early systolic murmur\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"grade 2/6 early systolic murmur\",\n        \"passage_ids\": []\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Fall in circulating hemoglobin and arterial oxygen carriage\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:014354\"]\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Increased fractional tissue oxygen extraction when flow compensation is incomplete\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:014354\", \"InternalMed_Harrison:014355\"]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Compensatory increase in cardiac flow\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Low at 55%\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"mixed venous oxygen saturation of 55% (N= 65–70%)\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Decreased hemoglobin concentration\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:014355\"]\n      },\n      {\n        \"id\": \"s3\",\n        \"label\": \"Reduced oxygen content\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:014354\"]\n      },\n      {\n        \"id\": \"s4\",\n        \"label\": \"Oxygen saturation preserved at 99% on room air\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"Pulse oximetry on room air shows an oxygen saturation of 99%\",\n        \"passage_ids\": []\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:014354\"]\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:014354\"]\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:014354\", \"InternalMed_Harrison:014355\"]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:014354\", \"InternalMed_Harrison:014355\"]\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"result\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"o4\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"answer_element_id\": \"s2\",\n    \"support_path\": [\"s1\", \"r4\", \"p2\", \"r3\", \"p1\", \"r1\", \"s2\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "87cfb527ee2d3d788db4b802ee21eeba0ce3fcdd921c27fa13fbf3a0a24d414b"
+  },
+  "response_id": "resp_06a02df1a35fa1d6016b27e3abf2a087d091a84d9cdac8f9da",
+  "round": 0,
+  "run_id": "20261220T140134Z_C2_test_ext_b3fc9c12",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 20.303,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 6150,
+    "output_tokens": 1738,
+    "reasoning_tokens": 175
+  }
+}

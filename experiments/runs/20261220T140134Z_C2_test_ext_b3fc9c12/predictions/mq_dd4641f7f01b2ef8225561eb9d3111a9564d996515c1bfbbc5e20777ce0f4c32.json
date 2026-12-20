@@ -1,0 +1,235 @@
+{
+  "answer": "D",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "D",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "A grade 3/6 early diastolic murmur is heard along the left sternal border.",
+        "sentence": "The boy has upward displacement of both lenses, an early diastolic murmur at the left sternal border, and a blood pressure of 140/50 mm Hg."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The lens displacement and skeletal findings suggest Marfan syndrome, in which aortic root dilation can prevent the aortic valve leaflets from closing fully."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012115"
+        ],
+        "question_quote": null,
+        "sentence": "Chronic aortic regurgitation causes diastolic runoff, which accounts for the wide pulse pressure and bounding arterial pulses."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "A bounding pulse that rises briskly and collapses rapidly is a water hammer pulse."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:002066"
+        ],
+        "question_quote": null,
+        "sentence": "Fixed splitting of S2 with a midsystolic murmur instead suggests an atrial septal defect."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "s2",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Arterial blood pressure",
+          "passage_ids": [],
+          "question_quote": "blood pressure is 140/50 mm Hg"
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": true,
+          "label": "Left sternal border murmur",
+          "passage_ids": [],
+          "question_quote": "A grade 3/6 early diastolic murmur is heard along the left sternal border."
+        },
+        {
+          "grounding": "passages",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Arterial pulse",
+          "passage_ids": [
+            "InternalMed_Harrison:012115"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Aortic root",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Marfan-associated aortic root dilation",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Chronic aortic regurgitation with diastolic runoff",
+          "passage_ids": [
+            "InternalMed_Harrison:012115"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:012115"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:002054",
+            "First_Aid_Step1:000177"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "o2",
+          "type": "result"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:012115"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "140/50 mm Hg, with wide pulse pressure",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "blood pressure is 140/50 mm Hg"
+        },
+        {
+          "grounding": "none",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "Water hammer pulse: brisk rise and rapid collapse",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Dilated",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r1",
+        "p2",
+        "r3",
+        "s2"
+      ]
+    }
+  },
+  "question_id": "mq_dd4641f7f01b2ef8225561eb9d3111a9564d996515c1bfbbc5e20777ce0f4c32",
+  "run_id": "20261220T140134Z_C2_test_ext_b3fc9c12",
+  "validity": "valid"
+}

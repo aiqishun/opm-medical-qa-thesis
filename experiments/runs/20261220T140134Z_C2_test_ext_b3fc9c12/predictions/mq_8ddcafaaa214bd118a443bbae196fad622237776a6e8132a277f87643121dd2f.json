@@ -1,0 +1,235 @@
+{
+  "answer": "A",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a grade 3/6 holosystolic murmur best heard at the apex",
+        "sentence": "The patient has exertional dyspnea and fatigue, nighttime episodes of coughing and gasping, and a holosystolic murmur loudest at the apex."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step1:000178"
+        ],
+        "question_quote": null,
+        "sentence": "A holosystolic murmur loudest at the apex is characteristic of mitral regurgitation."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Worsening mitral regurgitation increases left ventricular volume loading and can produce an audible third heart sound (S3) during rapid early diastolic filling."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Physiology_Levy:001101"
+        ],
+        "question_quote": null,
+        "sentence": "An S3 is a low-frequency extra sound best heard at the apex in early diastole."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "A prominent jugular V wave favors tricuspid regurgitation; the large V wave of mitral regurgitation occurs in the left atrial pressure tracing and is not visible in the neck."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o3",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Apical holosystolic murmur",
+          "passage_ids": [],
+          "question_quote": "holosystolic murmur best heard at the apex"
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Left ventricle",
+          "passage_ids": [
+            "InternalMed_Harrison:002021"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Early diastolic extra heart sound (S3)",
+          "passage_ids": [
+            "Physiology_Levy:001101"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": true,
+          "label": "Nocturnal coughing and gasping",
+          "passage_ids": [],
+          "question_quote": "wakes up at night coughing and gasping for air"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Systolic regurgitant flow through the mitral valve",
+          "passage_ids": [
+            "First_Aid_Step1:000178",
+            "InternalMed_Harrison:002021"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Increased early diastolic left ventricular filling",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p3",
+          "label": "Pulmonary congestion from elevated left atrial pressure",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "First_Aid_Step1:000178"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "o1",
+          "type": "result"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "Physiology_Levy:001101"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "o3",
+          "type": "result"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "o4",
+          "type": "result"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "none",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Volume overloaded",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "o1",
+        "r1",
+        "p1",
+        "r2",
+        "p2",
+        "r4",
+        "o3"
+      ]
+    }
+  },
+  "question_id": "mq_8ddcafaaa214bd118a443bbae196fad622237776a6e8132a277f87643121dd2f",
+  "run_id": "20261220T140134Z_C2_test_ext_b3fc9c12",
+  "validity": "valid"
+}

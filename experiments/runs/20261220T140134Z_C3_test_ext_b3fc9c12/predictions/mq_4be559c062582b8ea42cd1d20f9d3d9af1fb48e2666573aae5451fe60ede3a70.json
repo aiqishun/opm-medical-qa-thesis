@@ -1,0 +1,839 @@
+{
+  "answer": "A",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 0,
+    "last_round": 1,
+    "repair_rounds_used": 1,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "A",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "Anatomy_Gray:000183",
+            "Obstentrics_Williams:004568",
+            "First_Aid_Step2:000047"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path reaches intravenous metoprolol from tachycardia alone, without linking the ascending aortic flap and type A dissection to the need for immediate beta blockade.",
+            "source": "verifier",
+            "target_id": "o3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "an intimal flap arising from the ascending aorta and extended to the left subclavian artery",
+              "sentence": "The patient has abrupt tearing chest pain, marked hypertension with unequal arm pressures, and an echocardiographic flap arising from the ascending aorta."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step2:000047"
+              ],
+              "question_quote": null,
+              "sentence": "Ascending aortic involvement defines Stanford type A dissection."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Intravenous metoprolol is the best immediate step after analgesia because it lowers heart rate and contractility, reducing the force on the dissected aortic wall while emergency surgical repair is arranged."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Hydralazine alone can provoke reflex tachycardia, so it is not an appropriate substitute for initial beta blockade."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Aspirin does not treat the dissection, and D-dimer testing adds no value once the flap has been visualized."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o3",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Ascending aorta",
+                "passage_ids": [],
+                "question_quote": "ascending aorta"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Heart rate",
+                "passage_ids": [],
+                "question_quote": "heart rate"
+              },
+              {
+                "grounding": "none",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Intravenous metoprolol",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Lower-extremity pulses",
+                "passage_ids": [],
+                "question_quote": "Pulses are absent in the right leg and diminished in the left"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Stanford type A aortic dissection",
+                "passage_ids": [
+                  "First_Aid_Step2:000047"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Beta blockade lowering heart rate and contractility",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "First_Aid_Step2:000047"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s2",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p2",
+                "type": "instrument"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Intimal flap extending to the left subclavian artery",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "an intimal flap arising from the ascending aorta and extended to the left subclavian artery"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Elevated at 105/min",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "heart rate 105/min"
+              },
+              {
+                "grounding": "none",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Reduced",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Reduced pulsatile wall stress",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s5",
+                "is_question_finding": true,
+                "label": "Absent on the right and diminished on the left",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "Pulses are absent in the right leg and diminished in the left"
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r3",
+              "p2",
+              "r6",
+              "o3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Intimal flap extending to the left subclavian artery",
+            "question_quote": "an intimal flap arising from the ascending aorta and extended to the left subclavian artery"
+          },
+          {
+            "id": "s2",
+            "label": "Elevated at 105/min",
+            "question_quote": "heart rate 105/min"
+          },
+          {
+            "id": "s5",
+            "label": "Absent on the right and diminished on the left",
+            "question_quote": "Pulses are absent in the right leg and diminished in the left"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "A",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The output-state relation makes high pulsatile stress an effect of dissection, although the dissection produces the flap and the patient's marked hypertension and tachycardia support the elevated wall stress.",
+            "source": "verifier",
+            "target_id": "r7",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path reaches metoprolol through the unsupported inference that the dissection itself produces high pulsatile stress, rather than linking beta blockade to the patient's presenting hemodynamics.",
+            "source": "verifier",
+            "target_id": "o3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 2,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "an intimal flap arising from the ascending aorta and extended to the left subclavian artery",
+              "sentence": "The patient has abrupt tearing chest pain, marked hypertension with unequal arm pressures, and an echocardiographic flap arising from the ascending aorta."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step2:000047"
+              ],
+              "question_quote": null,
+              "sentence": "Ascending aortic involvement defines Stanford type A dissection."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Intravenous metoprolol is the best immediate step after analgesia because it lowers heart rate and contractility, reducing the force on the dissected aortic wall while emergency surgical repair is arranged."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Hydralazine alone can provoke reflex tachycardia, so it is not an appropriate substitute for initial beta blockade."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Aspirin does not treat the dissection, and D-dimer testing adds no value once the flap has been visualized."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o3",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Ascending aorta",
+                "passage_ids": [],
+                "question_quote": "ascending aorta"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Heart rate",
+                "passage_ids": [],
+                "question_quote": "heart rate"
+              },
+              {
+                "grounding": "none",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Intravenous metoprolol",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Lower-extremity pulses",
+                "passage_ids": [],
+                "question_quote": "Pulses are absent in the right leg and diminished in the left"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Stanford type A aortic dissection",
+                "passage_ids": [
+                  "First_Aid_Step2:000047"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Beta blockade lowering heart rate and contractility",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "First_Aid_Step2:000047"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s2",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s6",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s6",
+                "target_id": "p2",
+                "type": "input_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Intimal flap extending to the left subclavian artery",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "an intimal flap arising from the ascending aorta and extended to the left subclavian artery"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Elevated at 105/min",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "heart rate 105/min"
+              },
+              {
+                "grounding": "none",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Reduced",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Dissected wall under reduced pulsatile stress",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s5",
+                "is_question_finding": true,
+                "label": "Absent on the right and diminished on the left",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "Pulses are absent in the right leg and diminished in the left"
+              },
+              {
+                "grounding": "none",
+                "id": "s6",
+                "is_question_finding": false,
+                "label": "Dissected wall exposed to high pulsatile stress",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r1",
+              "p1",
+              "r7",
+              "s6",
+              "r8",
+              "p2",
+              "r6",
+              "o3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Intimal flap extending to the left subclavian artery",
+            "question_quote": "an intimal flap arising from the ascending aorta and extended to the left subclavian artery"
+          },
+          {
+            "id": "s2",
+            "label": "Elevated at 105/min",
+            "question_quote": "heart rate 105/min"
+          },
+          {
+            "id": "s5",
+            "label": "Absent on the right and diminished on the left",
+            "question_quote": "Pulses are absent in the right leg and diminished in the left"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 5,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "an intimal flap arising from the ascending aorta and extended to the left subclavian artery",
+        "sentence": "The patient has abrupt tearing chest pain, marked hypertension with unequal arm pressures, and an echocardiographic flap arising from the ascending aorta."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step2:000047"
+        ],
+        "question_quote": null,
+        "sentence": "Ascending aortic involvement defines Stanford type A dissection."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Intravenous metoprolol is the best immediate step after analgesia because it lowers heart rate and contractility, reducing the force on the dissected aortic wall while emergency surgical repair is arranged."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Hydralazine alone can provoke reflex tachycardia, so it is not an appropriate substitute for initial beta blockade."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Aspirin does not treat the dissection, and D-dimer testing adds no value once the flap has been visualized."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o3",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Ascending aorta",
+          "passage_ids": [],
+          "question_quote": "ascending aorta"
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Heart rate",
+          "passage_ids": [],
+          "question_quote": "heart rate"
+        },
+        {
+          "grounding": "none",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Intravenous metoprolol",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Lower-extremity pulses",
+          "passage_ids": [],
+          "question_quote": "Pulses are absent in the right leg and diminished in the left"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Stanford type A aortic dissection",
+          "passage_ids": [
+            "First_Aid_Step2:000047"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Beta blockade lowering heart rate and contractility",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "First_Aid_Step2:000047"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s5",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s2",
+          "target_id": "p2",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o3",
+          "target_id": "p2",
+          "type": "instrument"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Intimal flap extending to the left subclavian artery",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "an intimal flap arising from the ascending aorta and extended to the left subclavian artery"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Elevated at 105/min",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "heart rate 105/min"
+        },
+        {
+          "grounding": "none",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Reduced",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "s4",
+          "is_question_finding": false,
+          "label": "Reduced pulsatile wall stress",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s5",
+          "is_question_finding": true,
+          "label": "Absent on the right and diminished on the left",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "Pulses are absent in the right leg and diminished in the left"
+        }
+      ],
+      "support_path": [
+        "s2",
+        "r3",
+        "p2",
+        "r6",
+        "o3"
+      ]
+    }
+  },
+  "question_id": "mq_4be559c062582b8ea42cd1d20f9d3d9af1fb48e2666573aae5451fe60ede3a70",
+  "run_id": "20261220T140134Z_C3_test_ext_b3fc9c12",
+  "validity": "valid"
+}

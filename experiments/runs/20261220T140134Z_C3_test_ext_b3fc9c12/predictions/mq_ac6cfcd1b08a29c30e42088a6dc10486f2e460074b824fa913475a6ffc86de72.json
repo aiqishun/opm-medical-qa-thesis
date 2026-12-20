@@ -1,0 +1,1303 @@
+{
+  "answer": "C",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 1,
+    "last_round": 2,
+    "repair_rounds_used": 2,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "C",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "Anatomy_Gray:000183",
+            "Gynecology_Novak:000574"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage supports interpreting a confirmed interarm pressure difference as a sign of reduced perfusion in the lower-pressure arm, but it does not identify aortic branch compromise as the mechanism.",
+            "source": "verifier",
+            "target_id": "r5",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The invocation relation treats hypertensive wall stress and injury as the trigger for acute dissection, whereas the explanation identifies it as a predisposing mechanism.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path reasons backward from the interarm pressure difference alone and does not show how the combined findings support dissection or why hypertension is the strongest listed risk factor rather than simply a possible cause.",
+            "source": "verifier",
+            "target_id": "o1",
+            "target_known": true
+          }
+        ],
+        "n_findings": 3,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "tearing in quality, and radiating to his back",
+              "sentence": "The patient has acute tearing chest pain radiating to the back, unequal arm pressures, and a widened mediastinum."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Anatomy_Gray:000183"
+              ],
+              "question_quote": null,
+              "sentence": "A confirmed pressure difference between arms can indicate reduced perfusion to the arm with the lower reading."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "This constellation points to acute aortic dissection, and the early diastolic murmur suggests aortic regurgitation from involvement of the aortic root."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Chronic hypertension increases aortic wall stress and is the strongest predisposing factor for dissection among the options listed."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o1",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Chronic hypertension",
+                "passage_ids": [],
+                "question_quote": "a history of hypertension"
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Aortic wall",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": true,
+                "label": "Interarm blood pressure difference",
+                "passage_ids": [],
+                "question_quote": "blood pressure is 150/90 mm Hg in his right arm and 180/100 mm Hg in his left arm"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": true,
+                "label": "Tearing chest pain radiating to the back",
+                "passage_ids": [],
+                "question_quote": "located in the middle of his chest, tearing in quality, and radiating to his back"
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Mediastinum",
+                "passage_ids": [],
+                "question_quote": "mediastinum"
+              },
+              {
+                "grounding": "question",
+                "id": "o6",
+                "is_question_finding": true,
+                "label": "Early diastolic murmur",
+                "passage_ids": [],
+                "question_quote": "early diastolic murmur"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Hypertensive aortic wall stress and injury",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Acute aortic dissection",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Compromise of aortic branch flow to one arm",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Acute aortic regurgitation from aortic root involvement",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "Anatomy_Gray:000183"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "o3",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "o4",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "o6",
+                "type": "result"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "none",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Dissected",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Widened on chest radiograph",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": "An x-ray of the chest shows a widened mediastinum"
+              }
+            ],
+            "support_path": [
+              "o3",
+              "r5",
+              "p3",
+              "r4",
+              "p2",
+              "r2",
+              "p1",
+              "r1",
+              "o1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Chronic hypertension",
+            "question_quote": "a history of hypertension"
+          },
+          {
+            "id": "o3",
+            "label": "Interarm blood pressure difference",
+            "question_quote": "blood pressure is 150/90 mm Hg in his right arm and 180/100 mm Hg in his left arm"
+          },
+          {
+            "id": "o4",
+            "label": "Tearing chest pain radiating to the back",
+            "question_quote": "located in the middle of his chest, tearing in quality, and radiating to his back"
+          },
+          {
+            "id": "o6",
+            "label": "Early diastolic murmur",
+            "question_quote": "early diastolic murmur"
+          },
+          {
+            "id": "s2",
+            "label": "Widened on chest radiograph",
+            "question_quote": "An x-ray of the chest shows a widened mediastinum"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "C",
+        "findings": [
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "Anatomy_Gray:000183"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The relation leaves uncited the link between reduced perfusion to one arm and a lower blood pressure in that arm, which the Gray passage supports without identifying the site of the flow compromise.",
+            "source": "verifier",
+            "target_id": "r5",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "tearing in quality, and radiating to his back",
+              "sentence": "The patient has acute tearing chest pain radiating to the back, unequal arm pressures, and a widened mediastinum."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Anatomy_Gray:000183"
+              ],
+              "question_quote": null,
+              "sentence": "A confirmed pressure difference between arms can indicate reduced perfusion to the arm with the lower reading."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Together, the pain, unequal arm pressures, and mediastinal widening point to acute aortic dissection, while the early diastolic murmur suggests aortic regurgitation from aortic root involvement."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Chronic hypertension increases aortic wall stress and makes the wall more susceptible to dissection, making it a stronger predisposing factor here than age, smoking, or diabetes."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o1",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Hypertension",
+                "passage_ids": [],
+                "question_quote": "a history of hypertension"
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Aortic wall",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": true,
+                "label": "Interarm blood pressure difference",
+                "passage_ids": [],
+                "question_quote": "blood pressure is 150/90 mm Hg in his right arm and 180/100 mm Hg in his left arm"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": true,
+                "label": "Tearing chest pain radiating to the back",
+                "passage_ids": [],
+                "question_quote": "located in the middle of his chest, tearing in quality, and radiating to his back"
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Mediastinum",
+                "passage_ids": [],
+                "question_quote": "mediastinum"
+              },
+              {
+                "grounding": "question",
+                "id": "o6",
+                "is_question_finding": true,
+                "label": "Early diastolic murmur",
+                "passage_ids": [],
+                "question_quote": "early diastolic murmur"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Hypertensive aortic wall stress and injury",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Acute aortic dissection",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Compromise of aortic branch flow to one arm",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Acute aortic regurgitation from aortic root involvement",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "o3",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "o4",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "o6",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r10",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s3",
+                "target_id": "p2",
+                "type": "input_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "none",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Dissected",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Widened on chest radiograph",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": "An x-ray of the chest shows a widened mediastinum"
+              },
+              {
+                "grounding": "none",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Injured and more susceptible to dissection",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "o3",
+              "r5",
+              "p3",
+              "r4",
+              "p2",
+              "r10",
+              "s3",
+              "r2",
+              "p1",
+              "r1",
+              "o1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Hypertension",
+            "question_quote": "a history of hypertension"
+          },
+          {
+            "id": "o3",
+            "label": "Interarm blood pressure difference",
+            "question_quote": "blood pressure is 150/90 mm Hg in his right arm and 180/100 mm Hg in his left arm"
+          },
+          {
+            "id": "o4",
+            "label": "Tearing chest pain radiating to the back",
+            "question_quote": "located in the middle of his chest, tearing in quality, and radiating to his back"
+          },
+          {
+            "id": "o6",
+            "label": "Early diastolic murmur",
+            "question_quote": "early diastolic murmur"
+          },
+          {
+            "id": "s2",
+            "label": "Widened on chest radiograph",
+            "question_quote": "An x-ray of the chest shows a widened mediastinum"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "C",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage supports interpreting a lower arm pressure as a sign of reduced perfusion, but it does not establish that compromised flow in an aortic branch caused the pressure difference.",
+            "source": "verifier",
+            "target_id": "r5",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path traces an interarm pressure difference backward through one plausible mechanism, but that finding alone does not distinguish dissection from other causes or establish hypertension as the strongest listed risk factor.",
+            "source": "verifier",
+            "target_id": "o1",
+            "target_known": true
+          }
+        ],
+        "n_findings": 2,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "tearing in quality, and radiating to his back",
+              "sentence": "The patient has acute tearing chest pain radiating to the back, unequal arm pressures, and a widened mediastinum."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Anatomy_Gray:000183"
+              ],
+              "question_quote": null,
+              "sentence": "A confirmed pressure difference between arms can indicate reduced perfusion to the arm with the lower reading."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Together, the pain, unequal arm pressures, and mediastinal widening point to acute aortic dissection, while the early diastolic murmur suggests aortic regurgitation from aortic root involvement."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Chronic hypertension increases aortic wall stress and makes the wall more susceptible to dissection, making it a stronger predisposing factor here than age, smoking, or diabetes."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o1",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Hypertension",
+                "passage_ids": [],
+                "question_quote": "a history of hypertension"
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Aortic wall",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": true,
+                "label": "Interarm blood pressure difference",
+                "passage_ids": [],
+                "question_quote": "blood pressure is 150/90 mm Hg in his right arm and 180/100 mm Hg in his left arm"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": true,
+                "label": "Tearing chest pain radiating to the back",
+                "passage_ids": [],
+                "question_quote": "located in the middle of his chest, tearing in quality, and radiating to his back"
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Mediastinum",
+                "passage_ids": [],
+                "question_quote": "mediastinum"
+              },
+              {
+                "grounding": "question",
+                "id": "o6",
+                "is_question_finding": true,
+                "label": "Early diastolic murmur",
+                "passage_ids": [],
+                "question_quote": "early diastolic murmur"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Hypertensive aortic wall stress and injury",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Acute aortic dissection",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Compromise of aortic branch flow to one arm",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Acute aortic regurgitation from aortic root involvement",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "Anatomy_Gray:000183"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "o3",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "o4",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "o6",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r10",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s3",
+                "target_id": "p2",
+                "type": "input_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "none",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Dissected",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Widened on chest radiograph",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": "An x-ray of the chest shows a widened mediastinum"
+              },
+              {
+                "grounding": "none",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Injured and more susceptible to dissection",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "o3",
+              "r5",
+              "p3",
+              "r4",
+              "p2",
+              "r10",
+              "s3",
+              "r2",
+              "p1",
+              "r1",
+              "o1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Hypertension",
+            "question_quote": "a history of hypertension"
+          },
+          {
+            "id": "o3",
+            "label": "Interarm blood pressure difference",
+            "question_quote": "blood pressure is 150/90 mm Hg in his right arm and 180/100 mm Hg in his left arm"
+          },
+          {
+            "id": "o4",
+            "label": "Tearing chest pain radiating to the back",
+            "question_quote": "located in the middle of his chest, tearing in quality, and radiating to his back"
+          },
+          {
+            "id": "o6",
+            "label": "Early diastolic murmur",
+            "question_quote": "early diastolic murmur"
+          },
+          {
+            "id": "s2",
+            "label": "Widened on chest radiograph",
+            "question_quote": "An x-ray of the chest shows a widened mediastinum"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 2,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 7,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "tearing in quality, and radiating to his back",
+        "sentence": "The patient has acute tearing chest pain radiating to the back, unequal arm pressures, and a widened mediastinum."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Anatomy_Gray:000183"
+        ],
+        "question_quote": null,
+        "sentence": "A confirmed pressure difference between arms can indicate reduced perfusion to the arm with the lower reading."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Together, the pain, unequal arm pressures, and mediastinal widening point to acute aortic dissection, while the early diastolic murmur suggests aortic regurgitation from aortic root involvement."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Chronic hypertension increases aortic wall stress and makes the wall more susceptible to dissection, making it a stronger predisposing factor here than age, smoking, or diabetes."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o1",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Hypertension",
+          "passage_ids": [],
+          "question_quote": "a history of hypertension"
+        },
+        {
+          "grounding": "none",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Aortic wall",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": true,
+          "label": "Interarm blood pressure difference",
+          "passage_ids": [],
+          "question_quote": "blood pressure is 150/90 mm Hg in his right arm and 180/100 mm Hg in his left arm"
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": true,
+          "label": "Tearing chest pain radiating to the back",
+          "passage_ids": [],
+          "question_quote": "located in the middle of his chest, tearing in quality, and radiating to his back"
+        },
+        {
+          "grounding": "question",
+          "id": "o5",
+          "is_question_finding": false,
+          "label": "Mediastinum",
+          "passage_ids": [],
+          "question_quote": "mediastinum"
+        },
+        {
+          "grounding": "question",
+          "id": "o6",
+          "is_question_finding": true,
+          "label": "Early diastolic murmur",
+          "passage_ids": [],
+          "question_quote": "early diastolic murmur"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Hypertensive aortic wall stress and injury",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Acute aortic dissection",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p3",
+          "label": "Compromise of aortic branch flow to one arm",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p4",
+          "label": "Acute aortic regurgitation from aortic root involvement",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "o3",
+          "type": "result"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "o4",
+          "type": "result"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r8",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p4",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r9",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "o6",
+          "type": "result"
+        },
+        {
+          "grounding": "none",
+          "id": "r10",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s3",
+          "target_id": "p2",
+          "type": "input_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "none",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Dissected",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Widened on chest radiograph",
+          "owner_object_id": "o5",
+          "passage_ids": [],
+          "question_quote": "An x-ray of the chest shows a widened mediastinum"
+        },
+        {
+          "grounding": "none",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Injured and more susceptible to dissection",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "o3",
+        "r5",
+        "p3",
+        "r4",
+        "p2",
+        "r10",
+        "s3",
+        "r2",
+        "p1",
+        "r1",
+        "o1"
+      ]
+    }
+  },
+  "question_id": "mq_ac6cfcd1b08a29c30e42088a6dc10486f2e460074b824fa913475a6ffc86de72",
+  "run_id": "20261220T140134Z_C3_test_ext_b3fc9c12",
+  "validity": "valid"
+}

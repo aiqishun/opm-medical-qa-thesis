@@ -1,0 +1,713 @@
+{
+  "answer": "D",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 0,
+    "last_round": 1,
+    "repair_rounds_used": 1,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "D",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "Pathoma_Husain:000119",
+            "InternalMed_Harrison:012305",
+            "InternalMed_Harrison:007140",
+            "Obstentrics_Williams:004470"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "InternalMed_Harrison:012305 describes the typical oscillation of vegetations on echocardiography but does not establish the link between tricuspid valve infection and formation of a large vegetation that Pathoma_Husain:000119 supports.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a large, oscillating vegetation attached to the tricuspid valve",
+              "sentence": "Transesophageal echocardiography shows a large, mobile tricuspid vegetation and smaller leaflet-tip vegetations."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "moderate tricuspid regurgitation",
+              "sentence": "There is moderate tricuspid regurgitation, with normal left-sided findings."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathoma_Husain:000119"
+              ],
+              "question_quote": null,
+              "sentence": "Staphylococcus aureus is the best fit because it can infect previously normal valves, particularly the tricuspid valve, and form large, destructive vegetations."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Obstentrics_Williams:004470"
+              ],
+              "question_quote": null,
+              "sentence": "Viridans streptococci and enterococci are more typical of indolent endocarditis on structurally abnormal valves, whereas gonococcal endocarditis can be fulminant but is uncommon."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathoma_Husain:000119",
+                "InternalMed_Harrison:012305"
+              ],
+              "question_quote": null,
+              "sentence": "Vegetation size and location favor this answer but do not identify the organism on their own."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o1",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Staphylococcus aureus",
+                "passage_ids": [
+                  "Pathoma_Husain:000119"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Tricuspid valve",
+                "passage_ids": [],
+                "question_quote": "tricuspid valve"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Tricuspid valve infection and vegetation formation",
+                "passage_ids": [
+                  "Pathoma_Husain:000119"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Infection-related impairment of leaflet closure",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "Pathoma_Husain:000119"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "Pathoma_Husain:000119",
+                  "InternalMed_Harrison:012305"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Bearing a large, oscillating vegetation",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "a large, oscillating vegetation attached to the tricuspid valve"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Bearing multiple small leaflet-tip vegetations",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "multiple small vegetations attached to tips of the tricuspid valve leaflets"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Moderately regurgitant",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "moderate tricuspid regurgitation"
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r2",
+              "p1",
+              "r1",
+              "o1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Bearing a large, oscillating vegetation",
+            "question_quote": "a large, oscillating vegetation attached to the tricuspid valve"
+          },
+          {
+            "id": "s2",
+            "label": "Bearing multiple small leaflet-tip vegetations",
+            "question_quote": "multiple small vegetations attached to tips of the tricuspid valve leaflets"
+          },
+          {
+            "id": "s3",
+            "label": "Moderately regurgitant",
+            "question_quote": "moderate tricuspid regurgitation"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "D",
+        "findings": [
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:012305"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage supports the formation of large tricuspid vegetations but does not describe their characteristic oscillation.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "Anatomy_Gray:000270"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The relation leaves the link between impaired tricuspid leaflet closure and regurgitation uncited, although Gray describes how failed leaflet closure permits backflow into the right atrium.",
+            "source": "verifier",
+            "target_id": "r5",
+            "target_known": true
+          }
+        ],
+        "n_findings": 2,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a large, oscillating vegetation attached to the tricuspid valve",
+              "sentence": "Transesophageal echocardiography shows a large, mobile tricuspid vegetation and smaller leaflet-tip vegetations."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "moderate tricuspid regurgitation",
+              "sentence": "There is moderate tricuspid regurgitation, with normal left-sided findings."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathoma_Husain:000119"
+              ],
+              "question_quote": null,
+              "sentence": "Staphylococcus aureus is the best fit because it can infect previously normal valves, particularly the tricuspid valve, and form large, destructive vegetations."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Obstentrics_Williams:004470"
+              ],
+              "question_quote": null,
+              "sentence": "Viridans streptococci and enterococci are more typical of indolent endocarditis on structurally abnormal valves, whereas gonococcal endocarditis can be fulminant but is uncommon."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathoma_Husain:000119",
+                "InternalMed_Harrison:012305"
+              ],
+              "question_quote": null,
+              "sentence": "Vegetation size and location favor this answer but do not identify the organism on their own."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o1",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Staphylococcus aureus",
+                "passage_ids": [
+                  "Pathoma_Husain:000119"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Tricuspid valve",
+                "passage_ids": [],
+                "question_quote": "tricuspid valve"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Tricuspid valve infection and vegetation formation",
+                "passage_ids": [
+                  "Pathoma_Husain:000119"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Infection-related impairment of leaflet closure",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "Pathoma_Husain:000119"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "Pathoma_Husain:000119"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Bearing a large, oscillating vegetation",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "a large, oscillating vegetation attached to the tricuspid valve"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Bearing multiple small leaflet-tip vegetations",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "multiple small vegetations attached to tips of the tricuspid valve leaflets"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Moderately regurgitant",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "moderate tricuspid regurgitation"
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r2",
+              "p1",
+              "r1",
+              "o1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Bearing a large, oscillating vegetation",
+            "question_quote": "a large, oscillating vegetation attached to the tricuspid valve"
+          },
+          {
+            "id": "s2",
+            "label": "Bearing multiple small leaflet-tip vegetations",
+            "question_quote": "multiple small vegetations attached to tips of the tricuspid valve leaflets"
+          },
+          {
+            "id": "s3",
+            "label": "Moderately regurgitant",
+            "question_quote": "moderate tricuspid regurgitation"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 5,
+  "output": {
+    "answer": "D",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a large, oscillating vegetation attached to the tricuspid valve",
+        "sentence": "Transesophageal echocardiography shows a large, mobile tricuspid vegetation and smaller leaflet-tip vegetations."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "moderate tricuspid regurgitation",
+        "sentence": "There is moderate tricuspid regurgitation, with normal left-sided findings."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pathoma_Husain:000119"
+        ],
+        "question_quote": null,
+        "sentence": "Staphylococcus aureus is the best fit because it can infect previously normal valves, particularly the tricuspid valve, and form large, destructive vegetations."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Obstentrics_Williams:004470"
+        ],
+        "question_quote": null,
+        "sentence": "Viridans streptococci and enterococci are more typical of indolent endocarditis on structurally abnormal valves, whereas gonococcal endocarditis can be fulminant but is uncommon."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pathoma_Husain:000119",
+          "InternalMed_Harrison:012305"
+        ],
+        "question_quote": null,
+        "sentence": "Vegetation size and location favor this answer but do not identify the organism on their own."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o1",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Staphylococcus aureus",
+          "passage_ids": [
+            "Pathoma_Husain:000119"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Tricuspid valve",
+          "passage_ids": [],
+          "question_quote": "tricuspid valve"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Tricuspid valve infection and vegetation formation",
+          "passage_ids": [
+            "Pathoma_Husain:000119"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Infection-related impairment of leaflet closure",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "Pathoma_Husain:000119"
+          ],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "Pathoma_Husain:000119",
+            "InternalMed_Harrison:012305"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s3",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Bearing a large, oscillating vegetation",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "a large, oscillating vegetation attached to the tricuspid valve"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Bearing multiple small leaflet-tip vegetations",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "multiple small vegetations attached to tips of the tricuspid valve leaflets"
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Moderately regurgitant",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "moderate tricuspid regurgitation"
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r2",
+        "p1",
+        "r1",
+        "o1"
+      ]
+    }
+  },
+  "question_id": "mq_8243aec734b54dee5c1861a9dcd8324f0fd2b6d04d5e1a53dbfc4cb882c5fa41",
+  "run_id": "20261220T140134Z_C3_test_ext_b3fc9c12",
+  "validity": "valid"
+}

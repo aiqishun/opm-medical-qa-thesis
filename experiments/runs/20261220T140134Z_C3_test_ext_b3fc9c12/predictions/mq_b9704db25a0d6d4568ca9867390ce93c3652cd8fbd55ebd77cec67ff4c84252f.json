@@ -1,0 +1,1717 @@
+{
+  "answer": "C",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 1,
+    "last_round": 2,
+    "repair_rounds_used": 2,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "C",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "InternalMed_Harrison:012900",
+            "Gynecology_Novak:001084",
+            "InternalMed_Harrison:012933",
+            "InternalMed_Harrison:012113",
+            "Surgery_Schwartz:003648",
+            "First_Aid_Step2:000550",
+            "Neurology_Adams:008811",
+            "InternalMed_Harrison:002046"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "reattach_state",
+            "candidate_passage_ids": [],
+            "check": "state_ownership",
+            "problem": "input_state_owner_without_output_state {\"owner\": \"o1\", \"relations\": [\"r1\"]}",
+            "source": "validator",
+            "target_id": "p1"
+          },
+          {
+            "action": "reattach_state",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Bipolar disorder is a diagnosis of the mother, not a state of maternal mood regulation.",
+            "source": "verifier",
+            "target_id": "s1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The input-state relation implies that lithium stabilization takes the mother out of bipolar disorder, whereas treatment controls symptoms without removing the underlying diagnosis.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Maternal mood stabilization is not what triggers abnormal valve development; prenatal lithium exposure is the relevant association.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The relation makes abnormal valve development directly trigger regurgitation rather than linking regurgitation to the resulting displaced valve leaflets.",
+            "source": "verifier",
+            "target_id": "r5",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Severe tricuspid regurgitation does not by itself trigger right-to-left atrial shunting, which requires an interatrial communication and a pressure gradient favoring right-to-left flow.",
+            "source": "verifier",
+            "target_id": "r8",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path bypasses the Ebstein anomaly state and instead traces tricuspid regurgitation backward through a presumed drug effect, omitting the diagnostic inference that links the cyanotic newborn to the maternal treatment indication.",
+            "source": "verifier",
+            "target_id": "s1",
+            "target_known": true
+          }
+        ],
+        "n_findings": 7,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "Her neck veins are distended and you note an enlarged v wave.",
+              "sentence": "The newborn is dusky and distressed, with distended neck veins, a prominent jugular v wave, and a holosystolic murmur."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012933",
+                "InternalMed_Harrison:012113"
+              ],
+              "question_quote": null,
+              "sentence": "The prominent jugular v wave favors severe tricuspid regurgitation over a ventricular septal defect or mitral regurgitation, both of which can also produce a holosystolic murmur."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Severe tricuspid regurgitation in a cyanotic newborn suggests Ebstein anomaly, in which apical displacement of the tricuspid valve can lead to right-to-left atrial shunting."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Ebstein anomaly is classically associated with prenatal lithium exposure, making bipolar disorder the most likely condition for which the mother was treated."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s1",
+            "objects": [
+              {
+                "grounding": "none",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Maternal mood regulation",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Lithium",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Fetal tricuspid valve",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Jugular venous waveform",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": true,
+                "label": "Holosystolic murmur",
+                "passage_ids": [],
+                "question_quote": "a holosystolic murmur"
+              },
+              {
+                "grounding": "question",
+                "id": "o6",
+                "is_question_finding": false,
+                "label": "Newborn",
+                "passage_ids": [],
+                "question_quote": "newborn female infant"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Maternal mood stabilization with lithium during pregnancy",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Abnormal tricuspid valve development associated with prenatal lithium exposure",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Severe tricuspid regurgitation",
+                "passage_ids": [
+                  "InternalMed_Harrison:012933"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Right-to-left atrial shunting",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p1",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o2",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "InternalMed_Harrison:012933"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "InternalMed_Harrison:012933",
+                  "InternalMed_Harrison:012113"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "o5",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s4",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "none",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Bipolar disorder",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Apically displaced valve leaflets (Ebstein anomaly)",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Prominent v wave",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "an enlarged v wave"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Dusky appearance",
+                "owner_object_id": "o6",
+                "passage_ids": [],
+                "question_quote": "a dusky child"
+              }
+            ],
+            "support_path": [
+              "s3",
+              "r6",
+              "p3",
+              "r5",
+              "p2",
+              "r3",
+              "p1",
+              "r1",
+              "s1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o5",
+            "label": "Holosystolic murmur",
+            "question_quote": "a holosystolic murmur"
+          },
+          {
+            "id": "s3",
+            "label": "Prominent v wave",
+            "question_quote": "an enlarged v wave"
+          },
+          {
+            "id": "s4",
+            "label": "Dusky appearance",
+            "question_quote": "a dusky child"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": false,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [
+                {
+                  "id": "p1",
+                  "owner": "o1",
+                  "problem": "input_state_owner_without_output_state",
+                  "relations": [
+                    "r1"
+                  ]
+                }
+              ],
+              "passed": false
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "C",
+        "findings": [
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:012113",
+              "InternalMed_Harrison:002046"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The jugular venous waveform is explicitly described in the supplied passages but is marked as ungrounded.",
+            "source": "verifier",
+            "target_id": "o4",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Abnormal valve development produces persistent apical leaflet displacement, not a state specific to the phase before systolic closure.",
+            "source": "verifier",
+            "target_id": "r4",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The invocation depicts fetal lithium exposure as triggering abnormal valve development, whereas the explanation describes a risk association rather than a direct trigger.",
+            "source": "verifier",
+            "target_id": "r11",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Severe tricuspid regurgitation can raise right atrial pressure, but the invocation conflates that rise with reversal of the interatrial pressure gradient.",
+            "source": "verifier",
+            "target_id": "r13",
+            "target_known": true
+          }
+        ],
+        "n_findings": 4,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "Her neck veins are distended and you note an enlarged v wave.",
+              "sentence": "The newborn is dusky and distressed, with distended neck veins, a prominent jugular v wave, and a holosystolic murmur."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012933",
+                "InternalMed_Harrison:012113"
+              ],
+              "question_quote": null,
+              "sentence": "The prominent jugular v wave favors severe tricuspid regurgitation over a ventricular septal defect or mitral regurgitation, both of which can also produce a holosystolic murmur."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Severe tricuspid regurgitation in a cyanotic newborn suggests Ebstein anomaly, in which apical displacement of the tricuspid valve can lead to right-to-left atrial shunting."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Ebstein anomaly is classically associated with prenatal lithium exposure, making bipolar disorder the most likely condition for which the mother was treated."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s1",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Mother",
+                "passage_ids": [],
+                "question_quote": "A 27-year-old P1G1"
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Lithium",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Fetal tricuspid valve",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Jugular venous waveform",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": true,
+                "label": "Holosystolic murmur",
+                "passage_ids": [],
+                "question_quote": "a holosystolic murmur"
+              },
+              {
+                "grounding": "question",
+                "id": "o6",
+                "is_question_finding": false,
+                "label": "Newborn",
+                "passage_ids": [],
+                "question_quote": "newborn female infant"
+              },
+              {
+                "grounding": "none",
+                "id": "o7",
+                "is_question_finding": false,
+                "label": "Interatrial communication",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Maternal lithium administration and mood stabilization",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Abnormal tricuspid valve development",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Systolic leaflet malcoaptation and severe tricuspid regurgitation",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Right-to-left atrial shunting down the interatrial pressure gradient",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p5",
+                "label": "Transplacental fetal lithium exposure",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p6",
+                "label": "Right atrial pressure rising above left atrial pressure",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p1",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o2",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p5",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s2",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "InternalMed_Harrison:012933"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "InternalMed_Harrison:012933",
+                  "InternalMed_Harrison:012113"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "o5",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o7",
+                "target_id": "p4",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r10",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r11",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r12",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s6",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r13",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p6",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r14",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p6",
+                "target_id": "p4",
+                "type": "invocation"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "none",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Bipolar disorder with mood symptoms requiring stabilization",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Apically displaced valve leaflets before systolic closure (Ebstein anomaly)",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Prominent v wave",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "an enlarged v wave"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Dusky appearance",
+                "owner_object_id": "o6",
+                "passage_ids": [],
+                "question_quote": "a dusky child"
+              },
+              {
+                "grounding": "none",
+                "id": "s5",
+                "is_question_finding": false,
+                "label": "Bipolar disorder with mood symptoms controlled by lithium",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s6",
+                "is_question_finding": false,
+                "label": "Apically displaced leaflets incompletely closed during systole",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s3",
+              "r6",
+              "p3",
+              "r5",
+              "s2",
+              "r4",
+              "p2",
+              "r11",
+              "p5",
+              "r3",
+              "p1",
+              "r1",
+              "s1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o5",
+            "label": "Holosystolic murmur",
+            "question_quote": "a holosystolic murmur"
+          },
+          {
+            "id": "s3",
+            "label": "Prominent v wave",
+            "question_quote": "an enlarged v wave"
+          },
+          {
+            "id": "s4",
+            "label": "Dusky appearance",
+            "question_quote": "a dusky child"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "C",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Lithium is the substance administered in p1, not an unchanged instrument that enables its own administration; the relation conflates administration with the drug's therapeutic action.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Abnormal fetal valve development leaves a persistent anatomical defect that predisposes to regurgitation, rather than directly invoking each episode of systolic regurgitation.",
+            "source": "verifier",
+            "target_id": "r5",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Increased susceptibility is a risk state, but the input_state link incorrectly represents abnormal valve development as a process that takes the valve out of that state.",
+            "source": "verifier",
+            "target_id": "r11",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Incomplete systolic leaflet closure is the mechanism permitting regurgitant flow, not a downstream valve state produced by that flow.",
+            "source": "verifier",
+            "target_id": "r12",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path bypasses the Ebstein-specific finding in s2 and links nonspecific abnormal tricuspid development to prenatal lithium exposure without representing the diagnosis that makes bipolar disorder the best choice.",
+            "source": "verifier",
+            "target_id": "s1",
+            "target_known": true
+          }
+        ],
+        "n_findings": 5,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "Her neck veins are distended and you note an enlarged v wave.",
+              "sentence": "The newborn is dusky and distressed, with distended neck veins, a prominent jugular v wave, and a holosystolic murmur."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012933",
+                "InternalMed_Harrison:012113"
+              ],
+              "question_quote": null,
+              "sentence": "The prominent jugular v wave favors severe tricuspid regurgitation over a ventricular septal defect or mitral regurgitation, both of which can also produce a holosystolic murmur."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Severe tricuspid regurgitation in a cyanotic newborn suggests Ebstein anomaly, in which apical displacement of the tricuspid valve can lead to right-to-left atrial shunting."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Ebstein anomaly is classically associated with prenatal lithium exposure, making bipolar disorder the most likely condition for which the mother was treated."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s1",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Mother",
+                "passage_ids": [],
+                "question_quote": "A 27-year-old P1G1"
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Lithium",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Fetal tricuspid valve",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Jugular venous waveform",
+                "passage_ids": [
+                  "InternalMed_Harrison:012113"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": true,
+                "label": "Holosystolic murmur",
+                "passage_ids": [],
+                "question_quote": "a holosystolic murmur"
+              },
+              {
+                "grounding": "question",
+                "id": "o6",
+                "is_question_finding": false,
+                "label": "Newborn",
+                "passage_ids": [],
+                "question_quote": "newborn female infant"
+              },
+              {
+                "grounding": "none",
+                "id": "o7",
+                "is_question_finding": false,
+                "label": "Interatrial communication",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Maternal lithium administration and mood stabilization",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Abnormal tricuspid valve development",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Systolic leaflet malcoaptation and severe tricuspid regurgitation",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Right-to-left atrial shunting down the interatrial pressure gradient",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p5",
+                "label": "Transplacental fetal lithium exposure",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p6",
+                "label": "Elevation of right atrial pressure",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p1",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o2",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p5",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "InternalMed_Harrison:012933"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "InternalMed_Harrison:012933",
+                  "InternalMed_Harrison:012113"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "o5",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o7",
+                "target_id": "p4",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r10",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r11",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s7",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r12",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s6",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r13",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p6",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r14",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p6",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r15",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "s7",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "none",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Bipolar disorder with mood symptoms requiring stabilization",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Persistent apical displacement of tricuspid leaflets (Ebstein anomaly)",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Prominent v wave",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "an enlarged v wave"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Dusky appearance",
+                "owner_object_id": "o6",
+                "passage_ids": [],
+                "question_quote": "a dusky child"
+              },
+              {
+                "grounding": "none",
+                "id": "s5",
+                "is_question_finding": false,
+                "label": "Bipolar disorder with mood symptoms controlled by lithium",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s6",
+                "is_question_finding": false,
+                "label": "Apically displaced leaflets incompletely closed during systole",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s7",
+                "is_question_finding": false,
+                "label": "Increased susceptibility to abnormal tricuspid valve development",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s3",
+              "r6",
+              "p3",
+              "r5",
+              "p2",
+              "r11",
+              "s7",
+              "r15",
+              "p5",
+              "r3",
+              "p1",
+              "r1",
+              "s1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o5",
+            "label": "Holosystolic murmur",
+            "question_quote": "a holosystolic murmur"
+          },
+          {
+            "id": "s3",
+            "label": "Prominent v wave",
+            "question_quote": "an enlarged v wave"
+          },
+          {
+            "id": "s4",
+            "label": "Dusky appearance",
+            "question_quote": "a dusky child"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 2,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 7,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "Her neck veins are distended and you note an enlarged v wave.",
+        "sentence": "The newborn is dusky and distressed, with distended neck veins, a prominent jugular v wave, and a holosystolic murmur."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012933",
+          "InternalMed_Harrison:012113"
+        ],
+        "question_quote": null,
+        "sentence": "The prominent jugular v wave favors severe tricuspid regurgitation over a ventricular septal defect or mitral regurgitation, both of which can also produce a holosystolic murmur."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Severe tricuspid regurgitation in a cyanotic newborn suggests Ebstein anomaly, in which apical displacement of the tricuspid valve can lead to right-to-left atrial shunting."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Ebstein anomaly is classically associated with prenatal lithium exposure, making bipolar disorder the most likely condition for which the mother was treated."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "s1",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Mother",
+          "passage_ids": [],
+          "question_quote": "A 27-year-old P1G1"
+        },
+        {
+          "grounding": "none",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Lithium",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Fetal tricuspid valve",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Jugular venous waveform",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o5",
+          "is_question_finding": true,
+          "label": "Holosystolic murmur",
+          "passage_ids": [],
+          "question_quote": "a holosystolic murmur"
+        },
+        {
+          "grounding": "question",
+          "id": "o6",
+          "is_question_finding": false,
+          "label": "Newborn",
+          "passage_ids": [],
+          "question_quote": "newborn female infant"
+        },
+        {
+          "grounding": "none",
+          "id": "o7",
+          "is_question_finding": false,
+          "label": "Interatrial communication",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Maternal lithium administration and mood stabilization",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Abnormal tricuspid valve development",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p3",
+          "label": "Systolic leaflet malcoaptation and severe tricuspid regurgitation",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p4",
+          "label": "Right-to-left atrial shunting down the interatrial pressure gradient",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p5",
+          "label": "Transplacental fetal lithium exposure",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p6",
+          "label": "Right atrial pressure rising above left atrial pressure",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p1",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o2",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p5",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s2",
+          "target_id": "p3",
+          "type": "input_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r6",
+          "passage_ids": [
+            "InternalMed_Harrison:012933"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r7",
+          "passage_ids": [
+            "InternalMed_Harrison:012933",
+            "InternalMed_Harrison:012113"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "o5",
+          "type": "result"
+        },
+        {
+          "grounding": "none",
+          "id": "r8",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o7",
+          "target_id": "p4",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r9",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r10",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s5",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r11",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p5",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r12",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s6",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r13",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "p6",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r14",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p6",
+          "target_id": "p4",
+          "type": "invocation"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "none",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Bipolar disorder with mood symptoms requiring stabilization",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "Apically displaced valve leaflets before systolic closure (Ebstein anomaly)",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Prominent v wave",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "an enlarged v wave"
+        },
+        {
+          "grounding": "question",
+          "id": "s4",
+          "is_question_finding": true,
+          "label": "Dusky appearance",
+          "owner_object_id": "o6",
+          "passage_ids": [],
+          "question_quote": "a dusky child"
+        },
+        {
+          "grounding": "none",
+          "id": "s5",
+          "is_question_finding": false,
+          "label": "Bipolar disorder with mood symptoms controlled by lithium",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "s6",
+          "is_question_finding": false,
+          "label": "Apically displaced leaflets incompletely closed during systole",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s3",
+        "r6",
+        "p3",
+        "r5",
+        "s2",
+        "r4",
+        "p2",
+        "r11",
+        "p5",
+        "r3",
+        "p1",
+        "r1",
+        "s1"
+      ]
+    }
+  },
+  "question_id": "mq_b9704db25a0d6d4568ca9867390ce93c3652cd8fbd55ebd77cec67ff4c84252f",
+  "run_id": "20261220T140134Z_C3_test_ext_b3fc9c12",
+  "validity": "valid"
+}

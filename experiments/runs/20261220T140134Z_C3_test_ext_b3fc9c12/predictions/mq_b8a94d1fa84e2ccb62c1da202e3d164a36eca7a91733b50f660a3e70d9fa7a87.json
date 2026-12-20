@@ -1,0 +1,1407 @@
+{
+  "answer": "A",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 1,
+    "last_round": 2,
+    "repair_rounds_used": 2,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "A",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "Physiology_Levy:001454",
+            "Physiology_Levy:001380",
+            "InternalMed_Harrison:012352"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The output-state relation treats the entire catheterization state as a product of pulmonary pressure elevation, although the wedge pressure is a separate measurement, not an outcome of that process.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Lowering pulmonary vascular resistance does not necessarily take pulmonary hemodynamics out of the state defined by the recorded pulmonary artery and wedge pressures, because the relationship also depends on cardiac output.",
+            "source": "verifier",
+            "target_id": "r7",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path backtracks from the nitric oxide response to the baseline pressures and then reaches diltiazem by its drug-class mechanism, leaving the observed response disconnected from the rationale for selecting it as the intended exam option.",
+            "source": "verifier",
+            "target_id": "o4",
+            "target_known": true
+          }
+        ],
+        "n_findings": 3,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a pulmonary artery pressure of 30 mm Hg and a pulmonary capillary wedge pressure of 13 mm Hg",
+              "sentence": "Echocardiography shows right ventricular dilation and wall thickening, and catheterization shows a pulmonary artery pressure of 30 mm Hg with a wedge pressure of 13 mm Hg."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "In the setting of longstanding chronic bronchitis, these findings suggest pulmonary hypertension with right ventricular remodeling rather than elevated left-sided filling pressure."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a significant drop in pulmonary artery pressure after the administration of inhaled nitric oxide",
+              "sentence": "Pulmonary artery pressure fell significantly after inhaled nitric oxide."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012352"
+              ],
+              "question_quote": null,
+              "sentence": "Inhaled nitric oxide is used to test whether increased pulmonary vascular resistance is reversible, and calcium channel blockers can lower pulmonary vascular resistance."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Diltiazem is the only calcium channel blocker listed and is the intended answer given the acute vasodilator response."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "In clinical practice, the reported pressure drop alone does not establish formal vasoreactivity, and chronic diltiazem is not routinely recommended for pulmonary hypertension due to COPD."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o4",
+            "objects": [
+              {
+                "grounding": "none",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Pulmonary hemodynamics",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Right ventricle",
+                "passage_ids": [],
+                "question_quote": "right ventricle"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Inhaled nitric oxide",
+                "passage_ids": [],
+                "question_quote": "inhaled nitric oxide"
+              },
+              {
+                "grounding": "none",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Diltiazem",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Pulmonary pressure elevation associated with chronic lung disease",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Right ventricular remodeling under increased pressure load",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Acute pulmonary vasodilation with inhaled nitric oxide",
+                "passage_ids": [
+                  "InternalMed_Harrison:012352"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p4",
+                "label": "Pulmonary vasodilation via calcium channel blockade",
+                "passage_ids": [
+                  "InternalMed_Harrison:012352"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:012352"
+                ],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "question",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": "a significant drop in pulmonary artery pressure after the administration of inhaled nitric oxide",
+                "source_id": "p3",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p4",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r8",
+                "passage_ids": [
+                  "InternalMed_Harrison:012352"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o4",
+                "target_id": "p4",
+                "type": "instrument"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Baseline pulmonary artery pressure 30 mm Hg and wedge pressure 13 mm Hg",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "a pulmonary artery pressure of 30 mm Hg and a pulmonary capillary wedge pressure of 13 mm Hg"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Pulmonary artery pressure falls significantly after nitric oxide",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "a significant drop in pulmonary artery pressure after the administration of inhaled nitric oxide"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Right ventricle dilated with increased wall thickness",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "a dilated right ventricle with increased wall thickness"
+              },
+              {
+                "grounding": "passages",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Lower pulmonary vascular resistance",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "InternalMed_Harrison:012352"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r6",
+              "p3",
+              "r4",
+              "s1",
+              "r7",
+              "p4",
+              "r9",
+              "o4"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Baseline pulmonary artery pressure 30 mm Hg and wedge pressure 13 mm Hg",
+            "question_quote": "a pulmonary artery pressure of 30 mm Hg and a pulmonary capillary wedge pressure of 13 mm Hg"
+          },
+          {
+            "id": "s2",
+            "label": "Pulmonary artery pressure falls significantly after nitric oxide",
+            "question_quote": "a significant drop in pulmonary artery pressure after the administration of inhaled nitric oxide"
+          },
+          {
+            "id": "s3",
+            "label": "Right ventricle dilated with increased wall thickness",
+            "question_quote": "a dilated right ventricle with increased wall thickness"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "A",
+        "findings": [
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path treats the nitric oxide–induced pressure drop as proof of reversible elevation in pulmonary vascular resistance and then as evidence of likely diltiazem benefit, although the stem does not establish formal vasoreactivity and an acute response does not justify chronic calcium channel blockade in COPD-associated pulmonary hypertension.",
+            "source": "verifier",
+            "target_id": "o4",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a pulmonary artery pressure of 30 mm Hg and a pulmonary capillary wedge pressure of 13 mm Hg",
+              "sentence": "Echocardiography shows right ventricular dilation and wall thickening, and catheterization shows a pulmonary artery pressure of 30 mm Hg with a wedge pressure of 13 mm Hg."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "In the setting of longstanding chronic bronchitis, these findings suggest pulmonary hypertension with right ventricular remodeling rather than elevated left-sided filling pressure."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a significant drop in pulmonary artery pressure after the administration of inhaled nitric oxide",
+              "sentence": "Pulmonary artery pressure fell significantly after inhaled nitric oxide."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012352"
+              ],
+              "question_quote": null,
+              "sentence": "Inhaled nitric oxide is used to test whether increased pulmonary vascular resistance is reversible, and calcium channel blockers can lower pulmonary vascular resistance."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Diltiazem is the only calcium channel blocker listed and is the intended answer given the acute vasodilator response."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "In clinical practice, the reported pressure drop alone does not establish formal vasoreactivity, and chronic diltiazem is not routinely recommended for pulmonary hypertension due to COPD."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o4",
+            "objects": [
+              {
+                "grounding": "none",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Pulmonary hemodynamics",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Right ventricle",
+                "passage_ids": [],
+                "question_quote": "right ventricle"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Inhaled nitric oxide",
+                "passage_ids": [],
+                "question_quote": "inhaled nitric oxide"
+              },
+              {
+                "grounding": "none",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Diltiazem",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Pulmonary pressure elevation associated with chronic lung disease",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Right ventricular remodeling under increased pressure load",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Acute pulmonary vasodilation with inhaled nitric oxide",
+                "passage_ids": [
+                  "InternalMed_Harrison:012352"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p4",
+                "label": "Pulmonary vasodilation via calcium channel blockade",
+                "passage_ids": [
+                  "InternalMed_Harrison:012352"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:012352"
+                ],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "question",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": "a significant drop in pulmonary artery pressure after the administration of inhaled nitric oxide",
+                "source_id": "p3",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "InternalMed_Harrison:012352"
+                ],
+                "question_quote": null,
+                "source_id": "s5",
+                "target_id": "p4",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r8",
+                "passage_ids": [
+                  "InternalMed_Harrison:012352"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o4",
+                "target_id": "p4",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r10",
+                "passage_ids": [
+                  "InternalMed_Harrison:012352"
+                ],
+                "question_quote": null,
+                "source_id": "s5",
+                "target_id": "p3",
+                "type": "input_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Baseline pulmonary artery pressure 30 mm Hg",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "pulmonary artery pressure of 30 mm Hg"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Pulmonary artery pressure falls significantly after nitric oxide",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "a significant drop in pulmonary artery pressure after the administration of inhaled nitric oxide"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Right ventricle dilated with increased wall thickness",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "a dilated right ventricle with increased wall thickness"
+              },
+              {
+                "grounding": "passages",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Lower pulmonary vascular resistance",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "InternalMed_Harrison:012352"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s5",
+                "is_question_finding": false,
+                "label": "Pulmonary vascular resistance elevated by reversible vasoconstriction",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s6",
+                "is_question_finding": true,
+                "label": "Pulmonary capillary wedge pressure 13 mm Hg",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "pulmonary capillary wedge pressure of 13 mm Hg"
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r6",
+              "p3",
+              "r10",
+              "s5",
+              "r7",
+              "p4",
+              "r9",
+              "o4"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Baseline pulmonary artery pressure 30 mm Hg",
+            "question_quote": "pulmonary artery pressure of 30 mm Hg"
+          },
+          {
+            "id": "s2",
+            "label": "Pulmonary artery pressure falls significantly after nitric oxide",
+            "question_quote": "a significant drop in pulmonary artery pressure after the administration of inhaled nitric oxide"
+          },
+          {
+            "id": "s3",
+            "label": "Right ventricle dilated with increased wall thickness",
+            "question_quote": "a dilated right ventricle with increased wall thickness"
+          },
+          {
+            "id": "s6",
+            "label": "Pulmonary capillary wedge pressure 13 mm Hg",
+            "question_quote": "pulmonary capillary wedge pressure of 13 mm Hg"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "A",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The label describes a pressure change rather than the resulting state of lower pulmonary artery pressure after inhaled nitric oxide.",
+            "source": "verifier",
+            "target_id": "s2",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path links nitric oxide and diltiazem through a shared vasodilator effect, which explains the intended exam choice but does not establish that the reported pressure drop predicts symptomatic benefit from diltiazem in chronic lung disease, as the explanation itself acknowledges.",
+            "source": "verifier",
+            "target_id": "o4",
+            "target_known": true
+          }
+        ],
+        "n_findings": 2,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a pulmonary artery pressure of 30 mm Hg and a pulmonary capillary wedge pressure of 13 mm Hg",
+              "sentence": "Echocardiography shows right ventricular dilation and wall thickening, and catheterization shows a pulmonary artery pressure of 30 mm Hg with a wedge pressure of 13 mm Hg."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "In the setting of longstanding chronic bronchitis, these findings suggest pulmonary hypertension with right ventricular remodeling rather than elevated left-sided filling pressure."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a significant drop in pulmonary artery pressure after the administration of inhaled nitric oxide",
+              "sentence": "Pulmonary artery pressure fell significantly after inhaled nitric oxide."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012352"
+              ],
+              "question_quote": null,
+              "sentence": "Inhaled nitric oxide is used to test whether increased pulmonary vascular resistance is reversible, and calcium channel blockers can lower pulmonary vascular resistance."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Diltiazem is the only calcium channel blocker listed, making it the intended exam answer based on the pulmonary vasodilator clue."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The reported pressure drop alone does not establish a formally positive vasoreactivity test or justify chronic diltiazem for COPD-associated pulmonary hypertension."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o4",
+            "objects": [
+              {
+                "grounding": "none",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Pulmonary hemodynamics",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Right ventricle",
+                "passage_ids": [],
+                "question_quote": "right ventricle"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Inhaled nitric oxide",
+                "passage_ids": [],
+                "question_quote": "inhaled nitric oxide"
+              },
+              {
+                "grounding": "none",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Diltiazem (calcium channel blocker)",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Pulmonary pressure elevation associated with chronic lung disease",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Right ventricular remodeling under increased pressure load",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Acute pulmonary vasodilation with inhaled nitric oxide",
+                "passage_ids": [
+                  "InternalMed_Harrison:012352"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p4",
+                "label": "Pulmonary vasodilation via calcium channel blockade",
+                "passage_ids": [
+                  "InternalMed_Harrison:012352"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:012352"
+                ],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "question",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": "a significant drop in pulmonary artery pressure after the administration of inhaled nitric oxide",
+                "source_id": "p3",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "InternalMed_Harrison:012352"
+                ],
+                "question_quote": null,
+                "source_id": "s5",
+                "target_id": "p4",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r8",
+                "passage_ids": [
+                  "InternalMed_Harrison:012352"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o4",
+                "target_id": "p4",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r10",
+                "passage_ids": [
+                  "InternalMed_Harrison:012352"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s4",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Baseline pulmonary artery pressure 30 mm Hg",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "pulmonary artery pressure of 30 mm Hg"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Pulmonary artery pressure falls significantly after nitric oxide",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "a significant drop in pulmonary artery pressure after the administration of inhaled nitric oxide"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Right ventricle dilated with increased wall thickness",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "a dilated right ventricle with increased wall thickness"
+              },
+              {
+                "grounding": "passages",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Lower pulmonary vascular resistance as a pharmacologic effect",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "InternalMed_Harrison:012352"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s5",
+                "is_question_finding": false,
+                "label": "Elevated pulmonary vascular resistance",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s6",
+                "is_question_finding": true,
+                "label": "Pulmonary capillary wedge pressure 13 mm Hg",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "pulmonary capillary wedge pressure of 13 mm Hg"
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r6",
+              "p3",
+              "r10",
+              "s4",
+              "r8",
+              "p4",
+              "r9",
+              "o4"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Baseline pulmonary artery pressure 30 mm Hg",
+            "question_quote": "pulmonary artery pressure of 30 mm Hg"
+          },
+          {
+            "id": "s2",
+            "label": "Pulmonary artery pressure falls significantly after nitric oxide",
+            "question_quote": "a significant drop in pulmonary artery pressure after the administration of inhaled nitric oxide"
+          },
+          {
+            "id": "s3",
+            "label": "Right ventricle dilated with increased wall thickness",
+            "question_quote": "a dilated right ventricle with increased wall thickness"
+          },
+          {
+            "id": "s6",
+            "label": "Pulmonary capillary wedge pressure 13 mm Hg",
+            "question_quote": "pulmonary capillary wedge pressure of 13 mm Hg"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 2,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 7,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a pulmonary artery pressure of 30 mm Hg and a pulmonary capillary wedge pressure of 13 mm Hg",
+        "sentence": "Echocardiography shows right ventricular dilation and wall thickening, and catheterization shows a pulmonary artery pressure of 30 mm Hg with a wedge pressure of 13 mm Hg."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "In the setting of longstanding chronic bronchitis, these findings suggest pulmonary hypertension with right ventricular remodeling rather than elevated left-sided filling pressure."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a significant drop in pulmonary artery pressure after the administration of inhaled nitric oxide",
+        "sentence": "Pulmonary artery pressure fell significantly after inhaled nitric oxide."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012352"
+        ],
+        "question_quote": null,
+        "sentence": "Inhaled nitric oxide is used to test whether increased pulmonary vascular resistance is reversible, and calcium channel blockers can lower pulmonary vascular resistance."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Diltiazem is the only calcium channel blocker listed and is the intended answer given the acute vasodilator response."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "In clinical practice, the reported pressure drop alone does not establish formal vasoreactivity, and chronic diltiazem is not routinely recommended for pulmonary hypertension due to COPD."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o4",
+      "objects": [
+        {
+          "grounding": "none",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Pulmonary hemodynamics",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Right ventricle",
+          "passage_ids": [],
+          "question_quote": "right ventricle"
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Inhaled nitric oxide",
+          "passage_ids": [],
+          "question_quote": "inhaled nitric oxide"
+        },
+        {
+          "grounding": "none",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Diltiazem",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Pulmonary pressure elevation associated with chronic lung disease",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Right ventricular remodeling under increased pressure load",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Acute pulmonary vasodilation with inhaled nitric oxide",
+          "passage_ids": [
+            "InternalMed_Harrison:012352"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p4",
+          "label": "Pulmonary vasodilation via calcium channel blockade",
+          "passage_ids": [
+            "InternalMed_Harrison:012352"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p3",
+          "type": "input_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "InternalMed_Harrison:012352"
+          ],
+          "question_quote": null,
+          "source_id": "o3",
+          "target_id": "p3",
+          "type": "instrument"
+        },
+        {
+          "grounding": "question",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": "a significant drop in pulmonary artery pressure after the administration of inhaled nitric oxide",
+          "source_id": "p3",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r7",
+          "passage_ids": [
+            "InternalMed_Harrison:012352"
+          ],
+          "question_quote": null,
+          "source_id": "s5",
+          "target_id": "p4",
+          "type": "input_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r8",
+          "passage_ids": [
+            "InternalMed_Harrison:012352"
+          ],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r9",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o4",
+          "target_id": "p4",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r10",
+          "passage_ids": [
+            "InternalMed_Harrison:012352"
+          ],
+          "question_quote": null,
+          "source_id": "s5",
+          "target_id": "p3",
+          "type": "input_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Baseline pulmonary artery pressure 30 mm Hg",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "pulmonary artery pressure of 30 mm Hg"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Pulmonary artery pressure falls significantly after nitric oxide",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "a significant drop in pulmonary artery pressure after the administration of inhaled nitric oxide"
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Right ventricle dilated with increased wall thickness",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "a dilated right ventricle with increased wall thickness"
+        },
+        {
+          "grounding": "passages",
+          "id": "s4",
+          "is_question_finding": false,
+          "label": "Lower pulmonary vascular resistance",
+          "owner_object_id": "o1",
+          "passage_ids": [
+            "InternalMed_Harrison:012352"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "s5",
+          "is_question_finding": false,
+          "label": "Pulmonary vascular resistance elevated by reversible vasoconstriction",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s6",
+          "is_question_finding": true,
+          "label": "Pulmonary capillary wedge pressure 13 mm Hg",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "pulmonary capillary wedge pressure of 13 mm Hg"
+        }
+      ],
+      "support_path": [
+        "s2",
+        "r6",
+        "p3",
+        "r10",
+        "s5",
+        "r7",
+        "p4",
+        "r9",
+        "o4"
+      ]
+    }
+  },
+  "question_id": "mq_b8a94d1fa84e2ccb62c1da202e3d164a36eca7a91733b50f660a3e70d9fa7a87",
+  "run_id": "20261220T140134Z_C3_test_ext_b3fc9c12",
+  "validity": "valid"
+}

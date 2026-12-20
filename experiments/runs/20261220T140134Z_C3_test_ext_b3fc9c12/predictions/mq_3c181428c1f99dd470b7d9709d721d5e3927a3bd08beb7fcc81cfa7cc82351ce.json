@@ -1,0 +1,738 @@
+{
+  "answer": "B",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 1,
+    "last_round": 1,
+    "repair_rounds_used": 1,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "B",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "Surgery_Schwartz:003800",
+            "Pediatrics_Nelson:002029",
+            "Surgery_Schwartz:003357",
+            "Anatomy_Gray:000389",
+            "Surgery_Schwartz:003772",
+            "Surgery_Schwartz:003349",
+            "InternalMed_Harrison:012763"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "Surgery_Schwartz:003349 supports the ductal anatomy and describes fetal flow, but does not establish persistent postnatal shunting; use it for the anatomy only.",
+            "source": "verifier",
+            "target_id": "p1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "Surgery_Schwartz:003349 supports the location of the ductal insertion but describes normal fetal pulmonary-to-aortic flow, not reversal of a postnatal shunt.",
+            "source": "verifier",
+            "target_id": "p3",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The invocation uses direction-neutral persistent ductal flow as the trigger for pulmonary vascular disease, whereas the causal process is the earlier, long-standing left-to-right shunt.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The invocation implies that developing pulmonary vascular obstruction and hypertension triggers reversal without specifying that the disease must become severe enough to reverse the shunt.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path starts from toe cyanosis and clubbing alone and leaves out the preserved finger saturation that makes the cyanosis differential and supports the selected option.",
+            "source": "verifier",
+            "target_id": "p1",
+            "target_known": true
+          }
+        ],
+        "n_findings": 5,
+        "output": {
+          "answer": "B",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "mild bluish discoloration and bulbous enlargement of the distal toes bilaterally",
+              "sentence": "Both index fingers have an oxygen saturation of 96% on room air, but the toes are cyanotic and clubbed."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012763"
+              ],
+              "question_quote": null,
+              "sentence": "This pattern, called differential cyanosis, is characteristic of a patent ductus arteriosus with Eisenmenger physiology."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012763"
+              ],
+              "question_quote": null,
+              "sentence": "Long-standing left-to-right ductal flow can cause pulmonary vascular disease severe enough to reverse the shunt."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012763",
+                "Surgery_Schwartz:003349"
+              ],
+              "question_quote": null,
+              "sentence": "The reversed shunt delivers deoxygenated blood to the descending aorta beyond the left subclavian artery, causing cyanosis and clubbing of the toes while sparing the fingers."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012763",
+                "Surgery_Schwartz:003349"
+              ],
+              "question_quote": null,
+              "sentence": "Echocardiography should therefore show persistent blood flow between the pulmonary artery and the descending aorta."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p1",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Distal toes",
+                "passage_ids": [],
+                "question_quote": "distal toes"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Bilateral index-finger oxygen saturation",
+                "passage_ids": [],
+                "question_quote": "oxygen saturation of 96% on bilateral index fingers"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Persistent blood flow between the pulmonary artery and descending aorta through a patent ductus arteriosus",
+                "passage_ids": [
+                  "InternalMed_Harrison:012763",
+                  "Surgery_Schwartz:003349"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Development of pulmonary vascular obstruction and pulmonary hypertension from long-standing left-to-right ductal flow",
+                "passage_ids": [
+                  "InternalMed_Harrison:012763"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Reversal of ductal flow, delivering deoxygenated blood to the descending aorta distal to the left subclavian artery",
+                "passage_ids": [
+                  "InternalMed_Harrison:012763",
+                  "Surgery_Schwartz:003349"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:012763"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:012763"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "InternalMed_Harrison:012763"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s1",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Cyanotic and clubbed bilaterally",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "mild bluish discoloration and bulbous enlargement of the distal toes bilaterally"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Preserved at 96% on room air",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "on room air shows an oxygen saturation of 96% on bilateral index fingers"
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r3",
+              "p3",
+              "r2",
+              "p2",
+              "r1",
+              "p1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Cyanotic and clubbed bilaterally",
+            "question_quote": "mild bluish discoloration and bulbous enlargement of the distal toes bilaterally"
+          },
+          {
+            "id": "s2",
+            "label": "Preserved at 96% on room air",
+            "question_quote": "on room air shows an oxygen saturation of 96% on bilateral index fingers"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": true,
+        "answer": "B",
+        "findings": [],
+        "n_findings": 0,
+        "output": {
+          "answer": "B",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "mild bluish discoloration and bulbous enlargement of the distal toes bilaterally",
+              "sentence": "Both index fingers have an oxygen saturation of 96% on room air, but the toes are cyanotic and clubbed."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012763"
+              ],
+              "question_quote": null,
+              "sentence": "This pattern, called differential cyanosis, is characteristic of a patent ductus arteriosus with Eisenmenger physiology."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012763"
+              ],
+              "question_quote": null,
+              "sentence": "Long-standing left-to-right ductal flow can cause pulmonary vascular disease severe enough to reverse the shunt."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012763",
+                "Surgery_Schwartz:003349"
+              ],
+              "question_quote": null,
+              "sentence": "The reversed shunt delivers deoxygenated blood to the descending aorta beyond the left subclavian artery, causing cyanosis and clubbing of the toes while sparing the fingers."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012763"
+              ],
+              "question_quote": null,
+              "sentence": "The expected echocardiographic finding is persistent blood flow between the pulmonary artery and the descending aorta."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p1",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Finger and toe oxygenation and appearance",
+                "passage_ids": [],
+                "question_quote": "mild bluish discoloration and bulbous enlargement of the distal toes bilaterally"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Bilateral index-finger oxygen saturation",
+                "passage_ids": [],
+                "question_quote": "oxygen saturation of 96% on bilateral index fingers"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Persistent blood flow through a patent ductus arteriosus from the pulmonary artery into the descending aorta",
+                "passage_ids": [
+                  "InternalMed_Harrison:012763"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Progression to severe pulmonary vascular disease with pulmonary hypertension",
+                "passage_ids": [
+                  "InternalMed_Harrison:012763"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Reversal of the postnatal ductal shunt from left-to-right to right-to-left",
+                "passage_ids": [
+                  "InternalMed_Harrison:012763"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p4",
+                "label": "Long-standing left-to-right ductal shunting from the aorta to the pulmonary artery",
+                "passage_ids": [
+                  "InternalMed_Harrison:012763"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:012763"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:012763"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "InternalMed_Harrison:012763"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "InternalMed_Harrison:012763"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p1",
+                "type": "invocation"
+              },
+              {
+                "grounding": "question",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": "oxygen saturation of 96% on bilateral index fingers",
+                "source_id": "o1",
+                "target_id": "o2",
+                "type": "exhibition"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Bilateral toe cyanosis and clubbing with preserved finger oxygen saturation of 96%",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "mild bluish discoloration and bulbous enlargement of the distal toes bilaterally"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Preserved at 96% on room air",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "on room air shows an oxygen saturation of 96% on bilateral index fingers"
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r3",
+              "p1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Bilateral toe cyanosis and clubbing with preserved finger oxygen saturation of 96%",
+            "question_quote": "mild bluish discoloration and bulbous enlargement of the distal toes bilaterally"
+          },
+          {
+            "id": "s2",
+            "label": "Preserved at 96% on room air",
+            "question_quote": "on room air shows an oxygen saturation of 96% on bilateral index fingers"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "accepted"
+  },
+  "invalid_reason": null,
+  "n_calls": 5,
+  "output": {
+    "answer": "B",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "mild bluish discoloration and bulbous enlargement of the distal toes bilaterally",
+        "sentence": "Both index fingers have an oxygen saturation of 96% on room air, but the toes are cyanotic and clubbed."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012763"
+        ],
+        "question_quote": null,
+        "sentence": "This pattern, called differential cyanosis, is characteristic of a patent ductus arteriosus with Eisenmenger physiology."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012763"
+        ],
+        "question_quote": null,
+        "sentence": "Long-standing left-to-right ductal flow can cause pulmonary vascular disease severe enough to reverse the shunt."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012763",
+          "Surgery_Schwartz:003349"
+        ],
+        "question_quote": null,
+        "sentence": "The reversed shunt delivers deoxygenated blood to the descending aorta beyond the left subclavian artery, causing cyanosis and clubbing of the toes while sparing the fingers."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012763"
+        ],
+        "question_quote": null,
+        "sentence": "The expected echocardiographic finding is persistent blood flow between the pulmonary artery and the descending aorta."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p1",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Finger and toe oxygenation and appearance",
+          "passage_ids": [],
+          "question_quote": "mild bluish discoloration and bulbous enlargement of the distal toes bilaterally"
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Bilateral index-finger oxygen saturation",
+          "passage_ids": [],
+          "question_quote": "oxygen saturation of 96% on bilateral index fingers"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Persistent blood flow through a patent ductus arteriosus from the pulmonary artery into the descending aorta",
+          "passage_ids": [
+            "InternalMed_Harrison:012763"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Progression to severe pulmonary vascular disease with pulmonary hypertension",
+          "passage_ids": [
+            "InternalMed_Harrison:012763"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Reversal of the postnatal ductal shunt from left-to-right to right-to-left",
+          "passage_ids": [
+            "InternalMed_Harrison:012763"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p4",
+          "label": "Long-standing left-to-right ductal shunting from the aorta to the pulmonary artery",
+          "passage_ids": [
+            "InternalMed_Harrison:012763"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:012763"
+          ],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:012763"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:012763"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "InternalMed_Harrison:012763"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "p1",
+          "type": "invocation"
+        },
+        {
+          "grounding": "question",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": "oxygen saturation of 96% on bilateral index fingers",
+          "source_id": "o1",
+          "target_id": "o2",
+          "type": "exhibition"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Bilateral toe cyanosis and clubbing with preserved finger oxygen saturation of 96%",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "mild bluish discoloration and bulbous enlargement of the distal toes bilaterally"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Preserved at 96% on room air",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "on room air shows an oxygen saturation of 96% on bilateral index fingers"
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r3",
+        "p1"
+      ]
+    }
+  },
+  "question_id": "mq_3c181428c1f99dd470b7d9709d721d5e3927a3bd08beb7fcc81cfa7cc82351ce",
+  "run_id": "20261220T140134Z_C3_test_ext_b3fc9c12",
+  "validity": "valid"
+}

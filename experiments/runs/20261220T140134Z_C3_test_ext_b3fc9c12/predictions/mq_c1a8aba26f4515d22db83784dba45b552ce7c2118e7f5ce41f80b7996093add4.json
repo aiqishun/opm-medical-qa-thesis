@@ -1,0 +1,1438 @@
+{
+  "answer": "C",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 2,
+    "last_round": 2,
+    "repair_rounds_used": 2,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "C",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "InternalMed_Harrison:012653",
+            "InternalMed_Harrison:014287",
+            "First_Aid_Step2:000650",
+            "Psichiatry_DSM-5:001254",
+            "Neurology_Adams:002363",
+            "Pediatrics_Nelson:001948"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Upper-airway crowding predisposes to obstructive sleep apnea, but an apneic event does not take the airway out of its anatomically crowded state as the input_state relation implies.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "Neurology_Adams:002363 supports excessive daytime sleepiness in obstructive sleep apnea but does not support the frequent-awakenings component of the combined output state.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path treats airway crowding alone as sufficient to reach the diagnosis and omits the sleep symptoms that make obstructive sleep apnea the best fit.",
+            "source": "verifier",
+            "target_id": "p1",
+            "target_known": true
+          }
+        ],
+        "n_findings": 3,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "frequent awakenings at night and excessive daytime sleepiness",
+              "sentence": "The patient has frequent nighttime awakenings and excessive daytime sleepiness."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a small orifice and an enlarged tongue and uvula",
+              "sentence": "He is obese and has a crowded oropharynx, with a small opening, an enlarged tongue and uvula, and a low-lying soft palate."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:014287",
+                "First_Aid_Step2:000650"
+              ],
+              "question_quote": null,
+              "sentence": "Obesity and upper-airway crowding predispose to obstructive sleep apnea, which fragments sleep and causes daytime sleepiness."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a mildly dilated right ventricle and an elevated systolic pulmonary artery pressure with no abnormalities of the left heart",
+              "sentence": "Echocardiography shows elevated pulmonary artery pressure and mild right ventricular dilation without left-heart abnormalities."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Neurology_Adams:002363",
+                "Pediatrics_Nelson:001948",
+                "Psichiatry_DSM-5:001254"
+              ],
+              "question_quote": null,
+              "sentence": "Recurrent nocturnal hypoxemia in severe obstructive sleep apnea can contribute to pulmonary hypertension, right ventricular strain, and peripheral edema."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The normal ventilation–perfusion scan argues against chronic thromboembolism, and neither COPD nor idiopathic pulmonary arterial hypertension explains the combination of sleep symptoms and upper-airway crowding as well as obstructive sleep apnea does."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p1",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Oropharyngeal airway",
+                "passage_ids": [],
+                "question_quote": "Oropharyngeal examination"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Sleep and daytime alertness",
+                "passage_ids": [],
+                "question_quote": "frequent awakenings at night and excessive daytime sleepiness"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Systolic pulmonary artery pressure",
+                "passage_ids": [],
+                "question_quote": "systolic pulmonary artery pressure"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Right ventricle",
+                "passage_ids": [],
+                "question_quote": "right ventricle"
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Lower extremities",
+                "passage_ids": [],
+                "question_quote": "lower extremities"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Obstructive sleep apnea (recurrent upper-airway obstruction during sleep)",
+                "passage_ids": [
+                  "First_Aid_Step2:000650"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Recurrent nocturnal desaturation and pulmonary pressure elevation",
+                "passage_ids": [
+                  "Neurology_Adams:002363"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Right ventricular pressure overload and systemic venous congestion",
+                "passage_ids": [
+                  "Pediatrics_Nelson:001948"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:014287",
+                  "First_Aid_Step2:000650"
+                ],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p1",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "First_Aid_Step2:000650"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "First_Aid_Step2:000650",
+                  "Neurology_Adams:002363"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Neurology_Adams:002363"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "Neurology_Adams:002363"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "Pediatrics_Nelson:001948"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "Pediatrics_Nelson:001948"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r8",
+                "passage_ids": [
+                  "Pediatrics_Nelson:001948",
+                  "Psichiatry_DSM-5:001254"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s6",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Crowded by enlarged tongue and uvula",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "a small orifice and an enlarged tongue and uvula"
+              },
+              {
+                "grounding": "passages",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Intermittently obstructed during sleep",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "First_Aid_Step2:000650"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Frequent awakenings and excessive daytime sleepiness",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "frequent awakenings at night and excessive daytime sleepiness"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Elevated",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "an elevated systolic pulmonary artery pressure"
+              },
+              {
+                "grounding": "question",
+                "id": "s5",
+                "is_question_finding": true,
+                "label": "Mildly dilated",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "a mildly dilated right ventricle"
+              },
+              {
+                "grounding": "question",
+                "id": "s6",
+                "is_question_finding": true,
+                "label": "Bilateral pitting edema",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": "Symmetric pitting edema is seen below the knee, bilaterally."
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r1",
+              "p1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Crowded by enlarged tongue and uvula",
+            "question_quote": "a small orifice and an enlarged tongue and uvula"
+          },
+          {
+            "id": "s3",
+            "label": "Frequent awakenings and excessive daytime sleepiness",
+            "question_quote": "frequent awakenings at night and excessive daytime sleepiness"
+          },
+          {
+            "id": "s4",
+            "label": "Elevated",
+            "question_quote": "an elevated systolic pulmonary artery pressure"
+          },
+          {
+            "id": "s5",
+            "label": "Mildly dilated",
+            "question_quote": "a mildly dilated right ventricle"
+          },
+          {
+            "id": "s6",
+            "label": "Bilateral pitting edema",
+            "question_quote": "Symmetric pitting edema is seen below the knee, bilaterally."
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "C",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The airway cannot be an instrument of obstructive sleep apnea because the graph explicitly models the process as changing that airway to an intermittently obstructed state.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path relies on nonspecific awakenings and daytime sleepiness alone and omits the crowded oropharynx that specifically favors an obstructive cause.",
+            "source": "verifier",
+            "target_id": "p1",
+            "target_known": true
+          }
+        ],
+        "n_findings": 2,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "frequent awakenings at night and excessive daytime sleepiness",
+              "sentence": "The patient has frequent nighttime awakenings and excessive daytime sleepiness."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a small orifice and an enlarged tongue and uvula",
+              "sentence": "He is obese and has a crowded oropharynx, with a small opening, an enlarged tongue and uvula, and a low-lying soft palate."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:014287",
+                "First_Aid_Step2:000650"
+              ],
+              "question_quote": null,
+              "sentence": "Obesity and upper-airway crowding predispose to obstructive sleep apnea, which fragments sleep and causes daytime sleepiness."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a mildly dilated right ventricle and an elevated systolic pulmonary artery pressure with no abnormalities of the left heart",
+              "sentence": "Echocardiography shows elevated pulmonary artery pressure and mild right ventricular dilation without left-heart abnormalities."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Neurology_Adams:002363",
+                "Pediatrics_Nelson:001948",
+                "Psichiatry_DSM-5:001254"
+              ],
+              "question_quote": null,
+              "sentence": "Recurrent nocturnal hypoxemia in severe obstructive sleep apnea can contribute to pulmonary hypertension, right ventricular strain, and peripheral edema."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The normal ventilation–perfusion scan argues against chronic thromboembolism, and neither COPD nor idiopathic pulmonary arterial hypertension explains the combination of sleep symptoms and upper-airway crowding as well as obstructive sleep apnea does."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p1",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Oropharyngeal airway",
+                "passage_ids": [],
+                "question_quote": "Oropharyngeal examination"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Sleep and daytime alertness",
+                "passage_ids": [],
+                "question_quote": "frequent awakenings at night and excessive daytime sleepiness"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Systolic pulmonary artery pressure",
+                "passage_ids": [],
+                "question_quote": "systolic pulmonary artery pressure"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Right ventricle",
+                "passage_ids": [],
+                "question_quote": "right ventricle"
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Lower extremities",
+                "passage_ids": [],
+                "question_quote": "lower extremities"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Obstructive sleep apnea (recurrent upper-airway obstruction during sleep)",
+                "passage_ids": [
+                  "First_Aid_Step2:000650"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Recurrent nocturnal desaturation and pulmonary pressure elevation",
+                "passage_ids": [
+                  "Neurology_Adams:002363"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Right ventricular pressure overload and systemic venous congestion",
+                "passage_ids": [
+                  "Pediatrics_Nelson:001948"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:014287",
+                  "First_Aid_Step2:000650"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "First_Aid_Step2:000650"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "First_Aid_Step2:000650"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Neurology_Adams:002363"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "Neurology_Adams:002363"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "Pediatrics_Nelson:001948"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "Pediatrics_Nelson:001948"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r8",
+                "passage_ids": [
+                  "Pediatrics_Nelson:001948",
+                  "Psichiatry_DSM-5:001254"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s6",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Crowded by enlarged tongue and uvula",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "a small orifice and an enlarged tongue and uvula"
+              },
+              {
+                "grounding": "passages",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Intermittently obstructed during sleep",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "First_Aid_Step2:000650"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Frequent awakenings and excessive daytime sleepiness",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "frequent awakenings at night and excessive daytime sleepiness"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Elevated",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "an elevated systolic pulmonary artery pressure"
+              },
+              {
+                "grounding": "question",
+                "id": "s5",
+                "is_question_finding": true,
+                "label": "Mildly dilated",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "a mildly dilated right ventricle"
+              },
+              {
+                "grounding": "question",
+                "id": "s6",
+                "is_question_finding": true,
+                "label": "Bilateral pitting edema",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": "Symmetric pitting edema is seen below the knee, bilaterally."
+              }
+            ],
+            "support_path": [
+              "s3",
+              "r3",
+              "p1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Crowded by enlarged tongue and uvula",
+            "question_quote": "a small orifice and an enlarged tongue and uvula"
+          },
+          {
+            "id": "s3",
+            "label": "Frequent awakenings and excessive daytime sleepiness",
+            "question_quote": "frequent awakenings at night and excessive daytime sleepiness"
+          },
+          {
+            "id": "s4",
+            "label": "Elevated",
+            "question_quote": "an elevated systolic pulmonary artery pressure"
+          },
+          {
+            "id": "s5",
+            "label": "Mildly dilated",
+            "question_quote": "a mildly dilated right ventricle"
+          },
+          {
+            "id": "s6",
+            "label": "Bilateral pitting edema",
+            "question_quote": "Symmetric pitting edema is seen below the knee, bilaterally."
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "C",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Oropharyngeal crowding predisposes to obstructive sleep apnea, but apneic episodes do not take the airway out of its anatomically crowded state as the input_state relation implies.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "frequent awakenings at night and excessive daytime sleepiness",
+              "sentence": "The patient has frequent nighttime awakenings and excessive daytime sleepiness."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a small orifice and an enlarged tongue and uvula",
+              "sentence": "He is obese and has a crowded oropharynx, with a small opening, an enlarged tongue and uvula, and a low-lying soft palate."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:014287",
+                "First_Aid_Step2:000650"
+              ],
+              "question_quote": null,
+              "sentence": "Obesity and upper-airway crowding predispose to obstructive sleep apnea, which fragments sleep and causes daytime sleepiness."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a mildly dilated right ventricle and an elevated systolic pulmonary artery pressure with no abnormalities of the left heart",
+              "sentence": "Echocardiography shows elevated pulmonary artery pressure and mild right ventricular dilation without left-heart abnormalities."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Neurology_Adams:002363",
+                "Pediatrics_Nelson:001948",
+                "Psichiatry_DSM-5:001254"
+              ],
+              "question_quote": null,
+              "sentence": "Recurrent nocturnal hypoxemia in severe obstructive sleep apnea can contribute to pulmonary hypertension, right ventricular strain, and peripheral edema."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The normal ventilation–perfusion scan argues against chronic thromboembolism, and neither COPD nor idiopathic pulmonary arterial hypertension explains the combination of sleep symptoms and upper-airway crowding as well as obstructive sleep apnea does."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p1",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Oropharyngeal airway",
+                "passage_ids": [],
+                "question_quote": "Oropharyngeal examination"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Sleep and daytime alertness",
+                "passage_ids": [],
+                "question_quote": "frequent awakenings at night and excessive daytime sleepiness"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Systolic pulmonary artery pressure",
+                "passage_ids": [],
+                "question_quote": "systolic pulmonary artery pressure"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Right ventricle",
+                "passage_ids": [],
+                "question_quote": "right ventricle"
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Lower extremities",
+                "passage_ids": [],
+                "question_quote": "lower extremities"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Obstructive sleep apnea (recurrent upper-airway obstruction during sleep)",
+                "passage_ids": [
+                  "First_Aid_Step2:000650"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Recurrent nocturnal desaturation and pulmonary pressure elevation",
+                "passage_ids": [
+                  "Neurology_Adams:002363"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Right ventricular pressure overload and systemic venous congestion",
+                "passage_ids": [
+                  "Pediatrics_Nelson:001948"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:014287",
+                  "First_Aid_Step2:000650"
+                ],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p1",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "First_Aid_Step2:000650"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "First_Aid_Step2:000650"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Neurology_Adams:002363"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "Neurology_Adams:002363"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "Pediatrics_Nelson:001948"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "Pediatrics_Nelson:001948"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r8",
+                "passage_ids": [
+                  "Pediatrics_Nelson:001948",
+                  "Psichiatry_DSM-5:001254"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s6",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Crowded by enlarged tongue and uvula",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "a small orifice and an enlarged tongue and uvula"
+              },
+              {
+                "grounding": "passages",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Intermittently obstructed during sleep",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "First_Aid_Step2:000650"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Frequent awakenings and excessive daytime sleepiness",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "frequent awakenings at night and excessive daytime sleepiness"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Elevated",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "an elevated systolic pulmonary artery pressure"
+              },
+              {
+                "grounding": "question",
+                "id": "s5",
+                "is_question_finding": true,
+                "label": "Mildly dilated",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "a mildly dilated right ventricle"
+              },
+              {
+                "grounding": "question",
+                "id": "s6",
+                "is_question_finding": true,
+                "label": "Bilateral pitting edema",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": "Symmetric pitting edema is seen below the knee, bilaterally."
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r1",
+              "p1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Crowded by enlarged tongue and uvula",
+            "question_quote": "a small orifice and an enlarged tongue and uvula"
+          },
+          {
+            "id": "s3",
+            "label": "Frequent awakenings and excessive daytime sleepiness",
+            "question_quote": "frequent awakenings at night and excessive daytime sleepiness"
+          },
+          {
+            "id": "s4",
+            "label": "Elevated",
+            "question_quote": "an elevated systolic pulmonary artery pressure"
+          },
+          {
+            "id": "s5",
+            "label": "Mildly dilated",
+            "question_quote": "a mildly dilated right ventricle"
+          },
+          {
+            "id": "s6",
+            "label": "Bilateral pitting edema",
+            "question_quote": "Symmetric pitting edema is seen below the knee, bilaterally."
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 2,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "budget_exhausted"
+  },
+  "invalid_reason": null,
+  "n_calls": 7,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "frequent awakenings at night and excessive daytime sleepiness",
+        "sentence": "The patient has frequent nighttime awakenings and excessive daytime sleepiness."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a small orifice and an enlarged tongue and uvula",
+        "sentence": "He is obese and has a crowded oropharynx, with a small opening, an enlarged tongue and uvula, and a low-lying soft palate."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:014287",
+          "First_Aid_Step2:000650"
+        ],
+        "question_quote": null,
+        "sentence": "Obesity and upper-airway crowding predispose to obstructive sleep apnea, which fragments sleep and causes daytime sleepiness."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a mildly dilated right ventricle and an elevated systolic pulmonary artery pressure with no abnormalities of the left heart",
+        "sentence": "Echocardiography shows elevated pulmonary artery pressure and mild right ventricular dilation without left-heart abnormalities."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Neurology_Adams:002363",
+          "Pediatrics_Nelson:001948",
+          "Psichiatry_DSM-5:001254"
+        ],
+        "question_quote": null,
+        "sentence": "Recurrent nocturnal hypoxemia in severe obstructive sleep apnea can contribute to pulmonary hypertension, right ventricular strain, and peripheral edema."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The normal ventilation–perfusion scan argues against chronic thromboembolism, and neither COPD nor idiopathic pulmonary arterial hypertension explains the combination of sleep symptoms and upper-airway crowding as well as obstructive sleep apnea does."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p1",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Oropharyngeal airway",
+          "passage_ids": [],
+          "question_quote": "Oropharyngeal examination"
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Sleep and daytime alertness",
+          "passage_ids": [],
+          "question_quote": "frequent awakenings at night and excessive daytime sleepiness"
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Systolic pulmonary artery pressure",
+          "passage_ids": [],
+          "question_quote": "systolic pulmonary artery pressure"
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Right ventricle",
+          "passage_ids": [],
+          "question_quote": "right ventricle"
+        },
+        {
+          "grounding": "question",
+          "id": "o5",
+          "is_question_finding": false,
+          "label": "Lower extremities",
+          "passage_ids": [],
+          "question_quote": "lower extremities"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Obstructive sleep apnea (recurrent upper-airway obstruction during sleep)",
+          "passage_ids": [
+            "First_Aid_Step2:000650"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Recurrent nocturnal desaturation and pulmonary pressure elevation",
+          "passage_ids": [
+            "Neurology_Adams:002363"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Right ventricular pressure overload and systemic venous congestion",
+          "passage_ids": [
+            "Pediatrics_Nelson:001948"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:014287",
+            "First_Aid_Step2:000650"
+          ],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p1",
+          "type": "input_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "First_Aid_Step2:000650"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "First_Aid_Step2:000650"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "Neurology_Adams:002363"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "Neurology_Adams:002363"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r6",
+          "passage_ids": [
+            "Pediatrics_Nelson:001948"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r7",
+          "passage_ids": [
+            "Pediatrics_Nelson:001948"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s5",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r8",
+          "passage_ids": [
+            "Pediatrics_Nelson:001948",
+            "Psichiatry_DSM-5:001254"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s6",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Crowded by enlarged tongue and uvula",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "a small orifice and an enlarged tongue and uvula"
+        },
+        {
+          "grounding": "passages",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "Intermittently obstructed during sleep",
+          "owner_object_id": "o1",
+          "passage_ids": [
+            "First_Aid_Step2:000650"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Frequent awakenings and excessive daytime sleepiness",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "frequent awakenings at night and excessive daytime sleepiness"
+        },
+        {
+          "grounding": "question",
+          "id": "s4",
+          "is_question_finding": true,
+          "label": "Elevated",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "an elevated systolic pulmonary artery pressure"
+        },
+        {
+          "grounding": "question",
+          "id": "s5",
+          "is_question_finding": true,
+          "label": "Mildly dilated",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "a mildly dilated right ventricle"
+        },
+        {
+          "grounding": "question",
+          "id": "s6",
+          "is_question_finding": true,
+          "label": "Bilateral pitting edema",
+          "owner_object_id": "o5",
+          "passage_ids": [],
+          "question_quote": "Symmetric pitting edema is seen below the knee, bilaterally."
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r1",
+        "p1"
+      ]
+    }
+  },
+  "question_id": "mq_c1a8aba26f4515d22db83784dba45b552ce7c2118e7f5ce41f80b7996093add4",
+  "run_id": "20261220T140134Z_C3_test_ext_b3fc9c12",
+  "validity": "valid"
+}

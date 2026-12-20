@@ -1,0 +1,289 @@
+{
+  "answer": "B",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "B",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "The episode began about 15 minutes ago when she was sitting reading a book.",
+        "sentence": "The patient has recurrent chest pain, typically in the evenings, and the current episode began at rest."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "Serum troponins are negative on two successive blood draws and the ECG shows no abnormalities 30 minutes later.",
+        "sentence": "Her initial ECG showed inferior ST-segment elevation, but it normalized within 30 minutes, and two troponin measurements were negative."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pathoma_Husain:000106"
+        ],
+        "question_quote": null,
+        "sentence": "This pattern is most consistent with vasospastic (Prinzmetal) angina, in which transient coronary spasm causes transmural ischemia and ST elevation without myocardial necrosis."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Diltiazem is the best long-term choice because it relaxes coronary vascular smooth muscle and prevents recurrent spasm, whereas aspirin and clopidogrel do not target the spasm itself."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o3",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Coronary artery",
+          "passage_ids": [
+            "Pathoma_Husain:000106"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "ECG",
+          "passage_ids": [],
+          "question_quote": "An ECG"
+        },
+        {
+          "grounding": "none",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Diltiazem",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Serum troponins",
+          "passage_ids": [],
+          "question_quote": "Serum troponins"
+        },
+        {
+          "grounding": "question",
+          "id": "o5",
+          "is_question_finding": true,
+          "label": "Recurrent chest pain",
+          "passage_ids": [],
+          "question_quote": "She has had this pain before"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Episodic coronary vasospasm",
+          "passage_ids": [
+            "Pathoma_Husain:000106"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Transient transmural myocardial ischemia without necrosis",
+          "passage_ids": [
+            "Pathoma_Husain:000106"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p3",
+          "label": "Calcium channel blockade relaxing coronary smooth muscle",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "Pathoma_Husain:000106"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "Pathoma_Husain:000106"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "Pathoma_Husain:000106"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "Pathoma_Husain:000106"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "o5",
+          "type": "result"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s4",
+          "target_id": "p3",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s5",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o3",
+          "target_id": "p3",
+          "type": "instrument"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Inferior ST-segment elevation",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "ST-segment elevations in the inferior leads"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Normal 30 minutes later",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "the ECG shows no abnormalities 30 minutes later"
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Negative on two successive draws",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "Serum troponins are negative on two successive blood draws"
+        },
+        {
+          "grounding": "passages",
+          "id": "s4",
+          "is_question_finding": false,
+          "label": "Constricted during spasm",
+          "owner_object_id": "o1",
+          "passage_ids": [
+            "Pathoma_Husain:000106"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "s5",
+          "is_question_finding": false,
+          "label": "Relaxed and less prone to recurrent spasm during treatment",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r3",
+        "p2",
+        "r2",
+        "p1",
+        "r1",
+        "s4",
+        "r5",
+        "p3",
+        "r7",
+        "o3"
+      ]
+    }
+  },
+  "question_id": "mq_9b8b10bbe538530143d5495b068c91c22c62d81d653ace79ab99a75ee067eb45",
+  "run_id": "20261220T140134Z_C2_test_ext_b3fc9c12",
+  "validity": "valid"
+}

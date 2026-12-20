@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 13,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 15.205,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_9b8b10bbe538530143d5495b068c91c22c62d81d653ace79ab99a75ee067eb45",
+  "raw_text": "{\n  \"answer\": \"B\",\n  \"explanation\": [\n    {\n      \"sentence\": \"The patient has recurrent chest pain, typically in the evenings, and the current episode began at rest.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"The episode began about 15 minutes ago when she was sitting reading a book.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Her initial ECG showed inferior ST-segment elevation, but it normalized within 30 minutes, and two troponin measurements were negative.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"Serum troponins are negative on two successive blood draws and the ECG shows no abnormalities 30 minutes later.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"This pattern is most consistent with vasospastic (Prinzmetal) angina, in which transient coronary spasm causes transmural ischemia and ST elevation without myocardial necrosis.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Pathoma_Husain:000106\"]\n    },\n    {\n      \"sentence\": \"Diltiazem is the best long-term choice because it relaxes coronary vascular smooth muscle and prevents recurrent spasm, whereas aspirin and clopidogrel do not target the spasm itself.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\"id\":\"o1\",\"label\":\"Coronary artery\",\"is_question_finding\":false,\"grounding\":\"passages\",\"question_quote\":null,\"passage_ids\":[\"Pathoma_Husain:000106\"]},\n      {\"id\":\"o2\",\"label\":\"ECG\",\"is_question_finding\":false,\"grounding\":\"question\",\"question_quote\":\"An ECG\",\"passage_ids\":[]},\n      {\"id\":\"o3\",\"label\":\"Diltiazem\",\"is_question_finding\":false,\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]},\n      {\"id\":\"o4\",\"label\":\"Serum troponins\",\"is_question_finding\":false,\"grounding\":\"question\",\"question_quote\":\"Serum troponins\",\"passage_ids\":[]},\n      {\"id\":\"o5\",\"label\":\"Recurrent chest pain\",\"is_question_finding\":true,\"grounding\":\"question\",\"question_quote\":\"She has had this pain before\",\"passage_ids\":[]}\n    ],\n    \"processes\": [\n      {\"id\":\"p1\",\"label\":\"Episodic coronary vasospasm\",\"grounding\":\"passages\",\"question_quote\":null,\"passage_ids\":[\"Pathoma_Husain:000106\"]},\n      {\"id\":\"p2\",\"label\":\"Transient transmural myocardial ischemia without necrosis\",\"grounding\":\"passages\",\"question_quote\":null,\"passage_ids\":[\"Pathoma_Husain:000106\"]},\n      {\"id\":\"p3\",\"label\":\"Calcium channel blockade relaxing coronary smooth muscle\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]}\n    ],\n    \"states\": [\n      {\"id\":\"s1\",\"label\":\"Inferior ST-segment elevation\",\"owner_object_id\":\"o2\",\"is_question_finding\":true,\"grounding\":\"question\",\"question_quote\":\"ST-segment elevations in the inferior leads\",\"passage_ids\":[]},\n      {\"id\":\"s2\",\"label\":\"Normal 30 minutes later\",\"owner_object_id\":\"o2\",\"is_question_finding\":true,\"grounding\":\"question\",\"question_quote\":\"the ECG shows no abnormalities 30 minutes later\",\"passage_ids\":[]},\n      {\"id\":\"s3\",\"label\":\"Negative on two successive draws\",\"owner_object_id\":\"o4\",\"is_question_finding\":true,\"grounding\":\"question\",\"question_quote\":\"Serum troponins are negative on two successive blood draws\",\"passage_ids\":[]},\n      {\"id\":\"s4\",\"label\":\"Constricted during spasm\",\"owner_object_id\":\"o1\",\"is_question_finding\":false,\"grounding\":\"passages\",\"question_quote\":null,\"passage_ids\":[\"Pathoma_Husain:000106\"]},\n      {\"id\":\"s5\",\"label\":\"Relaxed and less prone to recurrent spasm during treatment\",\"owner_object_id\":\"o1\",\"is_question_finding\":false,\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]}\n    ],\n    \"relations\": [\n      {\"id\":\"r1\",\"type\":\"output_state\",\"source_id\":\"p1\",\"target_id\":\"s4\",\"grounding\":\"passages\",\"question_quote\":null,\"passage_ids\":[\"Pathoma_Husain:000106\"]},\n      {\"id\":\"r2\",\"type\":\"invocation\",\"source_id\":\"p1\",\"target_id\":\"p2\",\"grounding\":\"passages\",\"question_quote\":null,\"passage_ids\":[\"Pathoma_Husain:000106\"]},\n      {\"id\":\"r3\",\"type\":\"output_state\",\"source_id\":\"p2\",\"target_id\":\"s1\",\"grounding\":\"passages\",\"question_quote\":null,\"passage_ids\":[\"Pathoma_Husain:000106\"]},\n      {\"id\":\"r4\",\"type\":\"result\",\"source_id\":\"p2\",\"target_id\":\"o5\",\"grounding\":\"passages\",\"question_quote\":null,\"passage_ids\":[\"Pathoma_Husain:000106\"]},\n      {\"id\":\"r5\",\"type\":\"input_state\",\"source_id\":\"s4\",\"target_id\":\"p3\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]},\n      {\"id\":\"r6\",\"type\":\"output_state\",\"source_id\":\"p3\",\"target_id\":\"s5\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]},\n      {\"id\":\"r7\",\"type\":\"instrument\",\"source_id\":\"o3\",\"target_id\":\"p3\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]}\n    ],\n    \"answer_element_id\":\"o3\",\n    \"support_path\":[\"s1\",\"r3\",\"p2\",\"r2\",\"p1\",\"r1\",\"s4\",\"r5\",\"p3\",\"r7\",\"o3\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "266fe98504e4fb1257ad9ef28c62b671938e687e0b43729525bc4fdbc8dcc2a7"
+  },
+  "response_id": "resp_0cc16b1c56ccfac2016b27e094f36887d0840f0e70a4ce1613",
+  "round": 0,
+  "run_id": "20261220T140134Z_C2_test_ext_b3fc9c12",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 15.205,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 6288,
+    "output_tokens": 1303,
+    "reasoning_tokens": 0
+  }
+}

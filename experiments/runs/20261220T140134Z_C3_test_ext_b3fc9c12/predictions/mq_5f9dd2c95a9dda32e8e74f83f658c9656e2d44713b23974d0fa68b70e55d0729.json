@@ -1,0 +1,1523 @@
+{
+  "answer": "B",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 2,
+    "last_round": 2,
+    "repair_rounds_used": 2,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "B",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "InternalMed_Harrison:012873",
+            "InternalMed_Harrison:002057",
+            "InternalMed_Harrison:012748",
+            "InternalMed_Harrison:000151",
+            "InternalMed_Harrison:002022",
+            "InternalMed_Harrison:013234",
+            "InternalMed_Harrison:012102",
+            "Surgery_Schwartz:003591"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "Surgery_Schwartz:003591"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "InternalMed_Harrison:002057 describes obstructed inflow and the timing of the opening snap but does not explicitly describe abrupt valve opening.",
+            "source": "verifier",
+            "target_id": "p3",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage identifies rheumatic fever as a cause of mitral stenosis but does not describe inflammation and scarring as the mechanism that produces the stenotic state.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The mitral valve changes from closed to open during the modeled opening process, so it is not an unchanged instrument of that process.",
+            "source": "verifier",
+            "target_id": "r4",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Rheumatic scarring leaves the valve stenotic, which obstructs subsequent diastolic inflow, rather than directly triggering the valve's opening.",
+            "source": "verifier",
+            "target_id": "r6",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Poststreptococcal immune cross-reactivity cannot produce the entire childhood symptom sequence, because the sore throat precedes the immune sequelae.",
+            "source": "verifier",
+            "target_id": "r9",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path infers epitope homology from auscultation alone, but the opening snap and diastolic murmur identify mitral stenosis rather than its cause, so the path should also incorporate the childhood history that favors a rheumatic etiology.",
+            "source": "verifier",
+            "target_id": "o1",
+            "target_known": true
+          }
+        ],
+        "n_findings": 6,
+        "output": {
+          "answer": "B",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "an opening snap after the second heart sound followed by a diastolic murmur",
+              "sentence": "The patient has progressive dyspnea and an opening snap after S2 followed by a diastolic murmur."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012873",
+                "Surgery_Schwartz:003591"
+              ],
+              "question_quote": null,
+              "sentence": "This auscultatory pattern is characteristic of mitral stenosis, which can cause dyspnea through pulmonary venous congestion."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The recalled sequence of childhood sore throat, fever, and joint pains suggests acute rheumatic fever after group A streptococcal pharyngitis."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:002057"
+              ],
+              "question_quote": null,
+              "sentence": "Rheumatic fever is a common cause of mitral stenosis, and a still-pliable stenotic valve can produce an opening snap in a younger patient."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Epitope homology explains the rheumatic valve injury: immune responses to streptococcal antigens cross-react with host tissues, leading to mitral valve scarring and eventual stenosis."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o1",
+            "objects": [
+              {
+                "grounding": "none",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Homologous streptococcal and host epitopes",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Mitral valve",
+                "passage_ids": [
+                  "InternalMed_Harrison:012873"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Cardiac auscultatory sounds",
+                "passage_ids": [],
+                "question_quote": "cardiac auscultation reveals an opening snap after the second heart sound followed by a diastolic murmur"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Breathing",
+                "passage_ids": [],
+                "question_quote": "shortness of breath"
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Childhood illness",
+                "passage_ids": [],
+                "question_quote": "an extended illness of several weeks as a child"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Poststreptococcal immune cross-reactivity (molecular mimicry)",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Rheumatic inflammation and mitral scarring",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Abrupt mitral opening and obstructed diastolic inflow",
+                "passage_ids": [
+                  "InternalMed_Harrison:002057",
+                  "Surgery_Schwartz:003591"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p4",
+                "label": "Pulmonary venous congestion",
+                "passage_ids": [
+                  "Surgery_Schwartz:003591"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "InternalMed_Harrison:002057"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Surgery_Schwartz:003591",
+                  "InternalMed_Harrison:002057"
+                ],
+                "question_quote": null,
+                "source_id": "o2",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "Surgery_Schwartz:003591",
+                  "InternalMed_Harrison:002057"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "Surgery_Schwartz:003591"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r8",
+                "passage_ids": [
+                  "Surgery_Schwartz:003591"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s4",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Stenotic mitral valve",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "InternalMed_Harrison:002057"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Opening snap after S2 followed by a diastolic murmur",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "an opening snap after the second heart sound followed by a diastolic murmur"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Increasing shortness of breath",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "increasing shortness of breath"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Possible sore throat followed by fever and joint pains",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": "believes it involved a sore throat followed by a fever and joint pains"
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r5",
+              "p3",
+              "r6",
+              "p2",
+              "r2",
+              "p1",
+              "r1",
+              "o1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s2",
+            "label": "Opening snap after S2 followed by a diastolic murmur",
+            "question_quote": "an opening snap after the second heart sound followed by a diastolic murmur"
+          },
+          {
+            "id": "s3",
+            "label": "Increasing shortness of breath",
+            "question_quote": "increasing shortness of breath"
+          },
+          {
+            "id": "s4",
+            "label": "Possible sore throat followed by fever and joint pains",
+            "question_quote": "believes it involved a sore throat followed by a fever and joint pains"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "B",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Fixed mitral narrowing accounts for obstructed diastolic inflow, but the instrument link also depicts it as enabling abrupt valve opening.",
+            "source": "verifier",
+            "target_id": "r4",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The citations support different parts of this combined link: Schwartz describes how the snap and rumble are generated but does not specify timing after S2, whereas Harrison gives the timing but does not describe abrupt opening as the mechanism of the snap.",
+            "source": "verifier",
+            "target_id": "r5",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Rheumatic scarring narrows the existing mitral valve, as represented by s1, rather than creating a separate object.",
+            "source": "verifier",
+            "target_id": "r6",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path infers epitope homology from the nonspecific childhood symptoms alone and omits the current auscultatory evidence of mitral stenosis that makes a rheumatic cause the best explanation.",
+            "source": "verifier",
+            "target_id": "o1",
+            "target_known": true
+          }
+        ],
+        "n_findings": 4,
+        "output": {
+          "answer": "B",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "an opening snap after the second heart sound followed by a diastolic murmur",
+              "sentence": "The patient has progressive dyspnea and an opening snap after S2 followed by a diastolic murmur."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012873",
+                "Surgery_Schwartz:003591"
+              ],
+              "question_quote": null,
+              "sentence": "This auscultatory pattern is characteristic of mitral stenosis, which can cause dyspnea through pulmonary venous congestion."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The recalled sequence of childhood sore throat, fever, and joint pains suggests acute rheumatic fever after group A streptococcal pharyngitis."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:002057"
+              ],
+              "question_quote": null,
+              "sentence": "Rheumatic fever is a common cause of mitral stenosis, and a still-pliable stenotic valve can produce an opening snap in a younger patient."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Epitope homology explains the rheumatic valve injury: immune responses to streptococcal antigens cross-react with host tissues, leading to mitral valve scarring and eventual stenosis."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o1",
+            "objects": [
+              {
+                "grounding": "none",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Epitope homology between streptococcal antigens and host tissues",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Mitral valve",
+                "passage_ids": [
+                  "InternalMed_Harrison:012873"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Cardiac auscultatory sounds",
+                "passage_ids": [],
+                "question_quote": "an opening snap after the second heart sound followed by a diastolic murmur"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Breathing",
+                "passage_ids": [],
+                "question_quote": "shortness of breath"
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Childhood illness",
+                "passage_ids": [],
+                "question_quote": "an extended illness of several weeks as a child"
+              },
+              {
+                "grounding": "passages",
+                "id": "o6",
+                "is_question_finding": false,
+                "label": "Fixed mitral valve narrowing",
+                "passage_ids": [
+                  "Surgery_Schwartz:003591"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Poststreptococcal immune cross-reactivity (molecular mimicry)",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Rheumatic inflammation and mitral scarring",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Abrupt mitral opening and obstructed diastolic inflow",
+                "passage_ids": [
+                  "Surgery_Schwartz:003591"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p4",
+                "label": "Pulmonary venous congestion",
+                "passage_ids": [
+                  "Surgery_Schwartz:003591"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p5",
+                "label": "Group A streptococcal pharyngitis",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Surgery_Schwartz:003591"
+                ],
+                "question_quote": null,
+                "source_id": "o6",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "Surgery_Schwartz:003591",
+                  "InternalMed_Harrison:002057"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "o6",
+                "type": "result"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "Surgery_Schwartz:003591"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r8",
+                "passage_ids": [
+                  "Surgery_Schwartz:003591"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r10",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r11",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "p1",
+                "type": "invocation"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Stenotic mitral valve",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "InternalMed_Harrison:002057"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Opening snap after S2 followed by a diastolic murmur",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "an opening snap after the second heart sound followed by a diastolic murmur"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Increasing shortness of breath",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "increasing shortness of breath"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Recalled fever and joint pains after sore throat",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": "a sore throat followed by a fever and joint pains"
+              },
+              {
+                "grounding": "question",
+                "id": "s5",
+                "is_question_finding": true,
+                "label": "Recalled initial sore throat",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": "a sore throat followed by a fever and joint pains"
+              }
+            ],
+            "support_path": [
+              "s4",
+              "r9",
+              "p1",
+              "r1",
+              "o1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s2",
+            "label": "Opening snap after S2 followed by a diastolic murmur",
+            "question_quote": "an opening snap after the second heart sound followed by a diastolic murmur"
+          },
+          {
+            "id": "s3",
+            "label": "Increasing shortness of breath",
+            "question_quote": "increasing shortness of breath"
+          },
+          {
+            "id": "s4",
+            "label": "Recalled fever and joint pains after sore throat",
+            "question_quote": "a sore throat followed by a fever and joint pains"
+          },
+          {
+            "id": "s5",
+            "label": "Recalled initial sore throat",
+            "question_quote": "a sore throat followed by a fever and joint pains"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "B",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Rheumatic scarring produces the stenotic valve state that obstructs diastolic inflow; it does not trigger mitral opening as the invocation relation implies.",
+            "source": "verifier",
+            "target_id": "r6",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path starts from an auscultatory finding that identifies mitral stenosis but does not establish its cause, and it omits the childhood illness history that supports the inference of rheumatic disease and thus epitope homology.",
+            "source": "verifier",
+            "target_id": "o1",
+            "target_known": true
+          }
+        ],
+        "n_findings": 2,
+        "output": {
+          "answer": "B",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "an opening snap after the second heart sound followed by a diastolic murmur",
+              "sentence": "The patient has progressive dyspnea and an opening snap after S2 followed by a diastolic murmur."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012873",
+                "Surgery_Schwartz:003591"
+              ],
+              "question_quote": null,
+              "sentence": "This auscultatory pattern is characteristic of mitral stenosis, which can cause dyspnea through pulmonary venous congestion."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The recalled sequence of childhood sore throat, fever, and joint pains suggests acute rheumatic fever after group A streptococcal pharyngitis."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:002057"
+              ],
+              "question_quote": null,
+              "sentence": "Rheumatic fever is a common cause of mitral stenosis, and a still-pliable stenotic valve can produce an opening snap in a younger patient."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Epitope homology explains the rheumatic valve injury: immune responses to streptococcal antigens cross-react with host tissues, leading to mitral valve scarring and eventual stenosis."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o1",
+            "objects": [
+              {
+                "grounding": "none",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Epitope homology between streptococcal antigens and host tissues",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Mitral valve",
+                "passage_ids": [
+                  "InternalMed_Harrison:012873"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Cardiac auscultatory sounds",
+                "passage_ids": [],
+                "question_quote": "an opening snap after the second heart sound followed by a diastolic murmur"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Breathing",
+                "passage_ids": [],
+                "question_quote": "shortness of breath"
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Childhood illness",
+                "passage_ids": [],
+                "question_quote": "an extended illness of several weeks as a child"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Poststreptococcal immune cross-reactivity (molecular mimicry)",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Rheumatic inflammation and mitral scarring",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Mitral opening and obstructed diastolic inflow through a pliable stenotic valve",
+                "passage_ids": [
+                  "InternalMed_Harrison:002057"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p4",
+                "label": "Pulmonary venous congestion",
+                "passage_ids": [
+                  "Surgery_Schwartz:003591"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p5",
+                "label": "Group A streptococcal pharyngitis",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:002057"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "Surgery_Schwartz:003591"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r8",
+                "passage_ids": [
+                  "Surgery_Schwartz:003591"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r10",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r11",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "p1",
+                "type": "invocation"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Stenotic mitral valve",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "InternalMed_Harrison:002057"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Opening snap after S2 followed by a diastolic murmur",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "an opening snap after the second heart sound followed by a diastolic murmur"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Increasing shortness of breath",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "increasing shortness of breath"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Recalled fever and joint pains after sore throat",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": "a sore throat followed by a fever and joint pains"
+              },
+              {
+                "grounding": "question",
+                "id": "s5",
+                "is_question_finding": true,
+                "label": "Recalled initial sore throat",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": "a sore throat followed by a fever and joint pains"
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r5",
+              "p3",
+              "r6",
+              "p2",
+              "r2",
+              "p1",
+              "r1",
+              "o1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s2",
+            "label": "Opening snap after S2 followed by a diastolic murmur",
+            "question_quote": "an opening snap after the second heart sound followed by a diastolic murmur"
+          },
+          {
+            "id": "s3",
+            "label": "Increasing shortness of breath",
+            "question_quote": "increasing shortness of breath"
+          },
+          {
+            "id": "s4",
+            "label": "Recalled fever and joint pains after sore throat",
+            "question_quote": "a sore throat followed by a fever and joint pains"
+          },
+          {
+            "id": "s5",
+            "label": "Recalled initial sore throat",
+            "question_quote": "a sore throat followed by a fever and joint pains"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 2,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "budget_exhausted"
+  },
+  "invalid_reason": null,
+  "n_calls": 7,
+  "output": {
+    "answer": "B",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "an opening snap after the second heart sound followed by a diastolic murmur",
+        "sentence": "The patient has progressive dyspnea and an opening snap after S2 followed by a diastolic murmur."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012873",
+          "Surgery_Schwartz:003591"
+        ],
+        "question_quote": null,
+        "sentence": "This auscultatory pattern is characteristic of mitral stenosis, which can cause dyspnea through pulmonary venous congestion."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The recalled sequence of childhood sore throat, fever, and joint pains suggests acute rheumatic fever after group A streptococcal pharyngitis."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:002057"
+        ],
+        "question_quote": null,
+        "sentence": "Rheumatic fever is a common cause of mitral stenosis, and a still-pliable stenotic valve can produce an opening snap in a younger patient."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Epitope homology explains the rheumatic valve injury: immune responses to streptococcal antigens cross-react with host tissues, leading to mitral valve scarring and eventual stenosis."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o1",
+      "objects": [
+        {
+          "grounding": "none",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Epitope homology between streptococcal antigens and host tissues",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Mitral valve",
+          "passage_ids": [
+            "InternalMed_Harrison:012873"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Cardiac auscultatory sounds",
+          "passage_ids": [],
+          "question_quote": "an opening snap after the second heart sound followed by a diastolic murmur"
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Breathing",
+          "passage_ids": [],
+          "question_quote": "shortness of breath"
+        },
+        {
+          "grounding": "question",
+          "id": "o5",
+          "is_question_finding": false,
+          "label": "Childhood illness",
+          "passage_ids": [],
+          "question_quote": "an extended illness of several weeks as a child"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Poststreptococcal immune cross-reactivity (molecular mimicry)",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Rheumatic inflammation and mitral scarring",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Mitral opening and obstructed diastolic inflow through a pliable stenotic valve",
+          "passage_ids": [
+            "InternalMed_Harrison:002057"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p4",
+          "label": "Pulmonary venous congestion",
+          "passage_ids": [
+            "Surgery_Schwartz:003591"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p5",
+          "label": "Group A streptococcal pharyngitis",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "InternalMed_Harrison:002057"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r7",
+          "passage_ids": [
+            "Surgery_Schwartz:003591"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "p4",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r8",
+          "passage_ids": [
+            "Surgery_Schwartz:003591"
+          ],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r9",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r10",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p5",
+          "target_id": "s5",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r11",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p5",
+          "target_id": "p1",
+          "type": "invocation"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Stenotic mitral valve",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "InternalMed_Harrison:002057"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Opening snap after S2 followed by a diastolic murmur",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "an opening snap after the second heart sound followed by a diastolic murmur"
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Increasing shortness of breath",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "increasing shortness of breath"
+        },
+        {
+          "grounding": "question",
+          "id": "s4",
+          "is_question_finding": true,
+          "label": "Recalled fever and joint pains after sore throat",
+          "owner_object_id": "o5",
+          "passage_ids": [],
+          "question_quote": "a sore throat followed by a fever and joint pains"
+        },
+        {
+          "grounding": "question",
+          "id": "s5",
+          "is_question_finding": true,
+          "label": "Recalled initial sore throat",
+          "owner_object_id": "o5",
+          "passage_ids": [],
+          "question_quote": "a sore throat followed by a fever and joint pains"
+        }
+      ],
+      "support_path": [
+        "s2",
+        "r5",
+        "p3",
+        "r6",
+        "p2",
+        "r2",
+        "p1",
+        "r1",
+        "o1"
+      ]
+    }
+  },
+  "question_id": "mq_5f9dd2c95a9dda32e8e74f83f658c9656e2d44713b23974d0fa68b70e55d0729",
+  "run_id": "20261220T140134Z_C3_test_ext_b3fc9c12",
+  "validity": "valid"
+}
