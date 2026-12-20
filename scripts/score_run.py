@@ -25,7 +25,7 @@ modifies the run directory. Counting rules (thesis protocol):
 * cost = input tokens x $2/M + output tokens x $10/M. Output tokens include
   reasoning tokens (OpenAI usage convention), which are also reported separately.
 
-Test split: reference answers never appear in the output. The per-question
+Held-out splits (test, test_ext): reference answers never appear in the output. The per-question
 entries carry no reference answer and no correctness flag, and the C3 answer
 changes list only the round-0 and final answers (``redact_answers``);
 aggregate counts are kept.
@@ -49,13 +49,14 @@ if str(ROOT / "src") not in sys.path:
 from evidence_graph.grounding import GROUNDINGS, grounding_violations, normalize_text, quote_in_stem  # noqa: E402,F401
 from evidence_graph.finding_match import RULES as MATCH_RULES, compare_rounds, normalize_label, text_similarity  # noqa: E402,E501
 from evidence_graph.validate import CHECKS, validate_graph  # noqa: E402
+from experiment.inputs import dataset_dir as split_dataset_dir, is_held_out  # noqa: E402
 from experiment.records import sha256_file  # noqa: E402
 
 VALIDATOR_FILES = ("src/evidence_graph/validate.py", "src/evidence_graph/grounding.py")
 
 
 def redact_answers(score: dict[str, Any]) -> dict[str, Any]:
-    """Remove every per-question reference answer and correctness flag (test split)."""
+    """Remove every per-question reference answer and correctness flag (held-out splits)."""
     for entry in score.get("per_question", []):
         entry.pop("gold", None)
         entry.pop("correct", None)
@@ -71,9 +72,9 @@ def validator_fingerprint() -> dict[str, str]:
     """sha256 of the validator code used to recompute graph checks at scoring time."""
     return {path: sha256_file(ROOT / path) for path in VALIDATOR_FILES}
 
-DATASET_DIR = ROOT / "data/versions/thesis-v0.2"
 DECISIONS_FILE = ROOT / "experiments/manual_decisions/c3_finding_matching.json"
-GOLD_FILES = {"pilot": "evaluator_only/pilot_gold.jsonl", "test": "evaluator_only/test_answers.jsonl"}
+GOLD_FILES = {"pilot": "evaluator_only/pilot_gold.jsonl", "test": "evaluator_only/test_answers.jsonl",
+              "test_ext": "evaluator_only/test_ext_answers.jsonl"}
 PRICE_INPUT_PER_M = 2.0
 PRICE_OUTPUT_PER_M = 10.0
 
@@ -240,13 +241,16 @@ def _canon(value: Any) -> str:
     return json.dumps(value, sort_keys=True)
 
 
-def score_run(run_dir: Path, dataset_dir: Path = DATASET_DIR, round_: int | None = None,
+def score_run(run_dir: Path, dataset_dir: Path | None = None, round_: int | None = None,
               select: str = "fewest", decisions_path: Path | None = DECISIONS_FILE,
               redact: bool | None = None) -> dict[str, Any]:
-    """Score a run. ``redact`` (default: True for the test split) removes per-question answers."""
+    """Score a run. ``redact`` (default: True for the held-out splits) removes per-question answers.
+
+    ``dataset_dir`` defaults to the dataset version that holds the run's split.
+    """
     manifest = read_json(run_dir / "manifest.json")
     split = manifest["split"]
-    gold = load_gold(split, dataset_dir)
+    gold = load_gold(split, split_dataset_dir(split) if dataset_dir is None else dataset_dir)
     question_ids: list[str] = manifest["question_ids"]
     passage_sets = {qid: set(ids) for qid, ids in manifest["passage_ids"].items()}
 
@@ -401,7 +405,7 @@ def score_run(run_dir: Path, dataset_dir: Path = DATASET_DIR, round_: int | None
         score["graph"] = _graph_summary(graphs, elements_tally, relations_tally)
         score["graph"]["validator_sha256"] = validator_fingerprint()
         score["graph"]["validation_changed_vs_runtime"] = validation_changes
-    if redact if redact is not None else split == "test":
+    if redact if redact is not None else is_held_out(split):
         redact_answers(score)
     return score
 
@@ -829,7 +833,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("run_dir", type=Path)
     parser.add_argument("--out", type=Path, help="also write the full score as JSON (must not be inside the run dir)")
-    parser.add_argument("--dataset-dir", type=Path, default=DATASET_DIR)
+    parser.add_argument("--dataset-dir", type=Path,
+                        help="default: thesis-v0.2 for pilot and test, thesis-v0.3 for test_ext")
     parser.add_argument("--decisions", type=Path, default=DECISIONS_FILE,
                         help="manual decisions on pending matcher pairs (default: %(default)s)")
     parser.add_argument("--no-decisions", action="store_true", help="ignore manual decisions")

@@ -89,11 +89,13 @@ class RetrievalScriptTests(unittest.TestCase):
             test["answer_idx"] = "A"
         (dataset / "inputs/pilot_questions.jsonl").write_text(json.dumps(pilot) + "\n", encoding="utf-8")
         (dataset / "inputs/test_questions.jsonl").write_text(json.dumps(test) + "\n", encoding="utf-8")
+        extension = {**test, "id": "mq_ext", "question": "A man has syncope and a systolic murmur. Which valve is narrowed?"}
+        (dataset / "inputs/test_ext_questions.jsonl").write_text(json.dumps(extension) + "\n", encoding="utf-8")
         return corpus, dataset, root / "retrieval"
 
-    def _retrieve(self, corpus: Path, dataset: Path, out: Path) -> subprocess.CompletedProcess:
+    def _retrieve(self, corpus: Path, dataset: Path, out: Path, *extra: str) -> subprocess.CompletedProcess:
         return subprocess.run([sys.executable, str(ROOT / "scripts/retrieve_evidence.py"), "--dataset", str(dataset),
-                               "--corpus", str(corpus), "--k", "2", "--output", str(out)],
+                               "--corpus", str(corpus), "--k", "2", "--output", str(out), *extra],
                               capture_output=True, text=True)
 
     def test_retrieval_outputs_ids_scores_and_leakage(self) -> None:
@@ -132,6 +134,48 @@ class RetrievalScriptTests(unittest.TestCase):
                 handle.write('{"id": "x:000000", "book": "x", "index": 0, "text": "tampered"}\n')
             result = self._retrieve(corpus, dataset, out)
             self.assertNotEqual(result.returncode, 0)
+
+    def test_extension_split_is_retrieved_separately_and_nothing_is_overwritten(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            corpus, dataset, out = self._fixture(Path(tmp))
+            self.assertEqual(self._retrieve(corpus, dataset, out).returncode, 0)
+            frozen = {p.name: p.read_bytes() for p in out.iterdir()}
+            self.assertEqual(set(frozen), {"pilot.jsonl", "test.jsonl", "manifest.json"})
+
+            mixed = self._retrieve(corpus, dataset, out, "--splits", "test", "test_ext")
+            self.assertNotEqual(mixed.returncode, 0)
+            same_dir = self._retrieve(corpus, dataset, out, "--splits", "test_ext")  # manifest.json would change
+            self.assertNotEqual(same_dir.returncode, 0)
+            self.assertIn("refusing to overwrite", same_dir.stderr)
+            other_parameters = self._retrieve(corpus, dataset, out, "--k1", "0.5")
+            self.assertIn("refusing to overwrite", other_parameters.stderr)
+            self.assertEqual({p.name: p.read_bytes() for p in out.iterdir()}, frozen)
+
+            ext = Path(tmp) / "retrieval_ext"
+            result = self._retrieve(corpus, dataset, ext, "--splits", "test_ext")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual({p.name for p in ext.iterdir()}, {"test_ext.jsonl", "manifest.json"})
+            record = json.loads((ext / "test_ext.jsonl").read_text())
+            self.assertEqual(record["id"], "mq_ext")
+            self.assertEqual(set(record["passages"][0]), {"rank", "passage_id", "score"})
+            manifest = json.loads((ext / "manifest.json").read_text())
+            self.assertEqual(set(manifest["question_files"]), {"test_ext"})
+            self.assertTrue(manifest["run"].endswith("__thesis-v0.3"))
+
+    def test_check_compares_without_writing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            corpus, dataset, out = self._fixture(Path(tmp))
+            self.assertEqual(self._retrieve(corpus, dataset, out, "--splits", "test", "--check").returncode, 1)
+            self.assertFalse(out.exists())
+            self._retrieve(corpus, dataset, out)
+            before = {p.name: p.read_bytes() for p in out.iterdir()}
+            same = self._retrieve(corpus, dataset, out, "--splits", "test", "--check")
+            self.assertEqual(same.returncode, 0, same.stderr)
+            self.assertIn("byte-identical", same.stdout)
+            differs = self._retrieve(corpus, dataset, out, "--splits", "test", "--check", "--b", "0")
+            self.assertEqual(differs.returncode, 1)
+            self.assertIn("DIFFERS", differs.stdout)
+            self.assertEqual({p.name: p.read_bytes() for p in out.iterdir()}, before)
 
 
 if __name__ == "__main__":

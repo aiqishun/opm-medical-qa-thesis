@@ -93,7 +93,7 @@ def main() -> int:
                                for p in (draft_file, metadata_file, args.edits))
     if draft["run_id"] != metadata["run_id"] or not draft["status"].startswith("draft"):
         raise ValueError("draft data and manifest do not describe the same draft")
-    if set(metadata["question_files"]) != set(data.SPLIT_FILES):
+    if set(metadata["question_files"]) != set(data.SPLIT_FILES) - data.EXT_SPLITS:
         raise ValueError("the draft must cover the pilot and evaluation splits")
     questions = {}
     for split, file in metadata["question_files"].items():

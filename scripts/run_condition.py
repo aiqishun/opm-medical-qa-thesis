@@ -26,7 +26,11 @@ commit, configuration, prompts and input hashes, and appends new files only
 (``resumes/<nn>.json`` records what was attempted and filled). Questions that
 already have a prediction are never re-run.
 
-Cost cap: ``--max-cost-usd`` (required for the test split). Before each
+Held-out splits (``test`` and the extension ``test_ext``): only with
+``--i-confirm-config-frozen``, a clean working tree, HEAD exactly at a git tag
+and ``--max-cost-usd``.
+
+Cost cap: ``--max-cost-usd`` (required for the held-out splits). Before each
 question, a reservation of max_calls_per_question x (RESERVE_INPUT_TOKENS input
 + max_output_tokens output) at the model's prices is checked against the cap,
 so the cap is not exceeded unless a call uses more than RESERVE_INPUT_TOKENS
@@ -100,11 +104,11 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--max-output-tokens", type=int)
     parser.add_argument("--limit", type=int, help="run only the first N questions of the split (file order)")
     parser.add_argument("--i-confirm-config-frozen", action="store_true",
-                        help="required for --split test: the configuration is frozen and tagged in git")
+                        help="required for --split test and test_ext: the configuration is frozen and tagged in git")
     parser.add_argument("--allow-dirty", action="store_true",
                         help="allow running with uncommitted changes to tracked files (development only)")
     parser.add_argument("--runs-dir", type=Path, default=RUNS_DIR)
-    parser.add_argument("--max-cost-usd", type=float, help="hard cost cap (required for --split test)")
+    parser.add_argument("--max-cost-usd", type=float, help="hard cost cap (required for --split test and test_ext)")
     parser.add_argument("--resume", type=Path, metavar="RUN_DIR",
                         help="run only the questions of RUN_DIR that have no prediction (same commit and config)")
     parser.add_argument("--note", default="", help="free-text note stored in the resume record")
@@ -135,18 +139,19 @@ def main(argv: list[str] | None = None,
          root: Path = ROOT) -> int:
     args = parse_args(argv)
 
-    if args.split == "test" and not args.i_confirm_config_frozen:
-        print("error: --split test requires --i-confirm-config-frozen. Run the test split only after C1-C3 "
+    held_out = data.is_held_out(args.split)
+    if held_out and not args.i_confirm_config_frozen:
+        print(f"error: --split {args.split} requires --i-confirm-config-frozen. Run a held-out split only after C1-C3 "
               "are implemented, the configuration is frozen and a git tag has been created.", file=sys.stderr)
         return 2
 
     git = git_info(root)
-    if args.split == "test":
+    if held_out:
         if git["dirty"] is not False:
-            print("error: the test split may not be run from a dirty working tree.", file=sys.stderr)
+            print(f"error: the {args.split} split may not be run from a dirty working tree.", file=sys.stderr)
             return 2
         if not git["tag"]:
-            print("error: --split test requires HEAD to be exactly at a git tag "
+            print(f"error: --split {args.split} requires HEAD to be exactly at a git tag "
                   "(git describe --exact-match --tags HEAD). Tag the frozen configuration first.", file=sys.stderr)
             return 2
     if git["dirty"] and not args.allow_dirty:
@@ -156,8 +161,8 @@ def main(argv: list[str] | None = None,
               file=sys.stderr)
         return 2
 
-    if args.split == "test" and args.max_cost_usd is None:
-        print("error: --split test requires --max-cost-usd", file=sys.stderr)
+    if held_out and args.max_cost_usd is None:
+        print(f"error: --split {args.split} requires --max-cost-usd", file=sys.stderr)
         return 2
     if args.max_cost_usd is not None and (not math.isfinite(args.max_cost_usd) or args.max_cost_usd < 0):
         print("error: --max-cost-usd must be finite and non-negative", file=sys.stderr)
@@ -171,8 +176,8 @@ def main(argv: list[str] | None = None,
         return 2
 
     question_path = data.question_file(args.split)
-    retrieval_path = data.RETRIEVAL_DIR / f"{args.split}.jsonl"
-    retrieval_manifest = data.RETRIEVAL_DIR / "manifest.json"
+    retrieval_path = data.retrieval_dir(args.split) / f"{args.split}.jsonl"
+    retrieval_manifest = data.retrieval_dir(args.split) / "manifest.json"
     corpus_manifest = data.CORPUS_PASSAGES.parent / "manifest.json"
     if not passages_match(corpus_manifest, retrieval_manifest):
         print("error: passages.jsonl does not match the corpus or retrieval manifest", file=sys.stderr)
