@@ -62,6 +62,35 @@ DECISION_COLUMNS = ["id", "review_number", "is_cardiology", "include_for_evaluat
 REVIEWER = "SHUN QI"
 LLM_NOTE = ("LLM-assisted: labels drafted by ChatGPT, Gemini and Claude under the final scope rules; "
             "final decisions by the author")
+# How the reasons of a batch were written, appended to LLM_NOTE (decision record, addendum of 2026-12-20).
+REASON_NOTES = {
+    1: ("reasons written in Chinese by the author (28 of 100 polished with Gemini 4 Neon in Google Antigravity, "
+        "ids in the decision record) and translated into English by Claude Code"),
+    2: ("reasons written in Chinese by the author, polished with Gemini 4 Neon in Google Antigravity and "
+        "translated into English by Claude Code"),
+}
+# Batch 1 records revised before they were committed (same addendum); appended to the batch's note.
+DECISION_REVISED = (
+    "mq_07a3876ab934a263e2522f882831e4c2c25e7de3c30ac73714dc14c35a62f022",  # rank 5
+    "mq_f28959c82e9e1be8ce32800e213e02c1738fbd1c513f8b37e91287fd71e20394",  # rank 17
+    "mq_42037fd3facc00c5a45602c2989e8c450a88e77c8c7e629eba4815bac0e9e7e6",  # rank 62
+)
+REASON_REVISED = (
+    "mq_febd45a1e2489b67f9ae20e72436c09b33468fc8b42843a1c272ae354ed815a4",  # rank 3
+    "mq_9f100dbc26a6c75e5d2b8fa62fc3673d63297e0ae58a064d1740e6f30aa6cd16",  # rank 9
+    "mq_87102f9b12e834a6e26f510b22f2096cc4ca7189015a880d45911808f5be11ed",  # rank 34
+    "mq_1bf695d6c5c94ec921d95df5cf25074dd7ffafe108caab62995e0628a00e4fd0",  # rank 84
+)
+RULE_REVISED = (
+    "mq_4f8edb54545302e68492c6a1a6c70235fd7e0ff8de6f5b920dd29aac1eeef398",  # rank 80
+)
+ROW_NOTES = {
+    **dict.fromkeys(DECISION_REVISED, "decision and reason revised after Claude (claude.ai) pointed out an "
+                    "inconsistency with the scope rules; reason drafted by Claude; accepted by the author"),
+    **dict.fromkeys(REASON_REVISED, "reason revised; drafted by Claude (claude.ai) and accepted by the author"),
+    **dict.fromkeys(RULE_REVISED, "rule_applied revised after consultation with Claude (claude.ai); "
+                    "accepted by the author"),
+}
 AUTO_NOTE = "Automatic: listed in thesis-v0.2 quarantine/never_evaluate_ids.json; not sent for review"
 AUTO_DECISION = {
     "is_cardiology": "not_assessed",
@@ -154,6 +183,12 @@ def load_flags(project: Path) -> dict[str, dict[str, str]]:
 
 def is_auto(flag: dict[str, str]) -> bool:
     return bool(flag.get("auto_exclusion"))
+
+
+def labeling_note(cid: str, batch: int, auto: bool) -> str:
+    if auto:
+        return AUTO_NOTE
+    return "; ".join(note for note in (LLM_NOTE, REASON_NOTES.get(batch), ROW_NOTES.get(cid)) if note)
 
 
 def batch_rows(project: Path, batch: int) -> list[dict[str, Any]]:
@@ -730,7 +765,7 @@ def import_decisions(project: Path, work: Path, batch: int, review_date: str) ->
         problems += [f"{where}: {p}" for p in decision_problems(final, candidates[cid]["options"], meta["auto"])]
         rank = candidates[cid]["review_rank"]
         decisions.append({"id": cid, "review_number": rank, **final, "reviewer": REVIEWER,
-                          "review_date": review_date, "labeling_note": AUTO_NOTE if meta["auto"] else LLM_NOTE,
+                          "review_date": review_date, "labeling_note": labeling_note(cid, batch, meta["auto"]),
                           "review_rank": rank, "review_batch": batch})
     if problems:
         raise ReviewError(f"{len(problems)} problem(s) in {path.name}; nothing imported:\n  " + "\n  ".join(problems))

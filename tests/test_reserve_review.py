@@ -273,7 +273,14 @@ class SheetAndDecisionTests(Base):
         self.assertEqual((auto["is_cardiology"], auto["labeling_note"]), ("not_assessed", rr.AUTO_NOTE))
         other = rows[0]
         self.assertEqual((other["reviewer"], other["review_date"], other["labeling_note"], other["review_batch"]),
-                         ("SHUN QI", "2026-12-09", rr.LLM_NOTE, "1"))
+                         ("SHUN QI", "2026-12-09", f"{rr.LLM_NOTE}; {rr.REASON_NOTES[1]}", "1"))
+        second = next(r for r in rows if r["review_batch"] == "2" and r["id"] != self.ids[AUTO_RANK])
+        self.assertEqual(second["labeling_note"], f"{rr.LLM_NOTE}; {rr.REASON_NOTES[2]}")
+        self.assertEqual(rr.labeling_note("x", 3, False), rr.LLM_NOTE)  # no reason note recorded for batch 3
+        revised = rr.REASON_REVISED[0]
+        self.assertEqual(rr.labeling_note(revised, 1, False),
+                         f"{rr.LLM_NOTE}; {rr.REASON_NOTES[1]}; {rr.ROW_NOTES[revised]}")
+        self.assertEqual(len(rr.ROW_NOTES), 8)
         self.assertEqual(rr.completed_batches(self.project), [1, 2])
 
     def test_batches_must_be_imported_in_order(self) -> None:

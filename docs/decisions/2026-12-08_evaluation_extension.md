@@ -137,3 +137,80 @@ Results on the new questions are reported:
 
 The cost cap will be set in an appended paragraph before the Experiment 1
 extension is run.
+
+## Addendum 2026-12-20: how batches 1 and 2 were adjudicated
+
+The author did not fill in the English adjudication sheets of batches 1 and 2
+directly. The scope rules, the review order and the stopping rule are unchanged.
+
+- **Review sheet.** The author worked in a Chinese-language sheet prepared with
+  ChatGPT. ChatGPT also translated the question stems, the options and the
+  summaries of the three LLM drafts. The sheet contains no reference answer.
+- **Decisions.** The author made every final decision (see Revisions).
+- **Reasons.** The author wrote the reasons in Chinese, except the seven revised
+  reasons described under Revisions. The wording of 128 reasons was polished
+  with Gemini 4 Neon in Google Antigravity: all 100 in batch 2 and the 28 in
+  batch 1 listed below.
+- **Transfer.** Claude Code copied the decisions unchanged into
+  `adjudication_b01.xlsx` and `adjudication_b02.xlsx` and translated the
+  reasons into English. A log in the work directory lists the Chinese and
+  English values of every question.
+- **Reworded reasons.** For ranks 56, 143, 161 and 175, a literal translation
+  would have pointed to an option. Claude Code proposed a neutral wording and
+  the author approved it. The decisions did not change.
+- **Revisions.** Eight batch 1 records were revised on 2026-12-20, after a first
+  import that was never committed:
+  - Ranks 5, 17 and 62: Claude (claude.ai, web chat) compared the decisions with
+    `scope_rules.md` and pointed out an inconsistency with the text of the
+    rules. The author confirmed each question and changed it from included to
+    excluded (`out_of_scope`). Claude drafted the new reasons. For rank 17,
+    `rule_applied` also changed from Pulmonary embolism to Congenital heart
+    disease in syndromes.
+  - Rank 80: `rule_applied` changed from Other boundary cases to Core rule, also
+    after Claude (claude.ai) pointed out an inconsistency. The decision did not
+    change.
+  - Ranks 3, 9, 34 and 84: only the reason changed. Claude (claude.ai) drafted it
+    and the author accepted it.
+
+  Before these revisions, Claude Code had listed ranks 5, 17 and 62 among the
+  questions on which the author differed from three unanimous drafts. Claude Code
+  entered the revisions in both sheets on the author's instruction. The final
+  decisions are the author's.
+
+The use of ChatGPT, Gemini and Claude (claude.ai) is recorded as reported by the
+author. ChatGPT, Gemini and Claude also drafted the labels (see Drafting and
+adjudication). The `labeling_note` column of `reserve_decisions.csv` states how
+the reasons of each batch were written and marks the eight revised records.
+
+Batch 1 reasons polished with Gemini (review rank, id):
+
+```text
+ 13  mq_3e7b4440a61bc0b91fdb6983fcceb7665e2a7eb4bb186c79940c1dd4efbf182c
+ 18  mq_56b60659286250c99ed0ae90d7981479789fb63a0d6ecf7002772f4e6413462c
+ 19  mq_5cff98183131fe5a8d59c68ace3ab5ae49d82c04be09e6e06251ca369d92a660
+ 24  mq_49eacfd51e4ed39920b30e4b0f88ed62bce0c1593f5b273486a6a7e6244fb9bf
+ 25  mq_ff3e3335db54eeb129481ca0d6a1803003d005dfcc818a2b3684d30f6746152a
+ 42  mq_250f9b8a12d23e111ec16af1f009d4a381cf09ea36ea35c5d9216aed29d07015
+ 45  mq_05480296339b49d73d6594ecf58da1e099b4f418e51923e020b8149365b3f20b
+ 53  mq_c149d99d178103e08ac085480539c58cad04bea37f5cd21c4003f0253f22f38f
+ 54  mq_84a1c64893b44d4e1f816f73574cb0f2fc4eae3e5c783df7665a61f0a65c2e73
+ 55  mq_9accf41ab9132af5d2d170c6289df14b77e91c238c0398668bc25e9d463ba859
+ 56  mq_cb5a2bf6ed3b4b8629a1ccb35cb042ce63ac424425956cafc2d96b01b7344a33
+ 61  mq_53438784a7af34707c43475b3d94b6e55a113cd6f86fcb38bec6269fd46b3877
+ 64  mq_87a1901196578ac5c6b8b2aa317e75f87283119ee81a22fd86c0e3670a3b1f17
+ 66  mq_d085db45498e667a1052ed0e9f8ce3ae2278450a447740b46bc4b81b097c6e2c
+ 67  mq_c1a8aba26f4515d22db83784dba45b552ce7c2118e7f5ce41f80b7996093add4
+ 72  mq_26c5a9d0d54a7a74a49bc513e34b631771ebc5f7aa029a673fc654d404c64860
+ 77  mq_4a6d669aeca2f0b6576dcb2dcca3411d1baf29a31332ba72660833ad482e90bb
+ 85  mq_52457a2dab8d8b107dc3a4bcdbb86772c6fde6992272cf50cddb81b93ccd9575
+ 88  mq_0d0daa92fb833fe4bca5684149908a4e96c8e7855809495fe689ebcb94c2b02f
+ 89  mq_434a82587786fe04cd0a5f70899fa72651c8cd3e7f69892191aec3c1c01ba4a8
+ 90  mq_c76bba0d01a752198edba3ee217bff120b6d3fdf29acf5fc1c458ab92d2802ec
+ 91  mq_27f80f6c84368201733ce7af6c48c0db66cada9163cffe1ecdf1ba4f113bfbbb
+ 92  mq_2bc0b8698b792d7234e0fe5e222a3eba105d9bf1a132c316ce03afab0aee4fbc
+ 93  mq_f7f6b966fe08eccc5e6b2eb36c694adc83c2a00f376415ccc1dc6333fb81dbdc
+ 94  mq_de94227aec212f89f5a044cf57cbdcc66ee4e729773fe63d5bb0f77345b607eb
+ 97  mq_ab0f24b2206ca4a6d6815ffe44832f6c6db8914d98c27095ba52fa4b01df0c4a
+ 98  mq_81b9217d42176d2e12374550abd1da95f82cf40cb995cc7aaf6eedbafc9b022e
+ 99  mq_2df8cfa8493dc70c50feb3178acd71831af141e8d172173bab27a5d2a4d808a7
+```
