@@ -214,3 +214,15 @@ Batch 1 reasons polished with Gemini (review rank, id):
  98  mq_81b9217d42176d2e12374550abd1da95f82cf40cb995cc7aaf6eedbafc9b022e
  99  mq_2df8cfa8493dc70c50feb3178acd71831af141e8d172173bab27a5d2a4d808a7
 ```
+
+## Stopping point (2026-12-20)
+
+The author decided on 2026-12-20 to stop the review after batch 2. Recorded
+2026-12-20 JST in `data/review/thesis-v0.3/stopping_point.json`.
+
+- Completed batches: 1 and 2 (200 of the 456 candidates).
+- Cumulative number included: 95. Excluded: 105 (74 out of scope,
+  21 essential missing exhibit, 6 unresolved boundary case, 3 source
+  quality, 1 near duplicate).
+- Batches 3–5 are not reviewed and are not used.
+- No model had been run on the new questions when this was decided.
