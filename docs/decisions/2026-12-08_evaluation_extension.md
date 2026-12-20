@@ -233,3 +233,54 @@ After the freeze, the first 120 normalized characters of the 95 extension stems
 were searched in the evidence corpus with the method of the original retrieval
 run: 0 of 95 were found. Method, controls and limitation are recorded in
 `data/review/thesis-v0.3/leakage_check.json`.
+
+## Cost caps and planned tag for the Experiment 1 extension (2026-12-20)
+
+Recorded 2026-12-20 JST, before any model run on the 95 extension questions.
+
+**Cost caps** (author's decision, US dollars, given as `--max-cost-usd`). The
+author set one hard cap per run. They were checked with the reservation rule of
+each script, using the token usage of the 28-question runs, the actual prompts
+of the 95 questions and the finding counts of key findings v1.1:
+
+| run | cap | reserved before | expected cost | 99th percentile of 4,000 simulated runs | cap needed at that cost, incl. reservation |
+|---|---:|---|---:|---:|---:|
+| C1 | 2.50 | each question: 0.24 | 1.00 | 1.01 | 1.25 |
+| C2 | 5.00 | each question: 0.24 | 2.78 | 2.84 | 3.08 |
+| C3 | 25.00 | each question: 1.68 | 13.67 | 14.51 | 16.19 |
+| judge | 60.00 | each call: at most 0.71 | 39.90 | 42.75 | 43.46 |
+
+No simulated run stopped at its cap. The expected total is about $57; the caps
+add up to $92.50. The simulation assumes that outputs are about as long as on
+the 28 questions. Before its first call, `run_judge.py` prints a deliberately high
+estimate (400 output tokens per call; about 42 were used on the 28 questions).
+For the extension it will be about $118, above the cap, so the judge run needs
+`--confirm-cost`, as the 28-question run did. The $60 cap still applies.
+
+**Planned tag.** `thesis-test-v1.1`, to be set after the author's confirmation on
+the commit that adds this section. That commit cannot contain its own hash; its
+parent is `4e6b79ad4de58818ba7ec2cba5988c54bb144c0f`, and it changes only this
+file. `python scripts/freeze_config.py --check` at the parent commit:
+`FROZEN.json: all hashes match`.
+
+**Same frozen system for both sets.** The 28 original questions were run under
+`thesis-test-v1` (`8cce9b99d6044022bdb6100977d601702426e5b2`); the 95 extension
+questions will be run under `thesis-test-v1.1`.
+
+- Identical in both (compared with `git diff`): all files in `prompts/` and
+  `schemas/`; `configs/c1.json`, `c2.json`, `c3.json`, `judge.json` and
+  `FROZEN.json`; the code of the agents, the model client, the graph validators
+  and the judge (`src/agents`, `src/llm`, `src/evidence_graph`, `src/judge`);
+  `scripts/score_judge.py`; and key findings v1.
+- Different: `scripts/run_condition.py`, `scripts/run_judge.py`,
+  `scripts/score_run.py`, `src/experiment/inputs.py` and
+  `src/experiment/records.py`. These changes add the split `test_ext` with its
+  data paths and safeguards, and stricter checks of the inputs. The extension
+  has its own questions, its own retrieval file (same corpus and parameters) and
+  key findings v1.1 (v1 unchanged plus the 95 new questions), pinned in the new
+  `configs/judge_ext.json`. Two configs of the judge cross-check of 2026-12-02
+  were also added; these runs do not use them.
+- Check of the changed code: all 216 recorded calls of C1, C2 and C3 on the 28
+  questions were replayed offline with the code of the parent commit. Every
+  rendered prompt, the request parameters and all predictions were identical. The
+  1,596 judge inputs were rebuilt and all hashes were identical.
