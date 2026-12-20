@@ -90,7 +90,11 @@ pre-filled suggested edits without any reference answer; the author reviewed all
 `mq_2b064c63` has no finding left and does not count towards coverage. The
 manifest records how the review was done (`review_note`) and the hashes of v1
 (`base`). v1 itself is not changed and remains the version pinned in
-`configs/judge.json`. Command:
+`configs/judge.json`. For `test_ext`, `configs/judge_ext.json` pins v1.1 and the
+sha256 of the unchanged `configs/judge.json`; `scripts/run_judge.py` accepts only
+these two files for that split and requires `--max-cost-usd`. The statistics of
+each split come from `scripts/stats_test.py`, those of all 123 questions from
+`scripts/stats_combined.py`. Command of the freeze:
 
 ```bash
 python scripts/freeze_key_findings.py data/judge/key_findings/20261220T124503Z_draft_65371950 \

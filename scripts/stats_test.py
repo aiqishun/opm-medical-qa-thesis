@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Exploratory statistics for the held-out test split (Chapter 6).
+"""Exploratory statistics for a held-out split: test (Chapter 6) or the extension test_ext.
 
     python3 scripts/stats_test.py --run C1=<C1 run> --run C2=<C2 run> --run C3=<C3 run> \
         --judge experiments/judge/<test judge run> [--boot 10000] [--seed 20261129] --out-dir <dir>
 
 C4 is C3 round 0, scored offline from the C3 run. C3 uses the fewest-findings
-selection rule. The judge must have evaluated these exact test runs and views.
+selection rule. The judge must have evaluated these exact runs and views. All
+runs must be from one held-out split, which is read from their manifests.
+scripts/stats_combined.py combines the two splits.
 
 - Accuracy: paired exact McNemar tests (two-sided binomial test on the
   discordant pairs) for C1 vs C2, C2 vs C4 and C4 vs C3.
@@ -18,8 +20,7 @@ selection rule. The judge must have evaluated these exact test runs and views.
   pair the 95% percentile interval of the paired difference (the same
   resampled questions for both conditions).
 
-All results are exploratory (28 questions; no correction for multiple
-comparisons).
+All results are exploratory (no correction for multiple comparisons).
 
 Reference answers are read only through scripts/score_run.py. They and the
 per-question correctness flags never appear in the output: only aggregate
@@ -44,6 +45,7 @@ for sub in ("src", "scripts"):
 
 import score_judge  # noqa: E402
 import score_run  # noqa: E402
+from experiment.inputs import is_held_out  # noqa: E402
 from experiment.records import sha256_file  # noqa: E402
 
 PAIRS = (("C1", "C2"), ("C2", "C4"), ("C4", "C3"))
@@ -155,18 +157,21 @@ def bootstrap(tallies: dict[str, dict[str, dict[str, list[float]]]], questions: 
 
 def validate_manifests(runs: dict[str, Path], judge: dict[str, Any] | None = None) -> None:
     """Check run identities before combining system answers with the judge's metrics."""
+    split = score_run.read_json(runs["C1"] / "manifest.json").get("split")
+    if split is None or not is_held_out(split):
+        split = "test"  # so that the check below reports the C1 run
     sources = {}
     for label, run_dir in runs.items():
         path = run_dir / "manifest.json"
         manifest = score_run.read_json(path)
-        if manifest.get("condition") != label or manifest.get("split") != "test" or not manifest.get("run_id"):
-            raise ValueError(f"{path} must identify a {label} test run")
+        if manifest.get("condition") != label or manifest.get("split") != split or not manifest.get("run_id"):
+            raise ValueError(f"{path} must identify a {label} {split} run")
         sources[label] = (manifest["run_id"], sha256_file(path))
 
     if judge is None:
         return
-    if judge.get("split") != "test" or not judge.get("run_id"):
-        raise ValueError("the judge manifest must identify a test run")
+    if judge.get("split") != split or not judge.get("run_id"):
+        raise ValueError(f"the judge manifest must identify a {split} run")
     entries = judge.get("judged_runs", [])
     judged = {entry.get("label"): entry for entry in entries}
     if len(entries) != len(VIEWS) or judged.keys() != VIEWS.keys():
@@ -220,11 +225,12 @@ def _ci(entry: dict[str, Any] | None, pct: bool = True) -> str:
 
 
 def report(scores: dict[str, dict[str, Any]], judge: dict[str, Any], stats: dict[str, Any],
-           costs: dict[str, Any], frozen_tag: str) -> str:
+           costs: dict[str, Any], frozen_tag: str, split: str = "test") -> str:
     """Markdown report: system summary, judge tables as in the pilot report, statistics, cost."""
     conds = [c for c in ORDER if c in scores]
     head = "| | " + " | ".join(conds) + " |\n|---|" + "---:|" * len(conds)
-    lines = ["# Held-out test split: results (exploratory)", "",
+    title = "Held-out test split" if split == "test" else f"Extension split ({split})"
+    lines = [f"# {title}: results (exploratory)", "",
              f"{stats['questions']} questions. Frozen configuration `{frozen_tag}`. C4 = C3 round 0 (offline); "
              "C3 = fewest-findings selection. All statistics are **exploratory**: no correction for multiple "
              "comparisons. Reference answers do not appear in this report.", "",
@@ -289,7 +295,18 @@ def report(scores: dict[str, dict[str, Any]], judge: dict[str, Any], stats: dict
     lines.append("| judge cost attributed (USD) | " + " | ".join(
         f"{jc[c]['judge_cost_usd_attributed']:.4f}" for c in conds) + " |")
 
-    lines += ["", "## Statistics (exploratory)", "", "### Accuracy: exact McNemar tests", "",
+    lines += statistics_section(stats, conds)
+
+    lines += ["", "## Cost (USD)", "", "| item | USD |", "|---|---:|"]
+    for name, value in costs.items():
+        lines.append(f"| {name} | {value:.4f} |")
+    return "\n".join(lines) + "\n"
+
+
+def statistics_section(stats: dict[str, Any], conds: list[str]) -> list[str]:
+    """McNemar tests, bootstrap estimates and paired differences as Markdown lines."""
+    head = "| | " + " | ".join(conds) + " |\n|---|" + "---:|" * len(conds)
+    lines = ["", "## Statistics (exploratory)", "", "### Accuracy: exact McNemar tests", "",
               "| pair | both correct | only first | only second | both wrong | p (exact, two-sided) |",
               "|---|---:|---:|---:|---:|---:|"]
     for pair, m in stats["mcnemar"].items():
@@ -305,11 +322,7 @@ def report(scores: dict[str, dict[str, Any]], judge: dict[str, Any], stats: dict
               "| metric | " + " | ".join(pairs) + " |", "|---|" + "---:|" * len(pairs)]
     for m in b["paired_differences"]:
         lines.append(f"| {m} | " + " | ".join(_ci(b["paired_differences"][m].get(p)) for p in pairs) + " |")
-
-    lines += ["", "## Cost (USD)", "", "| item | USD |", "|---|---:|"]
-    for name, value in costs.items():
-        lines.append(f"| {name} | {value:.4f} |")
-    return "\n".join(lines) + "\n"
+    return lines
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -332,6 +345,7 @@ def main(argv: list[str] | None = None) -> int:
         tallies = judge_tallies(args.judge, set(questions))
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
+    split = judge_manifest["split"]
     for cond in ORDER:
         tallies[cond]["accuracy"] = {q: [float(c), 1.0] for q, c in zip(questions, correct[cond])}
     stats = {
@@ -342,6 +356,7 @@ def main(argv: list[str] | None = None) -> int:
                       "interval": "95% percentile", **bootstrap(tallies, questions, args.boot, args.seed)},
         "judge_run": judge_manifest["run_id"],
         "runs": {c: str(p) for c, p in runs.items()},
+        **({"split": split} if split != "test" else {}),  # the frozen test report has no split field
     }
     args.out_dir.mkdir(parents=True, exist_ok=True)
     for cond, score in scores.items():
@@ -358,7 +373,7 @@ def main(argv: list[str] | None = None) -> int:
     costs["total (C1 + C2 + C3 + judge)"] = sum(scores[c]["cost"]["estimated_cost_usd"] for c in ("C1", "C2", "C3")) \
         + judge["judge"]["cost_usd"]
     frozen_tag = judge_manifest.get("frozen_tag") or "unrecorded"
-    (args.out_dir / "report.md").write_text(report(scores, judge, stats, costs, frozen_tag), encoding="utf-8")
+    (args.out_dir / "report.md").write_text(report(scores, judge, stats, costs, frozen_tag, split), encoding="utf-8")
     for pair, m in stats["mcnemar"].items():
         print(f"McNemar {pair}: discordant {m['only_first_correct']}/{m['only_second_correct']}, "
               f"p = {m['p_value_exact_two_sided']:.3f}")

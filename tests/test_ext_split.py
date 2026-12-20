@@ -11,7 +11,6 @@ import pytest
 import freeze_key_findings
 import judge_key_findings
 import run_condition
-import run_judge
 import score_run
 from experiment import inputs as data
 from experiment.records import sha256_file
@@ -102,13 +101,6 @@ def test_ext_run_uses_the_extension_inputs_and_its_scores_are_redacted(ext_data,
     assert all("gold" not in e and "correct" not in e for e in score["per_question"])
     assert GOLD_SENTINEL not in out.read_text() + printed
     assert "held-out" in score["note"]
-
-
-def test_the_judge_runner_still_refuses_the_extension_split(ext_data, monkeypatch, capsys):
-    _, _, runs = _run_ext(ext_data, monkeypatch, CONFIRM, "--max-cost-usd", "5")
-    [run] = list(runs.iterdir())
-    assert run_judge.main(["--run", f"C1={run}", "--dry-run", "--allow-dirty"], client_factory=lambda: None) == 2
-    assert "pilot or test" in capsys.readouterr().err
 
 
 # --------------------------------------------------------------------------- key findings
