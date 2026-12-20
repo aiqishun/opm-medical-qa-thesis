@@ -87,7 +87,8 @@ def test_runner_and_agent_sources_never_mention_evaluator_only():
                *sorted((ROOT / "src/experiment").glob("*.py")), *sorted((ROOT / "src/evidence_graph").glob("*.py")),
                ROOT / "scripts/render_graph.py", ROOT / "scripts/rerun_verifier.py",
                *sorted((ROOT / "prompts").rglob("*"))]
-    offenders = [str(p.relative_to(ROOT)) for p in sources if p.is_file() and "evaluator_only" in p.read_text()]
+    # Scan for the ASCII marker even if the prompt tree contains binary metadata such as .DS_Store.
+    offenders = [str(p.relative_to(ROOT)) for p in sources if p.is_file() and b"evaluator_only" in p.read_bytes()]
     assert len(sources) > 5
     assert offenders == []
 

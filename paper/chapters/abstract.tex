@@ -1,7 +1,14 @@
-% 写作时间：最后（Day 5）。约 400–450 词，参照学长的五段结构：
-% (1) 背景与问题 (2) 提出的方法 (3) 数据与实验 (4) 主要结果（含不理想的地方）
-% (5) 结论与局限。最后一行写关键词。
-\todo{Write the abstract after all chapters are complete.}
+% 2026-12-02 初稿，约 330 词（模板建议 400–450，可按老师要求扩写）。五段结构：背景与问题、方法、数据与实验、结果、结论与局限。
+
+Large language models answer medical examination questions with high accuracy, but their explanations rarely show which statements are taken from the question, which rest on a cited source, and which come only from the model's own knowledge. Without this distinction, a correct answer cannot be checked. This thesis asks whether an explicit, evidence-linked representation of the reasoning, built and verified by separate agents, makes such explanations better supported by evidence and more consistent with the answer, without reducing accuracy.
+
+The thesis defines an evidence-linked graph based on the Object-Process Methodology (OPM, ISO 19450), in which every object, process, state, and relation is grounded in the question, in cited textbook passages, or explicitly in neither, together with deterministic validators for its structure. A full system with an Evidence Agent, a Reasoning Agent, and a Verification Agent builds the graph, and a controller performs at most two rounds of localized repair. The system is compared with a single call that produces a free-text explanation, a single call that produces the graph, and the full system without repair, all using the same model and the same retrieved evidence.
+
+The evaluation set consists of 28 cardiology questions from MedQA, selected with documented rules and frozen before any experiment; 20 further questions were used for development. Evidence was retrieved with BM25 from the 18 English textbooks distributed with MedQA. Outputs were assessed with deterministic checks, an LLM judge validated with a negative control, and a human evaluation of 166 items.
+
+All conditions answered 79--89\% of the questions correctly, with no difference that the sample could establish, and every graph was structurally valid. About 40\% of the explanation sentences and 60--67\% of the relations in the graphs cited no source, whereas cited passages nearly always supported what they were cited for. Only 2 of the 28 reasoning paths of the full system were supported in every step. The graph and the separation of roles each increased the coverage of the key findings of the case by about five percentage points, but neither increased the share of supported content. Verification found problems in every graph. Repair changed none of the returned answers, although in one question a repair round changed a correct answer to an incorrect one that the selection rule did not return; it slightly reduced the grounding of the graph and more than doubled the cost. The judge agreed moderately with the human evaluation (Cohen's $\kappa \approx 0.55$) and tended to be more lenient; a judge from a second provider showed the same pattern.
+
+The evidence-linked graph thus made the reasoning more complete and made the absence of evidence visible for each step, but it did not make the reasoning better supported. A post-hoc audit of the uncited relations on the answer paths found at least partial support for 51 of 55 of them, mostly with a query built from the relation itself rather than from the whole question, which points to retrieval as the main limit. The study is exploratory, uses a single model and a small evaluation set, and does not assess clinical correctness.
 
 \vspace{1em}
 {\raggedright\noindent\textbf{Keywords:} Medical Question Answering, Object-Process Methodology, Multi-Agent Systems, Retrieval-Augmented Generation, Explainability, Verification\par}

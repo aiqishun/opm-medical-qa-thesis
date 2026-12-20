@@ -8,7 +8,6 @@
 % 冻结配置后：删除下面的状态说明，并在 4.8 填入 git tag 和 prompt hash。
 %==============================================================================
 
-\todo{Progress draft: all components described in this chapter are implemented and were run on the development pilot. The full system was revised once during the pilot (Section~\ref{sec:pilot_revisions}). The configuration is not yet frozen.}
 
 This chapter presents the proposed framework for evidence-grounded cardiology question answering. Section~\ref{sec:architecture} gives an overview. Section~\ref{sec:graph_contract} defines the evidence-linked OPM representation, which is the core of the method. Sections~\ref{sec:evidence_agent} to~\ref{sec:controller} describe the three agents and the controller that coordinates them. Section~\ref{sec:opcloud} describes how selected outputs are turned into reviewed OPM figures, and Section~\ref{sec:implementation} gives implementation details.
 
@@ -23,37 +22,12 @@ The design follows three principles.
 \section{Overall Architecture}
 \label{sec:architecture}
 
-Figure~\ref{fig:architecture} shows the processing flow for one question. A fixed retrieval step first returns a set of candidate passages from the evidence corpus. The Evidence Agent identifies the tested concept and the key findings and marks the passages that are relevant to them. The OPM Reasoning Agent, which sees all retrieved passages together with these notes, selects an answer and builds an evidence-linked graph. Deterministic validators and the Verification Agent then check the graph. If problems are found and the repair budget is not exhausted, the controller returns the findings to the Reasoning Agent as localized repair requests. Every round is stored unchanged, and the outputs are evaluated separately.
+Figure~\ref{fig:architecture} shows the processing flow for one question as an OPM model. A fixed retrieval step first returns a set of candidate passages from the evidence corpus. The Evidence Agent identifies the tested concept and the key findings and marks the passages that are relevant to them. The OPM Reasoning Agent, which sees all retrieved passages together with these notes, selects an answer and builds an evidence-linked graph. Deterministic validators and the Verification Agent then check the graph. If problems are found and the repair budget is not exhausted, the controller returns the findings to the Reasoning Agent as localized repair requests. Every round is stored unchanged, and the outputs are evaluated separately.
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[
-  node distance=6mm and 10mm,
-  box/.style={draw, rounded corners=2pt, align=center, font=\small, minimum width=34mm, minimum height=10mm, fill=gray!8},
-  agent/.style={box, fill=blue!8},
-  store/.style={box, fill=green!8},
-  arr/.style={-{Stealth[length=2mm]}, thick},
-  back/.style={-{Stealth[length=2mm]}, thick, dashed}
-]
-\node[box] (q) {Question $q$, options $\mathcal{O}$};
-\node[box, right=of q] (ret) {Fixed BM25 retrieval\\passage set $E_q$};
-\node[agent, below=of q] (ev) {Evidence Agent};
-\node[agent, below=of ev] (re) {OPM Reasoning Agent};
-\node[agent, below=of re] (ve) {Verification Agent\\+ deterministic validators};
-\node[box, right=of ve] (ctl) {Controller\\(at most 2 repair rounds)};
-\node[store, below=of ve] (out) {All rounds, final answer, graph\\(stored unchanged)};
-
-\draw[arr] (q) -- (ev);
-\draw[arr] (q) -- (ret);
-\draw[arr] (ret) |- (ev);
-\draw[arr] ([xshift=7mm]ret.south) |- node[pos=0.3, right, font=\scriptsize]{all of $E_q$} ([yshift=2mm]re.east);
-\draw[arr] (ev) -- node[right, font=\scriptsize]{concept, findings, recommended passages} (re);
-\draw[arr] (re) -- node[right, font=\scriptsize]{answer + graph} (ve);
-\draw[arr] (ve) -- node[above, font=\scriptsize]{findings} (ctl);
-\draw[arr] (ve) -- node[right, font=\scriptsize]{accepted / no progress / budget exhausted} (out);
-\draw[back] ([xshift=-7mm]ctl.north) |- node[pos=0.3, right, font=\scriptsize]{repair requests} ([yshift=-2mm]re.east);
-\end{tikzpicture}
-\caption{Processing flow of the proposed framework. Dashed arrows are repair routes. \todo{Replace with a reviewed OPCloud system diagram.}}
+\includegraphics[height=0.8\textheight]{figures/architecture.jpg}
+\caption{OPM model of the proposed framework, drawn in OPCloud. The main process is in-zoomed, and its subprocesses run from top to bottom; the agent or method that performs each subprocess is given in parentheses. Repairing invokes Checking again, at most twice. The stopping rules and the selection of the final output are given in Algorithm~\ref{alg:controller}. Labels follow the display conventions of OPCloud.}
 \label{fig:architecture}
 \end{figure}
 
@@ -65,7 +39,7 @@ For the controlled comparisons in this thesis, the retrieved passage set $E_q$ i
 
 \subsection{Motivation}
 
-The graphs of the earlier prototype listed objects, processes, and states as text labels. A state such as \emph{stenotic} was not attached to the object that has the state, relation types were not constrained, and no element referred to a source. As a result, a program could check that the graph was well formed, but not whether a relation was meaningful or supported. The representation defined here addresses these gaps.
+The graphs of the earlier prototype were taken from stored topic knowledge, and no element referred to a source. A program could check that such a graph was well formed, but not whether a relation was supported or meaningful for the question at hand. The representation defined here addresses these gaps: every state is owned by an object, every relation type constrains the elements it connects, and every element records its grounding.
 
 \subsection{Definition}
 
@@ -89,7 +63,7 @@ Every element has a stable identifier, a type, and a label. A question finding (
 
 \subsection{Relation Vocabulary}
 
-The relation types follow the OPM link types defined in ISO/PAS~19450~\cite{iso_19450_2015}, restricted to those needed for mechanistic explanations. Each type constrains the kinds of elements it may connect (Table~\ref{tab:relations}).
+The relation types follow the OPM link types defined in ISO~19450~\cite{iso_19450_2015}, restricted to those needed for mechanistic explanations. Each type constrains the kinds of elements it may connect (Table~\ref{tab:relations}).
 
 \begin{table}[H]
 \centering
@@ -237,11 +211,9 @@ In addition, the Reasoning Agent saw fewer passages than the single-call conditi
 \section{Semi-Automated OPCloud Modeling Workflow}
 \label{sec:opcloud}
 
-OPCloud is a web-based tool for building OPM models. Whether a model can be imported into OPCloud from an external file has not been established for the deployment used in this thesis. Selected outputs are therefore converted into a modeling package: tables of elements and relations with their identifiers, a draft of the corresponding OPM sentences, and ordered construction steps. A human builds the model in OPCloud from this package, reviews each element against the evidence, and records every change.
+OPCloud is a web-based tool for building OPM models. Importing a model from an external file was not used in this thesis; the models were built by hand. Selected outputs are converted into a modeling package: tables of elements and relations with their identifiers and grounding, the expected OPM sentences, and construction notes. A human builds the model in OPCloud from this package and compares the OPL sentences that OPCloud generates with the tables, so that every element, state, and relation of the stored output appears with its type and direction. Only the layout is chosen by hand; no element or relation is added, removed, or changed. The labels follow the display conventions of OPCloud, which capitalizes words and writes ``and'' as ``\&''. The figures in Chapter~\ref{chap:discussion} are taken from the model reports exported from OPCloud.
 
 The reviewed models are used only as figures and case studies. All quantitative results are computed on the raw machine outputs, so that human corrections made while drawing a figure cannot improve the reported performance of the system.
-
-\todo{Report the outcome of the OPCloud import test and the route actually used.}
 
 %==============================================================================
 \section{Implementation Details}
@@ -251,7 +223,7 @@ All model calls use \texttt{gpt-6.2-sol} through the OpenAI Responses API with s
 
 A call is retried at most once, and only after a network or rate-limit error; an output is never retried because its content is unwanted or invalid. Every call is logged with its role, round, parameters, token counts (input, output, and reasoning tokens), latency, and raw response, and every file of a run is written once and never modified. Runs record the dataset version, the retrieval set, the corpus manifest, and the code commit; the evaluation split can only be run from a clean working tree at a tagged commit.
 
-\todo{Add the git tag of the frozen configuration and the prompt hashes of the final run.}
+The configuration used for the evaluation set was frozen on 1 December 2026 and tagged \texttt{thesis-test-v1}; the checksums of all prompts, schemas, and configuration files of the conditions and the judge are recorded in a freeze file in the repository (Section~\ref{sec:reproducibility}).
 
 %==============================================================================
 \section{Chapter Summary}

@@ -3,42 +3,162 @@
 \updateheader{Chapter 7. Error Analysis, Discussion, and Limitations}
 
 %==============================================================================
-% 写作时间：Day 4。参照学长 Ch5：解释结果为什么是这样、机制实际起了什么作用、
-% 哪些结论证据不足、局限性。
+% 2026-12-02 初稿。数字来源：experiments/scores/test_v1/（main 26d0a85）和
+% experiments/runs/20261201T082650Z_C3_test_8cce9b9（各轮 findings、Evidence Agent 输出）。
+% 本章不使用参考答案；答错题目的逐题分析需要 Claude Code 列出题目 id 后再补。
 %==============================================================================
 
+Chapter~\ref{chap:results} showed that, on the evaluation set, neither the graph nor the full system increased the share of supported content, that the graph and the separation of roles increased the coverage of key findings, and that repair reduced the grounding of graph elements while doubling the cost. This chapter examines why. Section~\ref{sec:error_taxonomy} classifies the problems found in the outputs, Section~\ref{sec:case_studies} examines three cases in detail, Section~\ref{sec:interpretation} interprets the results for each research question, Section~\ref{sec:judge_validity} discusses how far the automatic evaluation can be trusted, and Sections~\ref{sec:threats} and~\ref{sec:limitations} state the threats to validity and the limitations of the study.
+
+%==============================================================================
 \section{Error Taxonomy}
 \label{sec:error_taxonomy}
-% 可沿用会议工作的错误类型：topic mismatch、over-generalization、weak grounding、
-% answer-graph misalignment；新增：repair regression、unsupported relation 等。
-\todo{Table of error types with counts and definitions.}
 
+Table~\ref{tab:error_types} lists the types of problems observed on the evaluation set, with the evidence for each. The counts come from three independent sources: the grounding labels of the outputs, the judge, and the findings of the Verification Agent on the round-0 graphs of C3, which are the outputs of C4. The deterministic validators found no problem in any graph and therefore contribute no row.
+
+\begin{table}[H]
+\centering
+\caption{Types of problems in the outputs on the evaluation set.}
+\label{tab:error_types}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.2\linewidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.3\linewidth}}
+\toprule
+Type & Definition & Evidence \\
+\midrule
+Ungrounded mechanism & A relation, usually a causal step between findings and the answer, is stated without any source & 60--67\% of relations grounded as \emph{none}; no relation grounded in any source in 7 (C2) and 8 (C4) of 28 graphs \\
+Retrieval gap & The passages that would support a needed step are not among the ten retrieved & Reported by the Evidence Agent as evidence gaps; see Case~1 \\
+Relation misuse & A relation type is used against its OPM meaning, e.g.\ an object that is detected is modeled as the instrument of the detection & Most frequent verifier finding: 30 of 76 round-0 findings \\
+Incomplete discrimination & The support path leads to the selected option but does not show why the alternatives are less likely & 22 of 76 round-0 findings, in 22 of 28 questions; see Case~2 \\
+Over-reading of a passage & A cited passage states an association or a manifestation, and the item states a cause & 23 round-0 findings on evidence support; several disagreements between judge and author; see Case~3 \\
+Wrong citation & A cited passage does not support the item at all & Rare: judge label \emph{not supported} for no sentence and at most 1.6\% of relations \\
+Repair regression & A repair round adds content without support and lowers the grounding of the graph & Supported elements $-3.8$ points (C3 vs.\ C4); see Case~2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The table shows where the problem lies. Outputs rarely cited a passage that did not support the item; the dominant problem was content without any citation. Most of this content consisted of mechanistic steps: the relations that connect the findings of the case to the selected answer. The explanation of how the answer follows from the case was thus mainly stated from the model's own knowledge, even when the answer was correct. The verifier, in turn, mostly reported problems of modeling (relation misuse) and of reasoning (incomplete discrimination), and only secondarily problems of evidence.
+
+%==============================================================================
 \section{Case Studies}
 \label{sec:case_studies}
-% 三个案例：成功；修复后成功（before/after）；失败。配 OPCloud 图（FIG03–FIG05）。
-\todo{Write this section.}
 
+The three cases below were chosen because each illustrates one of the main patterns in Table~\ref{tab:error_types}. They describe the stored outputs; the reference answers are not needed for this analysis.
+
+\subsection{Case 1: A Retrieval Gap Made Explicit}
+
+The first case describes a patient with fever, weight loss, a new diastolic murmur, peripheral stigmata of endocarditis, iron-deficiency anemia, and a neoplasm of the descending colon, and asks for the most likely explanation of the cardiac findings. The question tests the association between colonic neoplasia and endocarditis caused by a specific streptococcal species.
+
+The Evidence Agent recommended four of the ten retrieved passages: three on anemia and iron studies and one on blood cultures. It reported five evidence gaps, among them that no passage described the association between colonic neoplasia and endocarditis, or explained how the murmur and the head bobbing localize the valve lesion. The Reasoning Agent built a graph (Figure~\ref{fig:case1}) that models exactly the expected mechanism, from the neoplasm through bacterial entry into the bloodstream and valve infection to the murmur and the peripheral signs, and grounded all nine relations as \emph{none}. The Verification Agent did not object to the missing citations; its only finding was that the support path omitted the neoplasm as the clue that distinguishes the organism. Repair did not resolve this finding, and the round-0 graph was returned.
+
+All conditions answered this question correctly, so the case is one of a correct answer whose mechanism was entirely ungrounded. It shows the system behaving as intended at the level of transparency: the gap in the evidence is visible in the Evidence Agent's notes and in the grounding of every relation, rather than hidden behind a plausible citation. It also suggests that, in this case, the gap lay upstream of the agents. The query of the lexical retriever was the stem together with the options, and this stem contains a long laboratory panel; according to the Evidence Agent's notes, the retrieved passages matched the vocabulary of anemia rather than the concept that the question tests. If these notes are correct, no agent could have grounded the mechanism in the retrieved passages. The post-hoc audit supports this reading: a query built from the relation between the streptococcal species and valve infection retrieved passages that describe this organism as a cause of endocarditis, which the original query had not found.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/case1_r0.jpg}
+\caption{Round-0 graph of Case~1, drawn in OPCloud from the stored output. The colonic neoplasm and the findings on the skin, the heart sounds, and the head motion are grounded in the question. The organism, the aortic valve and its state, all four processes, and all nine relations are grounded in no source; no element cites a retrieved passage. Capitalization and the use of ``\&'' for ``and'' follow the display conventions of OPCloud.}
+\label{fig:case1}
+\end{figure}
+
+\subsection{Case 2: Repair That Grows the Graph}
+
+The second case describes a patient with sudden dyspnea, pleuritic chest pain, tachycardia, and hypotension after knee surgery and five days of bed rest, with pain in the calf, and asks for the best next step in management.
+
+The round-0 graph (Figure~\ref{fig:case2}a) had 10 elements and 8 relations, of which 5 were grounded in passages. It modeled bed rest leading to deep venous thrombosis, embolization to the pulmonary arteries, hypotension and dyspnea, and an ultrasound examination of the leg. The Verification Agent reported five findings. Four concerned relation misuse; for example, the thrombus was modeled as the \emph{instrument} of the ultrasound examination, although it is what the examination detects. The fifth concerned incomplete discrimination: the path did not show why the hypotension of the patient favored an examination at the bedside over transport for a ventilation--perfusion scan.
+
+Repair reduced the number of findings from five to four and then to two, which made the second repair round the selected output. To meet the findings, however, the Reasoning Agent added states for an attached and a dislodged thrombus, a process for circulatory deterioration during transport, and an object for portable ultrasound equipment. The selected graph (Figure~\ref{fig:case2}b) had 19 elements and 18 relations, of which 11 were grounded as \emph{none}, compared with 3 in round 0. The finding about discrimination was answered with reasoning about clinical decisions, which the textbook passages do not contain.
+
+All conditions answered this question incorrectly. The verifier did not detect this; its finding on discrimination took the selected answer for granted, and repair elaborated the reasoning for that answer. This case explains the main result for repair. The selection rule rewards the round with the fewest findings, and the verifier's findings could often be resolved by adding content, not by finding evidence for existing content. Repair therefore traded verifier findings for ungrounded elements. It also shows that the requirement of incomplete discrimination pulls the graph toward modeling the clinician's decision, which the development pilot had identified as a failure of the first prompts for C2 (Section~\ref{sec:pilot_results}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.64\linewidth]{figures/case2_r0.jpg}\\[0.5ex]
+{\small (a) Round~0, before repair}\\[1.5ex]
+\includegraphics[width=0.72\linewidth]{figures/case2_r2.jpg}\\[0.5ex]
+{\small (b) Selected output after two repair rounds}
+\caption{Case~2 before and after repair, drawn in OPCloud from the stored outputs. (a)~Round~0 has 10 elements and 8 relations. The answer element (bedside lower-extremity Doppler ultrasound) and three relations have no source: the result links from thrombosis to the calf pain and from embolization to the low blood pressure, and the instrument link from the Doppler ultrasound to the detection process. (b)~The selected round~2 has 19 elements and 18 relations, 11 of which have no source. The added states of an attached and a dislodged thrombus, the dislodgment process, the deterioration during transport with its resulting state of the blood pressure, the leg-vein blood flow, and the portable ultrasound equipment have no source. Capitalization follows the display conventions of OPCloud.}
+\label{fig:case2}
+\end{figure}
+
+\subsection{Case 3: Cause or Manifestation?}
+
+The third case concerns the disagreements between the author and the judge. In one question, the relation ``hypoxic pulmonary vasoconstriction and pulmonary pressure elevation \emph{invokes} right ventricular pressure overload and dysfunction'' cited a passage on pulmonary hypertension. The passage names hypoxic vasoconstriction among the causes of pulmonary hypertension and lists right ventricular overload and right-sided heart failure among its findings, but it does not state that the pressure elevation causes the overload. The judge labeled the relation \emph{supported}; the author labeled it \emph{partially supported}, because the passage lists the overload as a manifestation rather than stating the causal step.
+
+A related item shows how the evaluators can disagree about the same modeling error. The relation in which the thrombus is the instrument of the ultrasound examination (Case~2) appeared in the outputs of more than one condition. The Verification Agent reported it as relation misuse; for the two versions in the sample, the judge labeled one \emph{supported} and the other \emph{not supported}, and the author labeled both \emph{partially supported}. The passage states that ultrasound revealed a thrombus, which supports the detection but not the relation as modeled. Whether such an item counts as supported depends on whether the judgment concerns the facts that the relation connects or the specific claim that its type makes. The support judgments in this thesis concern the claim; the disagreements show that this distinction is not always applied consistently, by the judge or by a human reader.
+
+%==============================================================================
 \section{Interpretation of the Results}
 \label{sec:interpretation}
-% 可写的 pilot 发现（数字见 6.1）：
-% (1) 第一版验证器要求教科书无法提供的个体化证据，修复不收敛（2 题都用满 9 次调用）；
-% (2) 修复「解决一部分、引入一部分」：两轮共解决 55、新增 48；新问题集中在被改写的部分；
-%     修复后又出现了 exhibition（指令禁止）。可讨论：局部修复的要求没有被遵守，
-%     验证器稳定性检查表明：同一输入重跑，约 1/10 的问题是新的；修复后是 38/50，
-%     所以新问题主要来自修复对图的改动，而不是验证器的随机性；
-% (3) 角色分离没有降低 none 关系比例（C4 62.5% vs C2 58.8%），修复只降了约 3 个百分点；
-%     成本是 C2 的 4.8 倍；pilot 上准确率和结构检查都到顶，区分只能靠 judge；
-% (4) 最终输出按「findings 最少的一轮」选择，13/20 用回第 0 轮；
-% (5) 四个条件都答错同一道 pilot 题（mq_92d7e0de，参考答案存疑），可作题目质量的例子。
-\todo{Write this section.}
 
+\subsection{RQ1: What the Graph Changes}
+
+Requiring an evidence-linked graph did not make the explanations better grounded: the share of supported sentences was 59.0\% in C1 and 57.1\% in C2. The graph did, however, increase the coverage of key findings by 5.1 points. A plausible reason is that the graph requires the findings of the case to appear as objects and states, each with a quote from the stem, so that findings which a free-text explanation would leave out are represented. The graph thus acted as a structured inventory of the case rather than as a device that binds the reasoning to evidence. The relations, which carry the reasoning, were mostly ungrounded (60\% in C2), and the explanation sentences inherited no additional grounding from the graph.
+
+Accuracy was 85.7\% for C1 and 78.6\% for C2. The difference rested on two questions and is compatible with no effect; there is no evidence that the graph improves accuracy, and the sample cannot exclude a small cost in accuracy.
+
+\subsection{RQ2: What the Full System Changes}
+
+Compared with the single agent that builds the same graph (C2), the full system (C3) increased coverage by 4.6 points, the only difference whose interval excluded zero. It did not increase evidence support: the share of supported elements was 3.7 points lower and the share of supported relations 5.8 points lower, both with intervals including zero. Accuracy was 89.3\% against 78.6\%; C3 answered three questions correctly that C2 answered incorrectly, and none the other way round, but the interval reaches zero and the exact test does not indicate a difference ($p = 0.25$).
+
+The decomposition with C4 shows where these differences come from. The gain in coverage and the difference in accuracy came entirely from the separation of roles, because repair changed neither. The Evidence Agent lists the key findings of the case before the graph is built, and the Reasoning Agent receives this list, so the gain in coverage is consistent with the design. The loss in supported elements came entirely from repair (Section~\ref{sec:repair_results}). Neither part increased the share of supported relations. The recommendation of passages did not lead the Reasoning Agent to cite more of them: the agent saw the same ten passages as in C2, and where these passages did not contain the mechanism, as in Case~1, a recommendation could not supply it.
+
+Answer--graph consistency, as measured by the judge, was complete in every condition, so RQ2 cannot be answered for this measure. This is itself a change from the earlier prototype, in which the graph came from a stored topic that often did not match the question (Chapter~\ref{chap:introduction}): once the graph was built for each question by the model, its path pointed to the selected answer even in the single-agent condition. The Verification Agent, however, reported incomplete discrimination in 22 of the 28 round-0 graphs. The two measures differ in what they require: the judge asks whether the path points to the selected option, the verifier whether it shows why the other options are less likely. By the first criterion, all graphs were consistent; by the second, most were not.
+
+\subsection{RQ3: What Verification and Repair Change}
+
+Verification found at least one problem in every round-0 graph, so the loop was always active. Repair changed no answer, resolved all findings for six questions, and reduced the mean number of findings from 2.71 to about 2.3. It did not improve grounding: the share of supported elements fell by 3.8 points, the only difference between C3 and C4 whose interval excluded zero, and the share of \emph{none} relations rose from 64\% to 67\%. The cost per question more than doubled.
+
+Three factors explain this result. First, as Case~2 shows, many findings could be resolved by adding content, and the added content was mostly ungrounded, because the evidence that the verifier implicitly asked for was not in $E_q$. Second, the selection rule counts findings, not grounding, so that a round that resolves findings by adding ungrounded content is preferred. Third, as the pilot showed, the Reasoning Agent tends to rebuild a substantial part of the graph rather than change only the named elements, so that each round can introduce new problems; on identical input, variation of the verifier accounted for only about one new finding in ten. The selection rule limited the damage, since the round-0 output was returned for 13 of the 28 questions, but it could not turn repair into an improvement.
+
+This pattern agrees with the literature on self-correction. Without reliable external feedback, LLMs often fail to improve their own reasoning and can make it worse~\cite{huang_selfcorrect_2024,kamoi_selfcorrection_2024}. Here, the deterministic validators supplied reliable feedback about the form of the graph, but the semantic findings came from a language model, and the feedback that grounding would have required, namely passages that state the missing mechanism, was not available to the repair rounds.
+
+The answer to RQ3 is therefore negative for this configuration: verification and repair account for none of the improvements observed, and they add about \$0.08 and one minute per question to C4.
+
+\subsection{The Main Research Question}
+
+With the same model and the same retrieved evidence, evidence-linked OPM construction with targeted verification preserved answer accuracy, increased the coverage of the findings of the case, and made the absence of evidence visible at the level of individual elements. It did not improve the evidence support of the explanations, and the answer--graph consistency that it was meant to improve was already complete without it, in the weak form in which it was measured. Even for correct answers, the support path was rarely supported in every step (2 of 28 paths in C3).
+
+Why so many relations lack a source was examined post hoc for the 55 uncited relations on the support paths of C4 (Table~\ref{tab:source_audit}). A relation without a source can mean three things: the retrieved passages contained no support, they contained support that the model did not cite, or the relation was modeled so that no passage could support it as stated. All three occurred, but not equally. For 29 relations, support was found only when the relation itself served as the query, and 19 of these were fully supported; for 22, the retrieved passages contained support, but in 18 cases only partial support; and only 4 relations found no support at all, some of them because they were modeled incorrectly. The largest single factor was therefore retrieval: a query built from the whole question, with its laboratory values and its many findings, did not retrieve the passages that support the individual steps of the mechanism, although the corpus contained them. Uncited partial evidence was the second factor, and incorrect modeling a minor one. These conclusions rest on the judgments of an LLM judge that tends to be lenient, without human verification, and on one model; they indicate where the gap lies rather than measure it exactly.
+
+%==============================================================================
+\section{Validity of the Automatic Evaluation}
+\label{sec:judge_validity}
+
+Three results bear on the validity of the judge. The negative control showed that it rejects passages that do not fit the item: of 30 items with substituted passages, it labeled 28 \emph{not supported} and none \emph{supported}. The agreement with the author was 88--89\%, with $\kappa$ of about 0.55, which is moderate agreement in the conventional interpretation~\cite{landis_koch_1977}. The disagreements were not random: the judge was more lenient in 11 of 16 cases, and the typical case was a passage that lists a finding as a manifestation, which the judge accepted as support for a causal relation (Case~3). Among the items that cite passages, the judge labeled 88\% \emph{supported} and the author 83\%. Because such items are only about a quarter to a third of all items, the support rates reported in Chapter~\ref{chap:results} are likely to be too high by one to two points if the author's labels are taken as the reference. Because the judge was applied in the same way to all conditions, the comparisons between conditions are less affected than the absolute rates.
+
+The consistency judgment was not merely a matter of reading the answer label: with this label hidden, the judge still identified the system's answer for 76 of 84 graphs and never named another option. The measure therefore shows that the paths lead to the selected answer; it does not show that they rule out the alternatives.
+
+For restatement, the evaluation is uninformative. The judge labeled every sampled item \emph{correct}, the author labeled two of thirty \emph{incorrect}, and the sample contained too few errors to show whether the judge can detect them.
+
+The judge is a different model from the system, but it comes from the same provider. The cross-provider check (Table~\ref{tab:crosscheck}) suggests that this is not decisive for the results. A model from another provider agreed with the author about as well as the judge did ($\kappa$ 0.57 against 0.53), and it was lenient on a subset of the same items. The two models agreed more with each other ($\kappa = 0.68$) than either did with the author, and most disagreements with the author were shared by both. The difference between the automatic judgments and the author's is therefore better described as a common tendency of LLM judges than as a bias of one provider, such as a preference for the provider's own style of text~\cite{panickssery_selfpref_2024}: they accept a passage that names a finding of a disease as support for a causal step, where the author required the causal step to be stated. The check covered only the 166 items of the human-evaluation sample and one additional model, and it did not change the result for restatement.
+
+The Chinese translation that the author used as a reading aid was produced by a model of the same provider as the system and the judge, which may have made the author's first reading more similar to the judge's. The author has no clinical training, and the human evaluation checks agreement with a careful non-expert reading of the passages, not clinical validity.
+
+%==============================================================================
 \section{Threats to Validity}
 \label{sec:threats}
-% 样本量小；单一模型；LLM judge 的偏差；评审者资质；
-% 预训练数据可能包含公开的 MedQA 题目（数据污染）；关键词筛选可能漏掉部分心血管题。
-\todo{Write this section.}
 
+\paragraph{Sample size.} The evaluation set has 28 questions, which is every eligible question in the original MedQA test split. The bootstrap intervals are about 15 to 30 points wide, and differences of a few points cannot be detected. All comparisons are exploratory. Whether the evaluation set will be extended with questions from the training split under the same protocol is left to the supervisor; this decision was recorded before any result on the evaluation set was seen.
+
+\paragraph{Single model and single run.} All conditions use one model, and every condition was run once. The results may not hold for other models. Run-to-run variation was measured only for the verifier on the pilot, where about one finding in ten differed between two runs on identical input.
+
+\paragraph{Contamination.} MedQA is public, and its questions may be part of the model's training data. Such contamination inflates benchmark scores and is hard to measure from outside the model~\cite{sainz_contamination_2023}. None of the 48 stems occurs in the evidence corpus, which excludes leakage through retrieval, but not memorization by the model. The high accuracy of all conditions is consistent with either explanation.
+
+\paragraph{Selection of the evaluation set.} The candidates were found by a keyword filter, and the scope labels were drafted by three language models before the author adjudicated them. Questions on cardiology that the filter missed are not represented, and the scope rules reflect the author's judgment.
+
+\paragraph{Item quality.} On the pilot, all four conditions gave the same incorrect answer to one question whose reference answer is debatable. A small number of such items can change accuracy by several points on a set of this size.
+
+\paragraph{Development on the pilot.} The prompts, the design of the full system, the selection rule, and the judge were developed on the 20 pilot questions. The evaluation set was frozen before this development and used once, but the design may be adapted to the pilot.
+
+%==============================================================================
 \section{Limitations}
 \label{sec:limitations}
-% 不评估临床正确性；OPM 表示是简化版；OPCloud 流程依赖人工。
-\todo{Write this section.}
+
+\paragraph{No clinical validation.} The study measures whether outputs are supported by the cited textbook passages and consistent with the selected answer. It does not measure whether the explanations are clinically correct or useful to clinicians, and no clinician took part in the evaluation.
+
+\paragraph{Fixed lexical retrieval.} Retrieval was a fixed BM25 search with the whole stem and the options as the query, and every condition received the same ten passages. This isolates the effect of the representation and the agents, but it also limits all conditions in the same way. The post-hoc audit indicates that this was the largest single reason why relations on the answer paths had no source: for 29 of 55 such relations, a query built from the relation found support that the query built from the question had missed.
+
+\paragraph{A restricted OPM.} The graphs use a subset of OPM, without in-zooming, unfolding, or multiple diagrams, and the relation vocabulary was constrained. Mechanisms that need hierarchical refinement had to be flattened into one diagram.
+
+\paragraph{Semi-automated modeling in OPCloud.} The figures in OPCloud were drawn by hand from the machine outputs. They illustrate the outputs but are not part of the measured pipeline.
+
+\paragraph{Cost estimates.} Costs are estimated from token counts and published prices at the time of the experiments; latencies are sums of sequential calls and would be lower with parallel execution.

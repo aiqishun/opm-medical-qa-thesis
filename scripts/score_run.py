@@ -674,9 +674,11 @@ def lost_question_findings(before: dict[str, Any], after: dict[str, Any]) -> dic
         own = [normalize_label(e["label"])] + ([normalize_label(e["question_quote"])] if e["question_quote"] else [])
         if (e["id"], e["label"]) in ids or any(t in texts for t in own):
             continue
-        near = [k for t in own for k in texts if text_similarity(t, k) is not None]
+        # Prefer the closest match. The text breaks ties independently of set iteration order.
+        near = max(((score, k) for t in own for k in texts
+                    if (score := text_similarity(t, k)) is not None), default=None)
         key = "pending_review" if near else "removed"
-        result[key].append(f"{e['id']}: {e['label']}" + (f" ~ {near[0]}" if near else ""))
+        result[key].append(f"{e['id']}: {e['label']}" + (f" ~ {near[1]}" if near else ""))
     return result
 
 
