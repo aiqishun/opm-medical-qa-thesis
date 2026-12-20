@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 from pathlib import Path
 
 import pytest
@@ -13,6 +14,7 @@ import run_condition
 import run_judge
 import score_run
 from experiment import inputs as data
+from experiment.records import sha256_file
 from tests.fakes import FakeClient, make_response
 from tests.test_c1_condition import _fake_git, _scripted_responder, _write_jsonl, fake_data  # noqa: F401  (fixture)
 from tests.test_judge import GOLD_SENTINEL, _judge_responder
@@ -180,16 +182,56 @@ def test_a_failed_call_is_kept_as_an_invalid_result(ext_data, monkeypatch):
     assert code == 0 and [q for q, v in result["questions"].items() if not v["valid"]] == ["e1"]
 
 
+def _refreeze(tmp_path, monkeypatch, version, *extra, draft=None, edits=None):
+    """Run the freeze script on a committed draft with the edits recorded in a frozen version."""
+    frozen = ROOT / "data/judge/key_findings" / version
+    manual = json.loads((frozen / "manual_edits.json").read_text())
+    manual["edits"] = [{**e, **{k: v for k, v in e["entry"].items() if k in ("finding", "question_quote")}}
+                       for e in manual["edits"]] if edits is None else edits
+    manual["review_note"] = json.loads((frozen / "manifest.json").read_text()).get("review_note")
+    edits_file = tmp_path / "edits.json"
+    edits_file.write_text(json.dumps(manual))
+    draft = frozen.parent / (draft or manual["source_run_id"])
+    monkeypatch.setattr("sys.argv", ["freeze_key_findings.py", str(draft), str(edits_file),
+                                     str(tmp_path / version), *map(str, extra)])
+    return freeze_key_findings.main()
+
+
+V1 = ROOT / "data/judge/key_findings/v1"
+
+
 def test_key_findings_v1_still_reproduce_from_their_draft(tmp_path, monkeypatch):
     """The v1 freeze covers pilot and test only; the third split must not change it."""
-    frozen = ROOT / "data/judge/key_findings/v1"
-    manual = json.loads((frozen / "manual_edits.json").read_text())
-    edits = [{**e, **{k: v for k, v in e["entry"].items() if k in ("finding", "question_quote")}}
-             for e in manual["edits"]]
-    edits_file = tmp_path / "edits.json"
-    edits_file.write_text(json.dumps({**manual, "edits": edits}))
-    draft = frozen.parent / manual["source_run_id"]
-    monkeypatch.setattr("sys.argv", ["freeze_key_findings.py", str(draft), str(edits_file), str(tmp_path / "v1")])
-    assert freeze_key_findings.main() == 0
-    for path in frozen.iterdir():
+    assert _refreeze(tmp_path, monkeypatch, "v1") == 0
+    for path in V1.iterdir():
         assert (tmp_path / "v1" / path.name).read_bytes() == path.read_bytes(), path.name
+
+
+def test_key_findings_v11_reproduce_and_keep_v1_unchanged(tmp_path, monkeypatch):
+    frozen = V1.parent / "v1.1"
+    assert _refreeze(tmp_path, monkeypatch, "v1.1", "--base", V1) == 0
+    for path in frozen.iterdir():
+        assert (tmp_path / "v1.1" / path.name).read_bytes() == path.read_bytes(), path.name
+    old, new = (json.loads((d / "key_findings.json").read_text())["questions"] for d in (V1, frozen))
+    added = {qid: q for qid, q in new.items() if qid not in old}
+    assert {qid: new[qid] for qid in old} == old and len(old) == 48
+    assert set(added) == {q.id for q in data.load_questions(data.question_file("test_ext"))} and len(added) == 95
+    assert {q["split"] for q in added.values()} == {"test_ext"}
+    manifest = json.loads((frozen / "manifest.json").read_text())
+    assert manifest["base"]["files"]["key_findings.json"] == sha256_file(V1 / "key_findings.json")
+    assert set(manifest["question_files"]) == {"pilot", "test", "test_ext"}
+
+
+def test_key_findings_base_must_match_the_draft_and_be_intact(tmp_path, monkeypatch):
+    pilot_and_test = json.loads((V1 / "manifest.json").read_text())["source_run_id"]
+    with pytest.raises(ValueError, match="exactly these splits: test_ext"):
+        _refreeze(tmp_path, monkeypatch, "v1.1", "--base", V1, draft=pilot_and_test, edits=[])
+    with pytest.raises(ValueError, match="exactly these splits: pilot, test"):
+        _refreeze(tmp_path, monkeypatch, "v1.1", edits=[])
+    changed = tmp_path / "changed_v1"
+    shutil.copytree(V1, changed)
+    content = (changed / "key_findings.json").read_text()
+    (changed / "key_findings.json").write_text(content.replace("asthma", "Asthma", 1))
+    with pytest.raises(ValueError, match="does not match the base manifest"):
+        _refreeze(tmp_path, monkeypatch, "v1.1", "--base", changed, edits=[])
+    assert not (tmp_path / "v1.1").exists()
