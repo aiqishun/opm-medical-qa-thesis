@@ -1,0 +1,46 @@
+{
+  "check": "verbatim stem leakage: do the thesis-v0.3 question stems occur in the evidence corpus?",
+  "checked_on": "2026-12-20",
+  "method": "Same as the leakage check of the original retrieval run: each stem is normalized (NFKC, lower case, every run of characters other than a-z and 0-9 becomes one space), and its first 120 characters are searched as a substring of the normalized text of all passages joined in corpus order.",
+  "code": "normalize(), read_questions() and STEM_PROBE_CHARS of scripts/retrieve_evidence.py, unchanged",
+  "fields_read": "id, question and options from inputs/ only; no reference answer",
+  "corpus": {
+    "version": "medqa-textbooks-en-v1",
+    "passages": 85073,
+    "passages_sha256": "7677b9b95e94de154b763df0f18191aa3cdba216b91d2c8d36da3bbc413c252b",
+    "matches": [
+      "data/corpus/medqa-textbooks-en-v1/manifest.json",
+      "experiments/retrieval/medqa-textbooks-en-v1__bm25_k10/manifest.json"
+    ]
+  },
+  "extension_questions": {
+    "file": "data/versions/thesis-v0.3/inputs/test_ext_questions.jsonl",
+    "sha256": "7948653a01f614a486f37aeed91a5d47860cb73549590c0ddcfed2e69c7ada94",
+    "stems_checked": 95,
+    "stems_found_in_corpus": 0,
+    "ids": []
+  },
+  "original_questions": {
+    "note": "same result as recorded in the original retrieval manifest",
+    "test": {
+      "file": "data/versions/thesis-v0.2/inputs/test_questions.jsonl",
+      "sha256": "3dfced534efac5ff9d750e1ab13b0e0a6dedfc25264dd6fec104fead83c7d158",
+      "stems_checked": 28,
+      "stems_found_in_corpus": 0,
+      "ids": []
+    },
+    "pilot": {
+      "file": "data/versions/thesis-v0.2/inputs/pilot_questions.jsonl",
+      "sha256": "9278e0de8beda332475b8fb110f6ee754bc86215c5f6168a252ad7172a3ffff4",
+      "stems_checked": 20,
+      "stems_found_in_corpus": 0,
+      "ids": []
+    }
+  },
+  "positive_control": {
+    "probes": "first 120 normalized characters of every 1,701st passage, starting with the first; none was shorter than 120 characters",
+    "probes_checked": 51,
+    "probes_found": 51
+  },
+  "limitation": "The check only finds verbatim copies of the first 120 normalized characters of a stem. It does not find paraphrased or reordered stems, copies that differ near the beginning, or passages that discuss the same case."
+}

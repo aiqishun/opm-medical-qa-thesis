@@ -30,6 +30,7 @@ governs the protocol. In summary:
 | `reserve_decisions.csv` | the author's decisions, appended one batch at a time | `reserve_review.py import-decisions` |
 | `draft_agreement.json` | agreement counts among the three LLM drafts, with no draft text | `reserve_review.py agreement` |
 | `stopping_point.json` | the stopping point | `reserve_review.py record-stop` |
+| `leakage_check.json` | check that no included question stem occurs verbatim in the evidence corpus (after the freeze) | recorded 2026-12-20 with the functions of `scripts/retrieve_evidence.py` |
 
 To check that the committed files reproduce:
 

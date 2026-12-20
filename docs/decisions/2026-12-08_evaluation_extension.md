@@ -226,3 +226,10 @@ The author decided on 2026-12-20 to stop the review after batch 2. Recorded
   quality, 1 near duplicate).
 - Batches 3–5 are not reviewed and are not used.
 - No model had been run on the new questions when this was decided.
+
+## Leakage check (2026-12-20)
+
+After the freeze, the first 120 normalized characters of the 95 extension stems
+were searched in the evidence corpus with the method of the original retrieval
+run: 0 of 95 were found. Method, controls and limitation are recorded in
+`data/review/thesis-v0.3/leakage_check.json`.
