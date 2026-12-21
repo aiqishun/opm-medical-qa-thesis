@@ -284,3 +284,72 @@ questions will be run under `thesis-test-v1.1`.
   questions were replayed offline with the code of the parent commit. Every
   rendered prompt, the request parameters and all predictions were identical. The
   1,596 judge inputs were rebuilt and all hashes were identical.
+
+## Sending again the judge calls that failed with HTTP 503 (2026-12-21)
+
+Recorded 2026-12-21 JST, before these calls are sent. No score of the extension
+has been computed and no reference answer has been read. The author approved
+the fill on 2026-12-21 and decided the cap, the retry rule and the model check
+below.
+
+**Reason.** The judge run
+`experiments/judge/20261220T161738Z_judge_test_ext_30fd6c4b` made all 5,333
+planned calls and cost $39.3938 of its $60 cap. 5,322 calls returned a valid
+judgment, all from the model `gpt-6.2-astra`. 11 calls failed with HTTP 503
+(`server_is_overloaded`) and cost nothing. The frozen client retries a call
+once after a network or rate-limit error, but not after a server error, so
+these 11 inputs have no judgment. Left as they are, scoring would count their
+support items as unsupported (`judge_invalid`) and leave their coverage pairs
+out of the coverage rates. The 28-question judge run had no failed call.
+
+**Scope.** Only these 11 inputs: 7 coverage and 4 support tasks in 10
+questions. They stand for 14 judged occurrences (C1 2, C2 3, C4 3, C3 6; 9
+coverage pairs, 3 sentences, 1 graph element, 1 relation). Their failed call
+records in that run's `calls/` are `0018_coverage_e1c74d3c9fff`,
+`0092_coverage_5ae49542db61`, `0542_coverage_99e56cb87260`,
+`1152_support_8f638ef0867e`, `1394_coverage_7a71ad03837d`,
+`1498_support_6f34a0a9dbcc`, `2536_coverage_73da7d3b9f19`,
+`3281_support_533938bf9897`, `3366_support_cbf2f9afbb79`,
+`3861_coverage_8a741228d5df` and `4906_coverage_63bf8bbc1ef1`. No other input
+is sent again: none of the 5,322 with a judgment, and nothing of C1, C2 or C3.
+
+**Method.** A new script, `scripts/fill_judge_failures.py`, with offline tests
+in `tests/test_fill_judge_failures.py`. It does not change `run_judge.py`, the
+model client or any frozen file. It sends the inputs through the frozen judge
+code with the frozen prompts, schemas and config (`gpt-6.2-astra`, reasoning
+effort medium, at most 16,000 output tokens).
+
+- Checks before any call: a clean working tree; judge code, prompts, schemas,
+  configs and key findings v1 and v1.1 unchanged since the run's commit
+  `30fd6c4b` and since `thesis-test-v1.1` (`git diff`); `configs/judge_ext.json`
+  as recorded in the run; the judged runs' manifests unchanged. The script
+  rebuilds `items.json` from the judged runs, questions, passages and key
+  findings and requires it to be identical. Each input sent again must have its
+  recorded input sha256, request parameters, prompt files and schema. A dry run
+  on 2026-12-21 (no API call) passed these checks.
+- Records: each call is added to the run's `calls/` as a new file, numbered
+  after call 5333, with the failed call's file name and the attempt number. A
+  summary is written to `fills/01.json`. Existing files are not changed; the
+  11 failed records stay. `score_judge.py` keeps the last record per input in
+  file-name order, so a successful new record takes the place of the failed one
+  in scoring.
+- Retries (author's decision): after a 503, the same input is sent again at
+  most three more times, after waits of 30, 60 and 120 seconds. An input that
+  still fails stays a failure (`judge_invalid` in scoring), and the number left
+  is reported.
+- Model check (author's decision): every response must name `gpt-6.2-astra`,
+  the model of the 5,322 valid records. A response that names another model is
+  kept in `fills/01_model_mismatch/`, not in `calls/`, and the fill stops for
+  the author's decision. The fill also stops after any API error other than
+  503.
+
+**Cap.** $2 for this fill (author's decision), given as `--max-cost-usd`.
+Calls are sent one at a time. Before each call, the reservation rule of
+`run_judge.py` (at most $0.70 for these inputs) must fit under the cap. The
+expected cost is about $0.09, from the mean cost of coverage and support calls
+in this run ($0.0069 and $0.0101). With the run's $39.39, the judge stays within
+its $60 cap.
+
+**Afterwards.** The outcome is added below and committed with the new records.
+The statistics (`stats_test.py`, `stats_combined.py`) are run only after the
+author's confirmation.
