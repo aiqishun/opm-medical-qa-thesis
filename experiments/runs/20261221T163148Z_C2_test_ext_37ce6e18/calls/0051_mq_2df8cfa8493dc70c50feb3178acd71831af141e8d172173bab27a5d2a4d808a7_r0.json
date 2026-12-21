@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 51,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 21.354,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_2df8cfa8493dc70c50feb3178acd71831af141e8d172173bab27a5d2a4d808a7",
+  "raw_text": "{\n  \"answer\": \"A\",\n  \"explanation\": [\n    {\n      \"sentence\": \"The patient presents one hour after sudden chest pain, with ST-segment elevation in leads II, III, and aVF.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"ST-segment elevations in leads II, III, and avF\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"This ECG pattern indicates an acute inferior ST-elevation myocardial infarction.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"The nearest hospital with a cardiac catheterization unit is more than two hours away.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"The next hospital with a cardiac catheterization unit is more than 2 hours away.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"When primary PCI cannot be performed within 120 minutes of first medical contact, fibrinolysis is the pharmacologic reperfusion strategy for eligible patients with STEMI.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:013370\"]\n    },\n    {\n      \"sentence\": \"Fibrinolytic drugs convert plasminogen to plasmin, which breaks down fibrin in the existing coronary thrombus rather than merely inhibiting further clot formation.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Infarct-related coronary artery\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013374\"]\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"ECG ST segments\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"An ECG shows ST-segment elevations\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Fibrinolytic drug\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013370\"]\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Access to cardiac catheterization\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"The next hospital with a cardiac catheterization unit is more than 2 hours away.\",\n        \"passage_ids\": []\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Acute thrombotic coronary occlusion\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pharmacology_Katzung:002571\"]\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Acute inferior myocardial ischemia\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Conversion of plasminogen to plasmin\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p4\",\n        \"label\": \"Fibrinolytic reopening of the coronary artery\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013374\"]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Occluded by thrombus\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pharmacology_Katzung:002571\"]\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Elevated in leads II, III, and aVF\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"ST-segment elevations in leads II, III, and avF\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s3\",\n        \"label\": \"Reopened with restored flow\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013374\"]\n      },\n      {\n        \"id\": \"s4\",\n        \"label\": \"Nearest catheterization unit more than two hours away\",\n        \"owner_object_id\": \"o4\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"The next hospital with a cardiac catheterization unit is more than 2 hours away.\",\n        \"passage_ids\": []\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pharmacology_Katzung:002571\"]\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o3\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"p4\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"input_state\",\n        \"source_id\": \"s1\",\n        \"target_id\": \"p4\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013374\", \"Pharmacology_Katzung:002571\"]\n      },\n      {\n        \"id\": \"r7\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p4\",\n        \"target_id\": \"s3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013374\"]\n      }\n    ],\n    \"answer_element_id\": \"p3\",\n    \"support_path\": [\"s2\", \"r3\", \"p2\", \"r2\", \"p1\", \"r1\", \"s1\", \"r6\", \"p4\", \"r5\", \"p3\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "a46d0b3f4370058c7bd96ac530a973298dd54d53c332e5007039e115ebaa3215"
+  },
+  "response_id": "resp_0d97cf15d07d734a016b295832391887d0b88406352d5591ea",
+  "round": 0,
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 21.354,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 5963,
+    "output_tokens": 1783,
+    "reasoning_tokens": 97
+  }
+}

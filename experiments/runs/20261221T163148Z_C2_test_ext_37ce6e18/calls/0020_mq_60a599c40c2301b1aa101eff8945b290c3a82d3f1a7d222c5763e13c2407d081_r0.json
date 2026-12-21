@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 20,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 11.823,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_60a599c40c2301b1aa101eff8945b290c3a82d3f1a7d222c5763e13c2407d081",
+  "raw_text": "{\n  \"answer\": \"C\",\n  \"explanation\": [\n    {\n      \"sentence\": \"After resuscitation, her ECG shows a short PR interval, a wide QRS complex, and a delta wave.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"a shortened PR interval, a wide QRS complex, a delta wave\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"This triad is characteristic of Wolff–Parkinson–White ventricular preexcitation.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:012154\"]\n    },\n    {\n      \"sentence\": \"An accessory pathway from the atria to the ventricles bypasses the normal AV conduction delay, activating part of the ventricle early and producing the slurred onset of the widened QRS.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:012154\", \"Physiology_Levy:001059\"]\n    },\n    {\n      \"sentence\": \"AV block instead delays or interrupts conduction and does not explain the short PR interval with a delta wave.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Pediatrics_Nelson:002010\", \"InternalMed_Harrison:012154\"]\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Accessory atrioventricular pathway\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012154\", \"InternalMed_Harrison:012474\"]\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"PR interval\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"PR interval\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"QRS complex\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"QRS complex\",\n        \"passage_ids\": []\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Ventricular preexcitation via bypass conduction\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012154\"]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Shortened\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"a shortened PR interval\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Wide with a delta wave\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"a wide QRS complex, a delta wave\",\n        \"passage_ids\": []\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o1\",\n        \"target_id\": \"p1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012154\"]\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012154\"]\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012154\"]\n      }\n    ],\n    \"answer_element_id\": \"o1\",\n    \"support_path\": [\"s2\", \"r3\", \"p1\", \"r1\", \"o1\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "8ab7a4ba54e4cf94599c107ee18436d9f547448ef68d45ce728db73b7e1b2a48"
+  },
+  "response_id": "resp_002dd19ab2315930016b2955f8c75087d098cced162a1c13dc",
+  "round": 0,
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 11.823,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 6211,
+    "output_tokens": 975,
+    "reasoning_tokens": 0
+  }
+}

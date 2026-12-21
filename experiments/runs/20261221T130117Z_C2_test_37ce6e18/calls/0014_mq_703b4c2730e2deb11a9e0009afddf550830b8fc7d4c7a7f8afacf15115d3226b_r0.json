@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 14,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 24.347,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_703b4c2730e2deb11a9e0009afddf550830b8fc7d4c7a7f8afacf15115d3226b",
+  "raw_text": "{\n  \"answer\": \"B\",\n  \"explanation\": [\n    {\n      \"sentence\": \"The patient has dyspnea after a few steps, three-pillow orthopnea, and a nocturnal cough that wakes him.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"He also says that, at night, he has the greatest difficulty in breathing and usually uses at least 3 pillows to sleep comfortably.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"This symptom pattern suggests left-sided heart failure, and his prior myocardial infarction makes left ventricular systolic dysfunction a particular concern.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"First_Aid_Step2:000015\", \"First_Aid_Step2:000022\"]\n    },\n    {\n      \"sentence\": \"Transthoracic echocardiography is the best next test because it measures left ventricular ejection fraction and evaluates chamber size and valve function.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"First_Aid_Step2:000016\", \"InternalMed_Harrison:001935\"]\n    },\n    {\n      \"sentence\": \"Stress testing can evaluate inducible ischemia, but it does not replace a resting echocardiogram when the immediate question is whether ventricular dysfunction explains the symptoms.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:013245\", \"InternalMed_Harrison:001935\"]\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Left ventricle\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000015\"]\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Breathing\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"difficulty breathing\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Nocturnal cough that wakes the patient\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"a cough that appears only at night, but which is persistent enough to wake him up from sleep\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Left ventricular ejection fraction measurement\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000016\"]\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Prior myocardial infarction\",\n        \"grounding\": \"question\",\n        \"question_quote\": \"a ‘heart attack’ 5 years ago\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Impairment of left ventricular pumping\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000015\"]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Pulmonary congestion from elevated left-sided filling pressures\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p4\",\n        \"label\": \"Transthoracic echocardiography\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000016\", \"InternalMed_Harrison:001935\"]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Orthopnea requiring at least three pillows\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"at night, he has the greatest difficulty in breathing and usually uses at least 3 pillows to sleep comfortably\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Breathless after a few steps\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"out of breath after taking a few steps\",\n        \"passage_ids\": []\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"effect\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"o1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000015\"]\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000015\"]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000015\"]\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"result\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"o3\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r7\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o1\",\n        \"target_id\": \"p4\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000016\", \"InternalMed_Harrison:001935\"]\n      },\n      {\n        \"id\": \"r8\",\n        \"type\": \"result\",\n        \"source_id\": \"p4\",\n        \"target_id\": \"o4\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000016\"]\n      }\n    ],\n    \"answer_element_id\": \"p4\",\n    \"support_path\": [\"s1\", \"r4\", \"p3\", \"r3\", \"p2\", \"r2\", \"o1\", \"r7\", \"p4\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "1a9e93e040ced322e6b3bb250209d9ae466a98b15ff62cf35d272be2456614ab"
+  },
+  "response_id": "resp_0e11574476782257016b292436876c87d0a524bfdcf6ed28a9",
+  "round": 0,
+  "run_id": "20261221T130117Z_C2_test_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 24.347,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 6292,
+    "output_tokens": 1845,
+    "reasoning_tokens": 210
+  }
+}

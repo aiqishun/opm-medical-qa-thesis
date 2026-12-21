@@ -1,0 +1,259 @@
+{
+  "answer": "A",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "The pain is recurrent and occurs when she exerts herself or when she is outside during cold weather.",
+        "sentence": "Her retrosternal discomfort is triggered by exertion or cold and resolves with rest."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:011955",
+          "InternalMed_Harrison:000964"
+        ],
+        "question_quote": null,
+        "sentence": "This pattern suggests inducible myocardial ischemia, which a normal resting ECG does not exclude."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:013306",
+          "InternalMed_Harrison:013310",
+          "InternalMed_Harrison:012254"
+        ],
+        "question_quote": null,
+        "sentence": "The recent increase in frequency raises concern for unstable angina, so a single normal set of cardiac markers is not enough to proceed directly to stress testing without observation and repeat ECGs and biomarkers."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "She is currently waiting for a new prosthesis and walks with crutches.",
+        "sentence": "She currently walks with crutches while awaiting a replacement prosthesis."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:000974",
+          "InternalMed_Harrison:013310"
+        ],
+        "question_quote": null,
+        "sentence": "If serial evaluation is reassuring and she remains pain-free, pharmacologic myocardial perfusion imaging is the best listed test because it can reveal inducible ischemia without requiring adequate treadmill exercise."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p2",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Retrosternal chest discomfort",
+          "passage_ids": [],
+          "question_quote": "intermittent painful retrosternal dullness"
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": true,
+          "label": "Crutches used while awaiting a replacement prosthesis",
+          "passage_ids": [],
+          "question_quote": "She is currently waiting for a new prosthesis and walks with crutches."
+        },
+        {
+          "grounding": "passages",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Myocardial perfusion",
+          "passage_ids": [
+            "InternalMed_Harrison:012254"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Myocardial perfusion image",
+          "passage_ids": [
+            "InternalMed_Harrison:000974"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Stress-induced myocardial ischemia",
+          "passage_ids": [
+            "InternalMed_Harrison:011955",
+            "InternalMed_Harrison:013310"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Pharmacologic myocardial perfusion stress imaging",
+          "passage_ids": [
+            "InternalMed_Harrison:000974"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "p3",
+          "label": "Crutch-assisted ambulation",
+          "passage_ids": [],
+          "question_quote": "walks with crutches"
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:011955"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:000974",
+            "InternalMed_Harrison:013310"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p1",
+          "type": "invocation"
+        },
+        {
+          "grounding": "question",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": "walks with crutches",
+          "source_id": "o2",
+          "target_id": "p3",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "p1",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "InternalMed_Harrison:011955"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r6",
+          "passage_ids": [
+            "InternalMed_Harrison:000974"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "o4",
+          "type": "result"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Provoked by exertion or cold",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "occurs when she exerts herself or when she is outside during cold weather"
+        },
+        {
+          "grounding": "passages",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "Inadequate relative to myocardial demand under stress",
+          "owner_object_id": "o3",
+          "passage_ids": [
+            "InternalMed_Harrison:011955"
+          ],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "o2",
+        "r3",
+        "p3",
+        "r4",
+        "p1",
+        "r2",
+        "p2"
+      ]
+    }
+  },
+  "question_id": "mq_c07caf85c639663199af19fa503eff9e0fccb665e893472a8e93dc2956182a7c",
+  "run_id": "20261221T130117Z_C2_test_37ce6e18",
+  "validity": "valid"
+}

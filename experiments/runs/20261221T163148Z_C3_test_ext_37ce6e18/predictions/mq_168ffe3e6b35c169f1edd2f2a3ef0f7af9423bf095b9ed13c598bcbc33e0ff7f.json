@@ -1,0 +1,896 @@
+{
+  "answer": "D",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 0,
+    "last_round": 1,
+    "repair_rounds_used": 1,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "D",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "InternalMed_Harrison:014355",
+            "InternalMed_Harrison:000510",
+            "InternalMed_Harrison:001929",
+            "InternalMed_Harrison:014194",
+            "InternalMed_Harrison:001928",
+            "InternalMed_Harrison:013864"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The explanation cites InternalMed_Harrison:014355 for increased fractional tissue oxygen extraction when blood flow does not compensate, but the passage states only that reduced hemoglobin can lower mixed venous oxygen saturation, not the extraction mechanism.",
+            "source": "verifier",
+            "target_id": "p2",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path traces low mixed venous saturation back to decreased hemoglobin but omits the normal arterial saturation and the soft early systolic murmur used in the explanation to favor anemia over a low-output cause.",
+            "source": "verifier",
+            "target_id": "s1",
+            "target_known": true
+          }
+        ],
+        "n_findings": 2,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a mixed venous oxygen saturation of 55% (N= 65–70%)",
+              "sentence": "The patient has progressive breathlessness and a mixed venous oxygen saturation of 55% despite a room-air pulse oximetry reading of 99%."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Pulse oximetry measures the fraction of hemoglobin that is oxygenated, so a normal reading does not rule out reduced arterial oxygen content from anemia."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:014355"
+              ],
+              "question_quote": null,
+              "sentence": "A lower hemoglobin concentration can reduce mixed venous oxygen saturation because the tissues must extract a larger fraction of the oxygen delivered to them if blood flow does not fully compensate."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The tachycardia and soft early systolic murmur at the right upper sternal border are consistent with a hyperdynamic circulation and a flow murmur from anemia."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Low cardiac output can also lower mixed venous saturation, but the exam does not specifically identify a loud pulmonic component of S2 to favor increased pulmonary vascular resistance."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s1",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Circulating hemoglobin",
+                "passage_ids": [
+                  "InternalMed_Harrison:014355"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Mixed venous oxygen saturation",
+                "passage_ids": [],
+                "question_quote": "mixed venous oxygen saturation"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Arterial oxygen saturation",
+                "passage_ids": [],
+                "question_quote": "Pulse oximetry on room air shows an oxygen saturation of 99%"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Patient",
+                "passage_ids": [],
+                "question_quote": "A 36-year-old woman"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Reduction in circulating hemoglobin concentration",
+                "passage_ids": [
+                  "InternalMed_Harrison:014355"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Increased fractional tissue oxygen extraction when oxygen delivery falls",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Metaboreceptor stimulation from anemia",
+                "passage_ids": [
+                  "InternalMed_Harrison:001929"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:014355"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "InternalMed_Harrison:001929"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:001929"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "question",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": "Pulse oximetry on room air shows an oxygen saturation of 99%",
+                "source_id": "o4",
+                "target_id": "o3",
+                "type": "exhibition"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Decreased hemoglobin concentration",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "InternalMed_Harrison:014355"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Low mixed venous saturation (55%)",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "a mixed venous oxygen saturation of 55% (N= 65–70%)"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Normal room-air saturation (99%)",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "Pulse oximetry on room air shows an oxygen saturation of 99%"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Progressive breathlessness",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "progressive breathlessness"
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r3",
+              "p2",
+              "r2",
+              "p1",
+              "r1",
+              "s1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s2",
+            "label": "Low mixed venous saturation (55%)",
+            "question_quote": "a mixed venous oxygen saturation of 55% (N= 65–70%)"
+          },
+          {
+            "id": "s3",
+            "label": "Normal room-air saturation (99%)",
+            "question_quote": "Pulse oximetry on room air shows an oxygen saturation of 99%"
+          },
+          {
+            "id": "s4",
+            "label": "Progressive breathlessness",
+            "question_quote": "progressive breathlessness"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "D",
+        "findings": [
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path relies solely on a nonspecific systolic murmur and omits the key evidence for option D: low mixed venous oxygen saturation despite preserved arterial saturation.",
+            "source": "verifier",
+            "target_id": "s1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The invocation depicts reduced hemoglobin as necessarily increasing fractional oxygen extraction, although extraction need not rise if increased blood flow fully compensates at the same oxygen demand.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          }
+        ],
+        "n_findings": 2,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a mixed venous oxygen saturation of 55% (N= 65–70%)",
+              "sentence": "The patient has progressive breathlessness and a mixed venous oxygen saturation of 55% despite a room-air pulse oximetry reading of 99%."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Pulse oximetry measures the fraction of hemoglobin that is oxygenated, so a normal reading does not rule out reduced arterial oxygen content from anemia."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:014355"
+              ],
+              "question_quote": null,
+              "sentence": "Reduced hemoglobin concentration can lower mixed venous oxygen saturation."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "If blood flow does not fully compensate for the reduced oxygen content, tissues must extract a greater fraction of the oxygen delivered to meet the same demand."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The tachycardia and soft early systolic murmur at the right upper sternal border are consistent with a hyperdynamic circulation and a flow murmur from anemia."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Low cardiac output can also lower mixed venous saturation, but the exam does not specifically identify a loud pulmonic component of S2 to favor increased pulmonary vascular resistance."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s1",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Circulating hemoglobin",
+                "passage_ids": [
+                  "InternalMed_Harrison:014355"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Mixed venous oxygen saturation",
+                "passage_ids": [],
+                "question_quote": "mixed venous oxygen saturation"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Arterial oxygen saturation",
+                "passage_ids": [],
+                "question_quote": "Pulse oximetry on room air shows an oxygen saturation of 99%"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Patient",
+                "passage_ids": [],
+                "question_quote": "A 36-year-old woman"
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": true,
+                "label": "Grade 2/6 early systolic murmur at the second right intercostal space",
+                "passage_ids": [],
+                "question_quote": "a grade 2/6 early systolic murmur best heard in the 2nd right intercostal space"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Reduction in circulating hemoglobin concentration",
+                "passage_ids": [
+                  "InternalMed_Harrison:014355"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Increased fractional tissue oxygen extraction",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Metaboreceptor stimulation from anemia",
+                "passage_ids": [
+                  "InternalMed_Harrison:001929"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Compensatory increase in systolic flow across the aortic valve",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:014355"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "InternalMed_Harrison:001929"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:001929"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "question",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": "Pulse oximetry on room air shows an oxygen saturation of 99%",
+                "source_id": "o4",
+                "target_id": "o3",
+                "type": "exhibition"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "o5",
+                "type": "result"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Decreased hemoglobin concentration",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "InternalMed_Harrison:014355"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Low mixed venous saturation (55%)",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "a mixed venous oxygen saturation of 55% (N= 65–70%)"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Normal room-air saturation (99%)",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "Pulse oximetry on room air shows an oxygen saturation of 99%"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Progressive breathlessness",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "progressive breathlessness"
+              }
+            ],
+            "support_path": [
+              "o5",
+              "r8",
+              "p4",
+              "r7",
+              "p1",
+              "r1",
+              "s1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o5",
+            "label": "Grade 2/6 early systolic murmur at the second right intercostal space",
+            "question_quote": "a grade 2/6 early systolic murmur best heard in the 2nd right intercostal space"
+          },
+          {
+            "id": "s2",
+            "label": "Low mixed venous saturation (55%)",
+            "question_quote": "a mixed venous oxygen saturation of 55% (N= 65–70%)"
+          },
+          {
+            "id": "s3",
+            "label": "Normal room-air saturation (99%)",
+            "question_quote": "Pulse oximetry on room air shows an oxygen saturation of 99%"
+          },
+          {
+            "id": "s4",
+            "label": "Progressive breathlessness",
+            "question_quote": "progressive breathlessness"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 5,
+  "output": {
+    "answer": "D",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a mixed venous oxygen saturation of 55% (N= 65–70%)",
+        "sentence": "The patient has progressive breathlessness and a mixed venous oxygen saturation of 55% despite a room-air pulse oximetry reading of 99%."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Pulse oximetry measures the fraction of hemoglobin that is oxygenated, so a normal reading does not rule out reduced arterial oxygen content from anemia."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:014355"
+        ],
+        "question_quote": null,
+        "sentence": "A lower hemoglobin concentration can reduce mixed venous oxygen saturation because the tissues must extract a larger fraction of the oxygen delivered to them if blood flow does not fully compensate."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The tachycardia and soft early systolic murmur at the right upper sternal border are consistent with a hyperdynamic circulation and a flow murmur from anemia."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Low cardiac output can also lower mixed venous saturation, but the exam does not specifically identify a loud pulmonic component of S2 to favor increased pulmonary vascular resistance."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "s1",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Circulating hemoglobin",
+          "passage_ids": [
+            "InternalMed_Harrison:014355"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Mixed venous oxygen saturation",
+          "passage_ids": [],
+          "question_quote": "mixed venous oxygen saturation"
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Arterial oxygen saturation",
+          "passage_ids": [],
+          "question_quote": "Pulse oximetry on room air shows an oxygen saturation of 99%"
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Patient",
+          "passage_ids": [],
+          "question_quote": "A 36-year-old woman"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Reduction in circulating hemoglobin concentration",
+          "passage_ids": [
+            "InternalMed_Harrison:014355"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Increased fractional tissue oxygen extraction when oxygen delivery falls",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Metaboreceptor stimulation from anemia",
+          "passage_ids": [
+            "InternalMed_Harrison:001929"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:014355"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "InternalMed_Harrison:001929"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "InternalMed_Harrison:001929"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "question",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": "Pulse oximetry on room air shows an oxygen saturation of 99%",
+          "source_id": "o4",
+          "target_id": "o3",
+          "type": "exhibition"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Decreased hemoglobin concentration",
+          "owner_object_id": "o1",
+          "passage_ids": [
+            "InternalMed_Harrison:014355"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Low mixed venous saturation (55%)",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "a mixed venous oxygen saturation of 55% (N= 65–70%)"
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Normal room-air saturation (99%)",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "Pulse oximetry on room air shows an oxygen saturation of 99%"
+        },
+        {
+          "grounding": "question",
+          "id": "s4",
+          "is_question_finding": true,
+          "label": "Progressive breathlessness",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "progressive breathlessness"
+        }
+      ],
+      "support_path": [
+        "s2",
+        "r3",
+        "p2",
+        "r2",
+        "p1",
+        "r1",
+        "s1"
+      ]
+    }
+  },
+  "question_id": "mq_168ffe3e6b35c169f1edd2f2a3ef0f7af9423bf095b9ed13c598bcbc33e0ff7f",
+  "run_id": "20261221T163148Z_C3_test_ext_37ce6e18",
+  "validity": "valid"
+}

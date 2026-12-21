@@ -1,0 +1,298 @@
+{
+  "allow_dirty": false,
+  "bm25_v1": {
+    "manifest_sha256": "1cd1f524230fc100db747072a3804eb739bce402d2a92f8cd5c5e9d1e4d84128",
+    "original_channel_top_k_equal": true,
+    "path": "experiments/retrieval/medqa-textbooks-en-v1__bm25_k10__thesis-v0.3",
+    "records_sha256": "e85eb5333a79be0ab45197f2c47639123237b2d0beee20589c74b5a6ed416e3c"
+  },
+  "code_sha256": {
+    "scripts/retrieve_evidence_v2.py": "77447fc6583d0686ffe70721cef78bdbfc293900b10c969b4f698104bb43cade",
+    "src/evidence/bm25.py": "bc1d2bcef54d170499f2d2f01c0c0338abdd451586a63413a139245e76e0312e",
+    "src/evidence/corpus.py": "642a7e638f0e78ec8f054af2b2be1e11ff4ee5d73e6165145c396419ad941907",
+    "src/evidence/hybrid.py": "9c652448486034ac447f6b239621e3ab927a58ee728271f983089b3c1f09f466",
+    "src/evidence/medcpt.py": "43213c40919a3f2a1dc81407a82c5dd96b61c702134e21fa20b844d21f615b2b",
+    "src/evidence/rerank.py": "a79fc1459e6679fbcbba6ab9c0662a0cadc6ec05cc5c55f8657484b7087e7342"
+  },
+  "config_files": {
+    "hybrid": {
+      "path": "configs/retrieval_v2_hybrid.json",
+      "sha256": "987d88e81938f95435e2ee47b5d1f341a072f3fe8585bdaa5bf9467b1ad72838"
+    },
+    "medcpt": {
+      "path": "configs/retrieval_v2_medcpt.json",
+      "sha256": "063a3789037f23c818e13d363631f90e43d14aade5622ea87f5c5d527d663b27"
+    }
+  },
+  "corpus_copies": {
+    "copies_have_identical_vectors": true,
+    "groups_with_copies": 24,
+    "later_copies": 27
+  },
+  "corpus_manifest_sha256": "988a28b5723ec438b35aad9a355c9bc038d333a4ac5cfe0da2f33bb647327daa",
+  "corpus_passages_sha256": "7677b9b95e94de154b763df0f18191aa3cdba216b91d2c8d36da3bbc413c252b",
+  "corpus_version": "medqa-textbooks-en-v1",
+  "counts": {
+    "candidates": {
+      "max": 225,
+      "median": 136,
+      "min": 90
+    },
+    "fallback": 0,
+    "hybrid": 95,
+    "questions": 95,
+    "questions_with_skipped_duplicates": 0,
+    "skipped_duplicates": 0
+  },
+  "dataset_version": "thesis-v0.3",
+  "finished_at": "2026-12-21T15:07:26.051142+00:00",
+  "git": {
+    "branch": "exp2-integration",
+    "commit": "37ce6e18977a63c888a3edd02b364fc6e09b8a26",
+    "dirty": false,
+    "modified_tracked": [],
+    "short": "37ce6e18",
+    "tag": "thesis-test-v2",
+    "untracked_code_files": []
+  },
+  "method": {
+    "bm25": {
+      "b": 0.75,
+      "index": "passage text",
+      "k1": 1.5,
+      "tokenizer": "src/evidence/bm25.py tokenize (as the v1 E_q)"
+    },
+    "channels": "original query (stem + option texts A-D, as the v1 E_q): BM25 only; each planned query: BM25 and MedCPT inner product; each channel ranks the whole corpus, ties to the lower corpus position, and keeps its top 100; a variant uses its first k_c",
+    "cross_encoder_passage_format": "{book}. {text}",
+    "dense": "MedCPT Query Encoder [CLS] of the planned query against the Article Encoder vectors; inner product = math.fsum of the float32 products (exact, correctly rounded)",
+    "duplicates": "passages with the same book and text count as one passage: walking down the reranked list, a later copy of a passage already in E_q is skipped and E_q is filled from further down; the first copy (lowest corpus position) is kept. The Cross-Encoder scores each content once, under the first copy's id. Channels keep every copy at its own rank.",
+    "fallback": "a question without a valid plan keeps its BM25 ranking (the original channel, whose top 10 is the v1 E_q), one passage per content",
+    "fusion": "RRF: sum over the channels of 1 / (60 + rank), rank from 1, exact fractions",
+    "rerank": "MedCPT Cross-Encoder logit for [query text, passage]; candidates: all fused passages; max: highest score over the planned queries; concept: score for the tested concept",
+    "tie_breaks": "rerank: higher score, then higher RRF score, then lower corpus position",
+    "top_k": 10
+  },
+  "models": {
+    "cross_encoder": {
+      "device": "mps",
+      "dtype": "float32",
+      "hf_hub_offline": true,
+      "max_length": 512,
+      "mode": "eval, no gradients",
+      "output": "logit of the single output",
+      "repo": "ncbi/MedCPT-Cross-Encoder",
+      "revision": "71caf65d4927987813984f54c284405a13fcca49",
+      "torch": "2.15.0",
+      "transformers": "5.27.0",
+      "truncation": "only_second",
+      "use_safetensors": false,
+      "weights_file": "pytorch_model.bin"
+    },
+    "query_encoder": {
+      "device": "mps",
+      "dtype": "float32",
+      "hf_hub_offline": true,
+      "max_length": 64,
+      "mode": "eval, no gradients",
+      "pooling": "[CLS] of the last hidden state",
+      "repo": "ncbi/MedCPT-Query-Encoder",
+      "revision": "d83a36cc6b8e3a5c5e9d9d6ba156808c1643dcbc",
+      "torch": "2.15.0",
+      "transformers": "5.27.0",
+      "truncation": "longest_first",
+      "use_safetensors": false,
+      "weights_file": "pytorch_model.bin"
+    }
+  },
+  "purpose": "experiment 2: one of the 12 variants of the hybrid retrieval of an evaluation split; only kc30-noorig-concept is used (docs/decisions/2026-12-21_experiment2.md)",
+  "query_encoder_inputs": {
+    "max_length": 64,
+    "over_max_length": 0,
+    "queries": 294
+  },
+  "query_plans": {
+    "complete_sha256": "375aab5c2f802549bb0569d1dbb79da53430ebd78509a48d6de27e0714d0c722",
+    "fallback_questions": {},
+    "manifest_sha256": "4163fde38d7f2233a7330dd046aa19b7cb043ed65564db627bce8379ed05ef1a",
+    "path": "experiments/retrieval_plans/20261221T114409Z_plan_test_ext_37ce6e18",
+    "plan_files_sha256": {
+      "mq_05480296339b49d73d6594ecf58da1e099b4f418e51923e020b8149365b3f20b": "6710ae6c8131a16e51afb4daed23fff7a60d0de57c61fcb291d83061a2aaa6da",
+      "mq_09ad4f72910e7bfd4e767e58ba2e73e1bf616785c2433f9c8b58524a47292fda": "c40823a927ccc6b10f98a82c6df53bc6ab5a43801f72efdf1a1eab462244fbf0",
+      "mq_114131042fa381abecc350e66e5abba0e411143a30e52f4d44aa167787359c4a": "d4d20feb8ea5acf923d7436591bdba76fa28a13682b3b559b24c9d6e03ef7c5d",
+      "mq_168ffe3e6b35c169f1edd2f2a3ef0f7af9423bf095b9ed13c598bcbc33e0ff7f": "f4a19ae91c124dddff41391ce21396f3774d3504572907dc87cbbaaa71a7dafb",
+      "mq_17fc426f06850f9b9694e4b8d1dd20580528567b15496c5ee52e5e0470c5bcce": "f4e9245f69088faab7c86c217853ee82b7ab6bbf4724cb709110cd721e85ae3d",
+      "mq_1dbcd61570ebd3ef00201a9d282f13a21da4f09ede7d7dae6c8e8c850749cda1": "ab70eaa6f2d60b826804bad12388b311c0e5131cc76bd82c60fcdfaca34a9d41",
+      "mq_244d326b57155401b43ef44c7a10f183cc55515dd29bfff5490acc895593919b": "b68c06cb01760019a2a961c93f948ed8abf16f85f0de998fbffc4bb5d582c076",
+      "mq_250f9b8a12d23e111ec16af1f009d4a381cf09ea36ea35c5d9216aed29d07015": "0abf8a3aa4cd62b2a8bbb4d1657d9d1b98f43408aa1f56524d549f93a0dc0e1a",
+      "mq_25d60088b0829c91abab8e2e5b9befcbf67f9e9c0d0e6a39fdf55fb2cc9441d0": "2ffa7944897f7301cb0be2133ee49bdb432e2ebc7d324bc33fc1693211a88127",
+      "mq_26c5a9d0d54a7a74a49bc513e34b631771ebc5f7aa029a673fc654d404c64860": "2126bc8a6ef77375921d8659c4ee234f871c0072f038c211c7dc9b9e15aeabd0",
+      "mq_27f80f6c84368201733ce7af6c48c0db66cada9163cffe1ecdf1ba4f113bfbbb": "275874f8f2ca63f8f272eb793fba93150b1745ee883c518390e6241f302bc1f8",
+      "mq_2b064c634076ac0274ce0ddb50c79818fe65b9bf4e1c2ebe6f31496a6d44f267": "8788559b2f552392402f292acb14d231b39170eae25da78880dbdbb66fd986a2",
+      "mq_2bc0b8698b792d7234e0fe5e222a3eba105d9bf1a132c316ce03afab0aee4fbc": "cd6cb2a6040c6efebb8f167eec75615036b4615ca51a13b4a933afc13edebf36",
+      "mq_2df8cfa8493dc70c50feb3178acd71831af141e8d172173bab27a5d2a4d808a7": "0b3813c8768c8c3ae07ff99d98a0f821f803d301f1cebd175258148e7bc16963",
+      "mq_300d0470e721a71c8b983b1f04c927607193b106c169a289b6391bad8d8b0a94": "dd6e2e4c9009085a496f68c9d9e39744e670fcb90d4ceb00edbdafa4b1bfe9a6",
+      "mq_3144959e2ba28e8e678ec7906f3e5611059140092e14f41987dd2951c0755ae4": "5011022e1eeb8dc8d45587b42c9675321b8da76638ef9f9180f523ff6c4f649c",
+      "mq_326f66222b8299df983c66213a407dfa9f9044d838adc5a52f83937f43984041": "0b2d0db62b0b7cd253c3225d6ba2b1006de712ee8f800da52d5198bc908fe775",
+      "mq_345d8cbcfc30ae4228e9b3fb1593e1478b4d73778e1e8cc1fd4ab38ae4100243": "88dc1c5a62474cc18f07cccfe48367d4da5383b97e4fa94bff020aa8e5073c16",
+      "mq_38f1c60d8413995d7d8d71a6c21a1af8442f8bce6d8b143a32001d1039204036": "0dbe93fda9957bc6a1bd6d8410814718994af9a5256ddba499239ce21c984158",
+      "mq_3c181428c1f99dd470b7d9709d721d5e3927a3bd08beb7fcc81cfa7cc82351ce": "9faa100980b5d263a0f43e8182c7373e4bcad96af9c5eb757f4c8d9d96e2a4b6",
+      "mq_3e3cf85f51d7eadfc07bb7ecd7336eba3dffb85e7c7aec639ebf8428580c08a9": "d29831a3036842149348d938ddadcc9f443c3b7492ae8381ea8ca37ad6441e32",
+      "mq_4203b8c34b21739ecfedec458eb44a0ce1c345362bb52044fb76d35aa20e357b": "cc4bba917f1cc6a238c6cba79154de99c8a7453fc1715e7171bb50dd9d750090",
+      "mq_425ed6935e25013b3bda23aede1372e796f2432a7728ae7c827f2c6d0cd7ab21": "f9587bacbe3a5deec8e970d7749ea29abf67f2e142dc993c18655d5d7e8223f4",
+      "mq_43d69ce5f3145751841394ec07c1e4861a6ef43f3dd7c296f2dd5c682cf8cc1c": "fff956f76a6c4db8ca70d98431df72720e5b611d824c7beb1e4f15c83c370463",
+      "mq_43dc536413bffeb575d12dc1c2abc782d917f317583b2d9e976229243bf91250": "d91314eb562bb2b1fb07347b9cee5c7ec0ec61393faa200638cd40f902d315a9",
+      "mq_48fce7ed517748e30e6f0fb76acd063d84caec971793411c6948cdf95b9421d5": "b7ca72030949d4313b89780159ecb8597e7a6a5591078575f6d1dbb3391d0010",
+      "mq_4b3facbef5db906f47d95a484d65a554822b685112fb52ca888e7aa91026ac3b": "2e898493d7a31b90f37b816795bc12139ce55e2a8ed5d0f4f6b0f92c8d8fa72b",
+      "mq_4b9fe0658f9ea924565b296380bc1b259edefec41e4888e48c7e090ba59df5e6": "5e24d89fe435e3952581af9836801d25f70fc20f6ee04e7624d76a382ec83e7b",
+      "mq_4be559c062582b8ea42cd1d20f9d3d9af1fb48e2666573aae5451fe60ede3a70": "3b8b568028b6ff4329aab3743db030d5fdab8397d807a702611b2c816203ca55",
+      "mq_4f8edb54545302e68492c6a1a6c70235fd7e0ff8de6f5b920dd29aac1eeef398": "11d02b5542363692953d360d1f9077d42ef48c40fa88e2653d94b990b407dcdc",
+      "mq_52457a2dab8d8b107dc3a4bcdbb86772c6fde6992272cf50cddb81b93ccd9575": "c00b2802862884c29b87200075c3ff1200c68f631162170abac34fddd66cf08d",
+      "mq_558fd1c924eb46bb5412f83dc112c3a5b3e6cc4bfdbd6076798991b671f054dd": "6c72b62e59d07098c5460e34a78e20e55bf1c9fa546b6f3740b106e1a6b9c166",
+      "mq_56b60659286250c99ed0ae90d7981479789fb63a0d6ecf7002772f4e6413462c": "d76d6f59f4fac79dea28104ff98daa0a9046abef0c7601c65c9c5da2ac4df306",
+      "mq_5f9dd2c95a9dda32e8e74f83f658c9656e2d44713b23974d0fa68b70e55d0729": "9930bab725489c5f9929386b3702babe4a56fc4452f9d3f19b15969f1c0fae79",
+      "mq_60a599c40c2301b1aa101eff8945b290c3a82d3f1a7d222c5763e13c2407d081": "b227da51226c6d6943bf5bd0e34b067fd471809cfdf89e91744724f6538535d9",
+      "mq_65b1bab37002d20c04e81e36b06dea4833560d04bb951038258353ca83ce520b": "36b67e275ced952446052049413a5dbb0961edaa732dbf386228c87255637652",
+      "mq_6cca63f968321379d0a5a41581b17474a8da6eb7d43da33060f5c48730ee5af5": "3ad26071bebf6a6ddbe72e6c5e48858d519c8edb2cfca6f73ecab956297f61ac",
+      "mq_70fe2d3233a492d6ed93359bfbda00d1e751c47277e0975b291d3e9de231490e": "495df07ba467f292ac390addaaf488bbbba6436a4c5fc190a121dfb79e387af0",
+      "mq_744478270863f80a825ef3f5cfd34eea8f80c07634b54f80f7275a836bb52761": "46a089128f4b96ba6c62f7b1df799ce51a3b799b48fd575955db88bdea9da40a",
+      "mq_74ddac6d9e40c46108e42608012c7206db9604a827903af262c310489d8894f2": "dff262195613c2c00e0bea020a02a1ca3f263f8a1fff70a562b5ef69e546ca99",
+      "mq_75d15614c92e423d03be7a9f0c3b50855f42a6bd0d085ae089a74def77fcb3d6": "20c8f7ee0d2fb7f48c656eead53800283d689ec225ba862eb59a7a2439a6aa98",
+      "mq_7668af029964e3513f5cf2ddce6c0cbba624303813a2dfd57bea2f76fd2f80ac": "e67794f2e9d9d3d0214e91134231e27a46b3396ef5d42f6f6c068638d0435dc9",
+      "mq_778d20f3ea338795818eb8aabd3764f3abde9a99ed1336e9b2e47a7019a205a4": "fd94321134935142d214f27c0ce3624eeb15ce55e56d4c2a6cf61a1a58b2f923",
+      "mq_7c15151f75bc9649d9377d19687036a759ab5d3564128bdb1b236edc136116e8": "416865ffc162456c1cffe45f83f088921eb8181df4d0b5d9d9166b7b85139d8e",
+      "mq_7cadc503088c65de976f02dc95136c2f54adcb35e80d508f78da7111dac7941f": "04a8a30a004f38e57e555308f49ec2648676543b37fb000eaf56451b813de69f",
+      "mq_8033b67ea6816a03826da0cd486ec1385839fef6306b1fe4beaa0c86e945093c": "b4e2e34bac05a879a8d3dc8ab8612b5bfd37df1f9750198aa5161aa68f58b3fe",
+      "mq_80356ad97fbf8f8c39d58b6473c8c778f04be1f3ac6c629bbd6b5a74861b2570": "bca538f0080842eadba4f0c7876e72ccc3b4f2b675ecb5c4ad4b1abcc85fdd58",
+      "mq_81b9217d42176d2e12374550abd1da95f82cf40cb995cc7aaf6eedbafc9b022e": "52c6ca668c3777f209a91b54a94107bda5bc770b2e6e0b0a8cb58bc948a5a951",
+      "mq_8243aec734b54dee5c1861a9dcd8324f0fd2b6d04d5e1a53dbfc4cb882c5fa41": "22e457c85befc782f16c8731b001df181949c9f20c8c78172f5bdd00e2cb12c6",
+      "mq_84a1c64893b44d4e1f816f73574cb0f2fc4eae3e5c783df7665a61f0a65c2e73": "92174e17f3af177d8e348b606ff454940d8e999b9bf1c5718450448143af64f2",
+      "mq_856971c5f41e66479ba3e1d9901cb7d8f176b389564bf98f9ea18ee6ba114211": "8e4d0b21ebe3ea4062e2c58ca1a18e805a8fada230c619121c227e7b41178302",
+      "mq_87a1901196578ac5c6b8b2aa317e75f87283119ee81a22fd86c0e3670a3b1f17": "fae896017cf3ac3f9985c3a6235444f6205e2146cdf34e2785e3cf829bd6dba4",
+      "mq_8b8dd842ab01c52722c8c767cdbe5adf8a7f7a2caacc7b38d2920f7ea5115ee6": "75cdfe2405d1e0c8cd0d8653607fbb5db995223c65f345d6f1f06a59c16cd276",
+      "mq_8c65ece9356436096f78d9c3296f51eea1b816c33a7249e696f8a4a078a0d5fa": "1902a366f7ab884c3725cfba4c80023bfbf39f6c04d33287fc2a6c1d48245f40",
+      "mq_8ddcafaaa214bd118a443bbae196fad622237776a6e8132a277f87643121dd2f": "cdf89e3b8dfd1cc25e03b755542f3fcf94cea12387c285cb3ebf46a62ff417b9",
+      "mq_8e3b33309c16cbe3d629295c91d5ea0d993e1a92f1e85cc50daae00c15a3ac21": "49cede55123ce36b5d9fef8c0f57fe0d23d25533afdede1d9f0552276c6ae378",
+      "mq_8e62f6860af539447def88f0c4d6259ecb598bc183a9d6c5f8168ca5c5628075": "7783ed71013ada6af71cc539dfc7e9dcda58fd1969a1f227695c204fac03e315",
+      "mq_9b8b10bbe538530143d5495b068c91c22c62d81d653ace79ab99a75ee067eb45": "ef65f0769a0ed495ae572f4eea8ef9eab59e3a8a52f871ee0d728427a38ed6bc",
+      "mq_9e5fbddfdd120d796a024785444169684b9669414c113c3c0c30e5de490520cb": "7b645bba1b4568a95b51f241e8c6154a08a8c4aa784880042d5b4b9120a58845",
+      "mq_a03ecef05920486932d75b501bacd02afe82ab5e08972d7851544c07b4711f36": "59b17b11ca270d5ae3a24dcc3ed32f69f028961d0fb2c2be8ac4f52886620dc5",
+      "mq_a597c3d7e87a81b61ca2d30849206f4720cee35d8a0b1c96901dedcd60fd095a": "b92ab88b6d8b9592c0d3c965da1e99a39cf6ab3b39d2b5325ef4c72d23c18e90",
+      "mq_abc6691258b02b083d347f330c70091dee11f845f8e138bb13d880402c46bea0": "9e1355f5f74693d880ce5e4ab26ded2cd703ccfe2f34a87e230bbd2d233a7cd4",
+      "mq_ac6cfcd1b08a29c30e42088a6dc10486f2e460074b824fa913475a6ffc86de72": "7dda3783f6e8a4eef627dedf1bd87a8bf4931f6e828e23afe7d694ad7fe7d704",
+      "mq_b6347c1a12b8079cccbce3059c85af76519c0516d884594848ed78c552bdf44a": "d8b4b278c5f7982d0396b0f32824fd901e9a6152768751924aa982bdd649f89a",
+      "mq_b7255dcd378af6d6df5b074cb76bc08b3f135237808b6a5251e67abdc1dae2d9": "af4d534bd9825018ec8019aa01c556f702848b44ed63437fd6ff2d7ac1b333dd",
+      "mq_b8a94d1fa84e2ccb62c1da202e3d164a36eca7a91733b50f660a3e70d9fa7a87": "096fe7c13a918f8cf228f8c916b757b995d10d8c124f6ab851ce8471e78a555e",
+      "mq_b9704db25a0d6d4568ca9867390ce93c3652cd8fbd55ebd77cec67ff4c84252f": "aec7b3d531c0e880ceea2f7a16c7ea62f3af012c724b07a40698b9828d20c491",
+      "mq_bac0db7e642aa9ff55e52770376f1588c4f366e0ae10c40834da4a821f1c23fc": "728723e9801db738b345e22afa80d6346528397981081da36c238a3e22034bca",
+      "mq_bbf2a2ee7db188c365ca1334f96796aff71e694f3c8d3887dbaf32184d5ce9d8": "be07eb6c78366341f2e0c3a0591714711c40c78be8dabd75c330a572cc9d9463",
+      "mq_bcf68f5b976091fcaab4ce217311da1a24ed5725b1a38f5e301d5ab149273de8": "9ed472f89fbac2d21313101a0880eb3350050e21d9b217cfe50df3d0d07a6ccb",
+      "mq_be572f654cd8a3c8fbbc19b067068be0bb42c62d53c572ecf01be70e42864390": "50a973fec9ae029055f6fbf9441f7edd054fbc2a4c923dbf57ab48fc77d6a682",
+      "mq_c149d99d178103e08ac085480539c58cad04bea37f5cd21c4003f0253f22f38f": "4a40c78cc67a91c50684d0750ca4f02c511ac8da5aacbe46079604d3850a6ad3",
+      "mq_c1a8aba26f4515d22db83784dba45b552ce7c2118e7f5ce41f80b7996093add4": "d017d169f24203db416f5cd850b89648281ead45624b0ac807b352fa79543916",
+      "mq_c3986e32fad37aa02a76ef678231b38a1da40e9e09d3074316634d3b26cf1046": "6ede91824f3e8145d98e34129eee8fddb0305b0ba66e1c8792ad1100b907df3f",
+      "mq_c54c81f09e4d28b638315650770430408e54cb25e12ada0d390bad7d6dbac831": "39a5521021587782fc1085ace241c13381f575e02688c6ac5105e3ed56d3fe27",
+      "mq_cb5a2bf6ed3b4b8629a1ccb35cb042ce63ac424425956cafc2d96b01b7344a33": "60e7d93da4ad8dd9610441eb7acdd902ca769d539cf38bafedac4f13f55679a7",
+      "mq_cbb097e82759f3c69228759e6f6177d9676fa051df7b61fd8b2d1ef34d742b5e": "f744a845e8640b5c555054ad7706f0f4d6dd5eb3ff22a4e1ea37f580be85bbb1",
+      "mq_cc5be0d48f4bbab2051cc603bfe6c82118c4a37f672379bd972530d500fc6fc7": "bcb9b30f7cd97e01ec917540ccda6600ecd99a439dc669db4df92bafe642b8f5",
+      "mq_d2093843964f7684fb0b922e829fc55775d574aa67a6c80cefc2f060ecb9c1f4": "54437bc0e3a7dd9129e222fbc79dccbeb79bf88fcddba5ed4990718b35e866c1",
+      "mq_dd4641f7f01b2ef8225561eb9d3111a9564d996515c1bfbbc5e20777ce0f4c32": "e5626a811ec6da5d7d95c6268231d1a18cc8a5670f89a1766044a669c30be687",
+      "mq_de3988769e928f3e81c41601097427e6a6f7bbf2cb503b3c879c479d8151fe78": "5caeede5509cd3e5177bda6fbc5bb2c54aebe5b55dea9d863a2998245505e9eb",
+      "mq_de44cfe74a849765916d2843067939e46727e5201c4642f18cb03921814d5196": "2e8a253c23e4d30418cbddbc7b7b8c2474c5ac17a9bb74eb5830c14eb4f51184",
+      "mq_def84b7b3a006424edf254db6e52c586f5e955f57198fc960df69545c56355cd": "7c1cf9f06b0f2b365a0a606578edc8f373acd8b773d6d53d041f6aa72ddbf779",
+      "mq_e1388860ee67c391527e79b9247e2af5f476efb8ec2b391e3840c90d39320f77": "5be2c7c3c1154aad494464e56c6b0c81948c732652274cd9bc95315ff060992f",
+      "mq_e31d22658769573c5a0a045aac58fce6aea9df5fa246e8dd6300170d5d99e8c5": "170650c0ae1bf70937b13382f5b924d77f12852a4fdf0d326a21354d37ee7994",
+      "mq_e38e8217c4ae195bd7705407c644fee87a261cc06a999be240aeb600c6355dfc": "ce57eabd8e00085d94a5f55d0e0f203603bdb550d4a59bc98013a1dac695f85a",
+      "mq_e39b939048c15c62af78fb7f4bc24fca8dc20011316b52c89475e2ad80648518": "b533d94b48e48bdcd674866a9d59f93f40ecd07e7f1d4d83e8a41bc6bd3ba779",
+      "mq_e5952fa256192d53381b2a1703f95457470d76d8df7ce61deea33df28cadadc7": "3aeed2f4b6eacaa4c94e02ad16b9cf0e368a8351fcd1408eb3aa1ff2e2d5fe67",
+      "mq_e5a7ebffab6e44e4701bf9a38d78eaf5c5353a9d6a3a6537d50773cad5c99a13": "5e440d0ebee6db36dd63c34d01a8c529e1339d764ab617b7b9a3c76a4d6f1311",
+      "mq_e6c590490b0133556e823b6829ab96506a7b1829f9e29c04bdeb27ca511d6e34": "89dbda13d03a5c42ff4e31bc55c8e94d68f7503e39d5678c68395de647f28b61",
+      "mq_e7e182b791b93d982bb3fe4443371ebe2c782bf8853f82672f4a37f570427ef7": "9a26ac086315a38c703d1002a8cf1ba0874c6a4389e162ef74aa315008c03ee8",
+      "mq_f0a34892e72d3aabeed4f2a143ecca645a60579c4f631decfd7960553a66b06a": "7f9eb2ddb539bc9b00993d19e110548525cfe5a9b7ba3ad622ac23c44a2c3e98",
+      "mq_ff20673980b45275315651d282a06b135f4a674973d768ea600357a8ad9f6933": "b44476e27c1e7b5b5f3456dbe4251b16c5fa77140a113937dcc1ca26ca8fe97e",
+      "mq_ff3e3335db54eeb129481ca0d6a1803003d005dfcc818a2b3684d30f6746152a": "40de8e68f14289d584108d34d88ae9a12e2a72976e00fe5d3490561a45e01e71",
+      "mq_ffb28e7da6e957c63e028c2b8326cd0d34ff411f6ce60df57f6f24d416ccfdd1": "2753ce02ea8879c9c97c6159f26dd47eafe464d3c5b8435c09a0ce5157f77fb7"
+    },
+    "run_id": "20261221T114409Z_plan_test_ext_37ce6e18"
+  },
+  "question_files": {
+    "test_ext": {
+      "path": "data/versions/thesis-v0.3/inputs/test_ext_questions.jsonl",
+      "questions": 95,
+      "sha256": "7948653a01f614a486f37aeed91a5d47860cb73549590c0ddcfed2e69c7ada94"
+    }
+  },
+  "records": {
+    "path": "test_ext.jsonl",
+    "sha256": "6021aa10bd10674796d9a33bbd4bd689f8b6943dd9bccf2926a24a9a2edcd607"
+  },
+  "run": "medqa-textbooks-en-v1__hybrid-v2-kc30-noorig-concept_k10",
+  "run_id": "20261221T123623Z_hybrid-v2_test_ext_37ce6e18",
+  "score_cache": {
+    "file": "9d8acea6dacc3802.jsonl",
+    "pairs_from_cache": 0,
+    "pairs_needed": 185773,
+    "pairs_over_max_length": 1471,
+    "pairs_scored": 185773,
+    "setting": {
+      "batch_size": 32,
+      "corpus_passages_sha256": "7677b9b95e94de154b763df0f18191aa3cdba216b91d2c8d36da3bbc413c252b",
+      "key": "(sha256 of the query text, passage id of the first copy of the passage's content)",
+      "model": {
+        "device": "mps",
+        "dtype": "float32",
+        "hf_hub_offline": true,
+        "max_length": 512,
+        "mode": "eval, no gradients",
+        "output": "logit of the single output",
+        "repo": "ncbi/MedCPT-Cross-Encoder",
+        "revision": "71caf65d4927987813984f54c284405a13fcca49",
+        "torch": "2.15.0",
+        "transformers": "5.27.0",
+        "truncation": "only_second",
+        "use_safetensors": false,
+        "weights_file": "pytorch_model.bin"
+      },
+      "passage_format": "{book}. {text}"
+    }
+  },
+  "software": {
+    "platform": "macOS-15.7.7-arm64-arm-64bit",
+    "python": "3.11.3"
+  },
+  "started_at": "2026-12-21T12:36:23.062761+00:00",
+  "timing": {
+    "bm25_index_s": 3.558,
+    "channels_s": 519.39,
+    "cross_encoder_load_s": 0.525,
+    "cross_encoder_s": 8538.748,
+    "query_encoder_load_s": 3.522,
+    "wall_clock_s": 9063.019
+  },
+  "variant": {
+    "k_c": 30,
+    "name": "kc30-noorig-concept",
+    "original_channel": "dropped",
+    "reranker_scoring": "concept"
+  },
+  "vectors": {
+    "article_encoder": {
+      "device": "mps",
+      "dtype": "float32",
+      "max_length": 512,
+      "mode": "eval, no gradients",
+      "pooling": "[CLS] of the last hidden state",
+      "repo": "ncbi/MedCPT-Article-Encoder",
+      "revision": "d05a736da4bb84ee4057b7f7999485be6ed85465",
+      "torch": "2.15.0",
+      "transformers": "5.27.0",
+      "truncation": "longest_first"
+    },
+    "dim": 768,
+    "ids_sha256": "2e0b58f487f28b831ced7c3b171093e2243712a778952895e8e0c9033f3c647d",
+    "manifest": "experiments/medcpt_encodings/20261209T135712Z_medcpt-article_all_a96a1d8/manifest.json",
+    "manifest_sha256": "b136f17232906a4c4494cefb9171b60995b3013ee294aa70e24ef2442037c719",
+    "rows": 85073,
+    "run_id": "20261209T135712Z_medcpt-article_all_a96a1d8",
+    "vectors_sha256": "9ddcf9b5421d46c61a444cfd99db1380750f9f0c2c9d60265bd304c43702ae37"
+  }
+}

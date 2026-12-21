@@ -1,0 +1,269 @@
+{
+  "answer": "B",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "B",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "The pain is sharp, severe, increases when lying down, and improves with leaning forward.",
+        "sentence": "The patient has sharp chest pain that worsens when lying down and improves when leaning forward."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a scratching sound of to-and-from character is audible over the left sternal border",
+        "sentence": "A to-and-fro scratching sound is heard at the left sternal border."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Surgery_Schwartz:003702",
+          "InternalMed_Harrison:012126"
+        ],
+        "question_quote": null,
+        "sentence": "The positional pain and characteristic friction rub support a diagnosis of acute pericarditis."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Ibuprofen plus colchicine is preferred to indomethacin alone because the NSAID treats acute pain and inflammation, while adding colchicine lowers the risk of recurrence."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Omeprazole can be added for gastroprotection during NSAID therapy."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The case gives no indication for pericardiocentesis, such as tamponade, or for pericardiectomy, such as refractory recurrent or chronic constrictive disease."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o4",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Pericardium",
+          "passage_ids": [
+            "First_Aid_Step2:000041"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Precordial auscultatory sound",
+          "passage_ids": [],
+          "question_quote": "a scratching sound of to-and-from character is audible over the left sternal border"
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Chest pain",
+          "passage_ids": [],
+          "question_quote": "central chest pain"
+        },
+        {
+          "grounding": "none",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Ibuprofen plus colchicine, with optional omeprazole",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Acute pericardial inflammation",
+          "passage_ids": [
+            "First_Aid_Step1:000197"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Anti-inflammatory treatment of acute pericarditis",
+          "passage_ids": [
+            "First_Aid_Step1:000197"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "First_Aid_Step1:000197"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:012126",
+            "InternalMed_Harrison:013071"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "First_Aid_Step1:000197",
+            "First_Aid_Step2:000041"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "First_Aid_Step1:000197"
+          ],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p2",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o4",
+          "target_id": "p2",
+          "type": "instrument"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Acutely inflamed",
+          "owner_object_id": "o1",
+          "passage_ids": [
+            "First_Aid_Step1:000197"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "To-and-fro scratching at the left sternal border",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "a scratching sound of to-and-from character is audible over the left sternal border"
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Sharp, worse supine and relieved by leaning forward",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "The pain is sharp, severe, increases when lying down, and improves with leaning forward."
+        },
+        {
+          "grounding": "none",
+          "id": "s4",
+          "is_question_finding": false,
+          "label": "Reduced inflammation",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s2",
+        "r2",
+        "p1",
+        "r1",
+        "s1",
+        "r4",
+        "p2",
+        "r6",
+        "o4"
+      ]
+    }
+  },
+  "question_id": "mq_0bbe56b9e72c1c880f8ff630f058ec70f0588169ea6fe44d5cddd34198ea8e17",
+  "run_id": "20261221T130117Z_C2_test_37ce6e18",
+  "validity": "valid"
+}

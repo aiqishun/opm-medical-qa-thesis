@@ -1,0 +1,938 @@
+{
+  "answer": "A",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 2,
+    "last_round": 2,
+    "repair_rounds_used": 2,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "A",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "InternalMed_Harrison:017561",
+            "Pharmacology_Katzung:001240",
+            "InternalMed_Harrison:013811",
+            "Obstentrics_Williams:005407",
+            "Physiology_Levy:001559",
+            "Obstentrics_Williams:001046",
+            "Pharmacology_Katzung:001243",
+            "InternalMed_Harrison:013812",
+            "InternalMed_Harrison:012688",
+            "Pharmacology_Katzung:000870"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passages support ETA-mediated vasoconstriction and implicate endothelin-1 in pulmonary arterial hypertension, but they do not establish that this process alone produces the disease state as the output-state link implies.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          },
+          {
+            "action": "remove_element",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The input-state link implies that endothelin receptor antagonism takes the pulmonary arterial circulation out of pulmonary arterial hypertension, whereas the passages support treatment benefit, not resolution of the disease.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 2,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "right heart catheterization was performed, which confirmed the suspected diagnosis of pulmonary artery hypertension",
+              "sentence": "Right heart catheterization confirmed pulmonary arterial hypertension in this patient with systemic sclerosis and exertional dyspnea."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:013811"
+              ],
+              "question_quote": null,
+              "sentence": "Bosentan is a nonselective endothelin receptor antagonist that blocks endothelin-1 binding to both ETA and ETB receptors."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:013811"
+              ],
+              "question_quote": null,
+              "sentence": "Blocking ETA receptors on pulmonary arterial smooth muscle opposes endothelin-mediated vasoconstriction, and bosentan has been shown to lower pulmonary vascular resistance."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pharmacology_Katzung:001243"
+              ],
+              "question_quote": null,
+              "sentence": "Sildenafil is a PDE5 inhibitor and nifedipine is a calcium channel blocker; neither is in the same drug class as bosentan."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p2",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Bosentan",
+                "passage_ids": [],
+                "question_quote": "bosentan"
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Pulmonary arterial circulation",
+                "passage_ids": [
+                  "InternalMed_Harrison:013811"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Endothelin-1",
+                "passage_ids": [
+                  "Physiology_Levy:001559"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "ETA-mediated pulmonary vasoconstriction",
+                "passage_ids": [
+                  "InternalMed_Harrison:013811"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Endothelin receptor antagonism at ETA and ETB",
+                "passage_ids": [
+                  "InternalMed_Harrison:013811"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:013811"
+                ],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:013811",
+                  "Pharmacology_Katzung:001240"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "InternalMed_Harrison:017561",
+                  "InternalMed_Harrison:013811"
+                ],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "InternalMed_Harrison:013811"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:013811"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Pulmonary arterial hypertension",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "confirmed the suspected diagnosis of pulmonary artery hypertension"
+              },
+              {
+                "grounding": "passages",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Reduced pulmonary vascular resistance",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "InternalMed_Harrison:013811"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "o1",
+              "r4",
+              "p2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Bosentan",
+            "question_quote": "bosentan"
+          },
+          {
+            "id": "s1",
+            "label": "Pulmonary arterial hypertension",
+            "question_quote": "confirmed the suspected diagnosis of pulmonary artery hypertension"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "A",
+        "findings": [
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "Pharmacology_Katzung:001243"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The increased pulmonary vascular resistance state is marked ungrounded even though the Katzung passage identifies elevated pulmonary vascular resistance as a treatment target in pulmonary arterial hypertension.",
+            "source": "verifier",
+            "target_id": "s3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "right heart catheterization was performed, which confirmed the suspected diagnosis of pulmonary artery hypertension",
+              "sentence": "Right heart catheterization confirmed pulmonary arterial hypertension in this patient with systemic sclerosis and exertional dyspnea."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:013811"
+              ],
+              "question_quote": null,
+              "sentence": "Bosentan is a nonselective endothelin receptor antagonist that blocks endothelin-1 binding to both ETA and ETB receptors."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:013811"
+              ],
+              "question_quote": null,
+              "sentence": "Blocking ETA receptors on pulmonary arterial smooth muscle opposes endothelin-mediated vasoconstriction, and bosentan has been shown to lower pulmonary vascular resistance."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pharmacology_Katzung:001243"
+              ],
+              "question_quote": null,
+              "sentence": "Sildenafil is a PDE5 inhibitor and nifedipine is a calcium channel blocker; neither is in the same drug class as bosentan."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p2",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Bosentan",
+                "passage_ids": [],
+                "question_quote": "bosentan"
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Pulmonary arterial circulation",
+                "passage_ids": [
+                  "InternalMed_Harrison:013811"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Endothelin-1",
+                "passage_ids": [
+                  "Physiology_Levy:001559"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "ETA-mediated pulmonary vasoconstriction",
+                "passage_ids": [
+                  "InternalMed_Harrison:013811"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Endothelin receptor antagonism at ETA and ETB",
+                "passage_ids": [
+                  "InternalMed_Harrison:013811"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:013811"
+                ],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "InternalMed_Harrison:013811"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:013811"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Pulmonary arterial hypertension",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "confirmed the suspected diagnosis of pulmonary artery hypertension"
+              },
+              {
+                "grounding": "passages",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Reduced pulmonary vascular resistance",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "InternalMed_Harrison:013811"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Increased pulmonary vascular resistance",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "o1",
+              "r4",
+              "p2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Bosentan",
+            "question_quote": "bosentan"
+          },
+          {
+            "id": "s1",
+            "label": "Pulmonary arterial hypertension",
+            "question_quote": "confirmed the suspected diagnosis of pulmonary artery hypertension"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": true,
+        "answer": "A",
+        "findings": [],
+        "n_findings": 0,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "right heart catheterization was performed, which confirmed the suspected diagnosis of pulmonary artery hypertension",
+              "sentence": "Right heart catheterization confirmed pulmonary arterial hypertension in this patient with systemic sclerosis and exertional dyspnea."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:013811"
+              ],
+              "question_quote": null,
+              "sentence": "Bosentan is a nonselective endothelin receptor antagonist that blocks endothelin-1 binding to both ETA and ETB receptors."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:013811"
+              ],
+              "question_quote": null,
+              "sentence": "Blocking ETA receptors on pulmonary arterial smooth muscle opposes endothelin-mediated vasoconstriction, and bosentan has been shown to lower pulmonary vascular resistance."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pharmacology_Katzung:001243"
+              ],
+              "question_quote": null,
+              "sentence": "Sildenafil is a PDE5 inhibitor and nifedipine is a calcium channel blocker; neither is in the same drug class as bosentan."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p2",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Bosentan",
+                "passage_ids": [],
+                "question_quote": "bosentan"
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Pulmonary arterial circulation",
+                "passage_ids": [
+                  "InternalMed_Harrison:013811"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Endothelin-1",
+                "passage_ids": [
+                  "Physiology_Levy:001559"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "ETA-mediated pulmonary vasoconstriction",
+                "passage_ids": [
+                  "InternalMed_Harrison:013811"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Endothelin receptor antagonism at ETA and ETB",
+                "passage_ids": [
+                  "InternalMed_Harrison:013811"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:013811"
+                ],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "InternalMed_Harrison:013811"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:013811"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Pulmonary arterial hypertension",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "confirmed the suspected diagnosis of pulmonary artery hypertension"
+              },
+              {
+                "grounding": "passages",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Reduced pulmonary vascular resistance",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "InternalMed_Harrison:013811"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Increased pulmonary vascular resistance",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "Pharmacology_Katzung:001243"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "o1",
+              "r4",
+              "p2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Bosentan",
+            "question_quote": "bosentan"
+          },
+          {
+            "id": "s1",
+            "label": "Pulmonary arterial hypertension",
+            "question_quote": "confirmed the suspected diagnosis of pulmonary artery hypertension"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 2,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "accepted"
+  },
+  "invalid_reason": null,
+  "n_calls": 7,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "right heart catheterization was performed, which confirmed the suspected diagnosis of pulmonary artery hypertension",
+        "sentence": "Right heart catheterization confirmed pulmonary arterial hypertension in this patient with systemic sclerosis and exertional dyspnea."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:013811"
+        ],
+        "question_quote": null,
+        "sentence": "Bosentan is a nonselective endothelin receptor antagonist that blocks endothelin-1 binding to both ETA and ETB receptors."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:013811"
+        ],
+        "question_quote": null,
+        "sentence": "Blocking ETA receptors on pulmonary arterial smooth muscle opposes endothelin-mediated vasoconstriction, and bosentan has been shown to lower pulmonary vascular resistance."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pharmacology_Katzung:001243"
+        ],
+        "question_quote": null,
+        "sentence": "Sildenafil is a PDE5 inhibitor and nifedipine is a calcium channel blocker; neither is in the same drug class as bosentan."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p2",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Bosentan",
+          "passage_ids": [],
+          "question_quote": "bosentan"
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Pulmonary arterial circulation",
+          "passage_ids": [
+            "InternalMed_Harrison:013811"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Endothelin-1",
+          "passage_ids": [
+            "Physiology_Levy:001559"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "ETA-mediated pulmonary vasoconstriction",
+          "passage_ids": [
+            "InternalMed_Harrison:013811"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Endothelin receptor antagonism at ETA and ETB",
+          "passage_ids": [
+            "InternalMed_Harrison:013811"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:013811"
+          ],
+          "question_quote": null,
+          "source_id": "o3",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "InternalMed_Harrison:013811"
+          ],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p2",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "InternalMed_Harrison:013811"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Pulmonary arterial hypertension",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "confirmed the suspected diagnosis of pulmonary artery hypertension"
+        },
+        {
+          "grounding": "passages",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "Reduced pulmonary vascular resistance",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "InternalMed_Harrison:013811"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Increased pulmonary vascular resistance",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "Pharmacology_Katzung:001243"
+          ],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "o1",
+        "r4",
+        "p2"
+      ]
+    }
+  },
+  "question_id": "mq_70fe2d3233a492d6ed93359bfbda00d1e751c47277e0975b291d3e9de231490e",
+  "run_id": "20261221T163148Z_C3_test_ext_37ce6e18",
+  "validity": "valid"
+}

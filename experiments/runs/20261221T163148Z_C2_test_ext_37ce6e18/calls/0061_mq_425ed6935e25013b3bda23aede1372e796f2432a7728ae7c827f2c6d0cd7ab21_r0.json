@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 61,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 31.763,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_425ed6935e25013b3bda23aede1372e796f2432a7728ae7c827f2c6d0cd7ab21",
+  "raw_text": "{\n  \"answer\": \"A\",\n  \"explanation\": [\n    {\n      \"sentence\": \"Abrupt dyspnea, pleuritic chest pain, and hypoxemia suggest acute pulmonary embolism, although the positive D-dimer does not confirm it.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"The key management finding is that he had a hemorrhagic stroke two weeks ago.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"2 weeks ago for a hemorrhagic stroke\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"That recent intracranial bleed makes therapeutic anticoagulation with heparin, fondaparinux, or warfarin unsafe in this case because of the risk of rebleeding.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"If acute venous thromboembolism is confirmed, a Greenfield inferior vena cava filter is the best listed option because it can intercept further emboli without systemic anticoagulation.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Surgery_Schwartz:004397\"]\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Intracranial bleeding site\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Oxygen saturation\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"oxygen saturation is at 87%\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Risk of further pulmonary emboli\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Surgery_Schwartz:004397\", \"InternalMed_Harrison:006480\"]\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Greenfield inferior vena cava filter\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Surgery_Schwartz:004397\"]\n      },\n      {\n        \"id\": \"o5\",\n        \"label\": \"Suspected lower-extremity venous thrombus\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Intracranial rebleeding\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Therapeutic systemic anticoagulation\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:006480\"]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Mechanical interception of venous emboli in the inferior vena cava\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Surgery_Schwartz:004397\"]\n      },\n      {\n        \"id\": \"p4\",\n        \"label\": \"Suspected pulmonary embolization with impaired gas exchange\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Recently treated after hemorrhagic stroke\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"2 weeks ago for a hemorrhagic stroke which was promptly treated\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Low at 87%\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"oxygen saturation is at 87%\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s3\",\n        \"label\": \"Reduced\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Surgery_Schwartz:004397\", \"InternalMed_Harrison:006480\"]\n      },\n      {\n        \"id\": \"s4\",\n        \"label\": \"Bleeding again\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s5\",\n        \"label\": \"Located in a lower-extremity vein\",\n        \"owner_object_id\": \"o5\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s6\",\n        \"label\": \"Embolized to the pulmonary circulation\",\n        \"owner_object_id\": \"o5\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"input_state\",\n        \"source_id\": \"s1\",\n        \"target_id\": \"p1\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s4\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"p1\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:006480\"]\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"s3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Surgery_Schwartz:004397\"]\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o4\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Surgery_Schwartz:004397\"]\n      },\n      {\n        \"id\": \"r7\",\n        \"type\": \"input_state\",\n        \"source_id\": \"s5\",\n        \"target_id\": \"p4\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r8\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p4\",\n        \"target_id\": \"s6\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r9\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p4\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"answer_element_id\": \"o4\",\n    \"support_path\": [\"s1\", \"r1\", \"p1\", \"r3\", \"p2\", \"r4\", \"s3\", \"r5\", \"p3\", \"r6\", \"o4\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "bce76b715de10c1cfc45f038219d8f960a52930b5231013e0cf905d022b172e9"
+  },
+  "response_id": "resp_0593ea0f8b68e6d7016b2958eb25bc87d0bc5a822ea35c1cbc",
+  "round": 0,
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 31.763,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 6534,
+    "output_tokens": 2459,
+    "reasoning_tokens": 546
+  }
+}

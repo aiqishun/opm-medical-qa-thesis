@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 26,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 12.758,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_d5819cff5d6a85ae44470ba4a4618172476f606fd8f5c89df37d94e218792e8a",
+  "raw_text": "{\n  \"answer\": \"C\",\n  \"explanation\": [\n    {\n      \"sentence\": \"The patient has a three-year history of gastritis.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"a 3-year history of gastritis\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Even at antiplatelet doses, aspirin can cause gastric irritation and ulceration, and it can increase the risk of gastrointestinal bleeding.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Pharmacology_Katzung:002672\", \"InternalMed_Harrison:020671\"]\n    },\n    {\n      \"sentence\": \"Gastritis is therefore the best answer among the listed options, although a remote history of gastritis without active bleeding is not itself an absolute contraindication.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"ECG changes, hypercholesterolemia, and an elevated pulse rate are not contraindications to aspirin.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Gastric mucosa\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Low-dose aspirin\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"low-dose aspirin\",\n        \"passage_ids\": []\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Chronic gastritis\",\n        \"grounding\": \"question\",\n        \"question_quote\": \"a 3-year history of gastritis\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Aspirin-related aggravation of gastric mucosal injury\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"History of chronic inflammation\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"a 3-year history of gastritis\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Potentially further injured or ulcerated\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:020671\", \"Pharmacology_Katzung:002672\"]\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"input_state\",\n        \"source_id\": \"s1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o2\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:020671\", \"Pharmacology_Katzung:002672\"]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:020671\", \"Pharmacology_Katzung:002672\"]\n      }\n    ],\n    \"answer_element_id\": \"p1\",\n    \"support_path\": [\"s1\", \"r1\", \"p1\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "5982f7ebc756d2ab4e1973da5d30043e0f6c4d0a3e5b940130566f4f7ee4894e"
+  },
+  "response_id": "resp_05e654c60b1ab26c016b29252e5a4487d0803d64b9b02a73dd",
+  "round": 0,
+  "run_id": "20261221T130117Z_C2_test_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 12.758,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 6102,
+    "output_tokens": 1049,
+    "reasoning_tokens": 59
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 17,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 23.445,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_9c73874479baa5a53461d21fd3e16ed136b8f235d7d1e72a2ff4007c97f71f9e",
+  "raw_text": "{\n  \"answer\": \"B\",\n  \"explanation\": [\n    {\n      \"sentence\": \"The boy has a harsh pansystolic murmur at the left sternal border in the second to third intercostal spaces.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"a localized harsh pansystolic murmur is heard over the left sternal border at the level of the 2nd–3rd intercostal space\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Left-to-right flow through a ventricular septal defect (VSD) can produce a holosystolic murmur along the left sternal border.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:002031\"]\n    },\n    {\n      \"sentence\": \"The unusually high location of the murmur favors an outlet (supracristal) VSD, which arises from abnormal development of the infundibular septum.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"The endocardial cushions instead contribute to the inlet septum.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Pediatrics_Nelson:002014\"]\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Infundibular septum\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Outlet ventricular septum\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:002014\"]\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Cardiac murmur\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"a localized harsh pansystolic murmur\",\n        \"passage_ids\": []\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Infundibular septal maldevelopment\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Systolic left-to-right flow across the ventricular septal defect\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:002031\", \"Pathoma_Husain:000111\"]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Squatting\",\n        \"grounding\": \"question\",\n        \"question_quote\": \"the patient is asked to squat\",\n        \"passage_ids\": []\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Outlet septal defect\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:002014\"]\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Harsh and pansystolic at the left sternal border in the second to third intercostal spaces\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"a localized harsh pansystolic murmur is heard over the left sternal border at the level of the 2nd–3rd intercostal space\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s3\",\n        \"label\": \"Louder on squatting\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"The murmur becomes louder when the patient is asked to squat.\",\n        \"passage_ids\": []\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"effect\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"o1\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o2\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:002014\", \"Pathoma_Husain:000111\"]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"input_state\",\n        \"source_id\": \"s2\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"question\",\n        \"question_quote\": \"The murmur becomes louder when the patient is asked to squat.\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r7\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"s3\",\n        \"grounding\": \"question\",\n        \"question_quote\": \"The murmur becomes louder when the patient is asked to squat.\",\n        \"passage_ids\": []\n      }\n    ],\n    \"answer_element_id\": \"o1\",\n    \"support_path\": [\"s2\", \"r5\", \"p2\", \"r4\", \"p1\", \"r1\", \"o1\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "d518a04f6f714746fa5af5621b51f278d91955330830cb2d9dadad5f12ea2715"
+  },
+  "response_id": "resp_0998f14a533ef7a4016b292478714887d09ee45fadd315c49f",
+  "round": 0,
+  "run_id": "20261221T130117Z_C2_test_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 23.445,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 6433,
+    "output_tokens": 1779,
+    "reasoning_tokens": 314
+  }
+}

@@ -1,0 +1,303 @@
+{
+  "answer": "A",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a mid-systolic click and a grade 3/6, late-systolic, crescendo murmur that is best heard at the cardiac apex",
+        "sentence": "Auscultation reveals a midsystolic click and a late-systolic crescendo murmur best heard at the apex."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "After the patient stands up suddenly, the click is heard during early systole and the intensity of the murmur increases.",
+        "sentence": "On sudden standing, the click moves into early systole and the murmur becomes louder."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:002043",
+          "InternalMed_Harrison:012121",
+          "InternalMed_Harrison:012921"
+        ],
+        "question_quote": null,
+        "sentence": "This pattern is characteristic of mitral valve prolapse: standing reduces left ventricular filling, so the leaflets prolapse earlier and the regurgitant murmur becomes louder."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Dermatan sulfate accumulation is part of myxomatous degeneration, which makes the mitral leaflets redundant and prone to prolapse."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:002033",
+          "Pediatrics_Nelson:001990"
+        ],
+        "question_quote": null,
+        "sentence": "A congenitally bicuspid aortic valve instead produces an early ejection click, whereas a ventricular septal defect typically produces a holosystolic murmur."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p1",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Mitral leaflets",
+          "passage_ids": [
+            "InternalMed_Harrison:012921"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": true,
+          "label": "Systolic click and apical murmur",
+          "passage_ids": [],
+          "question_quote": "a mid-systolic click and a grade 3/6, late-systolic, crescendo murmur that is best heard at the cardiac apex"
+        },
+        {
+          "grounding": "passages",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Left ventricular filling",
+          "passage_ids": [
+            "InternalMed_Harrison:012121"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Dermatan sulfate deposition in mitral leaflets",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Systolic mitral leaflet prolapse",
+          "passage_ids": [
+            "InternalMed_Harrison:012921"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Preload reduction on standing",
+          "passage_ids": [
+            "InternalMed_Harrison:002043",
+            "InternalMed_Harrison:012121"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p4",
+          "label": "Earlier mitral leaflet prolapse at lower ventricular volume",
+          "passage_ids": [
+            "InternalMed_Harrison:002043",
+            "InternalMed_Harrison:012121"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:012921"
+          ],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p2",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:012921"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "InternalMed_Harrison:002043",
+            "InternalMed_Harrison:012121"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "InternalMed_Harrison:002043",
+            "InternalMed_Harrison:012121"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "p4",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r6",
+          "passage_ids": [
+            "InternalMed_Harrison:002043",
+            "InternalMed_Harrison:012921"
+          ],
+          "question_quote": null,
+          "source_id": "s2",
+          "target_id": "p4",
+          "type": "input_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r7",
+          "passage_ids": [
+            "InternalMed_Harrison:002043"
+          ],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r8",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "none",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Myxomatous and redundant",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Midsystolic click with late-systolic apical crescendo murmur",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "a mid-systolic click and a grade 3/6, late-systolic, crescendo murmur that is best heard at the cardiac apex"
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Click moves earlier and murmur becomes louder on standing",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "After the patient stands up suddenly, the click is heard during early systole and the intensity of the murmur increases."
+        },
+        {
+          "grounding": "passages",
+          "id": "s4",
+          "is_question_finding": false,
+          "label": "Reduced after standing",
+          "owner_object_id": "o3",
+          "passage_ids": [
+            "InternalMed_Harrison:002043",
+            "InternalMed_Harrison:012121"
+          ],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s3",
+        "r7",
+        "p4",
+        "r6",
+        "s2",
+        "r3",
+        "p2",
+        "r8",
+        "p1"
+      ]
+    }
+  },
+  "question_id": "mq_7668af029964e3513f5cf2ddce6c0cbba624303813a2dfd57bea2f76fd2f80ac",
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "validity": "valid"
+}

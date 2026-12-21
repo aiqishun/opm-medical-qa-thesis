@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 67,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 22.009,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_38f1c60d8413995d7d8d71a6c21a1af8442f8bce6d8b143a32001d1039204036",
+  "raw_text": "{\n  \"answer\": \"C\",\n  \"explanation\": [\n    {\n      \"sentence\": \"She has jugular venous distention, pitting edema, and bibasilar crackles, with impaired diastolic filling despite an ejection fraction of 55%.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"reduced diastolic filling, and an ejection fraction of 55%\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"The key clue to cardiac amyloidosis is the mismatch between thickened ventricular walls on echocardiography and low QRS voltage on ECG.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:013046\"]\n    },\n    {\n      \"sentence\": \"Amyloid deposition stiffens the ventricular walls, restricting diastolic filling and raising filling pressures enough to cause congestion despite relatively preserved systolic function.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Pathology_Robbins:001534\", \"InternalMed_Harrison:013042\"]\n    },\n    {\n      \"sentence\": \"Multiple myeloma is the best answer because it can cause systemic immunoglobulin light-chain (AL) amyloidosis with cardiac involvement.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Pathology_Robbins:001534\"]\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Multiple myeloma\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001534\"]\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Ventricular myocardium\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001534\"]\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"QRS voltage\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"low-voltage QRS complexes\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Ventricular diastolic filling\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"reduced diastolic filling\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o5\",\n        \"label\": \"Peripheral pitting edema\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"pitting edema below the knees\",\n        \"passage_ids\": []\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Monoclonal light-chain production\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Myocardial AL amyloid deposition\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001534\"]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Restriction of ventricular filling\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001534\"]\n      },\n      {\n        \"id\": \"p4\",\n        \"label\": \"Venous congestion from elevated filling pressures\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013042\"]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Symmetrically thickened left ventricular walls\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"symmetrical left ventricular hypertrophy\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Low\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"low-voltage QRS complexes\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s3\",\n        \"label\": \"Reduced\",\n        \"owner_object_id\": \"o4\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"reduced diastolic filling\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s4\",\n        \"label\": \"Reduced compliance\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001534\"]\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"exhibition\",\n        \"source_id\": \"o1\",\n        \"target_id\": \"p1\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001534\"]\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013046\"]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013046\"]\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s4\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001534\"]\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001534\"]\n      },\n      {\n        \"id\": \"r7\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"s3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001534\"]\n      },\n      {\n        \"id\": \"r8\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"p4\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013042\"]\n      },\n      {\n        \"id\": \"r9\",\n        \"type\": \"result\",\n        \"source_id\": \"p4\",\n        \"target_id\": \"o5\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013042\"]\n      }\n    ],\n    \"answer_element_id\": \"o1\",\n    \"support_path\": [\"s2\", \"r4\", \"p2\", \"r2\", \"p1\", \"r1\", \"o1\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "921f85d879a30a375dc871ab24ae03574141750fd6cb12eb86137d006129db33"
+  },
+  "response_id": "resp_0007befaa9257566016b2959797c2c87d0b679146846ac3056",
+  "round": 0,
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 22.009,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 6581,
+    "output_tokens": 1925,
+    "reasoning_tokens": 100
+  }
+}

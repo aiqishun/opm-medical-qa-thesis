@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 25,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 17.284,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_d138f56a33d18d0341318ca7e2f1db87181b74d3d7befb631c487207f5e6b022",
+  "raw_text": "{\n  \"answer\": \"D\",\n  \"explanation\": [\n    {\n      \"sentence\": \"The boy had a recent sore throat and now has pink rings on his torso and inner limbs and a holosystolic murmur at the apex.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"Cardiac exam is significant for a holosystolic murmur heard best over the apex of the heart.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"The rash is consistent with erythema marginatum, and the apical holosystolic murmur suggests mitral regurgitation.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Erythema marginatum and carditis after pharyngitis point to acute rheumatic fever, a delayed immune response to group A streptococcal infection.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Pediatrics_Nelson:002047\", \"InternalMed_Harrison:017478\"]\n    },\n    {\n      \"sentence\": \"The characteristic lesion of acute rheumatic carditis is the Aschoff body, which contains central necrosis surrounded by inflammatory cells, including activated macrophages.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Pathology_Robbins:001511\"]\n    },\n    {\n      \"sentence\": \"Aschoff bodies are granulomatous lesions that can contain multinucleated giant cells, making D the best answer.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Sore throat\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"a recent sore throat\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Pink annular rash on the torso and inner limbs\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"pink rings present on the torso and inner surfaces of the limbs\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Apical holosystolic murmur\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"a holosystolic murmur heard best over the apex of the heart\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Aschoff granulomas with giant cells\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Group A streptococcal pharyngitis\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:002047\"]\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Poststreptococcal autoimmune inflammation\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:017472\"]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Acute rheumatic carditis\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001511\"]\n      },\n      {\n        \"id\": \"p4\",\n        \"label\": \"Systolic mitral regurgitant flow\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001511\"]\n      }\n    ],\n    \"states\": [],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"result\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"o1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:017478\"]\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:002047\"]\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"result\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"o2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001508\"]\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"p4\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001511\"]\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"result\",\n        \"source_id\": \"p4\",\n        \"target_id\": \"o3\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r7\",\n        \"type\": \"result\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"o4\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"answer_element_id\": \"o4\",\n    \"support_path\": [\"o3\", \"r6\", \"p4\", \"r5\", \"p3\", \"r7\", \"o4\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "8bb2a15c4a07958e959e1049a93e37cea3988b7d43033c995786643548d7e0db"
+  },
+  "response_id": "resp_081eac80bad53506016b29251d0d3087d0abbf469c46039959",
+  "round": 0,
+  "run_id": "20261221T130117Z_C2_test_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 17.284,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 6165,
+    "output_tokens": 1494,
+    "reasoning_tokens": 83
+  }
+}

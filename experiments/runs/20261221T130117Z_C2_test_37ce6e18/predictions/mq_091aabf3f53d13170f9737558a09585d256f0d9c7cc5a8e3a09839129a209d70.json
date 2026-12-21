@@ -1,0 +1,292 @@
+{
+  "answer": "C",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "Examination of the lower extremities shows bilateral pitting pedal and ankle edema.",
+        "sentence": "The patient has bilateral pitting pedal and ankle edema, exertional dyspnea, and a history of sleep apnea."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Right bundle branch block delays pulmonic valve closure, explaining the wide S2 split that still varies with respiration."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Sleep apnea can contribute to pulmonary hypertension, and the combination of exertional dyspnea and symmetric pedal edema suggests right-sided heart failure."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:011953",
+          "InternalMed_Harrison:001996"
+        ],
+        "question_quote": null,
+        "sentence": "Right-sided heart failure raises systemic venous pressure and thus capillary hydrostatic pressure, driving fluid into the leg interstitium."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:013825",
+          "InternalMed_Harrison:002014"
+        ],
+        "question_quote": null,
+        "sentence": "Localized venous or lymphatic obstruction more often causes asymmetric swelling, whereas edema from low plasma oncotic pressure is typically generalized."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "s1",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Sleep apnea",
+          "passage_ids": [],
+          "question_quote": "She has a history of sleep apnea."
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Lower-extremity capillary hydrostatic pressure",
+          "passage_ids": [
+            "InternalMed_Harrison:001996"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Pedal and ankle interstitium",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": true,
+          "label": "Right bundle branch block",
+          "passage_ids": [],
+          "question_quote": "right bundle branch block"
+        },
+        {
+          "grounding": "question",
+          "id": "o5",
+          "is_question_finding": false,
+          "label": "Second heart sound",
+          "passage_ids": [],
+          "question_quote": "S2"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Development of pulmonary hypertension and right ventricular pressure overload",
+          "passage_ids": [
+            "InternalMed_Harrison:013790",
+            "Pediatrics_Nelson:001945"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Right ventricular pump dysfunction with systemic venous congestion",
+          "passage_ids": [
+            "InternalMed_Harrison:013790",
+            "InternalMed_Harrison:011953"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Excess capillary fluid filtration into the leg interstitium",
+          "passage_ids": [
+            "InternalMed_Harrison:001996"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p4",
+          "label": "Delayed right ventricular activation and pulmonic valve closure",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:013790",
+            "Pediatrics_Nelson:001945"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:011953",
+            "InternalMed_Harrison:001996"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "InternalMed_Harrison:011953",
+            "InternalMed_Harrison:001996"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "InternalMed_Harrison:001996",
+            "Surgery_Schwartz:004444"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o4",
+          "target_id": "p4",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "s3",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Increased capillary hydrostatic pressure",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "InternalMed_Harrison:001996"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Bilateral pitting pedal and ankle edema",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "bilateral pitting pedal and ankle edema"
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Widely split with respiratory variation",
+          "owner_object_id": "o5",
+          "passage_ids": [],
+          "question_quote": "a widely split S2 that varies with respiration"
+        }
+      ],
+      "support_path": [
+        "s2",
+        "r5",
+        "p3",
+        "r4",
+        "p2",
+        "r3",
+        "s1"
+      ]
+    }
+  },
+  "question_id": "mq_091aabf3f53d13170f9737558a09585d256f0d9c7cc5a8e3a09839129a209d70",
+  "run_id": "20261221T130117Z_C2_test_37ce6e18",
+  "validity": "valid"
+}

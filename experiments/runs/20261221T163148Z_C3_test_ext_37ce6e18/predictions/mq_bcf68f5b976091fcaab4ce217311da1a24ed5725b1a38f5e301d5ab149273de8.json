@@ -1,0 +1,1271 @@
+{
+  "answer": "C",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 2,
+    "last_round": 2,
+    "repair_rounds_used": 2,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "C",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "First_Aid_Step1:000203",
+            "Pharmacology_Katzung:000809",
+            "Pharmacology_Katzung:000799",
+            "InternalMed_Harrison:012493",
+            "First_Aid_Step1:000202",
+            "Pharmacology_Katzung:000812",
+            "First_Aid_Step1:000201"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "reattach_state",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Atrial fibrillation changes cardiac electrical activity, whereas the ECG records the resulting pattern rather than being changed by the arrhythmia itself.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:013067"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The rapid ventricular response associated with atrial fibrillation is described in the supplied passage but is left uncited.",
+            "source": "verifier",
+            "target_id": "p1",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "First_Aid_Step1:000203"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The answer state is left uncited even though the supplied passage lists edema as an adverse effect of verapamil and diltiazem.",
+            "source": "verifier",
+            "target_id": "s4",
+            "target_known": true
+          }
+        ],
+        "n_findings": 3,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "irregularly spaced QRS complexes with no distinct P waves",
+              "sentence": "The ECG shows irregularly spaced QRS complexes without distinct P waves."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "This pattern, together with a pulse of 136/min, indicates atrial fibrillation with a rapid ventricular response."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pharmacology_Katzung:000799",
+                "Pharmacology_Katzung:000809"
+              ],
+              "question_quote": null,
+              "sentence": "Blocking voltage-dependent calcium entry while slowing AV nodal conduction identifies a nondihydropyridine calcium channel blocker such as verapamil or diltiazem."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step1:000203"
+              ],
+              "question_quote": null,
+              "sentence": "Edema is a recognized adverse effect of both drugs."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Preferential dilation of precapillary arterioles raises capillary hydrostatic pressure, promoting fluid accumulation in peripheral tissues."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Gingival hyperplasia can also occur with calcium channel blockers, but peripheral edema is the more typical adverse effect."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s4",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Administered AV nodal–slowing calcium entry blocker",
+                "passage_ids": [],
+                "question_quote": "a drug that slows atrioventricular node conduction velocity and prevents voltage-dependent calcium entry into myocytes"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "ECG",
+                "passage_ids": [],
+                "question_quote": "ECG"
+              },
+              {
+                "grounding": "none",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Ventricular rate",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Peripheral interstitial tissues",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Atrial fibrillation with rapid ventricular activation",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "AV nodal slowing by calcium channel blockade",
+                "passage_ids": [
+                  "Pharmacology_Katzung:000799",
+                  "Pharmacology_Katzung:000809"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Precapillary arteriolar dilation",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Increased capillary fluid filtration into peripheral tissues",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "Pharmacology_Katzung:000809"
+                ],
+                "question_quote": null,
+                "source_id": "s2",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "question",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": "a drug that slows atrioventricular node conduction velocity and prevents voltage-dependent calcium entry into myocytes",
+                "source_id": "o1",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "Pharmacology_Katzung:000809"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s4",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Irregularly spaced QRS complexes without distinct P waves",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "irregularly spaced QRS complexes with no distinct P waves"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Rapid ventricular rate reflected by pulse of 136/min",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "Her pulse is 136/min"
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Slower ventricular rate",
+                "owner_object_id": "o3",
+                "passage_ids": [
+                  "Pharmacology_Katzung:000809"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Peripheral edema",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "o1",
+              "r6",
+              "p3",
+              "r7",
+              "p4",
+              "r8",
+              "s4"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Administered AV nodal–slowing calcium entry blocker",
+            "question_quote": "a drug that slows atrioventricular node conduction velocity and prevents voltage-dependent calcium entry into myocytes"
+          },
+          {
+            "id": "s1",
+            "label": "Irregularly spaced QRS complexes without distinct P waves",
+            "question_quote": "irregularly spaced QRS complexes with no distinct P waves"
+          },
+          {
+            "id": "s2",
+            "label": "Rapid ventricular rate reflected by pulse of 136/min",
+            "question_quote": "Her pulse is 136/min"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "C",
+        "findings": [
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:013067"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The link between atrial fibrillation and a rapid ventricular response is uncited even though the Harrison passage describes that association.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "irregularly spaced QRS complexes with no distinct P waves",
+              "sentence": "The ECG shows irregularly spaced QRS complexes without distinct P waves."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "This pattern, together with a pulse of 136/min, indicates atrial fibrillation with a rapid ventricular response."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pharmacology_Katzung:000799",
+                "Pharmacology_Katzung:000809"
+              ],
+              "question_quote": null,
+              "sentence": "Blocking voltage-dependent calcium entry while slowing AV nodal conduction identifies a nondihydropyridine calcium channel blocker such as verapamil or diltiazem."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step1:000203"
+              ],
+              "question_quote": null,
+              "sentence": "Edema is a recognized adverse effect of both drugs."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Preferential dilation of precapillary arterioles raises capillary hydrostatic pressure, promoting fluid accumulation in peripheral tissues."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Gingival hyperplasia can also occur with calcium channel blockers, but peripheral edema is the more typical adverse effect."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s4",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Administered AV nodal–slowing calcium entry blocker",
+                "passage_ids": [],
+                "question_quote": "a drug that slows atrioventricular node conduction velocity and prevents voltage-dependent calcium entry into myocytes"
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Cardiac electrical activity",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Ventricular rate",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Peripheral interstitial tissues",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Atrial fibrillation with rapid ventricular activation",
+                "passage_ids": [
+                  "InternalMed_Harrison:013067"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "AV nodal slowing by calcium channel blockade",
+                "passage_ids": [
+                  "Pharmacology_Katzung:000799",
+                  "Pharmacology_Katzung:000809"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Precapillary arteriolar dilation",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Increased capillary fluid filtration into peripheral tissues",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "Pharmacology_Katzung:000809"
+                ],
+                "question_quote": null,
+                "source_id": "s2",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "question",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": "a drug that slows atrioventricular node conduction velocity and prevents voltage-dependent calcium entry into myocytes",
+                "source_id": "o1",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "Pharmacology_Katzung:000809"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s4",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Irregularly spaced QRS complexes without distinct P waves",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "irregularly spaced QRS complexes with no distinct P waves"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Rapid ventricular rate reflected by pulse of 136/min",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "Her pulse is 136/min"
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Slower ventricular rate",
+                "owner_object_id": "o3",
+                "passage_ids": [
+                  "Pharmacology_Katzung:000809"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Peripheral edema",
+                "owner_object_id": "o4",
+                "passage_ids": [
+                  "First_Aid_Step1:000203"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "o1",
+              "r6",
+              "p3",
+              "r7",
+              "p4",
+              "r8",
+              "s4"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Administered AV nodal–slowing calcium entry blocker",
+            "question_quote": "a drug that slows atrioventricular node conduction velocity and prevents voltage-dependent calcium entry into myocytes"
+          },
+          {
+            "id": "s1",
+            "label": "Irregularly spaced QRS complexes without distinct P waves",
+            "question_quote": "irregularly spaced QRS complexes with no distinct P waves"
+          },
+          {
+            "id": "s2",
+            "label": "Rapid ventricular rate reflected by pulse of 136/min",
+            "question_quote": "Her pulse is 136/min"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": true,
+        "answer": "C",
+        "findings": [],
+        "n_findings": 0,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "irregularly spaced QRS complexes with no distinct P waves",
+              "sentence": "The ECG shows irregularly spaced QRS complexes without distinct P waves."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "This pattern, together with a pulse of 136/min, indicates atrial fibrillation with a rapid ventricular response."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pharmacology_Katzung:000799",
+                "Pharmacology_Katzung:000809"
+              ],
+              "question_quote": null,
+              "sentence": "Blocking voltage-dependent calcium entry while slowing AV nodal conduction identifies a nondihydropyridine calcium channel blocker such as verapamil or diltiazem."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step1:000203"
+              ],
+              "question_quote": null,
+              "sentence": "Edema is a recognized adverse effect of both drugs."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Preferential dilation of precapillary arterioles raises capillary hydrostatic pressure, promoting fluid accumulation in peripheral tissues."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Gingival hyperplasia can also occur with calcium channel blockers, but peripheral edema is the more typical adverse effect."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s4",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Administered AV nodal–slowing calcium entry blocker",
+                "passage_ids": [],
+                "question_quote": "a drug that slows atrioventricular node conduction velocity and prevents voltage-dependent calcium entry into myocytes"
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Cardiac electrical activity",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Ventricular rate",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Peripheral interstitial tissues",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Atrial fibrillation with rapid ventricular activation",
+                "passage_ids": [
+                  "InternalMed_Harrison:013067"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "AV nodal slowing by calcium channel blockade",
+                "passage_ids": [
+                  "Pharmacology_Katzung:000799",
+                  "Pharmacology_Katzung:000809"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Precapillary arteriolar dilation",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Increased capillary fluid filtration into peripheral tissues",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:013067"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "Pharmacology_Katzung:000809"
+                ],
+                "question_quote": null,
+                "source_id": "s2",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "question",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": "a drug that slows atrioventricular node conduction velocity and prevents voltage-dependent calcium entry into myocytes",
+                "source_id": "o1",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "Pharmacology_Katzung:000809"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s4",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Irregularly spaced QRS complexes without distinct P waves",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "irregularly spaced QRS complexes with no distinct P waves"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Rapid ventricular rate reflected by pulse of 136/min",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "Her pulse is 136/min"
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Slower ventricular rate",
+                "owner_object_id": "o3",
+                "passage_ids": [
+                  "Pharmacology_Katzung:000809"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Peripheral edema",
+                "owner_object_id": "o4",
+                "passage_ids": [
+                  "First_Aid_Step1:000203"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "o1",
+              "r6",
+              "p3",
+              "r7",
+              "p4",
+              "r8",
+              "s4"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Administered AV nodal–slowing calcium entry blocker",
+            "question_quote": "a drug that slows atrioventricular node conduction velocity and prevents voltage-dependent calcium entry into myocytes"
+          },
+          {
+            "id": "s1",
+            "label": "Irregularly spaced QRS complexes without distinct P waves",
+            "question_quote": "irregularly spaced QRS complexes with no distinct P waves"
+          },
+          {
+            "id": "s2",
+            "label": "Rapid ventricular rate reflected by pulse of 136/min",
+            "question_quote": "Her pulse is 136/min"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 2,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "accepted"
+  },
+  "invalid_reason": null,
+  "n_calls": 7,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "irregularly spaced QRS complexes with no distinct P waves",
+        "sentence": "The ECG shows irregularly spaced QRS complexes without distinct P waves."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "This pattern, together with a pulse of 136/min, indicates atrial fibrillation with a rapid ventricular response."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pharmacology_Katzung:000799",
+          "Pharmacology_Katzung:000809"
+        ],
+        "question_quote": null,
+        "sentence": "Blocking voltage-dependent calcium entry while slowing AV nodal conduction identifies a nondihydropyridine calcium channel blocker such as verapamil or diltiazem."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step1:000203"
+        ],
+        "question_quote": null,
+        "sentence": "Edema is a recognized adverse effect of both drugs."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Preferential dilation of precapillary arterioles raises capillary hydrostatic pressure, promoting fluid accumulation in peripheral tissues."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Gingival hyperplasia can also occur with calcium channel blockers, but peripheral edema is the more typical adverse effect."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "s4",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Administered AV nodal–slowing calcium entry blocker",
+          "passage_ids": [],
+          "question_quote": "a drug that slows atrioventricular node conduction velocity and prevents voltage-dependent calcium entry into myocytes"
+        },
+        {
+          "grounding": "none",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Cardiac electrical activity",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Ventricular rate",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Peripheral interstitial tissues",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Atrial fibrillation with rapid ventricular activation",
+          "passage_ids": [
+            "InternalMed_Harrison:013067"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "AV nodal slowing by calcium channel blockade",
+          "passage_ids": [
+            "Pharmacology_Katzung:000799",
+            "Pharmacology_Katzung:000809"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p3",
+          "label": "Precapillary arteriolar dilation",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p4",
+          "label": "Increased capillary fluid filtration into peripheral tissues",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:013067"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "Pharmacology_Katzung:000809"
+          ],
+          "question_quote": null,
+          "source_id": "s2",
+          "target_id": "p2",
+          "type": "input_state"
+        },
+        {
+          "grounding": "question",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": "a drug that slows atrioventricular node conduction velocity and prevents voltage-dependent calcium entry into myocytes",
+          "source_id": "o1",
+          "target_id": "p2",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "Pharmacology_Katzung:000809"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p3",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "p4",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r8",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "s4",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Irregularly spaced QRS complexes without distinct P waves",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "irregularly spaced QRS complexes with no distinct P waves"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Rapid ventricular rate reflected by pulse of 136/min",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "Her pulse is 136/min"
+        },
+        {
+          "grounding": "passages",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Slower ventricular rate",
+          "owner_object_id": "o3",
+          "passage_ids": [
+            "Pharmacology_Katzung:000809"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "s4",
+          "is_question_finding": false,
+          "label": "Peripheral edema",
+          "owner_object_id": "o4",
+          "passage_ids": [
+            "First_Aid_Step1:000203"
+          ],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "o1",
+        "r6",
+        "p3",
+        "r7",
+        "p4",
+        "r8",
+        "s4"
+      ]
+    }
+  },
+  "question_id": "mq_bcf68f5b976091fcaab4ce217311da1a24ed5725b1a38f5e301d5ab149273de8",
+  "run_id": "20261221T163148Z_C3_test_ext_37ce6e18",
+  "validity": "valid"
+}

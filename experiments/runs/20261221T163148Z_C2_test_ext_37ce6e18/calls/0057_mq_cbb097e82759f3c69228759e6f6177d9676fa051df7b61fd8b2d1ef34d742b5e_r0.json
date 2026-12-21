@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 57,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 24.83,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_cbb097e82759f3c69228759e6f6177d9676fa051df7b61fd8b2d1ef34d742b5e",
+  "raw_text": "{\n  \"answer\": \"D\",\n  \"explanation\": [\n    {\n      \"sentence\": \"The patient has worsening substernal chest pain, ST-segment depression in multiple chest leads, and 75% narrowing of the left main coronary artery.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"Coronary angiography reveals 75% narrowing of her left main coronary artery.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"These findings suggest a non–ST-elevation acute coronary syndrome, but they do not establish that an infarction has occurred.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"If infarction occurs, regional left ventricular wall-motion impairment can cause local blood stasis, and endocardial injury further favors mural thrombus formation.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Pathology_Robbins:000386\", \"Pathology_Robbins:000398\", \"InternalMed_Harrison:013423\"]\n    },\n    {\n      \"sentence\": \"The left ventricle is therefore the most likely site among the options; a left atrial thrombus is more typical of atrial fibrillation or mitral stenosis with atrial dilation, neither of which is reported here.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:013423\", \"Pathology_Robbins:000386\", \"InternalMed_Harrison:012300\"]\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Left main coronary stenosis (75%)\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"75% narrowing of her left main coronary artery\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"ST segments in chest leads\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"ST-segment depression on multiple chest leads\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Left ventricle\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013423\"]\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Left ventricular mural thrombus\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013423\"]\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Myocardial ischemia from restricted coronary perfusion\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013218\"]\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Possible progression to myocardial infarction\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001462\", \"Pathology_Robbins:001469\"]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Local ventricular blood stasis from impaired wall motion\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:000386\"]\n      },\n      {\n        \"id\": \"p4\",\n        \"label\": \"Mural thrombus formation\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:000386\", \"InternalMed_Harrison:013423\"]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Depressed in multiple chest leads\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"ST-segment depression on multiple chest leads\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Focally noncontractile myocardium\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:000386\"]\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o1\",\n        \"target_id\": \"p1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013218\"]\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001469\"]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:000386\"]\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:000386\"]\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"p4\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:000386\"]\n      },\n      {\n        \"id\": \"r7\",\n        \"type\": \"effect\",\n        \"source_id\": \"p4\",\n        \"target_id\": \"o3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013423\"]\n      },\n      {\n        \"id\": \"r8\",\n        \"type\": \"result\",\n        \"source_id\": \"p4\",\n        \"target_id\": \"o4\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013423\"]\n      }\n    ],\n    \"answer_element_id\": \"o3\",\n    \"support_path\": [\"o1\", \"r1\", \"p1\", \"r3\", \"p2\", \"r5\", \"p3\", \"r6\", \"p4\", \"r7\", \"o3\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "4902e270cb1f028ef63051e4d09975994495775c9267b94d3c01a48b253a9beb"
+  },
+  "response_id": "resp_00d9d064737d36cc016b295897816087d0a835a836f676f93e",
+  "round": 0,
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 24.83,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 6375,
+    "output_tokens": 1917,
+    "reasoning_tokens": 263
+  }
+}

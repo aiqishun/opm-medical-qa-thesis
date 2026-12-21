@@ -1,0 +1,651 @@
+{
+  "answer": "A",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 1,
+    "last_round": 1,
+    "repair_rounds_used": 1,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "A",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "InternalMed_Harrison:002031",
+            "Pediatrics_Nelson:002014",
+            "InternalMed_Harrison:002025",
+            "InternalMed_Harrison:012873",
+            "Surgery_Schwartz:003574"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "InternalMed_Harrison:002031 supports the murmur's systolic timing but not its increase with hand clenching, so remove that citation from this state and retain Surgery_Schwartz:003574.",
+            "source": "verifier",
+            "target_id": "s2",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a defect in the membranous portion of the interventricular septum and a moderately decreased left ventricular ejection fraction",
+              "sentence": "The child has sweating and respiratory distress while eating, and echocardiography shows a membranous ventricular septal defect and moderately reduced left ventricular ejection fraction."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:002031"
+              ],
+              "question_quote": null,
+              "sentence": "Left-to-right flow through a ventricular septal defect produces a systolic murmur, typically heard along the left sternal border."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Sustained hand clenching is isometric exercise that raises systemic vascular resistance and left ventricular afterload."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Surgery_Schwartz:003574"
+              ],
+              "question_quote": null,
+              "sentence": "Isometric exercise makes the ventricular septal defect murmur louder, so a systolic murmur that increases with hand clenching is the best answer."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012873"
+              ],
+              "question_quote": null,
+              "sentence": "A diastolic rumble following an opening snap instead points to mitral stenosis."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s2",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Membranous ventricular septal defect",
+                "passage_ids": [],
+                "question_quote": "a defect in the membranous portion of the interventricular septum"
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Ventricular septal defect murmur",
+                "passage_ids": [
+                  "InternalMed_Harrison:002031"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Left-to-right systolic shunting through the septal defect",
+                "passage_ids": [
+                  "InternalMed_Harrison:002031"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Augmentation of the systolic shunt murmur during isometric hand clenching",
+                "passage_ids": [
+                  "Surgery_Schwartz:003574"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:002031"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:002031"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "Surgery_Schwartz:003574"
+                ],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Surgery_Schwartz:003574"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Systolic murmur at baseline",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "InternalMed_Harrison:002031"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Systolic murmur louder with hand clenching",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "Surgery_Schwartz:003574",
+                  "InternalMed_Harrison:002031"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "o1",
+              "r1",
+              "p1",
+              "r2",
+              "s1",
+              "r3",
+              "p2",
+              "r4",
+              "s2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Membranous ventricular septal defect",
+            "question_quote": "a defect in the membranous portion of the interventricular septum"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": true,
+        "answer": "A",
+        "findings": [],
+        "n_findings": 0,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a defect in the membranous portion of the interventricular septum and a moderately decreased left ventricular ejection fraction",
+              "sentence": "The child has sweating and respiratory distress while eating, and echocardiography shows a membranous ventricular septal defect and moderately reduced left ventricular ejection fraction."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:002031"
+              ],
+              "question_quote": null,
+              "sentence": "Left-to-right flow through a ventricular septal defect produces a systolic murmur, typically heard along the left sternal border."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Sustained hand clenching is isometric exercise that raises systemic vascular resistance and left ventricular afterload."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Surgery_Schwartz:003574"
+              ],
+              "question_quote": null,
+              "sentence": "Isometric exercise makes the ventricular septal defect murmur louder, so a systolic murmur that increases with hand clenching is the best answer."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012873"
+              ],
+              "question_quote": null,
+              "sentence": "A diastolic rumble following an opening snap instead points to mitral stenosis."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s2",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Membranous ventricular septal defect",
+                "passage_ids": [],
+                "question_quote": "a defect in the membranous portion of the interventricular septum"
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Ventricular septal defect murmur",
+                "passage_ids": [
+                  "InternalMed_Harrison:002031"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Left-to-right systolic shunting through the septal defect",
+                "passage_ids": [
+                  "InternalMed_Harrison:002031"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Augmentation of the systolic shunt murmur during isometric hand clenching",
+                "passage_ids": [
+                  "Surgery_Schwartz:003574"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:002031"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:002031"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "Surgery_Schwartz:003574"
+                ],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Surgery_Schwartz:003574"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Systolic murmur at baseline",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "InternalMed_Harrison:002031"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Systolic murmur louder with hand clenching",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "Surgery_Schwartz:003574"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "o1",
+              "r1",
+              "p1",
+              "r2",
+              "s1",
+              "r3",
+              "p2",
+              "r4",
+              "s2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Membranous ventricular septal defect",
+            "question_quote": "a defect in the membranous portion of the interventricular septum"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "accepted"
+  },
+  "invalid_reason": null,
+  "n_calls": 5,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a defect in the membranous portion of the interventricular septum and a moderately decreased left ventricular ejection fraction",
+        "sentence": "The child has sweating and respiratory distress while eating, and echocardiography shows a membranous ventricular septal defect and moderately reduced left ventricular ejection fraction."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:002031"
+        ],
+        "question_quote": null,
+        "sentence": "Left-to-right flow through a ventricular septal defect produces a systolic murmur, typically heard along the left sternal border."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Sustained hand clenching is isometric exercise that raises systemic vascular resistance and left ventricular afterload."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Surgery_Schwartz:003574"
+        ],
+        "question_quote": null,
+        "sentence": "Isometric exercise makes the ventricular septal defect murmur louder, so a systolic murmur that increases with hand clenching is the best answer."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012873"
+        ],
+        "question_quote": null,
+        "sentence": "A diastolic rumble following an opening snap instead points to mitral stenosis."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "s2",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Membranous ventricular septal defect",
+          "passage_ids": [],
+          "question_quote": "a defect in the membranous portion of the interventricular septum"
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Ventricular septal defect murmur",
+          "passage_ids": [
+            "InternalMed_Harrison:002031"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Left-to-right systolic shunting through the septal defect",
+          "passage_ids": [
+            "InternalMed_Harrison:002031"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Augmentation of the systolic shunt murmur during isometric hand clenching",
+          "passage_ids": [
+            "Surgery_Schwartz:003574"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:002031"
+          ],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:002031"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "Surgery_Schwartz:003574"
+          ],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p2",
+          "type": "input_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "Surgery_Schwartz:003574"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Systolic murmur at baseline",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "InternalMed_Harrison:002031"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "Systolic murmur louder with hand clenching",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "Surgery_Schwartz:003574"
+          ],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "o1",
+        "r1",
+        "p1",
+        "r2",
+        "s1",
+        "r3",
+        "p2",
+        "r4",
+        "s2"
+      ]
+    }
+  },
+  "question_id": "mq_9d945e0ec10bd87884fed08dad22aebd8c1523d403d712bf3e6a8fc5bab1eb2c",
+  "run_id": "20261221T130117Z_C3_test_37ce6e18",
+  "validity": "valid"
+}

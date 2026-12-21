@@ -1,0 +1,1018 @@
+{
+  "answer": "A",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 0,
+    "last_round": 1,
+    "repair_rounds_used": 1,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "A",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "InternalMed_Harrison:000974",
+            "InternalMed_Harrison:011955",
+            "InternalMed_Harrison:012224",
+            "InternalMed_Harrison:013306",
+            "InternalMed_Harrison:012242",
+            "InternalMed_Harrison:013310",
+            "InternalMed_Harrison:000964",
+            "InternalMed_Harrison:012254",
+            "InternalMed_Harrison:013331"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The output-state link treats the exertional trigger as a state produced by ischemia, rather than distinguishing exertion as a trigger from chest discomfort as a possible manifestation of ischemia.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path only shows that stress can provoke ischemia and omits both the patient's limited ability to exercise, which favors pharmacologic stress, and the need for reassuring serial evaluation before stress testing given her increasingly frequent episodes.",
+            "source": "verifier",
+            "target_id": "p2",
+            "target_known": true
+          }
+        ],
+        "n_findings": 2,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "occurs when she exerts herself or when she is outside during cold weather",
+              "sentence": "Her retrosternal discomfort is triggered by exertion or cold and resolves with rest."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:011955",
+                "InternalMed_Harrison:000964"
+              ],
+              "question_quote": null,
+              "sentence": "This pattern suggests inducible myocardial ischemia, which a normal resting ECG does not exclude."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:013306",
+                "InternalMed_Harrison:013310",
+                "InternalMed_Harrison:012254"
+              ],
+              "question_quote": null,
+              "sentence": "The recent increase in episode frequency raises concern for acute coronary syndrome, so the initially normal ECG and cardiac markers should be followed by observation and serial testing before stress testing."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "waiting for a new prosthesis and walks with crutches",
+              "sentence": "She is awaiting a new prosthesis and walks with crutches."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:000974",
+                "InternalMed_Harrison:013310"
+              ],
+              "question_quote": null,
+              "sentence": "If serial testing remains reassuring and pain does not recur during observation, pharmacologic myocardial perfusion imaging is the best listed test because adequate treadmill exercise is unlikely."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p2",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Retrosternal discomfort",
+                "passage_ids": [],
+                "question_quote": "painful retrosternal dullness"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Patient",
+                "passage_ids": [],
+                "question_quote": "58-year-old woman"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Resting ECG",
+                "passage_ids": [],
+                "question_quote": "An ECG shows a normal sinus rhythm without any signs of ischemia."
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Serum cardiac markers",
+                "passage_ids": [],
+                "question_quote": "Serum cardiac markers"
+              },
+              {
+                "grounding": "passages",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Myocardial perfusion images under pharmacologic stress",
+                "passage_ids": [
+                  "InternalMed_Harrison:000974"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Inducible myocardial ischemia",
+                "passage_ids": [
+                  "InternalMed_Harrison:011955",
+                  "InternalMed_Harrison:013310"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Myocardial perfusion scan under pharmacological stress",
+                "passage_ids": [
+                  "InternalMed_Harrison:000974"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:011955"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:000974",
+                  "InternalMed_Harrison:013310"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p1",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "InternalMed_Harrison:000974"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "o5",
+                "type": "result"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Triggered by exertion",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "occurs when she exerts herself"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Recently more frequent",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "Over the past few days, the episodes have increased in frequency."
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Walking with crutches while awaiting a new prosthesis",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "waiting for a new prosthesis and walks with crutches"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "No ischemic changes",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "without any signs of ischemia"
+              },
+              {
+                "grounding": "question",
+                "id": "s5",
+                "is_question_finding": true,
+                "label": "Within reference range",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "Serum cardiac markers are within the reference range."
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r1",
+              "p1",
+              "r2",
+              "p2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Retrosternal discomfort",
+            "question_quote": "painful retrosternal dullness"
+          },
+          {
+            "id": "s1",
+            "label": "Triggered by exertion",
+            "question_quote": "occurs when she exerts herself"
+          },
+          {
+            "id": "s2",
+            "label": "Recently more frequent",
+            "question_quote": "Over the past few days, the episodes have increased in frequency."
+          },
+          {
+            "id": "s3",
+            "label": "Walking with crutches while awaiting a new prosthesis",
+            "question_quote": "waiting for a new prosthesis and walks with crutches"
+          },
+          {
+            "id": "s4",
+            "label": "No ischemic changes",
+            "question_quote": "without any signs of ischemia"
+          },
+          {
+            "id": "s5",
+            "label": "Within reference range",
+            "question_quote": "Serum cardiac markers are within the reference range."
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "A",
+        "findings": [
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path uses crutch-assisted exertion as a trigger for ischemia but never represents why her mobility limitation makes adequate treadmill exercise unlikely, so it does not justify choosing pharmacologic rather than exercise stress.",
+            "source": "verifier",
+            "target_id": "p2",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path routes exertional discomfort directly into observation without representing the recent increase in frequency that raises concern for ACS or the initially nondiagnostic ECG and normal biomarkers that support serial assessment before stress testing.",
+            "source": "verifier",
+            "target_id": "p2",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passages support observation with serial ECG and biomarker testing, not the process's conflation of that evaluation with the rest that relieves her exertional symptoms.",
+            "source": "verifier",
+            "target_id": "p4",
+            "target_known": true
+          },
+          {
+            "action": "reattach_state",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Observation with serial testing does not take the discomfort out of its exertional state; the stem attributes that transition to stopping exertion or sitting down.",
+            "source": "verifier",
+            "target_id": "r6",
+            "target_known": true
+          },
+          {
+            "action": "reattach_state",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The resolution of discomfort at rest is an outcome of stopping exertion, not an output of observation with serial ECG and biomarker testing.",
+            "source": "verifier",
+            "target_id": "r7",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Reassuring serial results and absence of recurrent pain are clinical criteria for proceeding to stress imaging, not an instrument used to perform it.",
+            "source": "verifier",
+            "target_id": "r9",
+            "target_known": true
+          }
+        ],
+        "n_findings": 6,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "occurs when she exerts herself or when she is outside during cold weather",
+              "sentence": "Her retrosternal discomfort is triggered by exertion or cold and resolves with rest."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:011955",
+                "InternalMed_Harrison:000964"
+              ],
+              "question_quote": null,
+              "sentence": "This pattern suggests inducible myocardial ischemia, which a normal resting ECG does not exclude."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:013306",
+                "InternalMed_Harrison:013310",
+                "InternalMed_Harrison:012254"
+              ],
+              "question_quote": null,
+              "sentence": "The recent increase in episode frequency raises concern for acute coronary syndrome, so the initially normal ECG and cardiac markers should be followed by observation and serial testing before stress testing."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "waiting for a new prosthesis and walks with crutches",
+              "sentence": "She is awaiting a new prosthesis and walks with crutches."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:000974",
+                "InternalMed_Harrison:013310"
+              ],
+              "question_quote": null,
+              "sentence": "If serial testing remains reassuring and pain does not recur during observation, pharmacologic myocardial perfusion imaging is the best listed test because adequate treadmill exercise is unlikely."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p2",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Retrosternal discomfort",
+                "passage_ids": [],
+                "question_quote": "painful retrosternal dullness"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Patient",
+                "passage_ids": [],
+                "question_quote": "58-year-old woman"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Resting ECG",
+                "passage_ids": [],
+                "question_quote": "An ECG"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Serum cardiac markers",
+                "passage_ids": [],
+                "question_quote": "Serum cardiac markers"
+              },
+              {
+                "grounding": "passages",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Myocardial perfusion images under pharmacologic stress",
+                "passage_ids": [
+                  "InternalMed_Harrison:000974"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o6",
+                "is_question_finding": true,
+                "label": "Crutches used for ambulation",
+                "passage_ids": [],
+                "question_quote": "walks with crutches"
+              },
+              {
+                "grounding": "passages",
+                "id": "o7",
+                "is_question_finding": false,
+                "label": "Negative serial ECG and biomarker results with no recurrent pain during observation",
+                "passage_ids": [
+                  "InternalMed_Harrison:013310"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Inducible myocardial ischemia",
+                "passage_ids": [
+                  "InternalMed_Harrison:011955",
+                  "InternalMed_Harrison:013310"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Myocardial perfusion imaging with drug-induced stress in place of treadmill exercise",
+                "passage_ids": [
+                  "InternalMed_Harrison:000974"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Physical exertion during crutch-assisted ambulation",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p4",
+                "label": "Rest during observation with serial ECG and cardiac biomarker testing",
+                "passage_ids": [
+                  "InternalMed_Harrison:013310",
+                  "InternalMed_Harrison:012254"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:011955"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:000974",
+                  "InternalMed_Harrison:013310"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p1",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "InternalMed_Harrison:000974"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "o5",
+                "type": "result"
+              },
+              {
+                "grounding": "question",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": "walks with crutches",
+                "source_id": "o6",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:011955"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p1",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p4",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s6",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r8",
+                "passage_ids": [
+                  "InternalMed_Harrison:013310"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "o7",
+                "type": "result"
+              },
+              {
+                "grounding": "passages",
+                "id": "r9",
+                "passage_ids": [
+                  "InternalMed_Harrison:013310"
+                ],
+                "question_quote": null,
+                "source_id": "o7",
+                "target_id": "p2",
+                "type": "instrument"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Present during exertion",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "occurs when she exerts herself"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Recently more frequent",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "the episodes have increased in frequency"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Walking with crutches while awaiting a new prosthesis",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "waiting for a new prosthesis and walks with crutches"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "No ischemic changes",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "without any signs of ischemia"
+              },
+              {
+                "grounding": "question",
+                "id": "s5",
+                "is_question_finding": true,
+                "label": "Within reference range",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "Serum cardiac markers are within the reference range."
+              },
+              {
+                "grounding": "question",
+                "id": "s6",
+                "is_question_finding": true,
+                "label": "Resolved at rest",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "The symptoms resolve spontaneously when she stops or sits down for a while."
+              }
+            ],
+            "support_path": [
+              "o6",
+              "r4",
+              "p3",
+              "r5",
+              "p1",
+              "r1",
+              "s1",
+              "r6",
+              "p4",
+              "r8",
+              "o7",
+              "r9",
+              "p2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Retrosternal discomfort",
+            "question_quote": "painful retrosternal dullness"
+          },
+          {
+            "id": "o6",
+            "label": "Crutches used for ambulation",
+            "question_quote": "walks with crutches"
+          },
+          {
+            "id": "s1",
+            "label": "Present during exertion",
+            "question_quote": "occurs when she exerts herself"
+          },
+          {
+            "id": "s2",
+            "label": "Recently more frequent",
+            "question_quote": "the episodes have increased in frequency"
+          },
+          {
+            "id": "s3",
+            "label": "Walking with crutches while awaiting a new prosthesis",
+            "question_quote": "waiting for a new prosthesis and walks with crutches"
+          },
+          {
+            "id": "s4",
+            "label": "No ischemic changes",
+            "question_quote": "without any signs of ischemia"
+          },
+          {
+            "id": "s5",
+            "label": "Within reference range",
+            "question_quote": "Serum cardiac markers are within the reference range."
+          },
+          {
+            "id": "s6",
+            "label": "Resolved at rest",
+            "question_quote": "The symptoms resolve spontaneously when she stops or sits down for a while."
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 5,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "occurs when she exerts herself or when she is outside during cold weather",
+        "sentence": "Her retrosternal discomfort is triggered by exertion or cold and resolves with rest."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:011955",
+          "InternalMed_Harrison:000964"
+        ],
+        "question_quote": null,
+        "sentence": "This pattern suggests inducible myocardial ischemia, which a normal resting ECG does not exclude."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:013306",
+          "InternalMed_Harrison:013310",
+          "InternalMed_Harrison:012254"
+        ],
+        "question_quote": null,
+        "sentence": "The recent increase in episode frequency raises concern for acute coronary syndrome, so the initially normal ECG and cardiac markers should be followed by observation and serial testing before stress testing."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "waiting for a new prosthesis and walks with crutches",
+        "sentence": "She is awaiting a new prosthesis and walks with crutches."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:000974",
+          "InternalMed_Harrison:013310"
+        ],
+        "question_quote": null,
+        "sentence": "If serial testing remains reassuring and pain does not recur during observation, pharmacologic myocardial perfusion imaging is the best listed test because adequate treadmill exercise is unlikely."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p2",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Retrosternal discomfort",
+          "passage_ids": [],
+          "question_quote": "painful retrosternal dullness"
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Patient",
+          "passage_ids": [],
+          "question_quote": "58-year-old woman"
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Resting ECG",
+          "passage_ids": [],
+          "question_quote": "An ECG shows a normal sinus rhythm without any signs of ischemia."
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Serum cardiac markers",
+          "passage_ids": [],
+          "question_quote": "Serum cardiac markers"
+        },
+        {
+          "grounding": "passages",
+          "id": "o5",
+          "is_question_finding": false,
+          "label": "Myocardial perfusion images under pharmacologic stress",
+          "passage_ids": [
+            "InternalMed_Harrison:000974"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Inducible myocardial ischemia",
+          "passage_ids": [
+            "InternalMed_Harrison:011955",
+            "InternalMed_Harrison:013310"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Myocardial perfusion scan under pharmacological stress",
+          "passage_ids": [
+            "InternalMed_Harrison:000974"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:011955"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:000974",
+            "InternalMed_Harrison:013310"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p1",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:000974"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "o5",
+          "type": "result"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Triggered by exertion",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "occurs when she exerts herself"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Recently more frequent",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "Over the past few days, the episodes have increased in frequency."
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Walking with crutches while awaiting a new prosthesis",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "waiting for a new prosthesis and walks with crutches"
+        },
+        {
+          "grounding": "question",
+          "id": "s4",
+          "is_question_finding": true,
+          "label": "No ischemic changes",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "without any signs of ischemia"
+        },
+        {
+          "grounding": "question",
+          "id": "s5",
+          "is_question_finding": true,
+          "label": "Within reference range",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "Serum cardiac markers are within the reference range."
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r1",
+        "p1",
+        "r2",
+        "p2"
+      ]
+    }
+  },
+  "question_id": "mq_c07caf85c639663199af19fa503eff9e0fccb665e893472a8e93dc2956182a7c",
+  "run_id": "20261221T130117Z_C3_test_37ce6e18",
+  "validity": "valid"
+}

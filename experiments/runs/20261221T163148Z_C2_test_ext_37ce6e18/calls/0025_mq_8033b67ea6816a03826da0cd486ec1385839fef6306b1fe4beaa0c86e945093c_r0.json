@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 25,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 22.201,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_8033b67ea6816a03826da0cd486ec1385839fef6306b1fe4beaa0c86e945093c",
+  "raw_text": "{\n  \"answer\": \"D\",\n  \"explanation\": [\n    {\n      \"sentence\": \"During an episode, the ECG shows a regular narrow-complex tachycardia with no visible P waves.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"a regular narrow complex tachycardia; no P waves are visible\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"This pattern favors paroxysmal supraventricular tachycardia, particularly AV nodal reentrant tachycardia, in which atrial activation can be hidden within the QRS complex.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:012474\", \"InternalMed_Harrison:012491\"]\n    },\n    {\n      \"sentence\": \"Carotid sinus massage increases baroreceptor firing, and the glossopharyngeal nerve (CN IX) carries that afferent signal to the medulla.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"First_Aid_Step1:000183\"]\n    },\n    {\n      \"sentence\": \"The vagus provides the efferent limb: it slows AV nodal conduction, which can terminate AV node–dependent reentry or reveal underlying atrial activity if the rhythm persists.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Histology_Ross:001405\", \"First_Aid_Step1:000183\", \"InternalMed_Harrison:012491\", \"InternalMed_Harrison:012485\"]\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Cardiac rhythm\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"An ECG shows a regular narrow complex tachycardia\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Glossopharyngeal nerve (CN IX)\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step1:000183\"]\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Vagus nerve (CN X)\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Histology_Ross:001405\"]\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"AV node\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step1:000183\"]\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"AV nodal reentry\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012491\", \"InternalMed_Harrison:012474\"]\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Carotid sinus massage and baroreceptor activation\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step1:000183\"]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Carotid baroreceptor afferent signaling to the medulla\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step1:000183\"]\n      },\n      {\n        \"id\": \"p4\",\n        \"label\": \"Reflex vagal inhibition of AV nodal conduction\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step1:000183\", \"Histology_Ross:001405\"]\n      },\n      {\n        \"id\": \"p5\",\n        \"label\": \"Interruption of AV node–dependent reentry\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012491\"]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Regular narrow-complex tachycardia with no visible P waves\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"a regular narrow complex tachycardia; no P waves are visible\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Reentrant tachycardia terminated\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012491\"]\n      },\n      {\n        \"id\": \"s3\",\n        \"label\": \"Increased AV nodal refractoriness\",\n        \"owner_object_id\": \"o4\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step1:000183\"]\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012491\", \"InternalMed_Harrison:012474\"]\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step1:000183\"]\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o2\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step1:000183\"]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"p4\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step1:000183\", \"Histology_Ross:001405\"]\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o3\",\n        \"target_id\": \"p4\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Histology_Ross:001405\"]\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p4\",\n        \"target_id\": \"s3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step1:000183\"]\n      },\n      {\n        \"id\": \"r7\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p4\",\n        \"target_id\": \"p5\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012511\", \"InternalMed_Harrison:012491\"]\n      },\n      {\n        \"id\": \"r8\",\n        \"type\": \"input_state\",\n        \"source_id\": \"s1\",\n        \"target_id\": \"p5\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012491\", \"InternalMed_Harrison:012511\"]\n      },\n      {\n        \"id\": \"r9\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p5\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012491\"]\n      }\n    ],\n    \"answer_element_id\": \"o2\",\n    \"support_path\": [\"s1\", \"r8\", \"p5\", \"r7\", \"p4\", \"r4\", \"p3\", \"r3\", \"o2\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "b1386553443648b0343ab45c93203fcfbedc4ab54530b4f5e4bfc076f87164aa"
+  },
+  "response_id": "resp_05b431453fde28ea016b295653eb9887d08512d8374a6d8806",
+  "round": 0,
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 22.201,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 5940,
+    "output_tokens": 1937,
+    "reasoning_tokens": 0
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "answer": "D",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "D",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "her serum potassium level is 3.1 mmol/L",
+        "sentence": "The key finding is a serum potassium level of 3.1 mmol/L."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "This level is below the normal range and indicates hypokalemia."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012385",
+          "Pediatrics_Nelson:000513"
+        ],
+        "question_quote": null,
+        "sentence": "Hypokalemia alters ventricular repolarization and can produce ST-segment depression, making D the best answer."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:002480"
+        ],
+        "question_quote": null,
+        "sentence": "Tall peaked T waves, QRS widening, and disappearance of P waves are characteristic of hyperkalemia rather than hypokalemia."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "s1",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Low extracellular potassium (serum K⁺ 3.1 mmol/L)",
+          "passage_ids": [],
+          "question_quote": "her serum potassium level is 3.1 mmol/L"
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "ECG ST segment",
+          "passage_ids": [
+            "InternalMed_Harrison:012131"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Reduction in ventricular repolarizing potassium current",
+          "passage_ids": [
+            "InternalMed_Harrison:012385"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Altered ventricular repolarization",
+          "passage_ids": [
+            "InternalMed_Harrison:012385"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:012385"
+          ],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:012385"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:012164",
+            "Pediatrics_Nelson:000513"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s1",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Depressed ST segment",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "Pediatrics_Nelson:000513"
+          ],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "o1",
+        "r1",
+        "p1",
+        "r2",
+        "p2",
+        "r3",
+        "s1"
+      ]
+    }
+  },
+  "question_id": "mq_52457a2dab8d8b107dc3a4bcdbb86772c6fde6992272cf50cddb81b93ccd9575",
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "validity": "valid"
+}

@@ -1,0 +1,59 @@
+{
+  "agent": "reasoning_repair",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 123,
+  "condition": "C3",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 26.6,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c3_reasoning_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c3_reasoning/system.md",
+      "sha256": "7937167caeb6e787786c1135854176b8eef81fa0b5aa675dea9dc67a4490d874"
+    },
+    "user": {
+      "path": "prompts/c3_reasoning/user_repair.md",
+      "sha256": "a8c5ee22aef4d8c3002d2743bd6a4696191f0d1a776b5104e93a46a238359d8a"
+    }
+  },
+  "question_id": "mq_b9a2286e859a39da42681e86d9acb246d3dbb870ffb2e209270bf4c1d889b463",
+  "raw_text": "{\n  \"answer\": \"D\",\n  \"explanation\": [\n    {\n      \"sentence\": \"After knee replacement and five days of bed rest, the patient developed sudden dyspnea, pleuritic chest pain, and right calf pain.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"sudden difficulty in breathing\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Surgery and immobility predispose to deep venous thrombosis, and sudden dyspnea with pleuritic pain is characteristic of pulmonary embolism.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"First_Aid_Step2:000673\"]\n    },\n    {\n      \"sentence\": \"His blood pressure is 85/55 mm Hg.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"the blood pressure is 85/55 mm Hg\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Of the listed options, bedside lower-extremity Doppler is the best immediate adjunct because it can detect a proximal DVT without transporting this unstable patient for a ventilation-perfusion scan.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"A positive proximal study supports treatment for presumed pulmonary embolism, but a negative study does not exclude it.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Bedside testing should not delay resuscitation or urgent reperfusion assessment, and intravenous unfractionated heparin is preferred over subcutaneous fondaparinux when anticoagulation is safe.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"An inferior vena cava filter can help prevent further emboli but does not treat the current pulmonary obstruction.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:013643\"]\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Postoperative immobility\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"confined to bed for the past 5 days\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Deep leg venous thrombus\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000673\"]\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Systemic blood pressure\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"the blood pressure\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Sudden dyspnea\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"sudden difficulty in breathing\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o5\",\n        \"label\": \"Right calf pain on dorsiflexion\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"pain in his right calf on dorsiflexion\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o6\",\n        \"label\": \"Bedside leg-vein ultrasound findings\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o7\",\n        \"label\": \"Deep leg veins\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000673\"]\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Deep venous thrombosis\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000673\"]\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Pulmonary arterial embolization with acute right ventricular compromise\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000673\", \"Pathology_Robbins:001810\"]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Bedside lower-extremity Doppler ultrasonography without patient transport\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p4\",\n        \"label\": \"Detachment and migration of the leg venous thrombus\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000673\"]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Hypotensive at 85/55 mm Hg\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"the blood pressure is 85/55 mm Hg\",\n        \"passage_ids\": []\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o1\",\n        \"target_id\": \"p1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000673\"]\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"result\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"o2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000673\"]\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p4\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000673\"]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001810\", \"InternalMed_Harrison:013643\"]\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"result\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"o4\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000673\"]\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"result\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"o5\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r7\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o7\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r8\",\n        \"type\": \"result\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"o6\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r9\",\n        \"type\": \"consumption\",\n        \"source_id\": \"o2\",\n        \"target_id\": \"p4\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000673\"]\n      },\n      {\n        \"id\": \"r10\",\n        \"type\": \"effect\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"o7\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000673\"]\n      }\n    ],\n    \"answer_element_id\": \"p3\",\n    \"support_path\": [\"s1\", \"r4\", \"p2\", \"r3\", \"p4\", \"r9\", \"o2\", \"r2\", \"p1\", \"r10\", \"o7\", \"r7\", \"p3\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "7937167caeb6e787786c1135854176b8eef81fa0b5aa675dea9dc67a4490d874",
+    "user": "8f242a8611127cc5c45f7a091e27b217c78d842419609fcbe6746bfc7625119b"
+  },
+  "response_id": "resp_017ac90729a375b7016b292beb2bbc87d08228afde7fa506cc",
+  "round": 1,
+  "run_id": "20261221T130117Z_C3_test_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 26.6,
+  "usage": {
+    "cached_input_tokens": 3480,
+    "input_tokens": 9338,
+    "output_tokens": 2329,
+    "reasoning_tokens": 314
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "allow_dirty": false,
+  "bm25_v1": {
+    "manifest_sha256": "a7c536db4af39ef030868989d24b3fd8ee23504574dc0c9004307ecf8e4aaf01",
+    "original_channel_top_k_equal": true,
+    "path": "experiments/retrieval/medqa-textbooks-en-v1__bm25_k10",
+    "records_sha256": "6c2c2e593d035bf08bb42e4f0a15dde2e1d7e6b570293d624f34d12fe34424d9"
+  },
+  "code_sha256": {
+    "scripts/retrieve_evidence_v2.py": "77447fc6583d0686ffe70721cef78bdbfc293900b10c969b4f698104bb43cade",
+    "src/evidence/bm25.py": "bc1d2bcef54d170499f2d2f01c0c0338abdd451586a63413a139245e76e0312e",
+    "src/evidence/corpus.py": "642a7e638f0e78ec8f054af2b2be1e11ff4ee5d73e6165145c396419ad941907",
+    "src/evidence/hybrid.py": "9c652448486034ac447f6b239621e3ab927a58ee728271f983089b3c1f09f466",
+    "src/evidence/medcpt.py": "43213c40919a3f2a1dc81407a82c5dd96b61c702134e21fa20b844d21f615b2b",
+    "src/evidence/rerank.py": "a79fc1459e6679fbcbba6ab9c0662a0cadc6ec05cc5c55f8657484b7087e7342"
+  },
+  "config_files": {
+    "hybrid": {
+      "path": "configs/retrieval_v2_hybrid.json",
+      "sha256": "987d88e81938f95435e2ee47b5d1f341a072f3fe8585bdaa5bf9467b1ad72838"
+    },
+    "medcpt": {
+      "path": "configs/retrieval_v2_medcpt.json",
+      "sha256": "063a3789037f23c818e13d363631f90e43d14aade5622ea87f5c5d527d663b27"
+    }
+  },
+  "corpus_copies": {
+    "copies_have_identical_vectors": true,
+    "groups_with_copies": 24,
+    "later_copies": 27
+  },
+  "corpus_manifest_sha256": "988a28b5723ec438b35aad9a355c9bc038d333a4ac5cfe0da2f33bb647327daa",
+  "corpus_passages_sha256": "7677b9b95e94de154b763df0f18191aa3cdba216b91d2c8d36da3bbc413c252b",
+  "corpus_version": "medqa-textbooks-en-v1",
+  "counts": {
+    "candidates": {
+      "max": 199,
+      "median": 143.5,
+      "min": 109
+    },
+    "fallback": 0,
+    "hybrid": 28,
+    "questions": 28,
+    "questions_with_skipped_duplicates": 0,
+    "skipped_duplicates": 0
+  },
+  "dataset_version": "thesis-v0.2",
+  "finished_at": "2026-12-21T12:36:06.282501+00:00",
+  "git": {
+    "branch": "exp2-integration",
+    "commit": "37ce6e18977a63c888a3edd02b364fc6e09b8a26",
+    "dirty": false,
+    "modified_tracked": [],
+    "short": "37ce6e18",
+    "tag": "thesis-test-v2",
+    "untracked_code_files": []
+  },
+  "method": {
+    "bm25": {
+      "b": 0.75,
+      "index": "passage text",
+      "k1": 1.5,
+      "tokenizer": "src/evidence/bm25.py tokenize (as the v1 E_q)"
+    },
+    "channels": "original query (stem + option texts A-D, as the v1 E_q): BM25 only; each planned query: BM25 and MedCPT inner product; each channel ranks the whole corpus, ties to the lower corpus position, and keeps its top 100; a variant uses its first k_c",
+    "cross_encoder_passage_format": "{book}. {text}",
+    "dense": "MedCPT Query Encoder [CLS] of the planned query against the Article Encoder vectors; inner product = math.fsum of the float32 products (exact, correctly rounded)",
+    "duplicates": "passages with the same book and text count as one passage: walking down the reranked list, a later copy of a passage already in E_q is skipped and E_q is filled from further down; the first copy (lowest corpus position) is kept. The Cross-Encoder scores each content once, under the first copy's id. Channels keep every copy at its own rank.",
+    "fallback": "a question without a valid plan keeps its BM25 ranking (the original channel, whose top 10 is the v1 E_q), one passage per content",
+    "fusion": "RRF: sum over the channels of 1 / (60 + rank), rank from 1, exact fractions",
+    "rerank": "MedCPT Cross-Encoder logit for [query text, passage]; candidates: all fused passages; max: highest score over the planned queries; concept: score for the tested concept",
+    "tie_breaks": "rerank: higher score, then higher RRF score, then lower corpus position",
+    "top_k": 10
+  },
+  "models": {
+    "cross_encoder": {
+      "device": "mps",
+      "dtype": "float32",
+      "hf_hub_offline": true,
+      "max_length": 512,
+      "mode": "eval, no gradients",
+      "output": "logit of the single output",
+      "repo": "ncbi/MedCPT-Cross-Encoder",
+      "revision": "71caf65d4927987813984f54c284405a13fcca49",
+      "torch": "2.15.0",
+      "transformers": "5.27.0",
+      "truncation": "only_second",
+      "use_safetensors": false,
+      "weights_file": "pytorch_model.bin"
+    },
+    "query_encoder": {
+      "device": "mps",
+      "dtype": "float32",
+      "hf_hub_offline": true,
+      "max_length": 64,
+      "mode": "eval, no gradients",
+      "pooling": "[CLS] of the last hidden state",
+      "repo": "ncbi/MedCPT-Query-Encoder",
+      "revision": "d83a36cc6b8e3a5c5e9d9d6ba156808c1643dcbc",
+      "torch": "2.15.0",
+      "transformers": "5.27.0",
+      "truncation": "longest_first",
+      "use_safetensors": false,
+      "weights_file": "pytorch_model.bin"
+    }
+  },
+  "purpose": "experiment 2: one of the 12 variants of the hybrid retrieval of an evaluation split; only kc30-noorig-concept is used (docs/decisions/2026-12-21_experiment2.md)",
+  "query_encoder_inputs": {
+    "max_length": 64,
+    "over_max_length": 0,
+    "queries": 90
+  },
+  "query_plans": {
+    "complete_sha256": "a6360945164ae63648a89a294c48ecfa1eb50a2c02bf879426ba98a5a21d73a0",
+    "fallback_questions": {},
+    "manifest_sha256": "c14b5fc093aae2bee48ed1021706907b7b19c57b2eb62dc03e1de0c738faa736",
+    "path": "experiments/retrieval_plans/20261221T114137Z_plan_test_37ce6e18",
+    "plan_files_sha256": {
+      "mq_05861c436716ec18f0778bf45a65f70997d07cd452cddb50bc2235aee036a43d": "86e665158132a2801a06de6891e8c44cd9edad7dba6e91ccb388a405c09fb935",
+      "mq_091aabf3f53d13170f9737558a09585d256f0d9c7cc5a8e3a09839129a209d70": "9089a48b94b2e169618db06172ee73d73ae6fde448ba2e8514f820471892514f",
+      "mq_0a7d81ed4d543350f6b1fae3a43778b490d47f3ac54c6a7a96889ffa9d3399d1": "42418a2b4917377958d860ef13083e4c4677a2de57f2c4b448e2d73153970f6c",
+      "mq_0bbe56b9e72c1c880f8ff630f058ec70f0588169ea6fe44d5cddd34198ea8e17": "e7ca5e5c21d4312695dc9b16d10f85a9c94f57eda81ce2a2bd274ae7b1339840",
+      "mq_11c32a243c25f448322e2cdfb885eb1b1ed316c5dd69850b273687cf495439c2": "7a1bbc1daa0ae9fb65aa1a8d87dcd6e64e5e0cb20f76cbb80c46e7c84734d396",
+      "mq_17a57ddf62f08005aac8b6f4f736c8cccb0fc059eb12d639726e5f33555f2e28": "dd70c0369236b40f1fc1eeefec78051636f45e4c5ac34f980268619703b3affa",
+      "mq_19a7ae8227bd10dae271b42fc151ab52cab31861c22bcb07103847475d9f300c": "ec6a6cdd1a6a68507cea71697e0b8b039ab79a92d7998fd917bc2a13d28546b7",
+      "mq_1e35a856f681e4cd8e6decc0c1864a57d0e05ed568adfeda7a2e7e4c70d27749": "ba3f97537a52598f2318e744ea21e0b49bbccea92c5f7f32f8f4e7b3c50b4aac",
+      "mq_21369b80b18fbe79a483d8792faef8b417cc3c68c5e5e57571532344860907a3": "d84f6e02242c9eceaf66d7b7b0dbb8ab8b58ccd87a02a501fc212eaad8f98849",
+      "mq_28dfd090e8b8f4003eebe36f1b2d15d21262a2c3e78547ec4204f839f1c9e209": "7c67da4ce3fa5cfb2fe967134e5bef317e7f20e0f1dc546e0ccbb36ef6b4e2ab",
+      "mq_2f2c93e81a637268e4c9badcb75a62c9f501baa2f83faae36b420b927ffee54e": "b7a643027e332092a17aec8eece4f4168ff6ba9875fd9a7882a46cc9ede3e31f",
+      "mq_330525b047526b591b18f29b9f44a9bfb9da433823410d179b8c1d8c1a6e7a0c": "c9f5b37d91b31e52957a5bcb7f725fd8562b7cadea2c8bac06228b94ce2dd06f",
+      "mq_37e2c2f3ffde349b25dd2ea5c8d05167c1d1ba431297e18ae175d5898574ab42": "1d65f946770eba09b99be5c3b21ffb7aba76d21629c88f31fe3575e88a7513da",
+      "mq_703b4c2730e2deb11a9e0009afddf550830b8fc7d4c7a7f8afacf15115d3226b": "a18005ce62ddeb173c0b078fe6f33c8d3cd39aa06113a51c9c13a5b3c8354b3d",
+      "mq_70f5eb122612d9f85df367858f6cd11ee5a8285042519ebae5c09cf5e4e32bd8": "fb1e03b308eb9b5b393d75de09fc8ebbd8d0c7e18e593b82dcb2a4e24c9ae621",
+      "mq_73710f71d011f2798b1ce71bfb567d0e62852e24a1ab7fded55d75a207a72649": "9416179641bb8be4673d22c5d371f6cc42cc2a0e4e69fb6dc9939a8872aa903a",
+      "mq_9c73874479baa5a53461d21fd3e16ed136b8f235d7d1e72a2ff4007c97f71f9e": "2f6feab5583a755987ad1a0e50ff7c5cf7936f575ed9caf51ec81530cc00d6f3",
+      "mq_9d945e0ec10bd87884fed08dad22aebd8c1523d403d712bf3e6a8fc5bab1eb2c": "3e8b672776cae88bf42255196ce7b56134599c020d07a2e28d928c6067a4bb19",
+      "mq_a23a0d056298452a3141ea2ed80ca8c475d01b41193e6a222b11faf9a796d849": "1b853004a60aa38587d8d6e856dc22e140b5a72ed1205063816a910d590cc72a",
+      "mq_b64cff7c80b8fc435190da5acd4cdff643353462585f2311e5a0e3f04fb421ae": "92ab58c02c73d37ba9d4144f7be65850d83593878fdce531a6d60abe80254a54",
+      "mq_b8590d478c369bd6b45d1a7bbbefe082e5cba0efb4406b161a84da955d8a4d07": "583a7c7c1b9c01f650020937f89f9d52943523859be1b0d939ae482f2ea53249",
+      "mq_b9a2286e859a39da42681e86d9acb246d3dbb870ffb2e209270bf4c1d889b463": "5c1441a440e2faeddf9a95e72f577ee0d5e3177117ba055eaeabe0eb46817956",
+      "mq_c07caf85c639663199af19fa503eff9e0fccb665e893472a8e93dc2956182a7c": "a3234c58022d72beaa865a7e56c5c1be4af6b409f121b586ede6e5b7a3a3f56c",
+      "mq_c4a495bda70bd6b588e89b84f5adb954e77714cf2845c15f80c36795448a5bff": "7cdaf744dbf8d9bd725f1a46f64729e8e1740b87865a120ef068413fd06cc50b",
+      "mq_d138f56a33d18d0341318ca7e2f1db87181b74d3d7befb631c487207f5e6b022": "681e37beb2800b2a9ee88e7f2228be698aa521662e2fa761069ea2d7fdb8c28e",
+      "mq_d5819cff5d6a85ae44470ba4a4618172476f606fd8f5c89df37d94e218792e8a": "ea49803e25265cd1dce217249c612d447bb92fb4b6897ef452a071d35737098b",
+      "mq_deb13a78384e054ee263801f343980b06d931a99b88113514891d99829babb6a": "05786908a5580f2dc5524814f859d786215fee74fcea5cae922218c604e436d2",
+      "mq_e4120b536bf39418f3c0eb1362647ab2f35f801c0d68847af0f11586fc1b4f34": "a3a7d2c72ea60418c006e6a0eb42e31074d6bfb4c9f2c53c0f55a754f99676a4"
+    },
+    "run_id": "20261221T114137Z_plan_test_37ce6e18"
+  },
+  "question_files": {
+    "test": {
+      "path": "data/versions/thesis-v0.2/inputs/test_questions.jsonl",
+      "questions": 28,
+      "sha256": "3dfced534efac5ff9d750e1ab13b0e0a6dedfc25264dd6fec104fead83c7d158"
+    }
+  },
+  "records": {
+    "path": "test.jsonl",
+    "sha256": "4d7275353de10d7a6499a6a5aede4ddcb95aa61e060defe949c551b593bdad11"
+  },
+  "run": "medqa-textbooks-en-v1__hybrid-v2-kc30-noorig-concept_k10",
+  "run_id": "20261221T114337Z_hybrid-v2_test_37ce6e18",
+  "score_cache": {
+    "file": "9d8acea6dacc3802.jsonl",
+    "pairs_from_cache": 0,
+    "pairs_needed": 61794,
+    "pairs_over_max_length": 316,
+    "pairs_scored": 61794,
+    "setting": {
+      "batch_size": 32,
+      "corpus_passages_sha256": "7677b9b95e94de154b763df0f18191aa3cdba216b91d2c8d36da3bbc413c252b",
+      "key": "(sha256 of the query text, passage id of the first copy of the passage's content)",
+      "model": {
+        "device": "mps",
+        "dtype": "float32",
+        "hf_hub_offline": true,
+        "max_length": 512,
+        "mode": "eval, no gradients",
+        "output": "logit of the single output",
+        "repo": "ncbi/MedCPT-Cross-Encoder",
+        "revision": "71caf65d4927987813984f54c284405a13fcca49",
+        "torch": "2.15.0",
+        "transformers": "5.27.0",
+        "truncation": "only_second",
+        "use_safetensors": false,
+        "weights_file": "pytorch_model.bin"
+      },
+      "passage_format": "{book}. {text}"
+    }
+  },
+  "software": {
+    "platform": "macOS-15.7.7-arm64-arm-64bit",
+    "python": "3.11.3"
+  },
+  "started_at": "2026-12-21T11:43:37.509452+00:00",
+  "timing": {
+    "bm25_index_s": 3.786,
+    "channels_s": 162.324,
+    "cross_encoder_load_s": 0.519,
+    "cross_encoder_s": 2981.439,
+    "query_encoder_load_s": 3.916,
+    "wall_clock_s": 3148.735
+  },
+  "variant": {
+    "k_c": 30,
+    "name": "kc30-noorig-concept",
+    "original_channel": "dropped",
+    "reranker_scoring": "concept"
+  },
+  "vectors": {
+    "article_encoder": {
+      "device": "mps",
+      "dtype": "float32",
+      "max_length": 512,
+      "mode": "eval, no gradients",
+      "pooling": "[CLS] of the last hidden state",
+      "repo": "ncbi/MedCPT-Article-Encoder",
+      "revision": "d05a736da4bb84ee4057b7f7999485be6ed85465",
+      "torch": "2.15.0",
+      "transformers": "5.27.0",
+      "truncation": "longest_first"
+    },
+    "dim": 768,
+    "ids_sha256": "2e0b58f487f28b831ced7c3b171093e2243712a778952895e8e0c9033f3c647d",
+    "manifest": "experiments/medcpt_encodings/20261209T135712Z_medcpt-article_all_a96a1d8/manifest.json",
+    "manifest_sha256": "b136f17232906a4c4494cefb9171b60995b3013ee294aa70e24ef2442037c719",
+    "rows": 85073,
+    "run_id": "20261209T135712Z_medcpt-article_all_a96a1d8",
+    "vectors_sha256": "9ddcf9b5421d46c61a444cfd99db1380750f9f0c2c9d60265bd304c43702ae37"
+  }
+}

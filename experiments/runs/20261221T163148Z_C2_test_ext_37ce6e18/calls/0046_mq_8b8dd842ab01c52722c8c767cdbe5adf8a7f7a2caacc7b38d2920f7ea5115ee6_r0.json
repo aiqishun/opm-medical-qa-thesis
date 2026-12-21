@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 46,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 18.707,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_8b8dd842ab01c52722c8c767cdbe5adf8a7f7a2caacc7b38d2920f7ea5115ee6",
+  "raw_text": "{\n  \"answer\": \"B\",\n  \"explanation\": [\n    {\n      \"sentence\": \"The girl had an untreated sore throat three weeks ago.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"Three weeks ago, she had a sore throat that resolved without treatment.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"She now has subcutaneous nodules and a new early systolic murmur at the apex.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"several subcutaneous nodules on her elbows and wrist bilaterally and a new-onset early systolic murmur best heard at the apex in the left lateral position\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"The timing, subcutaneous nodules, and evidence of mitral involvement favor acute rheumatic fever with carditis.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:017478\", \"Pathology_Robbins:001511\"]\n    },\n    {\n      \"sentence\": \"In rheumatic carditis, an immune response to group A streptococci cross-reacts with cardiac tissue and produces myocardial Aschoff bodies.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Pathology_Robbins:001510\"]\n    },\n    {\n      \"sentence\": \"Aschoff bodies contain fibrinoid necrosis surrounded by inflammatory cells, including activated histiocytes called Anitschkow cells, making B the best answer.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Pathology_Robbins:001510\", \"Pathology_Robbins:001511\"]\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Antecedent untreated sore throat\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"Three weeks ago, she had a sore throat that resolved without treatment.\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Subcutaneous nodules of the elbows and wrists\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"several subcutaneous nodules on her elbows and wrist bilaterally\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Apical systolic murmur\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"a new-onset early systolic murmur best heard at the apex\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Myocardial interstitial connective tissue\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001510\"]\n      },\n      {\n        \"id\": \"o5\",\n        \"label\": \"Group A streptococci in the pharynx\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:002047\"]\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Group A streptococcal pharyngitis\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:002047\", \"InternalMed_Harrison:017478\"]\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Delayed cross-reactive immune inflammation in acute rheumatic fever\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001510\"]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Rheumatic mitral involvement with regurgitant flow\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:017478\", \"Pathology_Robbins:001511\"]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Fibrinoid necrosis with histiocytic infiltrate in Aschoff bodies\",\n        \"owner_object_id\": \"o4\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001510\", \"Pathology_Robbins:001511\"]\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o5\",\n        \"target_id\": \"p1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:002047\"]\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"result\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"o1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:017478\"]\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:002047\", \"Pathology_Robbins:001510\"]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"result\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"o2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:017478\", \"Pathology_Robbins:001508\"]\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001510\", \"Pathology_Robbins:001511\"]\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"result\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"o3\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r7\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001510\"]\n      }\n    ],\n    \"answer_element_id\": \"s1\",\n    \"support_path\": [\"o2\", \"r4\", \"p2\", \"r7\", \"s1\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "aa2409466b577f07dc9b335f274b1ddbc0030f50cdf246fcc857caee22894baf"
+  },
+  "response_id": "resp_0d59c20b026a9439016b2957d19cdc87d0903bbeb918f4f491",
+  "round": 0,
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 18.707,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 7304,
+    "output_tokens": 1621,
+    "reasoning_tokens": 0
+  }
+}

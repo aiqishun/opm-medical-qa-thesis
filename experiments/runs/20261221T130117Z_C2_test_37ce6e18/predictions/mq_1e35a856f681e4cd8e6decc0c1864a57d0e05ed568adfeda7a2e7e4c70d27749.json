@@ -1,0 +1,247 @@
+{
+  "answer": "B",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "B",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "He is tall and has joint hypermobility.",
+        "sentence": "The patient is tall and has joint hypermobility."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "He describes the pain as ripping and radiating to the back.",
+        "sentence": "He describes ripping chest pain that radiates to the back."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Surgery_Schwartz:003782",
+          "First_Aid_Step1:000191"
+        ],
+        "question_quote": null,
+        "sentence": "Tall stature and joint hypermobility suggest Marfan syndrome, which predisposes to aortic dissection, and the abrupt, ripping pain is characteristic of dissection."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a heart murmur that is being followed by his outpatient cardiologist",
+        "sentence": "The murmur was already being followed by his outpatient cardiologist."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Surgery_Schwartz:003782",
+          "InternalMed_Harrison:002028"
+        ],
+        "question_quote": null,
+        "sentence": "Mitral valve prolapse is a recognized feature of Marfan syndrome and is the best explanation for the preexisting murmur."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Mitral valve prolapse classically produces a midsystolic click followed by a late systolic crescendo murmur best heard at the apex."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "s3",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Patient",
+          "passage_ids": [],
+          "question_quote": "A 28-year-old male"
+        },
+        {
+          "grounding": "none",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Cardiac auscultatory findings",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Marfan-related connective tissue dysfunction",
+          "passage_ids": [
+            "Surgery_Schwartz:004290",
+            "Surgery_Schwartz:003782"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Systolic mitral valve prolapse with late systolic regurgitation",
+          "passage_ids": [
+            "InternalMed_Harrison:002028",
+            "Obstentrics_Williams:004483"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Aortic wall weakening and dissection",
+          "passage_ids": [
+            "Surgery_Schwartz:003782",
+            "Surgery_Schwartz:003781"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "Surgery_Schwartz:003782",
+            "Surgery_Schwartz:004290"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "Surgery_Schwartz:003782",
+            "InternalMed_Harrison:002028",
+            "Obstentrics_Williams:004483"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "Surgery_Schwartz:003782",
+            "InternalMed_Harrison:000944"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "First_Aid_Step1:000191",
+            "InternalMed_Harrison:000943"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s2",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Tall with joint hypermobility",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "He is tall and has joint hypermobility."
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Ripping chest pain radiating to the back",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "He describes the pain as ripping and radiating to the back."
+        },
+        {
+          "grounding": "none",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Late systolic crescendo murmur at the apex with midsystolic click",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r1",
+        "p1",
+        "r2",
+        "p2",
+        "r3",
+        "s3"
+      ]
+    }
+  },
+  "question_id": "mq_1e35a856f681e4cd8e6decc0c1864a57d0e05ed568adfeda7a2e7e4c70d27749",
+  "run_id": "20261221T130117Z_C2_test_37ce6e18",
+  "validity": "valid"
+}

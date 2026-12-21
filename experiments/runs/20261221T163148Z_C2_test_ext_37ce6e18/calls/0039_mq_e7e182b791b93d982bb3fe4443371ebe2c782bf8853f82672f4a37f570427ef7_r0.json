@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 39,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 17.667,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_e7e182b791b93d982bb3fe4443371ebe2c782bf8853f82672f4a37f570427ef7",
+  "raw_text": "{\n  \"answer\": \"B\",\n  \"explanation\": [\n    {\n      \"sentence\": \"The ECG shows a shortened PR interval and a widened QRS complex.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"a shortened PR interval and widened QRS\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Together, these findings suggest Wolff–Parkinson–White pre-excitation: an accessory pathway activates part of the ventricle early, shortening the PR interval and widening the QRS complex.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Verapamil should be avoided empirically because it blocks the AV node without blocking the accessory pathway; if the rhythm is pre-excited atrial fibrillation, ventricular rates can become dangerously fast and deteriorate into ventricular fibrillation.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Procainamide is an option for hemodynamically stable pre-excited atrial fibrillation.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Catheter ablation can be curative because it targets the accessory pathway.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:012508\"]\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\"id\":\"o1\",\"label\":\"PR interval\",\"is_question_finding\":false,\"grounding\":\"question\",\"question_quote\":\"PR interval\",\"passage_ids\":[]},\n      {\"id\":\"o2\",\"label\":\"QRS complex\",\"is_question_finding\":false,\"grounding\":\"question\",\"question_quote\":\"QRS\",\"passage_ids\":[]},\n      {\"id\":\"o3\",\"label\":\"Accessory atrioventricular pathway\",\"is_question_finding\":false,\"grounding\":\"passages\",\"question_quote\":null,\"passage_ids\":[\"InternalMed_Harrison:012474\"]},\n      {\"id\":\"o4\",\"label\":\"Verapamil\",\"is_question_finding\":false,\"grounding\":\"passages\",\"question_quote\":null,\"passage_ids\":[\"InternalMed_Harrison:012508\"]},\n      {\"id\":\"o5\",\"label\":\"AV nodal conduction\",\"is_question_finding\":false,\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]}\n    ],\n    \"processes\": [\n      {\"id\":\"p1\",\"label\":\"Ventricular pre-excitation through the accessory pathway\",\"grounding\":\"passages\",\"question_quote\":null,\"passage_ids\":[\"InternalMed_Harrison:012474\"]},\n      {\"id\":\"p2\",\"label\":\"AV nodal blockade\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]},\n      {\"id\":\"p3\",\"label\":\"Potential dangerously rapid ventricular activation via the accessory pathway during atrial fibrillation\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]}\n    ],\n    \"states\": [\n      {\"id\":\"s1\",\"label\":\"Shortened\",\"owner_object_id\":\"o1\",\"is_question_finding\":true,\"grounding\":\"question\",\"question_quote\":\"shortened PR interval\",\"passage_ids\":[]},\n      {\"id\":\"s2\",\"label\":\"Widened\",\"owner_object_id\":\"o2\",\"is_question_finding\":true,\"grounding\":\"question\",\"question_quote\":\"widened QRS\",\"passage_ids\":[]},\n      {\"id\":\"s3\",\"label\":\"Not pharmacologically suppressed\",\"owner_object_id\":\"o5\",\"is_question_finding\":false,\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]},\n      {\"id\":\"s4\",\"label\":\"Pharmacologically suppressed\",\"owner_object_id\":\"o5\",\"is_question_finding\":false,\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]}\n    ],\n    \"relations\": [\n      {\"id\":\"r1\",\"type\":\"instrument\",\"source_id\":\"o3\",\"target_id\":\"p1\",\"grounding\":\"passages\",\"question_quote\":null,\"passage_ids\":[\"InternalMed_Harrison:012474\"]},\n      {\"id\":\"r2\",\"type\":\"output_state\",\"source_id\":\"p1\",\"target_id\":\"s1\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]},\n      {\"id\":\"r3\",\"type\":\"output_state\",\"source_id\":\"p1\",\"target_id\":\"s2\",\"grounding\":\"passages\",\"question_quote\":null,\"passage_ids\":[\"InternalMed_Harrison:012474\"]},\n      {\"id\":\"r4\",\"type\":\"instrument\",\"source_id\":\"o4\",\"target_id\":\"p2\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]},\n      {\"id\":\"r5\",\"type\":\"input_state\",\"source_id\":\"s3\",\"target_id\":\"p2\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]},\n      {\"id\":\"r6\",\"type\":\"output_state\",\"source_id\":\"p2\",\"target_id\":\"s4\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]},\n      {\"id\":\"r7\",\"type\":\"instrument\",\"source_id\":\"o3\",\"target_id\":\"p3\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]},\n      {\"id\":\"r8\",\"type\":\"invocation\",\"source_id\":\"p2\",\"target_id\":\"p3\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]}\n    ],\n    \"answer_element_id\":\"o4\",\n    \"support_path\":[\"s1\",\"r2\",\"p1\",\"r1\",\"o3\",\"r7\",\"p3\",\"r8\",\"p2\",\"r4\",\"o4\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "7f2cf984dad7cb1e58ff6200adc3ba8c08c6bbaf5afebd5cb708cc40b0e54efb"
+  },
+  "response_id": "resp_085e74a44e6b3420016b2957541eb887d08b3b04c14043550c",
+  "round": 0,
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 17.667,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 6400,
+    "output_tokens": 1364,
+    "reasoning_tokens": 124
+  }
+}

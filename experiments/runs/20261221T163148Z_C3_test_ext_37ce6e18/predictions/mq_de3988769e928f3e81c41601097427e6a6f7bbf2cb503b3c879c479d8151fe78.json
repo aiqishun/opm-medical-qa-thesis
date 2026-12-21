@@ -1,0 +1,347 @@
+{
+  "answer": "C",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 0,
+    "last_round": 0,
+    "repair_rounds_used": 0,
+    "rounds": [
+      {
+        "accept": true,
+        "answer": "C",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "InternalMed_Harrison:012942",
+            "InternalMed_Harrison:002039",
+            "InternalMed_Harrison:012748",
+            "InternalMed_Harrison:002033",
+            "InternalMed_Harrison:012816",
+            "InternalMed_Harrison:012959",
+            "InternalMed_Harrison:002021"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [],
+        "n_findings": 0,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a harsh crescendo-decrescendo systolic murmur heard over the right sternal boarder, with radiation to his carotids",
+              "sentence": "The patient has progressively limiting exertional dyspnea and a harsh crescendo–decrescendo systolic murmur at the right sternal border that radiates to the carotids."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012816"
+              ],
+              "question_quote": null,
+              "sentence": "A rough systolic ejection murmur loudest at the right upper sternal border and transmitted to the carotids is characteristic of aortic stenosis."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "In severe aortic stenosis, prolonged left ventricular ejection can delay aortic valve closure (A2) until after pulmonic valve closure (P2), reversing their usual order."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:002033"
+              ],
+              "question_quote": null,
+              "sentence": "This produces a paradoxically split S2, a recognized finding in severe aortic stenosis and the best answer here."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s1",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Harsh right sternal crescendo–decrescendo systolic murmur radiating to the carotids",
+                "passage_ids": [],
+                "question_quote": "a harsh crescendo-decrescendo systolic murmur heard over the right sternal boarder, with radiation to his carotids"
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Second heart sound (S2)",
+                "passage_ids": [
+                  "InternalMed_Harrison:002033"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Obstructed systolic ejection through a stenotic aortic valve",
+                "passage_ids": [
+                  "InternalMed_Harrison:012816",
+                  "InternalMed_Harrison:002021"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Prolongation of left ventricular ejection with aortic valve closure after pulmonic valve closure",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:012816",
+                  "InternalMed_Harrison:002021"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o1",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Paradoxically split",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "InternalMed_Harrison:002033"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "o1",
+              "r1",
+              "p1",
+              "r2",
+              "p2",
+              "r3",
+              "s1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Harsh right sternal crescendo–decrescendo systolic murmur radiating to the carotids",
+            "question_quote": "a harsh crescendo-decrescendo systolic murmur heard over the right sternal boarder, with radiation to his carotids"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "accepted"
+  },
+  "invalid_reason": null,
+  "n_calls": 3,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a harsh crescendo-decrescendo systolic murmur heard over the right sternal boarder, with radiation to his carotids",
+        "sentence": "The patient has progressively limiting exertional dyspnea and a harsh crescendo–decrescendo systolic murmur at the right sternal border that radiates to the carotids."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012816"
+        ],
+        "question_quote": null,
+        "sentence": "A rough systolic ejection murmur loudest at the right upper sternal border and transmitted to the carotids is characteristic of aortic stenosis."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "In severe aortic stenosis, prolonged left ventricular ejection can delay aortic valve closure (A2) until after pulmonic valve closure (P2), reversing their usual order."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:002033"
+        ],
+        "question_quote": null,
+        "sentence": "This produces a paradoxically split S2, a recognized finding in severe aortic stenosis and the best answer here."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "s1",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Harsh right sternal crescendo–decrescendo systolic murmur radiating to the carotids",
+          "passage_ids": [],
+          "question_quote": "a harsh crescendo-decrescendo systolic murmur heard over the right sternal boarder, with radiation to his carotids"
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Second heart sound (S2)",
+          "passage_ids": [
+            "InternalMed_Harrison:002033"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Obstructed systolic ejection through a stenotic aortic valve",
+          "passage_ids": [
+            "InternalMed_Harrison:012816",
+            "InternalMed_Harrison:002021"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Prolongation of left ventricular ejection with aortic valve closure after pulmonic valve closure",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:012816",
+            "InternalMed_Harrison:002021"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "o1",
+          "type": "result"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s1",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Paradoxically split",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "InternalMed_Harrison:002033"
+          ],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "o1",
+        "r1",
+        "p1",
+        "r2",
+        "p2",
+        "r3",
+        "s1"
+      ]
+    }
+  },
+  "question_id": "mq_de3988769e928f3e81c41601097427e6a6f7bbf2cb503b3c879c479d8151fe78",
+  "run_id": "20261221T163148Z_C3_test_ext_37ce6e18",
+  "validity": "valid"
+}

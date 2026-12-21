@@ -1,0 +1,843 @@
+{
+  "answer": "A",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 2,
+    "last_round": 2,
+    "repair_rounds_used": 2,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "A",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "Anatomy_Gray:000364",
+            "Pediatrics_Nelson:002028",
+            "Pediatrics_Nelson:002032",
+            "First_Aid_Step2:000555",
+            "Pathology_Robbins:001443",
+            "First_Aid_Step2:000557",
+            "Pathology_Robbins:001452"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The echocardiography quote supports a single vessel exiting the heart, but persistent truncus arteriosus is the inferred diagnosis, not a finding stated in the question.",
+            "source": "verifier",
+            "target_id": "s1",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "Anatomy_Gray:000364",
+              "Pediatrics_Nelson:002028"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The blood-mixing and systemic-delivery mechanism is left uncited even though the passages describe it in cyanotic congenital heart disease.",
+            "source": "verifier",
+            "target_id": "p3",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The instrument relation makes the generic cardiac outflow tract an enabler of blood mixing, although the common outlet conveys mixed blood rather than explaining how the two blood streams mix.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 3,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "A 5-day-old boy is brought to the emergency department by his mother because of a 2-day history of difficulty feeding and multiple episodes of his lips turning blue.",
+              "sentence": "This 5-day-old infant has difficulty feeding and episodes of blue lips."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "Echocardiography shows a single vessel exiting from the heart.",
+              "sentence": "The decisive finding is a single vessel exiting the heart on echocardiography."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "A single common arterial outlet indicates persistent truncus arteriosus, which results when failure of cardiac neural crest cell migration prevents the embryonic outflow tract from dividing into the aorta and pulmonary trunk."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Anatomy_Gray:000364",
+                "Pathology_Robbins:001453"
+              ],
+              "question_quote": null,
+              "sentence": "Tetralogy of Fallot can also cause cyanotic episodes in infants, but its anatomy features an overriding aorta and a stenotic pulmonary outflow rather than a common arterial trunk."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p1",
+            "objects": [
+              {
+                "grounding": "none",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Cardiac outflow tract",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Lips",
+                "passage_ids": [],
+                "question_quote": "his lips turning blue"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Failure of cardiac neural crest cell migration",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Failure of aortopulmonary septation",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Mixing of oxygenated and deoxygenated blood with delivery to the systemic circulation",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Pediatrics_Nelson:002028"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s2",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Single arterial outlet (persistent truncus arteriosus)",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "a single vessel exiting from the heart"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Episodically blue",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "multiple episodes of his lips turning blue"
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r2",
+              "p2",
+              "r1",
+              "p1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Single arterial outlet (persistent truncus arteriosus)",
+            "question_quote": "a single vessel exiting from the heart"
+          },
+          {
+            "id": "s2",
+            "label": "Episodically blue",
+            "question_quote": "multiple episodes of his lips turning blue"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "A",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Failure of septation leaves a common outflow tract through which mixed blood can pass, but it does not trigger systemic blood delivery as the invocation relation implies.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "A 5-day-old boy is brought to the emergency department by his mother because of a 2-day history of difficulty feeding and multiple episodes of his lips turning blue.",
+              "sentence": "This 5-day-old infant has difficulty feeding and episodes of blue lips."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "Echocardiography shows a single vessel exiting from the heart.",
+              "sentence": "The decisive finding is a single vessel exiting the heart on echocardiography."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "A single common arterial outlet indicates persistent truncus arteriosus, which results when failure of cardiac neural crest cell migration prevents the embryonic outflow tract from dividing into the aorta and pulmonary trunk."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Anatomy_Gray:000364",
+                "Pathology_Robbins:001453"
+              ],
+              "question_quote": null,
+              "sentence": "Tetralogy of Fallot can also cause cyanotic episodes in infants, but its anatomy features an overriding aorta and a stenotic pulmonary outflow rather than a common arterial trunk."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p1",
+            "objects": [
+              {
+                "grounding": "none",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Cardiac outflow tract",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Lips",
+                "passage_ids": [],
+                "question_quote": "his lips turning blue"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Failure of cardiac neural crest cell migration",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Failure of aortopulmonary septation",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Arterial delivery of mixed blood to the systemic circulation",
+                "passage_ids": [
+                  "Anatomy_Gray:000364"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Pediatrics_Nelson:002028"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s2",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Single vessel exiting the heart",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "a single vessel exiting from the heart"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Episodically blue",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "multiple episodes of his lips turning blue"
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r2",
+              "p2",
+              "r1",
+              "p1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Single vessel exiting the heart",
+            "question_quote": "a single vessel exiting from the heart"
+          },
+          {
+            "id": "s2",
+            "label": "Episodically blue",
+            "question_quote": "multiple episodes of his lips turning blue"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": true,
+        "answer": "A",
+        "findings": [],
+        "n_findings": 0,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "A 5-day-old boy is brought to the emergency department by his mother because of a 2-day history of difficulty feeding and multiple episodes of his lips turning blue.",
+              "sentence": "This 5-day-old infant has difficulty feeding and episodes of blue lips."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "Echocardiography shows a single vessel exiting from the heart.",
+              "sentence": "The decisive finding is a single vessel exiting the heart on echocardiography."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "A single common arterial outlet indicates persistent truncus arteriosus, which results when failure of cardiac neural crest cell migration prevents the embryonic outflow tract from dividing into the aorta and pulmonary trunk."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Anatomy_Gray:000364",
+                "Pathology_Robbins:001453"
+              ],
+              "question_quote": null,
+              "sentence": "Tetralogy of Fallot can also cause cyanotic episodes in infants, but its anatomy features an overriding aorta and a stenotic pulmonary outflow rather than a common arterial trunk."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p1",
+            "objects": [
+              {
+                "grounding": "none",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Cardiac outflow tract",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Lips",
+                "passage_ids": [],
+                "question_quote": "his lips turning blue"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Failure of cardiac neural crest cell migration",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Failure of aortopulmonary septation",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Arterial delivery of mixed blood to the systemic circulation",
+                "passage_ids": [
+                  "Anatomy_Gray:000364"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Pediatrics_Nelson:002028"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s2",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Single vessel exiting the heart",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "a single vessel exiting from the heart"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Episodically blue",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "multiple episodes of his lips turning blue"
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r2",
+              "p2",
+              "r1",
+              "p1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Single vessel exiting the heart",
+            "question_quote": "a single vessel exiting from the heart"
+          },
+          {
+            "id": "s2",
+            "label": "Episodically blue",
+            "question_quote": "multiple episodes of his lips turning blue"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 2,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "accepted"
+  },
+  "invalid_reason": null,
+  "n_calls": 7,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "A 5-day-old boy is brought to the emergency department by his mother because of a 2-day history of difficulty feeding and multiple episodes of his lips turning blue.",
+        "sentence": "This 5-day-old infant has difficulty feeding and episodes of blue lips."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "Echocardiography shows a single vessel exiting from the heart.",
+        "sentence": "The decisive finding is a single vessel exiting the heart on echocardiography."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "A single common arterial outlet indicates persistent truncus arteriosus, which results when failure of cardiac neural crest cell migration prevents the embryonic outflow tract from dividing into the aorta and pulmonary trunk."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Anatomy_Gray:000364",
+          "Pathology_Robbins:001453"
+        ],
+        "question_quote": null,
+        "sentence": "Tetralogy of Fallot can also cause cyanotic episodes in infants, but its anatomy features an overriding aorta and a stenotic pulmonary outflow rather than a common arterial trunk."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p1",
+      "objects": [
+        {
+          "grounding": "none",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Cardiac outflow tract",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Lips",
+          "passage_ids": [],
+          "question_quote": "his lips turning blue"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Failure of cardiac neural crest cell migration",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Failure of aortopulmonary septation",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Arterial delivery of mixed blood to the systemic circulation",
+          "passage_ids": [
+            "Anatomy_Gray:000364"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p3",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "Pediatrics_Nelson:002028"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s2",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Single vessel exiting the heart",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "a single vessel exiting from the heart"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Episodically blue",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "multiple episodes of his lips turning blue"
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r2",
+        "p2",
+        "r1",
+        "p1"
+      ]
+    }
+  },
+  "question_id": "mq_9e5fbddfdd120d796a024785444169684b9669414c113c3c0c30e5de490520cb",
+  "run_id": "20261221T163148Z_C3_test_ext_37ce6e18",
+  "validity": "valid"
+}

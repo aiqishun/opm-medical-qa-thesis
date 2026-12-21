@@ -1,0 +1,1056 @@
+{
+  "answer": "B",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 1,
+    "last_round": 2,
+    "repair_rounds_used": 2,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "B",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "Pathology_Robbins:001471",
+            "Pharmacology_Katzung:002572",
+            "InternalMed_Harrison:013364",
+            "Pharmacology_Katzung:002571",
+            "InternalMed_Harrison:013342",
+            "InternalMed_Harrison:013374",
+            "InternalMed_Harrison:013343",
+            "InternalMed_Harrison:013454",
+            "Pathology_Robbins:001473"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:013374"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "InternalMed_Harrison:013343 links acute coronary occlusion to early ST elevation but does not describe sustained myocardial ischemia resulting from the occlusion.",
+            "source": "verifier",
+            "target_id": "p1",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:013343"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The link from acute coronary occlusion to ST elevation has passage support even though the passage does not specify this patient's inferior lead distribution or reciprocal changes.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Five hours before arrival is the reported duration of chest pain, not a state into which myocardial ischemia puts the pain.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The selected option is correct, but the support path infers sustained occlusive myocardial ischemia from chest-pain duration alone and omits the diagnostic ECG finding.",
+            "source": "verifier",
+            "target_id": "s3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 4,
+        "output": {
+          "answer": "B",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "ST-segment elevation in leads II and III, aVF, and reciprocal segment depression in precordial leads V1–V6",
+              "sentence": "The patient had five hours of chest pain before presentation, with ST elevation in leads II, III, and aVF and reciprocal ST depression."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "This ECG pattern indicates an acute inferior ST-elevation myocardial infarction."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathology_Robbins:001471"
+              ],
+              "question_quote": null,
+              "sentence": "Sustained myocardial ischemia can cause irreversible myocyte injury and coagulative necrosis after only 20–40 minutes."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:013374"
+              ],
+              "question_quote": null,
+              "sentence": "Even if thrombolysis restored blood flow, it could salvage surrounding ischemic myocardium but could not reverse necrosis in the infarct core."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathology_Robbins:001471"
+              ],
+              "question_quote": null,
+              "sentence": "Coagulative necrosis is therefore the most likely finding in the infarcted heart muscle at autopsy."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s3",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Electrocardiogram",
+                "passage_ids": [],
+                "question_quote": "His ECG"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": true,
+                "label": "Chest pain",
+                "passage_ids": [],
+                "question_quote": "chest pain"
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Cardiac myocytes",
+                "passage_ids": [
+                  "Pathology_Robbins:001471"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Sustained myocardial ischemia due to acute coronary occlusion",
+                "passage_ids": [
+                  "InternalMed_Harrison:013343",
+                  "Pathology_Robbins:001471"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Irreversible ischemic myocyte injury",
+                "passage_ids": [
+                  "Pathology_Robbins:001471"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "Pathology_Robbins:001471"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Pathology_Robbins:001471"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Inferior ST elevation with reciprocal ST depression",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "ST-segment elevation in leads II and III, aVF, and reciprocal segment depression in precordial leads V1–V6"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Present for five hours before arrival",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "chest pain for 5 hours"
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Coagulative necrosis",
+                "owner_object_id": "o3",
+                "passage_ids": [
+                  "Pathology_Robbins:001471"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r2",
+              "p1",
+              "r3",
+              "p2",
+              "r4",
+              "s3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o2",
+            "label": "Chest pain",
+            "question_quote": "chest pain"
+          },
+          {
+            "id": "s1",
+            "label": "Inferior ST elevation with reciprocal ST depression",
+            "question_quote": "ST-segment elevation in leads II and III, aVF, and reciprocal segment depression in precordial leads V1–V6"
+          },
+          {
+            "id": "s2",
+            "label": "Present for five hours before arrival",
+            "question_quote": "chest pain for 5 hours"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "B",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage supports ST elevation after acute coronary occlusion but does not establish the specific inferior-lead elevation and reciprocal precordial depression expressed by this relation.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Ischemia alters myocardial electrical activity, which the ECG records; it does not directly put the electrocardiogram itself into a new state.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path uses the ECG pattern alone to infer sustained ischemia, omitting the five-hour symptom history that supports the duration needed for irreversible injury.",
+            "source": "verifier",
+            "target_id": "s3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 3,
+        "output": {
+          "answer": "B",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "ST-segment elevation in leads II and III, aVF, and reciprocal segment depression in precordial leads V1–V6",
+              "sentence": "The patient had five hours of chest pain before presentation, with ST elevation in leads II, III, and aVF and reciprocal ST depression."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "This ECG pattern indicates an acute inferior ST-elevation myocardial infarction."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathology_Robbins:001471"
+              ],
+              "question_quote": null,
+              "sentence": "Sustained myocardial ischemia can cause irreversible myocyte injury and coagulative necrosis after only 20–40 minutes."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:013374"
+              ],
+              "question_quote": null,
+              "sentence": "Even if thrombolysis restored blood flow, it could salvage surrounding ischemic myocardium but could not reverse necrosis in the infarct core."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathology_Robbins:001471"
+              ],
+              "question_quote": null,
+              "sentence": "Coagulative necrosis is therefore the most likely finding in the infarcted heart muscle at autopsy."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s3",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Electrocardiogram",
+                "passage_ids": [],
+                "question_quote": "His ECG"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": true,
+                "label": "Chest pain",
+                "passage_ids": [],
+                "question_quote": "chest pain"
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Cardiac myocytes",
+                "passage_ids": [
+                  "Pathology_Robbins:001471"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Sustained myocardial ischemia due to acute coronary occlusion",
+                "passage_ids": [
+                  "InternalMed_Harrison:013374",
+                  "Pathology_Robbins:001471"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Irreversible ischemic myocyte injury",
+                "passage_ids": [
+                  "Pathology_Robbins:001471"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:013343"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o2",
+                "type": "result"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "Pathology_Robbins:001471"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Pathology_Robbins:001471"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Inferior ST elevation with reciprocal ST depression",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "ST-segment elevation in leads II and III, aVF, and reciprocal segment depression in precordial leads V1–V6"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Present for five hours before arrival",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "chest pain for 5 hours"
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Coagulative necrosis",
+                "owner_object_id": "o3",
+                "passage_ids": [
+                  "Pathology_Robbins:001471"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r1",
+              "p1",
+              "r3",
+              "p2",
+              "r4",
+              "s3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o2",
+            "label": "Chest pain",
+            "question_quote": "chest pain"
+          },
+          {
+            "id": "s1",
+            "label": "Inferior ST elevation with reciprocal ST depression",
+            "question_quote": "ST-segment elevation in leads II and III, aVF, and reciprocal segment depression in precordial leads V1–V6"
+          },
+          {
+            "id": "s2",
+            "label": "Present for five hours before arrival",
+            "question_quote": "chest pain for 5 hours"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "B",
+        "findings": [
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:013343"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The general link between acute coronary occlusion and ST-segment elevation is uncited despite being stated in Harrison.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Ischemia can produce chest pain, but the five-hour interval before arrival is an observed duration, not a state that ischemia itself produces.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path infers acute coronary occlusion from five hours of chest pain alone and omits the inferior ST elevation with reciprocal depression that supports the infarction diagnosis.",
+            "source": "verifier",
+            "target_id": "s3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 3,
+        "output": {
+          "answer": "B",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "ST-segment elevation in leads II and III, aVF, and reciprocal segment depression in precordial leads V1–V6",
+              "sentence": "The patient had five hours of chest pain before presentation, with ST elevation in leads II, III, and aVF and reciprocal ST depression."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "This ECG pattern indicates an acute inferior ST-elevation myocardial infarction."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathology_Robbins:001471"
+              ],
+              "question_quote": null,
+              "sentence": "Sustained myocardial ischemia can cause irreversible myocyte injury and coagulative necrosis after only 20–40 minutes."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:013374"
+              ],
+              "question_quote": null,
+              "sentence": "Even if thrombolysis restored blood flow, it could salvage surrounding ischemic myocardium but could not reverse necrosis in the infarct core."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathology_Robbins:001471"
+              ],
+              "question_quote": null,
+              "sentence": "Coagulative necrosis is therefore the most likely finding in the infarcted heart muscle at autopsy."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s3",
+            "objects": [
+              {
+                "grounding": "none",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Myocardial electrical activity",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": true,
+                "label": "Chest pain",
+                "passage_ids": [],
+                "question_quote": "chest pain"
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Cardiac myocytes",
+                "passage_ids": [
+                  "Pathology_Robbins:001471"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Sustained myocardial ischemia due to acute coronary occlusion",
+                "passage_ids": [
+                  "InternalMed_Harrison:013374",
+                  "Pathology_Robbins:001471"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Irreversible ischemic myocyte injury",
+                "passage_ids": [
+                  "Pathology_Robbins:001471"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "Pathology_Robbins:001471"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Pathology_Robbins:001471"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Electrical changes recorded as inferior ST elevation and reciprocal ST depression",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "ST-segment elevation in leads II and III, aVF, and reciprocal segment depression in precordial leads V1–V6"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Present for five hours before arrival",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "chest pain for 5 hours"
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Coagulative necrosis",
+                "owner_object_id": "o3",
+                "passage_ids": [
+                  "Pathology_Robbins:001471"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r2",
+              "p1",
+              "r3",
+              "p2",
+              "r4",
+              "s3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o2",
+            "label": "Chest pain",
+            "question_quote": "chest pain"
+          },
+          {
+            "id": "s1",
+            "label": "Electrical changes recorded as inferior ST elevation and reciprocal ST depression",
+            "question_quote": "ST-segment elevation in leads II and III, aVF, and reciprocal segment depression in precordial leads V1–V6"
+          },
+          {
+            "id": "s2",
+            "label": "Present for five hours before arrival",
+            "question_quote": "chest pain for 5 hours"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 2,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 7,
+  "output": {
+    "answer": "B",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "ST-segment elevation in leads II and III, aVF, and reciprocal segment depression in precordial leads V1–V6",
+        "sentence": "The patient had five hours of chest pain before presentation, with ST elevation in leads II, III, and aVF and reciprocal ST depression."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "This ECG pattern indicates an acute inferior ST-elevation myocardial infarction."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pathology_Robbins:001471"
+        ],
+        "question_quote": null,
+        "sentence": "Sustained myocardial ischemia can cause irreversible myocyte injury and coagulative necrosis after only 20–40 minutes."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:013374"
+        ],
+        "question_quote": null,
+        "sentence": "Even if thrombolysis restored blood flow, it could salvage surrounding ischemic myocardium but could not reverse necrosis in the infarct core."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pathology_Robbins:001471"
+        ],
+        "question_quote": null,
+        "sentence": "Coagulative necrosis is therefore the most likely finding in the infarcted heart muscle at autopsy."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "s3",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Electrocardiogram",
+          "passage_ids": [],
+          "question_quote": "His ECG"
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": true,
+          "label": "Chest pain",
+          "passage_ids": [],
+          "question_quote": "chest pain"
+        },
+        {
+          "grounding": "passages",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Cardiac myocytes",
+          "passage_ids": [
+            "Pathology_Robbins:001471"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Sustained myocardial ischemia due to acute coronary occlusion",
+          "passage_ids": [
+            "InternalMed_Harrison:013374",
+            "Pathology_Robbins:001471"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Irreversible ischemic myocyte injury",
+          "passage_ids": [
+            "Pathology_Robbins:001471"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:013343"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "o2",
+          "type": "result"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "Pathology_Robbins:001471"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "Pathology_Robbins:001471"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s3",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Inferior ST elevation with reciprocal ST depression",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "ST-segment elevation in leads II and III, aVF, and reciprocal segment depression in precordial leads V1–V6"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Present for five hours before arrival",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "chest pain for 5 hours"
+        },
+        {
+          "grounding": "passages",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Coagulative necrosis",
+          "owner_object_id": "o3",
+          "passage_ids": [
+            "Pathology_Robbins:001471"
+          ],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r1",
+        "p1",
+        "r3",
+        "p2",
+        "r4",
+        "s3"
+      ]
+    }
+  },
+  "question_id": "mq_87a1901196578ac5c6b8b2aa317e75f87283119ee81a22fd86c0e3670a3b1f17",
+  "run_id": "20261221T163148Z_C3_test_ext_37ce6e18",
+  "validity": "valid"
+}

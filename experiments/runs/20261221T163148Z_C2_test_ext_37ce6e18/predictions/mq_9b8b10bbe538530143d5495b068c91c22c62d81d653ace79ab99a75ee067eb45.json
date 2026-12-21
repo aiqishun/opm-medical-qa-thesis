@@ -1,0 +1,300 @@
+{
+  "answer": "B",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "B",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "She has had this pain before, typically in the evenings",
+        "sentence": "The patient has recurrent chest pain at rest, typically in the evenings."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "Serum troponins are negative on two successive blood draws and the ECG shows no abnormalities 30 minutes later.",
+        "sentence": "Inferior ST-segment elevation resolves within 30 minutes, and two troponin measurements are negative."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:013327"
+        ],
+        "question_quote": null,
+        "sentence": "Rest pain with transient ST-segment elevation is characteristic of Prinzmetal angina, in which focal coronary artery spasm briefly reduces myocardial blood flow."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step2:000024",
+          "Pharmacology_Katzung:000825"
+        ],
+        "question_quote": null,
+        "sentence": "Diltiazem is a calcium channel blocker that helps prevent recurrent coronary spasm and is the best long-term treatment listed."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pharmacology_Katzung:000825",
+          "InternalMed_Harrison:013327"
+        ],
+        "question_quote": null,
+        "sentence": "Aspirin and clopidogrel target platelet-mediated thrombosis rather than the spasm responsible for these episodes."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o4",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Epicardial coronary artery",
+          "passage_ids": [
+            "InternalMed_Harrison:013327"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Inferior ECG leads",
+          "passage_ids": [],
+          "question_quote": "inferior leads"
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": true,
+          "label": "Chest pain at rest",
+          "passage_ids": [],
+          "question_quote": "when she was sitting reading a book"
+        },
+        {
+          "grounding": "passages",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Diltiazem",
+          "passage_ids": [
+            "First_Aid_Step2:000024"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Focal coronary vasospasm",
+          "passage_ids": [
+            "InternalMed_Harrison:013327"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Transient myocardial ischemia",
+          "passage_ids": [
+            "InternalMed_Harrison:013327"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Calcium channel blockade suppressing coronary vasospasm",
+          "passage_ids": [
+            "Pharmacology_Katzung:000825"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:013327"
+          ],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:013327"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:013327"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "InternalMed_Harrison:013327",
+            "Pathology_Robbins:001467"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "o3",
+          "type": "result"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "Pharmacology_Katzung:000825"
+          ],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p3",
+          "type": "input_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r6",
+          "passage_ids": [
+            "Pharmacology_Katzung:000825"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r7",
+          "passage_ids": [
+            "First_Aid_Step2:000024",
+            "Pharmacology_Katzung:000825"
+          ],
+          "question_quote": null,
+          "source_id": "o4",
+          "target_id": "p3",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r8",
+          "passage_ids": [
+            "Pharmacology_Katzung:000825"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "o1",
+          "type": "effect"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Prone to episodic spasm",
+          "owner_object_id": "o1",
+          "passage_ids": [
+            "Pharmacology_Katzung:000825"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "Less prone to spasm during calcium channel blockade",
+          "owner_object_id": "o1",
+          "passage_ids": [
+            "Pharmacology_Katzung:000825"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Transient ST-segment elevation",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "ST-segment elevations in the inferior leads"
+        }
+      ],
+      "support_path": [
+        "s3",
+        "r3",
+        "p2",
+        "r2",
+        "p1",
+        "r1",
+        "o1",
+        "r8",
+        "p3",
+        "r7",
+        "o4"
+      ]
+    }
+  },
+  "question_id": "mq_9b8b10bbe538530143d5495b068c91c22c62d81d653ace79ab99a75ee067eb45",
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "validity": "valid"
+}

@@ -1,0 +1,59 @@
+{
+  "agent": "reasoning",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 117,
+  "condition": "C3",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 13.936,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c3_reasoning_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c3_reasoning/system.md",
+      "sha256": "7937167caeb6e787786c1135854176b8eef81fa0b5aa675dea9dc67a4490d874"
+    },
+    "user": {
+      "path": "prompts/c3_reasoning/user.md",
+      "sha256": "e4ab67a9ea7fcdce5d7264c08023691a878ae984e4330850aca75723ddfa696f"
+    }
+  },
+  "question_id": "mq_60a599c40c2301b1aa101eff8945b290c3a82d3f1a7d222c5763e13c2407d081",
+  "raw_text": "{\n  \"answer\": \"C\",\n  \"explanation\": [\n    {\n      \"sentence\": \"After a pulseless collapse on the volleyball court, she regained sinus rhythm following an AED shock.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"The girl regains consciousness and regular sinus rhythm.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Her post-resuscitation ECG shows a short PR interval, a wide QRS complex, and a delta wave.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"a shortened PR interval, a wide QRS complex, a delta wave\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"This is the classic Wolff–Parkinson–White pattern: an accessory atrioventricular pathway activates part of the ventricle early, shortening the PR interval and producing a widened QRS with a slurred onset (the delta wave).\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:012154\", \"InternalMed_Harrison:012502\"]\n    },\n    {\n      \"sentence\": \"Atrioventricular block instead prolongs the PR interval or prevents some or all atrial impulses from reaching the ventricles.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"First_Aid_Step2:000008\"]\n    },\n    {\n      \"sentence\": \"Abnormal atrial impulse formation alone does not explain the delta wave in sinus rhythm.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Accessory pathway from atria to ventricles\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012154\", \"InternalMed_Harrison:012502\"]\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"PR interval\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"PR interval\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"QRS complex\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"QRS complex\",\n        \"passage_ids\": []\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Ventricular preexcitation via bypass conduction\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012154\"]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Shortened\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"shortened PR interval\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Wide\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"wide QRS complex\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s3\",\n        \"label\": \"Slurred onset (delta wave)\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"delta wave\",\n        \"passage_ids\": [\"InternalMed_Harrison:012154\"]\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o1\",\n        \"target_id\": \"p1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012154\"]\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012154\"]\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012154\"]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012154\"]\n      }\n    ],\n    \"answer_element_id\": \"o1\",\n    \"support_path\": [\"s3\", \"r4\", \"p1\", \"r1\", \"o1\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "7937167caeb6e787786c1135854176b8eef81fa0b5aa675dea9dc67a4490d874",
+    "user": "e4257e87c68e48ae238d6d02422501f8b916f08e8fd849b5b47d854c0f5cc698"
+  },
+  "response_id": "resp_01340081dc15a0e7016b295d334bf487d08fc91e2d2b147da2",
+  "round": 0,
+  "run_id": "20261221T163148Z_C3_test_ext_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 13.936,
+  "usage": {
+    "cached_input_tokens": 3480,
+    "input_tokens": 6830,
+    "output_tokens": 1170,
+    "reasoning_tokens": 0
+  }
+}

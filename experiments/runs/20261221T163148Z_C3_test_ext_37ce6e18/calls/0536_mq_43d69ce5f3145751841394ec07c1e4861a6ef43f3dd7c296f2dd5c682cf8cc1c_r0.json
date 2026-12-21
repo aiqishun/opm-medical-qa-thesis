@@ -1,0 +1,59 @@
+{
+  "agent": "reasoning",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 536,
+  "condition": "C3",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 21.058,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c3_reasoning_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c3_reasoning/system.md",
+      "sha256": "7937167caeb6e787786c1135854176b8eef81fa0b5aa675dea9dc67a4490d874"
+    },
+    "user": {
+      "path": "prompts/c3_reasoning/user.md",
+      "sha256": "e4ab67a9ea7fcdce5d7264c08023691a878ae984e4330850aca75723ddfa696f"
+    }
+  },
+  "question_id": "mq_43d69ce5f3145751841394ec07c1e4861a6ef43f3dd7c296f2dd5c682cf8cc1c",
+  "raw_text": "{\n  \"answer\": \"A\",\n  \"explanation\": [\n    {\n      \"sentence\": \"He has a temperature of 103°F, hypotension, tachycardia, and a systolic murmur along the left sternal border.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"temperature is 103°F (39.4°C), blood pressure is 92/59 mmHg, pulse is 110/min\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"His reported drug use and antecubital scarring suggest, but do not establish, injection drug use.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Fever and a murmur raise concern for infective endocarditis, and possible injection drug use makes right-sided staphylococcal endocarditis particularly concerning.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:002072\", \"InternalMed_Harrison:008119\"]\n    },\n    {\n      \"sentence\": \"Blood cultures identify the causative organism and are almost uniformly positive in staphylococcal endocarditis before antibiotic exposure.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:008117\", \"InternalMed_Harrison:008119\"]\n    },\n    {\n      \"sentence\": \"Draw blood cultures immediately before empiric antibiotics if this can be done without a meaningful delay, and do not wait for echocardiography to start treatment in this hypotensive patient.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Body temperature\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"temperature is 103°F (39.4°C)\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Cardiac auscultatory sounds\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"a systolic murmur heard best along the left sternal border\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Circulating blood\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:007133\"]\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Acute valvular infective endocarditis\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:007113\"]\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Bacterial shedding into the bloodstream\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:007133\"]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Blood culture collection\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:007133\"]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Febrile at 103°F\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"temperature is 103°F (39.4°C)\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Systolic murmur best heard at the left sternal border\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"a systolic murmur heard best along the left sternal border\",\n        \"passage_ids\": []\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:007113\"]\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:007133\"]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"effect\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"o3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:007133\"]\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"consumption\",\n        \"source_id\": \"o3\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:007133\"]\n      }\n    ],\n    \"answer_element_id\": \"p3\",\n    \"support_path\": [\"s2\", \"r2\", \"p1\", \"r3\", \"p2\", \"r4\", \"o3\", \"r5\", \"p3\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "7937167caeb6e787786c1135854176b8eef81fa0b5aa675dea9dc67a4490d874",
+    "user": "13bbee2ee2e49ee53ff2322d605b8b71dc4369b2219e7f3a8f3522eb3486033c"
+  },
+  "response_id": "resp_0ef4ccdb4091e315016b2979247e5c87d0ae643a7c358422e8",
+  "round": 0,
+  "run_id": "20261221T163148Z_C3_test_ext_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 21.058,
+  "usage": {
+    "cached_input_tokens": 3480,
+    "input_tokens": 6928,
+    "output_tokens": 1574,
+    "reasoning_tokens": 233
+  }
+}

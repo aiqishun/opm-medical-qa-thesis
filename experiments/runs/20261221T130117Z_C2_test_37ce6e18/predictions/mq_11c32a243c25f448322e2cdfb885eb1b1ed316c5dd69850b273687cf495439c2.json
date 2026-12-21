@@ -1,0 +1,242 @@
+{
+  "answer": "C",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a large, pedunculated tumor in the left atrium",
+        "sentence": "Echocardiography shows a large, pedunculated left atrial tumor."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:013106",
+          "Surgery_Schwartz:003714"
+        ],
+        "question_quote": null,
+        "sentence": "The location and stalked appearance are characteristic of an atrial myxoma."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Surgery_Schwartz:003712",
+          "Surgery_Schwartz:003716"
+        ],
+        "question_quote": null,
+        "sentence": "Pedunculated myxomas can shed tumor fragments or surface thrombi into the systemic circulation, where they can lodge in an artery and cause acute occlusion."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Surgery_Schwartz:003712"
+        ],
+        "question_quote": null,
+        "sentence": "Abrupt hypotension and sudden cardiac death are possible with severe mitral orifice obstruction, but systemic arterial embolization is the complication most specifically associated with the pedunculated morphology."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Myxoma-related emboli are tumor fragments or thrombi, not septic emboli unless the tumor is infected."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "s1",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Large pedunculated left atrial tumor",
+          "passage_ids": [],
+          "question_quote": "a large, pedunculated tumor in the left atrium"
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Systemic arterial lumen",
+          "passage_ids": [
+            "Surgery_Schwartz:003712"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Heart sounds",
+          "passage_ids": [],
+          "question_quote": "diastolic murmur"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Myxoma-related systemic embolization",
+          "passage_ids": [
+            "Surgery_Schwartz:003712",
+            "Surgery_Schwartz:003716"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Embolus lodging in a systemic artery",
+          "passage_ids": [
+            "Surgery_Schwartz:003712"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Intermittent mitral inflow obstruction",
+          "passage_ids": [
+            "Surgery_Schwartz:003716",
+            "InternalMed_Harrison:013109"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "Surgery_Schwartz:003712",
+            "Surgery_Schwartz:003716"
+          ],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "Surgery_Schwartz:003712"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "Surgery_Schwartz:003712"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "Surgery_Schwartz:003716",
+            "InternalMed_Harrison:013109"
+          ],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p3",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s2",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Acute arterial occlusion",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "Surgery_Schwartz:003712"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "New diastolic murmur",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "new onset diastolic murmur"
+        }
+      ],
+      "support_path": [
+        "o1",
+        "r1",
+        "p1",
+        "r2",
+        "p2",
+        "r3",
+        "s1"
+      ]
+    }
+  },
+  "question_id": "mq_11c32a243c25f448322e2cdfb885eb1b1ed316c5dd69850b273687cf495439c2",
+  "run_id": "20261221T130117Z_C2_test_37ce6e18",
+  "validity": "valid"
+}

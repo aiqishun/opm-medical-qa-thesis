@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 9,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 15.238,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_ff3e3335db54eeb129481ca0d6a1803003d005dfcc818a2b3684d30f6746152a",
+  "raw_text": "{\n  \"answer\": \"D\",\n  \"explanation\": [\n    {\n      \"sentence\": \"The echocardiogram shows mild concentric left ventricular hypertrophy and is otherwise normal.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"shows mild concentric left ventricular hypertrophy but is otherwise normal\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Systemic hypertension is the most likely cause because it increases left ventricular afterload, prompting the ventricular wall to thicken concentrically.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:012206\", \"Pathology_Robbins:001430\"]\n    },\n    {\n      \"sentence\": \"Aortic regurgitation instead imposes a volume load that typically dilates the left ventricle rather than producing isolated concentric thickening.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:012206\"]\n    },\n    {\n      \"sentence\": \"Mitral stenosis primarily raises left atrial pressure, while pulmonary hypertension increases right ventricular afterload; neither explains isolated concentric left ventricular hypertrophy as well as systemic hypertension.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Left ventricular myocardium\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012206\"]\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Systemic hypertension (sustained elevation of systemic arterial pressure)\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012206\"]\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Left ventricular pressure loading from increased afterload\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012206\"]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Hypertrophic remodeling by parallel sarcomere addition\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001430\"]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Mild concentric left ventricular hypertrophy on echocardiogram\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"Trans-thoracic echocardiogram shows mild concentric left ventricular hypertrophy\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Before hypertrophic wall thickening\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012206\"]\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001430\"]\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"input_state\",\n        \"source_id\": \"s2\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001430\", \"InternalMed_Harrison:012206\"]\n      }\n    ],\n    \"answer_element_id\": \"p1\",\n    \"support_path\": [\"s1\", \"r4\", \"p3\", \"r2\", \"p2\", \"r1\", \"p1\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "873831c329cd431b71a4eae4510985afa6eb8c781ab8bf5404978bb22323b9a6"
+  },
+  "response_id": "resp_090a6c221ab5d410016b29550942fc87d092e5618a66cc80a4",
+  "round": 0,
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 15.238,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 5729,
+    "output_tokens": 1168,
+    "reasoning_tokens": 110
+  }
+}

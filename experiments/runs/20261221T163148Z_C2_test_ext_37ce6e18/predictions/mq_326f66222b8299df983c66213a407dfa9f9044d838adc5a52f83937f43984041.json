@@ -1,0 +1,290 @@
+{
+  "answer": "A",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "On post-operative day 3, the patient experiences stabbing chest pain that is worse with inspiration",
+        "sentence": "On day 3 after stenting, the patient develops stabbing chest pain that worsens with inspiration."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "EKG demonstrates diffuse ST-elevations.",
+        "sentence": "The repeat ECG shows diffuse rather than localized ST elevation."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Surgery_Schwartz:003698",
+          "Anatomy_Gray:000355",
+          "First_Aid_Step2:000030"
+        ],
+        "question_quote": null,
+        "sentence": "Pleuritic pain and diffuse ST elevation within days of infarction favor early postinfarction pericarditis over recurrent infarction or the later-onset Dressler syndrome."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step2:000042",
+          "InternalMed_Harrison:013422"
+        ],
+        "question_quote": null,
+        "sentence": "Aspirin is the preferred anti-inflammatory treatment for early postinfarction pericarditis."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o4",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Pericardium",
+          "passage_ids": [
+            "Surgery_Schwartz:003698"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "ST segments on repeat ECG",
+          "passage_ids": [],
+          "question_quote": "EKG demonstrates diffuse ST-elevations."
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": true,
+          "label": "Day-3 chest pain",
+          "passage_ids": [],
+          "question_quote": "On post-operative day 3, the patient experiences stabbing chest pain"
+        },
+        {
+          "grounding": "passages",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Aspirin",
+          "passage_ids": [
+            "InternalMed_Harrison:013422",
+            "First_Aid_Step2:000042"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Infarct-associated myocardial inflammation",
+          "passage_ids": [
+            "Pathology_Robbins:001485"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Early postinfarction pericardial inflammation",
+          "passage_ids": [
+            "Pathology_Robbins:001485",
+            "First_Aid_Step2:000030"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Anti-inflammatory treatment of postinfarction pericarditis",
+          "passage_ids": [
+            "InternalMed_Harrison:013422",
+            "First_Aid_Step2:000042"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "Pathology_Robbins:001485"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "Surgery_Schwartz:003698"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "First_Aid_Step2:000030",
+            "Anatomy_Gray:000355"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "Surgery_Schwartz:003698",
+            "First_Aid_Step2:000030"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "First_Aid_Step2:000042"
+          ],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p3",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r7",
+          "passage_ids": [
+            "InternalMed_Harrison:013422",
+            "First_Aid_Step2:000042"
+          ],
+          "question_quote": null,
+          "source_id": "o4",
+          "target_id": "p3",
+          "type": "instrument"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Inflamed",
+          "owner_object_id": "o1",
+          "passage_ids": [
+            "Surgery_Schwartz:003698",
+            "Pathology_Robbins:001485"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Diffusely elevated",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "diffuse ST-elevations"
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Stabbing and worse with inspiration",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "stabbing chest pain that is worse with inspiration"
+        },
+        {
+          "grounding": "none",
+          "id": "s4",
+          "is_question_finding": false,
+          "label": "Less inflamed",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s2",
+        "r3",
+        "p2",
+        "r2",
+        "s1",
+        "r5",
+        "p3",
+        "r7",
+        "o4"
+      ]
+    }
+  },
+  "question_id": "mq_326f66222b8299df983c66213a407dfa9f9044d838adc5a52f83937f43984041",
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "validity": "valid"
+}

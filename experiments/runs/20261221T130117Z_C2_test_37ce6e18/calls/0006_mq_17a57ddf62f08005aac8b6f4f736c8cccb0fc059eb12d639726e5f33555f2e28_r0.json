@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 6,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 23.035,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_17a57ddf62f08005aac8b6f4f736c8cccb0fc059eb12d639726e5f33555f2e28",
+  "raw_text": "{\n  \"answer\": \"B\",\n  \"explanation\": [\n    {\n      \"sentence\": \"At 28 weeks of gestation, the patient presents with dyspnea and pleuritic right-sided chest pain.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"28-weeks gestation presents with shortness of breath and nonspecific right-sided chest pain that is worse with inspiration\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Her oxygen saturation is 92%, and air movement is decreased throughout the right lung.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"demonstrates an O2 saturation of 92%\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Pulmonary embolism is the leading concern because pregnancy is a hypercoagulable state and embolism can cause dyspnea, pleuritic pain, and hypoxemia.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"First_Aid_Step2:000673\"]\n    },\n    {\n      \"sentence\": \"Chest radiography is the best initial imaging test: it can reveal another cause of the unilateral findings, such as a pneumothorax, and helps guide the choice of the next test for pulmonary embolism.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"A normal chest radiograph favors a V/Q scan in the pregnancy-specific pathway, whereas an ECG cannot establish the diagnosis of pulmonary embolism.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Obstentrics_Williams:004202\", \"First_Aid_Step2:000673\"]\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Arterial oxygen saturation\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"O2 saturation\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Pulmonary vasculature\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000673\"]\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Chest\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Right lung\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"right lung\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o5\",\n        \"label\": \"Chest radiograph\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Obstentrics_Williams:004202\"]\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Thromboembolic obstruction of pulmonary blood flow\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000673\"]\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Chest radiography\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Gynecology_Novak:002486\", \"Obstentrics_Williams:004202\"]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Reduced to 92%\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"O2 saturation of 92%\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Decreased air movement throughout\",\n        \"owner_object_id\": \"o4\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"decreased air movement throughout the right lung\",\n        \"passage_ids\": []\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000673\"]\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"effect\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"o2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000673\"]\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"aggregation\",\n        \"source_id\": \"o3\",\n        \"target_id\": \"o2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"aggregation\",\n        \"source_id\": \"o3\",\n        \"target_id\": \"o4\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o3\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"result\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"o5\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Obstentrics_Williams:004202\"]\n      }\n    ],\n    \"answer_element_id\": \"p2\",\n    \"support_path\": [\"s1\", \"r1\", \"p1\", \"r2\", \"o2\", \"r3\", \"o3\", \"r5\", \"p2\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "97725bbf4da05f660ad95f31ab8f86598272ebeab318c7189401017b693eae74"
+  },
+  "response_id": "resp_06b1cbaa9abc0db1016b2923887a5c87d0983dbdd21705fd02",
+  "round": 0,
+  "run_id": "20261221T130117Z_C2_test_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 23.035,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 6311,
+    "output_tokens": 1693,
+    "reasoning_tokens": 259
+  }
+}

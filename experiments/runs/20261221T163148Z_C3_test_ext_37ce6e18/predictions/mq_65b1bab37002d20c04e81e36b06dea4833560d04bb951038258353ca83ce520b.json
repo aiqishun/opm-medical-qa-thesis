@@ -1,0 +1,1448 @@
+{
+  "answer": "D",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 1,
+    "last_round": 2,
+    "repair_rounds_used": 2,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "D",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "First_Aid_Step2:000032",
+            "InternalMed_Harrison:015000",
+            "Surgery_Schwartz:003548",
+            "InternalMed_Harrison:013186",
+            "InternalMed_Harrison:015064",
+            "InternalMed_Harrison:019438",
+            "InternalMed_Harrison:015063",
+            "InternalMed_Harrison:019355",
+            "InternalMed_Harrison:013179",
+            "InternalMed_Harrison:013185"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "A serum lipid panel contains the reported LDL measurement, not the circulating LDL cholesterol itself.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "A serum lipid panel contains the reported triglyceride measurement, not the circulating triglycerides themselves.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "InternalMed_Harrison:013179 discusses stabilization of existing atherosclerotic lesions rather than plaque development.",
+            "source": "verifier",
+            "target_id": "p2",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The citations support dyslipidemia as a contributor to atherosclerosis and discuss stabilization of existing lesions, but neither establishes that net accumulation of circulating LDL triggers plaque development as the invocation asserts.",
+            "source": "verifier",
+            "target_id": "r4",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage describes how lipid-lowering therapy affects existing lesions and stenoses, not how plaque development changes the arterial wall.",
+            "source": "verifier",
+            "target_id": "r5",
+            "target_known": true
+          }
+        ],
+        "n_findings": 5,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "stage 3 chronic kidney disease, diabetes mellitus type 2",
+              "sentence": "This 54-year-old man has type 2 diabetes and stage 3 chronic kidney disease."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "LDL 160 mg/dL\nHDL 41 mg/dL\nTriglycerides 101 mg/dL",
+              "sentence": "His lipid panel shows an LDL cholesterol of 160 mg/dL and triglycerides of 101 mg/dL."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:019355",
+                "InternalMed_Harrison:013186"
+              ],
+              "question_quote": null,
+              "sentence": "LDL lowering is the first lipid priority in diabetes, and statins reduce cardiovascular risk in adults over 40 with diabetes and additional coronary risk factors."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Simvastatin is the only statin listed and is the best initial choice; ezetimibe is generally an add-on or an alternative when a statin cannot be used."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Fenofibrate and fish oil primarily lower triglycerides, which are not elevated here."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o4",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Serum lipid panel",
+                "passage_ids": [],
+                "question_quote": "The results of the laboratory studies of serum include the following:"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Serum LDL cholesterol",
+                "passage_ids": [],
+                "question_quote": "LDL 160 mg/dL"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Serum triglycerides",
+                "passage_ids": [],
+                "question_quote": "Triglycerides 101 mg/dL"
+              },
+              {
+                "grounding": "none",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Simvastatin",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Arterial wall",
+                "passage_ids": [
+                  "InternalMed_Harrison:013179"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Net accumulation of circulating LDL cholesterol",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Atherosclerotic plaque development",
+                "passage_ids": [
+                  "InternalMed_Harrison:015000",
+                  "InternalMed_Harrison:013179"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Statin-mediated LDL lowering",
+                "passage_ids": [
+                  "InternalMed_Harrison:015063"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "question",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": "LDL 160 mg/dL",
+                "source_id": "o1",
+                "target_id": "o2",
+                "type": "aggregation"
+              },
+              {
+                "grounding": "question",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": "Triglycerides 101 mg/dL",
+                "source_id": "o1",
+                "target_id": "o3",
+                "type": "aggregation"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "InternalMed_Harrison:015000",
+                  "InternalMed_Harrison:013179"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:013179"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "o5",
+                "type": "effect"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "InternalMed_Harrison:019355",
+                  "InternalMed_Harrison:015063"
+                ],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "InternalMed_Harrison:015063"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o4",
+                "target_id": "p3",
+                "type": "instrument"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Elevated at 160 mg/dL",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "LDL 160 mg/dL"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "101 mg/dL",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "Triglycerides 101 mg/dL"
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Reduced from baseline",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "InternalMed_Harrison:015063"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r6",
+              "p3",
+              "r8",
+              "o4"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Serum lipid panel",
+            "question_quote": "The results of the laboratory studies of serum include the following:"
+          },
+          {
+            "id": "s1",
+            "label": "Elevated at 160 mg/dL",
+            "question_quote": "LDL 160 mg/dL"
+          },
+          {
+            "id": "s2",
+            "label": "101 mg/dL",
+            "question_quote": "Triglycerides 101 mg/dL"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "D",
+        "findings": [
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:015000",
+              "Surgery_Schwartz:003548"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The plaque-development process is ungrounded even though the passages describe dyslipidemia as a contributor to atherosclerosis.",
+            "source": "verifier",
+            "target_id": "p2",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The invocation depicts circulating LDL accumulation as directly triggering plaque development rather than as a risk factor that promotes it.",
+            "source": "verifier",
+            "target_id": "r4",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:015063"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "InternalMed_Harrison:019355 establishes LDL lowering as a treatment priority and recommends statins, but it does not directly state the statin-induced LDL reduction represented by this relation, which is supported by InternalMed_Harrison:015063.",
+            "source": "verifier",
+            "target_id": "r6",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path shows that simvastatin can lower elevated LDL but omits the patient's age, diabetes, and additional coronary risk factors that justify a statin as the initial drug choice.",
+            "source": "verifier",
+            "target_id": "o4",
+            "target_known": true
+          }
+        ],
+        "n_findings": 4,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "stage 3 chronic kidney disease, diabetes mellitus type 2",
+              "sentence": "This 54-year-old man has type 2 diabetes and stage 3 chronic kidney disease."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "LDL 160 mg/dL\nHDL 41 mg/dL\nTriglycerides 101 mg/dL",
+              "sentence": "His lipid panel shows an LDL cholesterol of 160 mg/dL and triglycerides of 101 mg/dL."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:019355",
+                "InternalMed_Harrison:013186"
+              ],
+              "question_quote": null,
+              "sentence": "LDL lowering is the first lipid priority in diabetes, and statins reduce cardiovascular risk in adults over 40 with diabetes and additional coronary risk factors."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Simvastatin is the only statin listed and is the best initial choice; ezetimibe is generally an add-on or an alternative when a statin cannot be used."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Fenofibrate and fish oil primarily lower triglycerides, which are not elevated here."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o4",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Serum lipid panel",
+                "passage_ids": [],
+                "question_quote": "The results of the laboratory studies of serum include the following:"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Serum LDL cholesterol concentration",
+                "passage_ids": [],
+                "question_quote": "LDL 160 mg/dL"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Serum triglyceride concentration",
+                "passage_ids": [],
+                "question_quote": "Triglycerides 101 mg/dL"
+              },
+              {
+                "grounding": "none",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Simvastatin",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Arterial wall",
+                "passage_ids": [
+                  "InternalMed_Harrison:013179"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Net accumulation of circulating LDL cholesterol",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Atherosclerotic plaque development",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Statin-mediated LDL lowering",
+                "passage_ids": [
+                  "InternalMed_Harrison:015063"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "question",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": "LDL 160 mg/dL",
+                "source_id": "o1",
+                "target_id": "o2",
+                "type": "exhibition"
+              },
+              {
+                "grounding": "question",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": "Triglycerides 101 mg/dL",
+                "source_id": "o1",
+                "target_id": "o3",
+                "type": "exhibition"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "o5",
+                "type": "effect"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "InternalMed_Harrison:019355",
+                  "InternalMed_Harrison:015063"
+                ],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "InternalMed_Harrison:015063"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o4",
+                "target_id": "p3",
+                "type": "instrument"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Elevated at 160 mg/dL",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "LDL 160 mg/dL"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "101 mg/dL",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "Triglycerides 101 mg/dL"
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Reduced from baseline",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "InternalMed_Harrison:015063"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r6",
+              "p3",
+              "r8",
+              "o4"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Serum lipid panel",
+            "question_quote": "The results of the laboratory studies of serum include the following:"
+          },
+          {
+            "id": "s1",
+            "label": "Elevated at 160 mg/dL",
+            "question_quote": "LDL 160 mg/dL"
+          },
+          {
+            "id": "s2",
+            "label": "101 mg/dL",
+            "question_quote": "Triglycerides 101 mg/dL"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "D",
+        "findings": [
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path treats plaque development as evidence of antecedent LDL accumulation instead of linking the measured LDL and the patient's diabetes and coronary risk factors to the guideline-supported indication for a statin.",
+            "source": "verifier",
+            "target_id": "o4",
+            "target_known": true
+          },
+          {
+            "action": "remove_element",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "applicability",
+            "problem": "Net LDL accumulation is not needed to explain the treatment choice, which depends on the measured LDL concentration and cardiovascular risk rather than on how the LDL reached that level.",
+            "source": "verifier",
+            "target_id": "p1",
+            "target_known": true
+          },
+          {
+            "action": "remove_element",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The result link depicts accumulation as creating circulating LDL, whereas accumulation describes an increase in the amount of existing LDL.",
+            "source": "verifier",
+            "target_id": "r9",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passages identify dyslipidemia as an atherosclerotic risk factor but do not establish the specific mechanism depicted for circulating LDL.",
+            "source": "verifier",
+            "target_id": "r4",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The instrument link treats circulating LDL as an unchanged enabler of plaque formation rather than representing elevated LDL as a risk factor or LDL as material incorporated into plaque.",
+            "source": "verifier",
+            "target_id": "r4",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Diabetes increases atherosclerotic risk but is not an instrument of plaque development.",
+            "source": "verifier",
+            "target_id": "r10",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "A history of cigarette smoking increases atherosclerotic risk but is not an instrument of plaque development.",
+            "source": "verifier",
+            "target_id": "r11",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Hypertension increases atherosclerotic risk but is not an instrument of plaque development.",
+            "source": "verifier",
+            "target_id": "r12",
+            "target_known": true
+          }
+        ],
+        "n_findings": 8,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "stage 3 chronic kidney disease, diabetes mellitus type 2",
+              "sentence": "This 54-year-old man has type 2 diabetes and stage 3 chronic kidney disease."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "LDL 160 mg/dL\nHDL 41 mg/dL\nTriglycerides 101 mg/dL",
+              "sentence": "His lipid panel shows an LDL cholesterol of 160 mg/dL and triglycerides of 101 mg/dL."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:019355",
+                "InternalMed_Harrison:013186"
+              ],
+              "question_quote": null,
+              "sentence": "LDL lowering is the first lipid priority in diabetes, and statins reduce cardiovascular risk in adults over 40 with diabetes and additional coronary risk factors."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Simvastatin is the only statin listed and is the best initial choice; ezetimibe is generally an add-on or an alternative when a statin cannot be used."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Fenofibrate and fish oil primarily lower triglycerides, which are not elevated here."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o4",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Serum lipid panel",
+                "passage_ids": [],
+                "question_quote": "The results of the laboratory studies of serum include the following:"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Serum LDL cholesterol concentration",
+                "passage_ids": [],
+                "question_quote": "LDL 160 mg/dL"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Serum triglyceride concentration",
+                "passage_ids": [],
+                "question_quote": "Triglycerides 101 mg/dL"
+              },
+              {
+                "grounding": "none",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Simvastatin",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Arterial wall",
+                "passage_ids": [
+                  "InternalMed_Harrison:013179"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o6",
+                "is_question_finding": false,
+                "label": "Excess circulating LDL cholesterol",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o7",
+                "is_question_finding": true,
+                "label": "Type 2 diabetes in a 54-year-old man",
+                "passage_ids": [],
+                "question_quote": "diabetes mellitus type 2"
+              },
+              {
+                "grounding": "question",
+                "id": "o8",
+                "is_question_finding": true,
+                "label": "23-pack-year cigarette smoking exposure",
+                "passage_ids": [],
+                "question_quote": "23-pack-year history of cigarette smoking"
+              },
+              {
+                "grounding": "question",
+                "id": "o9",
+                "is_question_finding": true,
+                "label": "Hypertension",
+                "passage_ids": [],
+                "question_quote": "hypertension"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Net accumulation of circulating LDL cholesterol",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Atherosclerotic plaque development",
+                "passage_ids": [
+                  "InternalMed_Harrison:015000",
+                  "Surgery_Schwartz:003548"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Statin-mediated LDL lowering",
+                "passage_ids": [
+                  "InternalMed_Harrison:015063"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "question",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": "LDL 160 mg/dL",
+                "source_id": "o1",
+                "target_id": "o2",
+                "type": "exhibition"
+              },
+              {
+                "grounding": "question",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": "Triglycerides 101 mg/dL",
+                "source_id": "o1",
+                "target_id": "o3",
+                "type": "exhibition"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "InternalMed_Harrison:015000",
+                  "Surgery_Schwartz:003548"
+                ],
+                "question_quote": null,
+                "source_id": "o6",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "o5",
+                "type": "effect"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "InternalMed_Harrison:015063"
+                ],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "InternalMed_Harrison:015063"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o4",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o6",
+                "type": "result"
+              },
+              {
+                "grounding": "passages",
+                "id": "r10",
+                "passage_ids": [
+                  "Surgery_Schwartz:003548"
+                ],
+                "question_quote": null,
+                "source_id": "o7",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r11",
+                "passage_ids": [
+                  "Surgery_Schwartz:003548"
+                ],
+                "question_quote": null,
+                "source_id": "o8",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r12",
+                "passage_ids": [
+                  "InternalMed_Harrison:015000",
+                  "Surgery_Schwartz:003548"
+                ],
+                "question_quote": null,
+                "source_id": "o9",
+                "target_id": "p2",
+                "type": "instrument"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Elevated at 160 mg/dL",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "LDL 160 mg/dL"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "101 mg/dL",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "Triglycerides 101 mg/dL"
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Reduced from baseline",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "InternalMed_Harrison:015063"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "o7",
+              "r10",
+              "p2",
+              "r4",
+              "o6",
+              "r9",
+              "p1",
+              "r3",
+              "s1",
+              "r6",
+              "p3",
+              "r8",
+              "o4"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Serum lipid panel",
+            "question_quote": "The results of the laboratory studies of serum include the following:"
+          },
+          {
+            "id": "o7",
+            "label": "Type 2 diabetes in a 54-year-old man",
+            "question_quote": "diabetes mellitus type 2"
+          },
+          {
+            "id": "o8",
+            "label": "23-pack-year cigarette smoking exposure",
+            "question_quote": "23-pack-year history of cigarette smoking"
+          },
+          {
+            "id": "o9",
+            "label": "Hypertension",
+            "question_quote": "hypertension"
+          },
+          {
+            "id": "s1",
+            "label": "Elevated at 160 mg/dL",
+            "question_quote": "LDL 160 mg/dL"
+          },
+          {
+            "id": "s2",
+            "label": "101 mg/dL",
+            "question_quote": "Triglycerides 101 mg/dL"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 2,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 7,
+  "output": {
+    "answer": "D",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "stage 3 chronic kidney disease, diabetes mellitus type 2",
+        "sentence": "This 54-year-old man has type 2 diabetes and stage 3 chronic kidney disease."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "LDL 160 mg/dL\nHDL 41 mg/dL\nTriglycerides 101 mg/dL",
+        "sentence": "His lipid panel shows an LDL cholesterol of 160 mg/dL and triglycerides of 101 mg/dL."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:019355",
+          "InternalMed_Harrison:013186"
+        ],
+        "question_quote": null,
+        "sentence": "LDL lowering is the first lipid priority in diabetes, and statins reduce cardiovascular risk in adults over 40 with diabetes and additional coronary risk factors."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Simvastatin is the only statin listed and is the best initial choice; ezetimibe is generally an add-on or an alternative when a statin cannot be used."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Fenofibrate and fish oil primarily lower triglycerides, which are not elevated here."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o4",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Serum lipid panel",
+          "passage_ids": [],
+          "question_quote": "The results of the laboratory studies of serum include the following:"
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Serum LDL cholesterol concentration",
+          "passage_ids": [],
+          "question_quote": "LDL 160 mg/dL"
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Serum triglyceride concentration",
+          "passage_ids": [],
+          "question_quote": "Triglycerides 101 mg/dL"
+        },
+        {
+          "grounding": "none",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Simvastatin",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "o5",
+          "is_question_finding": false,
+          "label": "Arterial wall",
+          "passage_ids": [
+            "InternalMed_Harrison:013179"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Net accumulation of circulating LDL cholesterol",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Atherosclerotic plaque development",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Statin-mediated LDL lowering",
+          "passage_ids": [
+            "InternalMed_Harrison:015063"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "question",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": "LDL 160 mg/dL",
+          "source_id": "o1",
+          "target_id": "o2",
+          "type": "exhibition"
+        },
+        {
+          "grounding": "question",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": "Triglycerides 101 mg/dL",
+          "source_id": "o1",
+          "target_id": "o3",
+          "type": "exhibition"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "o5",
+          "type": "effect"
+        },
+        {
+          "grounding": "passages",
+          "id": "r6",
+          "passage_ids": [
+            "InternalMed_Harrison:019355",
+            "InternalMed_Harrison:015063"
+          ],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p3",
+          "type": "input_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r7",
+          "passage_ids": [
+            "InternalMed_Harrison:015063"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r8",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o4",
+          "target_id": "p3",
+          "type": "instrument"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Elevated at 160 mg/dL",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "LDL 160 mg/dL"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "101 mg/dL",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "Triglycerides 101 mg/dL"
+        },
+        {
+          "grounding": "passages",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Reduced from baseline",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "InternalMed_Harrison:015063"
+          ],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r6",
+        "p3",
+        "r8",
+        "o4"
+      ]
+    }
+  },
+  "question_id": "mq_65b1bab37002d20c04e81e36b06dea4833560d04bb951038258353ca83ce520b",
+  "run_id": "20261221T163148Z_C3_test_ext_37ce6e18",
+  "validity": "valid"
+}

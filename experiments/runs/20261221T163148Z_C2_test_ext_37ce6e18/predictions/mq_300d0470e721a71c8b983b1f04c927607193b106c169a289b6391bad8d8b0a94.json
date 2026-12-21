@@ -1,0 +1,265 @@
+{
+  "answer": "C",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "echocardiography shows asymmetric septal hypertrophy",
+        "sentence": "The echocardiogram shows asymmetric septal hypertrophy."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a systolic ejection murmur is audible on the left lower sternal border",
+        "sentence": "The systolic ejection murmur is heard at the left lower sternal border."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:013060",
+          "InternalMed_Harrison:012349",
+          "InternalMed_Harrison:002035"
+        ],
+        "question_quote": null,
+        "sentence": "These findings point to hypertrophic obstructive cardiomyopathy, in which systolic contact between the anterior mitral leaflet and the thickened septum creates dynamic outflow obstruction and a left ventricular–aortic pressure gradient."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Metoprolol is a beta blocker that reduces ventricular contractility."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:013060",
+          "InternalMed_Harrison:002035",
+          "InternalMed_Harrison:012808"
+        ],
+        "question_quote": null,
+        "sentence": "Reducing contractility lessens dynamic outflow obstruction and thereby lowers the pressure gradient."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "In contrast, high-dose diuretics, nitroglycerin, and straining during the Valsalva maneuver reduce preload and can worsen the obstruction."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o3",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Asymmetrically hypertrophied interventricular septum",
+          "passage_ids": [],
+          "question_quote": "asymmetric septal hypertrophy"
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Systolic LV–aortic pressure gradient",
+          "passage_ids": [
+            "InternalMed_Harrison:012349"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Metoprolol",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": true,
+          "label": "Systolic ejection murmur at the left lower sternal border",
+          "passage_ids": [],
+          "question_quote": "a systolic ejection murmur is audible on the left lower sternal border"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Dynamic LV outflow obstruction from systolic mitral–septal contact",
+          "passage_ids": [
+            "InternalMed_Harrison:013060"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Beta blockade reducing contractility and relieving dynamic outflow obstruction",
+          "passage_ids": [
+            "InternalMed_Harrison:002035",
+            "InternalMed_Harrison:013060"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:013060"
+          ],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:012349"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:002035"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "o4",
+          "type": "result"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "InternalMed_Harrison:002035",
+            "InternalMed_Harrison:013060",
+            "InternalMed_Harrison:012808"
+          ],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p2",
+          "type": "input_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "InternalMed_Harrison:002035",
+            "InternalMed_Harrison:013060",
+            "InternalMed_Harrison:012808"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o3",
+          "target_id": "p2",
+          "type": "instrument"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Elevated by dynamic obstruction",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "InternalMed_Harrison:012349",
+            "InternalMed_Harrison:013060"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "Reduced as obstruction lessens",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "InternalMed_Harrison:013060",
+            "InternalMed_Harrison:012808"
+          ],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "o1",
+        "r1",
+        "p1",
+        "r2",
+        "s1",
+        "r4",
+        "p2",
+        "r6",
+        "o3"
+      ]
+    }
+  },
+  "question_id": "mq_300d0470e721a71c8b983b1f04c927607193b106c169a289b6391bad8d8b0a94",
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "validity": "valid"
+}

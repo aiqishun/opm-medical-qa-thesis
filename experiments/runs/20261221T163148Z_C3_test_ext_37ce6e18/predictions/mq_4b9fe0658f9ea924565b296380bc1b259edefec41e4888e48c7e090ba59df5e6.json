@@ -1,0 +1,1211 @@
+{
+  "answer": "A",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 1,
+    "last_round": 2,
+    "repair_rounds_used": 2,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "A",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "First_Aid_Step2:000032",
+            "InternalMed_Harrison:011966",
+            "Pharmacology_Katzung:000821",
+            "InternalMed_Harrison:013171",
+            "InternalMed_Harrison:000340",
+            "InternalMed_Harrison:013183"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "“Atherosclerotic plaque formation” names a process rather than a resulting state of the arterial wall.",
+            "source": "verifier",
+            "target_id": "s3",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The instrument relation treats LDL as an unchanged enabler, whereas LDL participates in atherogenesis and may undergo oxidative modification.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "Pharmacology_Katzung:000821"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "Statin-mediated lipid lowering is marked as unsourced even though the pharmacology passage explicitly identifies statins as lipid-lowering agents.",
+            "source": "verifier",
+            "target_id": "p2",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path identifies atorvastatin as a means of lowering LDL but does not connect the patient's elevated LDL and coronary risk to why LDL lowering takes priority over triglyceride-directed treatment.",
+            "source": "verifier",
+            "target_id": "o3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 4,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "LDL-cholesterol 186 mg/dL",
+              "sentence": "This 53-year-old man with hypertension has an LDL cholesterol of 186 mg/dL and triglycerides of 250 mg/dL."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:013183"
+              ],
+              "question_quote": null,
+              "sentence": "Elevated LDL promotes atherosclerosis, and hypertension adds to his coronary risk."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Atorvastatin is the best addition to lifestyle measures because lowering LDL with a statin is the priority for primary prevention in this patient."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Triglycerides of 250 mg/dL do not warrant prioritizing gemfibrozil over a statin, niacin is not preferred for cardiovascular prevention, and orlistat is a weight-loss drug rather than first-line LDL therapy."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o3",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Serum LDL cholesterol",
+                "passage_ids": [],
+                "question_quote": "LDL-cholesterol"
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Arterial wall",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Atorvastatin",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Serum triglycerides",
+                "passage_ids": [],
+                "question_quote": "Triglycerides 250 mg/dL"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "LDL-driven atherogenesis",
+                "passage_ids": [
+                  "InternalMed_Harrison:013183"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Statin-mediated lipid lowering",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:013183"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:013183"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s4",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s5",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Elevated LDL cholesterol: 186 mg/dL",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "LDL-cholesterol 186 mg/dL"
+              },
+              {
+                "grounding": "none",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Reduced LDL cholesterol",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Atherosclerotic plaque formation",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "InternalMed_Harrison:013183"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Moderately elevated triglycerides: 250 mg/dL",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "Triglycerides 250 mg/dL"
+              },
+              {
+                "grounding": "none",
+                "id": "s5",
+                "is_question_finding": false,
+                "label": "Reduced triglycerides",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r3",
+              "p2",
+              "r5",
+              "o3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Elevated LDL cholesterol: 186 mg/dL",
+            "question_quote": "LDL-cholesterol 186 mg/dL"
+          },
+          {
+            "id": "s4",
+            "label": "Moderately elevated triglycerides: 250 mg/dL",
+            "question_quote": "Triglycerides 250 mg/dL"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "A",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The consumption link says that atherogenesis uses up serum LDL cholesterol, whereas the cited passage says that elevated LDL promotes atherogenesis.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "LDL-cholesterol 186 mg/dL",
+              "sentence": "This 53-year-old man with hypertension has an LDL cholesterol of 186 mg/dL and triglycerides of 250 mg/dL."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:013183"
+              ],
+              "question_quote": null,
+              "sentence": "Elevated LDL promotes atherosclerosis, and hypertension adds to his coronary risk."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Atorvastatin is the best addition to lifestyle measures because lowering his markedly elevated LDL is the priority for primary prevention of atherosclerotic cardiovascular events."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Triglycerides of 250 mg/dL do not warrant prioritizing gemfibrozil over a statin, niacin is not preferred for cardiovascular prevention, and orlistat is a weight-loss drug rather than first-line LDL therapy."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o3",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Serum LDL cholesterol",
+                "passage_ids": [],
+                "question_quote": "LDL-cholesterol"
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Arterial wall",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Atorvastatin",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Serum triglycerides",
+                "passage_ids": [],
+                "question_quote": "Triglycerides 250 mg/dL"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "LDL-driven atherogenesis",
+                "passage_ids": [
+                  "InternalMed_Harrison:013183"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Statin-mediated lipid lowering",
+                "passage_ids": [
+                  "Pharmacology_Katzung:000821"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Slowing of LDL-driven plaque accumulation",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:013183"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "consumption"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:013183"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s4",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "o2",
+                "type": "effect"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Elevated LDL cholesterol: 186 mg/dL",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "LDL-cholesterol 186 mg/dL"
+              },
+              {
+                "grounding": "none",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Reduced LDL cholesterol",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Atherosclerotic plaque present in the arterial wall",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "InternalMed_Harrison:013183"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Moderately elevated triglycerides: 250 mg/dL",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "Triglycerides 250 mg/dL"
+              },
+              {
+                "grounding": "none",
+                "id": "s5",
+                "is_question_finding": false,
+                "label": "Reduced triglycerides",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r3",
+              "p2",
+              "r5",
+              "o3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Elevated LDL cholesterol: 186 mg/dL",
+            "question_quote": "LDL-cholesterol 186 mg/dL"
+          },
+          {
+            "id": "s4",
+            "label": "Moderately elevated triglycerides: 250 mg/dL",
+            "question_quote": "Triglycerides 250 mg/dL"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "A",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The instrument relation treats LDL as unchanged during atherogenesis, but the cited mechanism describes LDL itself undergoing oxidative modification.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "LDL-cholesterol 186 mg/dL",
+              "sentence": "This 53-year-old man with hypertension has an LDL cholesterol of 186 mg/dL and triglycerides of 250 mg/dL."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:013183"
+              ],
+              "question_quote": null,
+              "sentence": "Elevated LDL promotes atherosclerosis, and hypertension adds to his coronary risk."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Atorvastatin is the best addition to lifestyle measures because lowering his markedly elevated LDL is the priority for primary prevention of atherosclerotic cardiovascular events."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Triglycerides of 250 mg/dL do not warrant prioritizing gemfibrozil over a statin, niacin is not preferred for cardiovascular prevention, and orlistat is a weight-loss drug rather than first-line LDL therapy."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o3",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Serum LDL cholesterol",
+                "passage_ids": [],
+                "question_quote": "LDL-cholesterol"
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Arterial wall",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Atorvastatin",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Serum triglycerides",
+                "passage_ids": [],
+                "question_quote": "Triglycerides 250 mg/dL"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "LDL-driven atherogenesis",
+                "passage_ids": [
+                  "InternalMed_Harrison:013183"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Statin-mediated lipid lowering",
+                "passage_ids": [
+                  "Pharmacology_Katzung:000821"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Slowing of LDL-driven plaque accumulation",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:013183"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:013183"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s4",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "o2",
+                "type": "effect"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Elevated LDL cholesterol: 186 mg/dL",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "LDL-cholesterol 186 mg/dL"
+              },
+              {
+                "grounding": "none",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Reduced LDL cholesterol",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Atherosclerotic plaque present in the arterial wall",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "InternalMed_Harrison:013183"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Moderately elevated triglycerides: 250 mg/dL",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "Triglycerides 250 mg/dL"
+              },
+              {
+                "grounding": "none",
+                "id": "s5",
+                "is_question_finding": false,
+                "label": "Reduced triglycerides",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r3",
+              "p2",
+              "r5",
+              "o3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Elevated LDL cholesterol: 186 mg/dL",
+            "question_quote": "LDL-cholesterol 186 mg/dL"
+          },
+          {
+            "id": "s4",
+            "label": "Moderately elevated triglycerides: 250 mg/dL",
+            "question_quote": "Triglycerides 250 mg/dL"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 2,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 7,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "LDL-cholesterol 186 mg/dL",
+        "sentence": "This 53-year-old man with hypertension has an LDL cholesterol of 186 mg/dL and triglycerides of 250 mg/dL."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:013183"
+        ],
+        "question_quote": null,
+        "sentence": "Elevated LDL promotes atherosclerosis, and hypertension adds to his coronary risk."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Atorvastatin is the best addition to lifestyle measures because lowering his markedly elevated LDL is the priority for primary prevention of atherosclerotic cardiovascular events."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Triglycerides of 250 mg/dL do not warrant prioritizing gemfibrozil over a statin, niacin is not preferred for cardiovascular prevention, and orlistat is a weight-loss drug rather than first-line LDL therapy."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o3",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Serum LDL cholesterol",
+          "passage_ids": [],
+          "question_quote": "LDL-cholesterol"
+        },
+        {
+          "grounding": "none",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Arterial wall",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Atorvastatin",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Serum triglycerides",
+          "passage_ids": [],
+          "question_quote": "Triglycerides 250 mg/dL"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "LDL-driven atherogenesis",
+          "passage_ids": [
+            "InternalMed_Harrison:013183"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Statin-mediated lipid lowering",
+          "passage_ids": [
+            "Pharmacology_Katzung:000821"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p3",
+          "label": "Slowing of LDL-driven plaque accumulation",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:013183"
+          ],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "consumption"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:013183"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p2",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o3",
+          "target_id": "p2",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s4",
+          "target_id": "p2",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s5",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r8",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r9",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "o2",
+          "type": "effect"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Elevated LDL cholesterol: 186 mg/dL",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "LDL-cholesterol 186 mg/dL"
+        },
+        {
+          "grounding": "none",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "Reduced LDL cholesterol",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Atherosclerotic plaque present in the arterial wall",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "InternalMed_Harrison:013183"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s4",
+          "is_question_finding": true,
+          "label": "Moderately elevated triglycerides: 250 mg/dL",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "Triglycerides 250 mg/dL"
+        },
+        {
+          "grounding": "none",
+          "id": "s5",
+          "is_question_finding": false,
+          "label": "Reduced triglycerides",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r3",
+        "p2",
+        "r5",
+        "o3"
+      ]
+    }
+  },
+  "question_id": "mq_4b9fe0658f9ea924565b296380bc1b259edefec41e4888e48c7e090ba59df5e6",
+  "run_id": "20261221T163148Z_C3_test_ext_37ce6e18",
+  "validity": "valid"
+}

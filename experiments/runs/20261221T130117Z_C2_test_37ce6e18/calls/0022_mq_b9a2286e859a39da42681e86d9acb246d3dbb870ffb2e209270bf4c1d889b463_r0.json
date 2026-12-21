@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 22,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 26.009,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_b9a2286e859a39da42681e86d9acb246d3dbb870ffb2e209270bf4c1d889b463",
+  "raw_text": "{\n  \"answer\": \"A\",\n  \"explanation\": [\n    {\n      \"sentence\": \"Sudden breathlessness and sharp inspiratory chest pain after knee replacement and five days of bed rest, together with unilateral calf pain, suggest pulmonary embolism from a leg deep vein thrombosis.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"First_Aid_Step2:000673\", \"Surgery_Schwartz:001851\"]\n    },\n    {\n      \"sentence\": \"His blood pressure is 85/55 mm Hg.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"the blood pressure is 85/55 mm Hg\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Hypotension in suspected pulmonary embolism signals a high-risk presentation, and if anticoagulation is not contraindicated, it should begin without waiting for imaging.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:013643\", \"Surgery_Schwartz:001851\"]\n    },\n    {\n      \"sentence\": \"Fondaparinux is the only anticoagulant listed, and the stem does not establish an absolute contraindication that would favor an inferior vena cava filter.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"In practice, intravenous unfractionated heparin is preferred to subcutaneous fondaparinux in an unstable postoperative patient, alongside resuscitation and urgent assessment for reperfusion.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\"id\":\"o1\",\"label\":\"Postoperative immobility\",\"is_question_finding\":true,\"grounding\":\"question\",\"question_quote\":\"confined to bed for the past 5 days\",\"passage_ids\":[]},\n      {\"id\":\"o2\",\"label\":\"Deep leg vein thrombus\",\"is_question_finding\":false,\"grounding\":\"passages\",\"question_quote\":null,\"passage_ids\":[\"First_Aid_Step2:000673\"]},\n      {\"id\":\"o3\",\"label\":\"Systemic arterial blood pressure\",\"is_question_finding\":false,\"grounding\":\"question\",\"question_quote\":\"blood pressure\",\"passage_ids\":[]},\n      {\"id\":\"o4\",\"label\":\"Subcutaneous fondaparinux\",\"is_question_finding\":false,\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]},\n      {\"id\":\"o5\",\"label\":\"Right calf\",\"is_question_finding\":false,\"grounding\":\"question\",\"question_quote\":\"his right calf\",\"passage_ids\":[]}\n    ],\n    \"processes\": [\n      {\"id\":\"p1\",\"label\":\"Deep leg vein thrombosis\",\"grounding\":\"passages\",\"question_quote\":null,\"passage_ids\":[\"First_Aid_Step2:000673\"]},\n      {\"id\":\"p2\",\"label\":\"Pulmonary arterial obstruction by embolized thrombus\",\"grounding\":\"passages\",\"question_quote\":null,\"passage_ids\":[\"First_Aid_Step2:000673\"]},\n      {\"id\":\"p3\",\"label\":\"Anticoagulant inhibition of thrombus propagation\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]}\n    ],\n    \"states\": [\n      {\"id\":\"s1\",\"label\":\"Formed and able to propagate\",\"owner_object_id\":\"o2\",\"is_question_finding\":false,\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]},\n      {\"id\":\"s2\",\"label\":\"Hypotensive at 85/55 mm Hg\",\"owner_object_id\":\"o3\",\"is_question_finding\":true,\"grounding\":\"question\",\"question_quote\":\"the blood pressure is 85/55 mm Hg\",\"passage_ids\":[]},\n      {\"id\":\"s3\",\"label\":\"Propagation inhibited\",\"owner_object_id\":\"o2\",\"is_question_finding\":false,\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]},\n      {\"id\":\"s4\",\"label\":\"Painful on dorsiflexion\",\"owner_object_id\":\"o5\",\"is_question_finding\":true,\"grounding\":\"question\",\"question_quote\":\"pain in his right calf on dorsiflexion\",\"passage_ids\":[]}\n    ],\n    \"relations\": [\n      {\"id\":\"r1\",\"type\":\"instrument\",\"source_id\":\"o1\",\"target_id\":\"p1\",\"grounding\":\"passages\",\"question_quote\":null,\"passage_ids\":[\"First_Aid_Step2:000673\"]},\n      {\"id\":\"r2\",\"type\":\"output_state\",\"source_id\":\"p1\",\"target_id\":\"s1\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]},\n      {\"id\":\"r3\",\"type\":\"invocation\",\"source_id\":\"p1\",\"target_id\":\"p2\",\"grounding\":\"passages\",\"question_quote\":null,\"passage_ids\":[\"First_Aid_Step2:000673\"]},\n      {\"id\":\"r4\",\"type\":\"output_state\",\"source_id\":\"p2\",\"target_id\":\"s2\",\"grounding\":\"passages\",\"question_quote\":null,\"passage_ids\":[\"InternalMed_Harrison:013643\"]},\n      {\"id\":\"r5\",\"type\":\"input_state\",\"source_id\":\"s1\",\"target_id\":\"p3\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]},\n      {\"id\":\"r6\",\"type\":\"output_state\",\"source_id\":\"p3\",\"target_id\":\"s3\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]},\n      {\"id\":\"r7\",\"type\":\"instrument\",\"source_id\":\"o4\",\"target_id\":\"p3\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]},\n      {\"id\":\"r8\",\"type\":\"output_state\",\"source_id\":\"p1\",\"target_id\":\"s4\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]}\n    ],\n    \"answer_element_id\": \"o4\",\n    \"support_path\": [\"s2\",\"r4\",\"p2\",\"r3\",\"p1\",\"r2\",\"s1\",\"r5\",\"p3\",\"r7\",\"o4\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "9fa94c59b4b506ea6036a42b5296186e06d54f4a8577f704bb092e84bae2c9c5"
+  },
+  "response_id": "resp_0b139378aa85fa23016b2924d535b087d0a689b7003c751efb",
+  "round": 0,
+  "run_id": "20261221T130117Z_C2_test_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 26.009,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 6447,
+    "output_tokens": 1753,
+    "reasoning_tokens": 413
+  }
+}

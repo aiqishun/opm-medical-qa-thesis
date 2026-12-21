@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 15,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 27.808,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_8e3b33309c16cbe3d629295c91d5ea0d993e1a92f1e85cc50daae00c15a3ac21",
+  "raw_text": "{\n  \"answer\": \"A\",\n  \"explanation\": [\n    {\n      \"sentence\": \"The patient has worsening substernal chest pain at rest, ST-segment depression, and elevated troponin.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"Serum troponin is elevated.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"The troponin elevation in this ischemic presentation favors NSTEMI over unstable angina.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"First_Aid_Step2:000024\"]\n    },\n    {\n      \"sentence\": \"The likely sublingual medication is nitroglycerin, a rapid-acting treatment for ischemic chest pain.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Pharmacology_Katzung:000793\", \"InternalMed_Harrison:013367\"]\n    },\n    {\n      \"sentence\": \"Nitroglycerin predominantly dilates veins, reducing venous return and left ventricular filling, so its main effect is to decrease preload rather than afterload.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:014556\", \"InternalMed_Harrison:013269\", \"Pharmacology_Katzung:000853\"]\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Substernal chest pain\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"substernal chest pain\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"EKG ST segment\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"An EKG demonstrates ST segment depression.\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Serum troponin\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"Serum troponin\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Sublingual nitroglycerin\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pharmacology_Katzung:000793\", \"InternalMed_Harrison:013367\"]\n      },\n      {\n        \"id\": \"o5\",\n        \"label\": \"Left ventricular preload\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013269\", \"InternalMed_Harrison:013367\"]\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Acute myocardial ischemia\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000024\"]\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Ischemic myocardial necrosis\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000024\"]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Systemic venodilation\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013269\", \"InternalMed_Harrison:014556\"]\n      },\n      {\n        \"id\": \"p4\",\n        \"label\": \"Reduction in venous return and left ventricular filling\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013269\", \"Pharmacology_Katzung:000792\"]\n      },\n      {\n        \"id\": \"p5\",\n        \"label\": \"Relief of ischemic pain through reduced myocardial oxygen demand\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013367\", \"InternalMed_Harrison:013269\", \"Pharmacology_Katzung:000792\"]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"More severe and occurring at rest\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"this pain is more severe and occurred with rest\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Depressed\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"ST segment depression\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s3\",\n        \"label\": \"Elevated\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"Serum troponin is elevated\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s4\",\n        \"label\": \"Decreased\",\n        \"owner_object_id\": \"o5\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013367\", \"Pharmacology_Katzung:000853\"]\n      },\n      {\n        \"id\": \"s5\",\n        \"label\": \"Relieved\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013367\"]\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000024\"]\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000024\"]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000024\"]\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o4\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:014556\"]\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"p4\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013269\", \"Pharmacology_Katzung:000853\"]\n      },\n      {\n        \"id\": \"r7\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p4\",\n        \"target_id\": \"s4\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013269\", \"Pharmacology_Katzung:000853\"]\n      },\n      {\n        \"id\": \"r8\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p4\",\n        \"target_id\": \"p5\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013269\", \"InternalMed_Harrison:013367\"]\n      },\n      {\n        \"id\": \"r9\",\n        \"type\": \"input_state\",\n        \"source_id\": \"s1\",\n        \"target_id\": \"p5\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pharmacology_Katzung:000793\"]\n      },\n      {\n        \"id\": \"r10\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p5\",\n        \"target_id\": \"s5\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013367\"]\n      }\n    ],\n    \"answer_element_id\": \"s4\",\n    \"support_path\": [\"s1\", \"r9\", \"p5\", \"r8\", \"p4\", \"r7\", \"s4\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "68a8372dafdd9b39e2f1ee5d719b9b6f9c901d89c27182228b7921de7a4b3f89"
+  },
+  "response_id": "resp_012328436620f072016b2955800b6887d0a7b5d8515c3374fa",
+  "round": 0,
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 27.808,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 6045,
+    "output_tokens": 2358,
+    "reasoning_tokens": 231
+  }
+}

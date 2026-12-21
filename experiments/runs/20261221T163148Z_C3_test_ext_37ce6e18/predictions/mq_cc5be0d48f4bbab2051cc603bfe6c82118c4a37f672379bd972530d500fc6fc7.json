@@ -1,0 +1,527 @@
+{
+  "answer": "A",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 0,
+    "last_round": 0,
+    "repair_rounds_used": 0,
+    "rounds": [
+      {
+        "accept": true,
+        "answer": "A",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "First_Aid_Step1:000203",
+            "Pharmacology_Katzung:000656",
+            "Pharmacology_Katzung:000651",
+            "Pharmacology_Katzung:000751",
+            "Pharmacology_Katzung:000667",
+            "Pediatrics_Nelson:002011"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [],
+        "n_findings": 0,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "irregular QRS complexes without any discrete P waves",
+              "sentence": "The patient has an irregularly irregular pulse, and his ECG shows irregular QRS complexes without discrete P waves."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "This pattern is characteristic of atrial fibrillation."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pharmacology_Katzung:000656"
+              ],
+              "question_quote": null,
+              "sentence": "Beta blockers slow the ventricular response in atrial fibrillation by increasing AV nodal refractoriness."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pharmacology_Katzung:000651",
+                "Pharmacology_Katzung:000667"
+              ],
+              "question_quote": null,
+              "sentence": "Carvedilol and propranolol both block β receptors, but carvedilol also blocks α1 receptors."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "That additional α1 blockade dilates peripheral vessels and lowers vascular resistance, making hypotension the best answer."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step1:000203",
+                "Pharmacology_Katzung:000667"
+              ],
+              "question_quote": null,
+              "sentence": "Bradycardia and bronchospasm are risks of nonselective β blockade and are not specific to carvedilol."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s3",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Ventricular response",
+                "passage_ids": [
+                  "Pharmacology_Katzung:000656"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": true,
+                "label": "Administered carvedilol",
+                "passage_ids": [],
+                "question_quote": "Pharmacotherapy with carvedilol is initiated"
+              },
+              {
+                "grounding": "none",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Arterial blood pressure",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Atrial fibrillation with irregular AV conduction",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "β blockade increasing AV nodal refractoriness",
+                "passage_ids": [
+                  "Pharmacology_Katzung:000656"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "α1-adrenergic receptor blockade",
+                "passage_ids": [
+                  "Pharmacology_Katzung:000651"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Peripheral vasodilation lowering vascular resistance",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "Pharmacology_Katzung:000651",
+                  "Pharmacology_Katzung:000656"
+                ],
+                "question_quote": null,
+                "source_id": "o2",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "Pharmacology_Katzung:000656"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Pharmacology_Katzung:000651"
+                ],
+                "question_quote": null,
+                "source_id": "o2",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s3",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Irregular ventricular activation on ECG",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "irregular QRS complexes"
+              },
+              {
+                "grounding": "passages",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Slower ventricular response rate",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "Pharmacology_Katzung:000656"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Hypotension",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "o2",
+              "r4",
+              "p3",
+              "r5",
+              "p4",
+              "r6",
+              "s3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o2",
+            "label": "Administered carvedilol",
+            "question_quote": "Pharmacotherapy with carvedilol is initiated"
+          },
+          {
+            "id": "s1",
+            "label": "Irregular ventricular activation on ECG",
+            "question_quote": "irregular QRS complexes"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "accepted"
+  },
+  "invalid_reason": null,
+  "n_calls": 3,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "irregular QRS complexes without any discrete P waves",
+        "sentence": "The patient has an irregularly irregular pulse, and his ECG shows irregular QRS complexes without discrete P waves."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "This pattern is characteristic of atrial fibrillation."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pharmacology_Katzung:000656"
+        ],
+        "question_quote": null,
+        "sentence": "Beta blockers slow the ventricular response in atrial fibrillation by increasing AV nodal refractoriness."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pharmacology_Katzung:000651",
+          "Pharmacology_Katzung:000667"
+        ],
+        "question_quote": null,
+        "sentence": "Carvedilol and propranolol both block β receptors, but carvedilol also blocks α1 receptors."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "That additional α1 blockade dilates peripheral vessels and lowers vascular resistance, making hypotension the best answer."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step1:000203",
+          "Pharmacology_Katzung:000667"
+        ],
+        "question_quote": null,
+        "sentence": "Bradycardia and bronchospasm are risks of nonselective β blockade and are not specific to carvedilol."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "s3",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Ventricular response",
+          "passage_ids": [
+            "Pharmacology_Katzung:000656"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": true,
+          "label": "Administered carvedilol",
+          "passage_ids": [],
+          "question_quote": "Pharmacotherapy with carvedilol is initiated"
+        },
+        {
+          "grounding": "none",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Arterial blood pressure",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Atrial fibrillation with irregular AV conduction",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "β blockade increasing AV nodal refractoriness",
+          "passage_ids": [
+            "Pharmacology_Katzung:000656"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "α1-adrenergic receptor blockade",
+          "passage_ids": [
+            "Pharmacology_Katzung:000651"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p4",
+          "label": "Peripheral vasodilation lowering vascular resistance",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "Pharmacology_Katzung:000651",
+            "Pharmacology_Katzung:000656"
+          ],
+          "question_quote": null,
+          "source_id": "o2",
+          "target_id": "p2",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "Pharmacology_Katzung:000656"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "Pharmacology_Katzung:000651"
+          ],
+          "question_quote": null,
+          "source_id": "o2",
+          "target_id": "p3",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "p4",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "s3",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Irregular ventricular activation on ECG",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "irregular QRS complexes"
+        },
+        {
+          "grounding": "passages",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "Slower ventricular response rate",
+          "owner_object_id": "o1",
+          "passage_ids": [
+            "Pharmacology_Katzung:000656"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Hypotension",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "o2",
+        "r4",
+        "p3",
+        "r5",
+        "p4",
+        "r6",
+        "s3"
+      ]
+    }
+  },
+  "question_id": "mq_cc5be0d48f4bbab2051cc603bfe6c82118c4a37f672379bd972530d500fc6fc7",
+  "run_id": "20261221T163148Z_C3_test_ext_37ce6e18",
+  "validity": "valid"
+}

@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 23,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 22.068,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_c07caf85c639663199af19fa503eff9e0fccb665e893472a8e93dc2956182a7c",
+  "raw_text": "{\n  \"answer\": \"A\",\n  \"explanation\": [\n    {\n      \"sentence\": \"Her retrosternal discomfort is triggered by exertion or cold and resolves with rest.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"The pain is recurrent and occurs when she exerts herself or when she is outside during cold weather.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"This pattern suggests inducible myocardial ischemia, which a normal resting ECG does not exclude.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:011955\", \"InternalMed_Harrison:000964\"]\n    },\n    {\n      \"sentence\": \"The recent increase in frequency raises concern for unstable angina, so a single normal set of cardiac markers is not enough to proceed directly to stress testing without observation and repeat ECGs and biomarkers.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:013306\", \"InternalMed_Harrison:013310\", \"InternalMed_Harrison:012254\"]\n    },\n    {\n      \"sentence\": \"She currently walks with crutches while awaiting a replacement prosthesis.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"She is currently waiting for a new prosthesis and walks with crutches.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"If serial evaluation is reassuring and she remains pain-free, pharmacologic myocardial perfusion imaging is the best listed test because it can reveal inducible ischemia without requiring adequate treadmill exercise.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:000974\", \"InternalMed_Harrison:013310\"]\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Retrosternal chest discomfort\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"intermittent painful retrosternal dullness\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Crutches used while awaiting a replacement prosthesis\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"She is currently waiting for a new prosthesis and walks with crutches.\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Myocardial perfusion\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012254\"]\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Myocardial perfusion image\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:000974\"]\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Stress-induced myocardial ischemia\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:011955\", \"InternalMed_Harrison:013310\"]\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Pharmacologic myocardial perfusion stress imaging\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:000974\"]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Crutch-assisted ambulation\",\n        \"grounding\": \"question\",\n        \"question_quote\": \"walks with crutches\",\n        \"passage_ids\": []\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Provoked by exertion or cold\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"occurs when she exerts herself or when she is outside during cold weather\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Inadequate relative to myocardial demand under stress\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:011955\"]\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:011955\"]\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"p1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:000974\", \"InternalMed_Harrison:013310\"]\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o2\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"question\",\n        \"question_quote\": \"walks with crutches\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"p1\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:011955\"]\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"result\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"o4\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:000974\"]\n      }\n    ],\n    \"answer_element_id\": \"p2\",\n    \"support_path\": [\"o2\", \"r3\", \"p3\", \"r4\", \"p1\", \"r2\", \"p2\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "58d325a9236e24385acfc3daaecfc6f943a3ddd8d1ff2b30af67a628e2275dc6"
+  },
+  "response_id": "resp_01ab4f8bc5c52e40016b2924ef34c087d0a65a144b017749ef",
+  "round": 0,
+  "run_id": "20261221T130117Z_C2_test_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 22.068,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 5842,
+    "output_tokens": 1706,
+    "reasoning_tokens": 220
+  }
+}

@@ -1,0 +1,293 @@
+{
+  "answer": "C",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a grade 4/6 continuous murmur heard best at the left infraclavicular area",
+        "sentence": "This 5-week-old infant weighs 3.5 kg and has a grade 4/6 continuous murmur best heard in the left infraclavicular area."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Surgery_Schwartz:003353",
+          "Anatomy_Gray:000365"
+        ],
+        "question_quote": null,
+        "sentence": "The continuous murmur is characteristic of a patent ductus arteriosus (PDA), which allows blood to shunt from the aorta to the pulmonary artery after birth."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Surgery_Schwartz:003353",
+          "Pediatrics_Nelson:002042"
+        ],
+        "question_quote": null,
+        "sentence": "Indomethacin is used for early ductal closure in premature neonates, whereas prostaglandin E1 keeps the ductus open."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "For a PDA that persists at 5 weeks in a 3.5-kg infant, surgical ligation is the conventional exam choice, although transcatheter closure can be feasible in small infants with suitable anatomy at experienced centers."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p3",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Infant",
+          "passage_ids": [],
+          "question_quote": "A 5-week-old infant"
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": true,
+          "label": "Body weight of 3500 g",
+          "passage_ids": [],
+          "question_quote": "weighs 3500 g"
+        },
+        {
+          "grounding": "passages",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Ductus arteriosus",
+          "passage_ids": [
+            "Pediatrics_Nelson:002018"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": true,
+          "label": "Cardiac murmur",
+          "passage_ids": [],
+          "question_quote": "a grade 4/6 continuous murmur heard best at the left infraclavicular area"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Failure of postnatal ductal closure",
+          "passage_ids": [
+            "Pediatrics_Nelson:002018"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Left-to-right ductal shunting",
+          "passage_ids": [
+            "Surgery_Schwartz:003352"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p3",
+          "label": "Surgical ligation",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "question",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": "She currently weighs 3500 g",
+          "source_id": "o1",
+          "target_id": "o2",
+          "type": "exhibition"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "Pediatrics_Nelson:000803"
+          ],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "o3",
+          "type": "aggregation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "Anatomy_Gray:000365"
+          ],
+          "question_quote": null,
+          "source_id": "o3",
+          "target_id": "p2",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "Pediatrics_Nelson:002018"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "Pediatrics_Nelson:002018"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r7",
+          "passage_ids": [
+            "Anatomy_Gray:000365"
+          ],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p3",
+          "type": "input_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r8",
+          "passage_ids": [
+            "Anatomy_Gray:000365"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s2",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Persistently patent",
+          "owner_object_id": "o3",
+          "passage_ids": [
+            "Pediatrics_Nelson:002018"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "Closed",
+          "owner_object_id": "o3",
+          "passage_ids": [
+            "Anatomy_Gray:000365"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Continuous, grade 4/6, left infraclavicular",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "a grade 4/6 continuous murmur heard best at the left infraclavicular area"
+        },
+        {
+          "grounding": "question",
+          "id": "s4",
+          "is_question_finding": true,
+          "label": "Five weeks old",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "5-week-old infant"
+        }
+      ],
+      "support_path": [
+        "o2",
+        "r1",
+        "o1",
+        "r2",
+        "o3",
+        "r3",
+        "p2",
+        "r4",
+        "p1",
+        "r5",
+        "s1",
+        "r7",
+        "p3"
+      ]
+    }
+  },
+  "question_id": "mq_43dc536413bffeb575d12dc1c2abc782d917f317583b2d9e976229243bf91250",
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "validity": "valid"
+}

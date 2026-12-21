@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 45,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 25.073,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_65b1bab37002d20c04e81e36b06dea4833560d04bb951038258353ca83ce520b",
+  "raw_text": "{\n  \"answer\": \"D\",\n  \"explanation\": [\n    {\n      \"sentence\": \"This 54-year-old man with type 2 diabetes and stage 3 chronic kidney disease has elevated LDL cholesterol (160 mg/dL) but normal triglycerides (101 mg/dL).\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"LDL 160 mg/dL\\nHDL 41 mg/dL\\nTriglycerides 101 mg/dL\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"LDL lowering is the first lipid-treatment priority in diabetes, and statin therapy reduces cardiovascular risk in this age group.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:019355\", \"InternalMed_Harrison:013185\", \"InternalMed_Harrison:013186\"]\n    },\n    {\n      \"sentence\": \"Simvastatin is the only statin listed and is preferable to ezetimibe monotherapy for initial treatment when a statin can be tolerated.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Fenofibrate and fish oil primarily lower triglycerides, which are not elevated in this patient.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Serum lipid profile\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"The results of the laboratory studies of serum include the following:\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Serum LDL cholesterol\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"LDL 160 mg/dL\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Serum triglycerides\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"Triglycerides 101 mg/dL\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Simvastatin\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:015063\"]\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Statin-mediated LDL cholesterol lowering\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:015063\", \"InternalMed_Harrison:013179\"]\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Atherosclerotic plaque stabilization\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013179\"]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Elevated at 160 mg/dL\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"LDL 160 mg/dL\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Reduced from baseline\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:015063\"]\n      },\n      {\n        \"id\": \"s3\",\n        \"label\": \"Normal at 101 mg/dL\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"Triglycerides 101 mg/dL\",\n        \"passage_ids\": []\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"exhibition\",\n        \"source_id\": \"o1\",\n        \"target_id\": \"o2\",\n        \"grounding\": \"question\",\n        \"question_quote\": \"LDL 160 mg/dL\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"exhibition\",\n        \"source_id\": \"o1\",\n        \"target_id\": \"o3\",\n        \"grounding\": \"question\",\n        \"question_quote\": \"Triglycerides 101 mg/dL\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"input_state\",\n        \"source_id\": \"s1\",\n        \"target_id\": \"p1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:019355\"]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:015063\"]\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o4\",\n        \"target_id\": \"p1\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013179\"]\n      }\n    ],\n    \"answer_element_id\": \"o4\",\n    \"support_path\": [\"s1\", \"r3\", \"p1\", \"r5\", \"o4\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "c4ce7d26ddb858f0a3bb1add6f75a31086a37eb02741714157e5d0ca0cd9e6f2"
+  },
+  "response_id": "resp_0dbf0e842c98f7ec016b2957b8879c87d0a654ab410d9b4d3b",
+  "round": 0,
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 25.073,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 6395,
+    "output_tokens": 1716,
+    "reasoning_tokens": 337
+  }
+}

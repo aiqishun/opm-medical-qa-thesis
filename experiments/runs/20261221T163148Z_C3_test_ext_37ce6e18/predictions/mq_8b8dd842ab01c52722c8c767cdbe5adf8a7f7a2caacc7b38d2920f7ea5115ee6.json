@@ -1,0 +1,960 @@
+{
+  "answer": "B",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 1,
+    "last_round": 2,
+    "repair_rounds_used": 2,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "B",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "Pediatrics_Nelson:002047",
+            "Pathology_Robbins:001510",
+            "InternalMed_Harrison:017478",
+            "Pathology_Robbins:001508",
+            "InternalMed_Harrison:012992",
+            "Pathology_Robbins:001511"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "Pathology_Robbins:001508 describes rheumatic fever as immune-mediated but does not state the cross-reactivity mechanism specified in p1.",
+            "source": "verifier",
+            "target_id": "p1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "Pathology_Robbins:001508 does not identify subcutaneous nodules as a manifestation of acute rheumatic fever, whereas the other passage already cited for r1 does.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          }
+        ],
+        "n_findings": 2,
+        "output": {
+          "answer": "B",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "Examination shows several subcutaneous nodules on her elbows and wrist bilaterally and a new-onset early systolic murmur best heard at the apex in the left lateral position.",
+              "sentence": "The girl had an untreated sore throat three weeks ago and now has fever, subcutaneous nodules, and a new apical systolic murmur."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pediatrics_Nelson:002047",
+                "InternalMed_Harrison:017478"
+              ],
+              "question_quote": null,
+              "sentence": "This pattern points to acute rheumatic fever with carditis, which typically appears several weeks after group A streptococcal pharyngitis and can involve both the mitral valve and the myocardium."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathology_Robbins:001510"
+              ],
+              "question_quote": null,
+              "sentence": "Cross-reactive antibodies and T cells injure cardiac tissue, producing characteristic myocardial lesions called Aschoff bodies."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathology_Robbins:001510"
+              ],
+              "question_quote": null,
+              "sentence": "Aschoff bodies contain foci of fibrinoid necrosis surrounded by inflammatory cells, including activated histiocytes called Anitschkow cells, which is the pattern described in option B."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s1",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Subcutaneous nodules on the elbows and wrists",
+                "passage_ids": [],
+                "question_quote": "several subcutaneous nodules on her elbows and wrist bilaterally"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": true,
+                "label": "Apical systolic murmur",
+                "passage_ids": [],
+                "question_quote": "a new-onset early systolic murmur best heard at the apex"
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Myocardial interstitial connective tissue",
+                "passage_ids": [
+                  "Pathology_Robbins:001510"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Cross-reactive poststreptococcal inflammation in acute rheumatic fever",
+                "passage_ids": [
+                  "Pathology_Robbins:001510",
+                  "Pathology_Robbins:001508"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Acute rheumatic carditis",
+                "passage_ids": [
+                  "Pathology_Robbins:001510",
+                  "Pediatrics_Nelson:002047"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Mitral regurgitation",
+                "passage_ids": [
+                  "Pathology_Robbins:001511"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:017478",
+                  "Pathology_Robbins:001508"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o1",
+                "type": "result"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "Pathology_Robbins:001510"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "Pathology_Robbins:001510"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Pathology_Robbins:001511"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "o2",
+                "type": "result"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Aschoff bodies with fibrinoid necrosis and histiocytic infiltrate",
+                "owner_object_id": "o3",
+                "passage_ids": [
+                  "Pathology_Robbins:001510"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "o1",
+              "r1",
+              "p1",
+              "r2",
+              "p2",
+              "r3",
+              "s1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Subcutaneous nodules on the elbows and wrists",
+            "question_quote": "several subcutaneous nodules on her elbows and wrist bilaterally"
+          },
+          {
+            "id": "o2",
+            "label": "Apical systolic murmur",
+            "question_quote": "a new-onset early systolic murmur best heard at the apex"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "B",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage identifies subcutaneous nodules as a manifestation of acute rheumatic fever but does not specifically establish that cross-reactive inflammation produces the nodules.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "B",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "Examination shows several subcutaneous nodules on her elbows and wrist bilaterally and a new-onset early systolic murmur best heard at the apex in the left lateral position.",
+              "sentence": "The girl had an untreated sore throat three weeks ago and now has fever, subcutaneous nodules, and a new apical systolic murmur."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pediatrics_Nelson:002047",
+                "InternalMed_Harrison:017478"
+              ],
+              "question_quote": null,
+              "sentence": "This pattern points to acute rheumatic fever with carditis, which typically appears several weeks after group A streptococcal pharyngitis and can involve both the mitral valve and the myocardium."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathology_Robbins:001510"
+              ],
+              "question_quote": null,
+              "sentence": "Cross-reactive antibodies and T cells injure cardiac tissue, producing characteristic myocardial lesions called Aschoff bodies."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathology_Robbins:001510"
+              ],
+              "question_quote": null,
+              "sentence": "Aschoff bodies contain foci of fibrinoid necrosis surrounded by inflammatory cells, including activated histiocytes called Anitschkow cells, which is the pattern described in option B."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s1",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Subcutaneous nodules on the elbows and wrists",
+                "passage_ids": [],
+                "question_quote": "several subcutaneous nodules on her elbows and wrist bilaterally"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": true,
+                "label": "Apical systolic murmur",
+                "passage_ids": [],
+                "question_quote": "a new-onset early systolic murmur best heard at the apex"
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Myocardial interstitial connective tissue",
+                "passage_ids": [
+                  "Pathology_Robbins:001510"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Cross-reactive poststreptococcal inflammation in acute rheumatic fever",
+                "passage_ids": [
+                  "Pathology_Robbins:001510"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Acute rheumatic carditis",
+                "passage_ids": [
+                  "Pathology_Robbins:001510",
+                  "Pediatrics_Nelson:002047"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Mitral regurgitation",
+                "passage_ids": [
+                  "Pathology_Robbins:001511"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:017478"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o1",
+                "type": "result"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "Pathology_Robbins:001510"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "Pathology_Robbins:001510"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Pathology_Robbins:001511"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "o2",
+                "type": "result"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Aschoff bodies with fibrinoid necrosis and histiocytic infiltrate",
+                "owner_object_id": "o3",
+                "passage_ids": [
+                  "Pathology_Robbins:001510"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "o1",
+              "r1",
+              "p1",
+              "r2",
+              "p2",
+              "r3",
+              "s1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Subcutaneous nodules on the elbows and wrists",
+            "question_quote": "several subcutaneous nodules on her elbows and wrist bilaterally"
+          },
+          {
+            "id": "o2",
+            "label": "Apical systolic murmur",
+            "question_quote": "a new-onset early systolic murmur best heard at the apex"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "B",
+        "findings": [
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:017478"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The link from acute rheumatic fever to subcutaneous nodules is uncited even though Harrison identifies nodules as a clinical manifestation of the disease.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "B",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "Examination shows several subcutaneous nodules on her elbows and wrist bilaterally and a new-onset early systolic murmur best heard at the apex in the left lateral position.",
+              "sentence": "The girl had an untreated sore throat three weeks ago and now has fever, subcutaneous nodules, and a new apical systolic murmur."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pediatrics_Nelson:002047",
+                "InternalMed_Harrison:017478"
+              ],
+              "question_quote": null,
+              "sentence": "This pattern points to acute rheumatic fever with carditis, which typically appears several weeks after group A streptococcal pharyngitis and can involve both the mitral valve and the myocardium."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathology_Robbins:001510"
+              ],
+              "question_quote": null,
+              "sentence": "Cross-reactive antibodies and T cells injure cardiac tissue, producing characteristic myocardial lesions called Aschoff bodies."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathology_Robbins:001510"
+              ],
+              "question_quote": null,
+              "sentence": "Aschoff bodies contain foci of fibrinoid necrosis surrounded by inflammatory cells, including activated histiocytes called Anitschkow cells, which is the pattern described in option B."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s1",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Subcutaneous nodules on the elbows and wrists",
+                "passage_ids": [],
+                "question_quote": "several subcutaneous nodules on her elbows and wrist bilaterally"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": true,
+                "label": "Apical systolic murmur",
+                "passage_ids": [],
+                "question_quote": "a new-onset early systolic murmur best heard at the apex"
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Myocardial interstitial connective tissue",
+                "passage_ids": [
+                  "Pathology_Robbins:001510"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Cross-reactive poststreptococcal inflammation in acute rheumatic fever",
+                "passage_ids": [
+                  "Pathology_Robbins:001510"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Acute rheumatic carditis",
+                "passage_ids": [
+                  "Pathology_Robbins:001510",
+                  "Pediatrics_Nelson:002047"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Mitral regurgitation",
+                "passage_ids": [
+                  "Pathology_Robbins:001511"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o1",
+                "type": "result"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "Pathology_Robbins:001510"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "Pathology_Robbins:001510"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Pathology_Robbins:001511"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "o2",
+                "type": "result"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Aschoff bodies with fibrinoid necrosis and histiocytic infiltrate",
+                "owner_object_id": "o3",
+                "passage_ids": [
+                  "Pathology_Robbins:001510"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "o1",
+              "r1",
+              "p1",
+              "r2",
+              "p2",
+              "r3",
+              "s1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Subcutaneous nodules on the elbows and wrists",
+            "question_quote": "several subcutaneous nodules on her elbows and wrist bilaterally"
+          },
+          {
+            "id": "o2",
+            "label": "Apical systolic murmur",
+            "question_quote": "a new-onset early systolic murmur best heard at the apex"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 2,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 7,
+  "output": {
+    "answer": "B",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "Examination shows several subcutaneous nodules on her elbows and wrist bilaterally and a new-onset early systolic murmur best heard at the apex in the left lateral position.",
+        "sentence": "The girl had an untreated sore throat three weeks ago and now has fever, subcutaneous nodules, and a new apical systolic murmur."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pediatrics_Nelson:002047",
+          "InternalMed_Harrison:017478"
+        ],
+        "question_quote": null,
+        "sentence": "This pattern points to acute rheumatic fever with carditis, which typically appears several weeks after group A streptococcal pharyngitis and can involve both the mitral valve and the myocardium."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pathology_Robbins:001510"
+        ],
+        "question_quote": null,
+        "sentence": "Cross-reactive antibodies and T cells injure cardiac tissue, producing characteristic myocardial lesions called Aschoff bodies."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pathology_Robbins:001510"
+        ],
+        "question_quote": null,
+        "sentence": "Aschoff bodies contain foci of fibrinoid necrosis surrounded by inflammatory cells, including activated histiocytes called Anitschkow cells, which is the pattern described in option B."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "s1",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Subcutaneous nodules on the elbows and wrists",
+          "passage_ids": [],
+          "question_quote": "several subcutaneous nodules on her elbows and wrist bilaterally"
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": true,
+          "label": "Apical systolic murmur",
+          "passage_ids": [],
+          "question_quote": "a new-onset early systolic murmur best heard at the apex"
+        },
+        {
+          "grounding": "passages",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Myocardial interstitial connective tissue",
+          "passage_ids": [
+            "Pathology_Robbins:001510"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Cross-reactive poststreptococcal inflammation in acute rheumatic fever",
+          "passage_ids": [
+            "Pathology_Robbins:001510"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Acute rheumatic carditis",
+          "passage_ids": [
+            "Pathology_Robbins:001510",
+            "Pediatrics_Nelson:002047"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Mitral regurgitation",
+          "passage_ids": [
+            "Pathology_Robbins:001511"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:017478"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "o1",
+          "type": "result"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "Pathology_Robbins:001510"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "Pathology_Robbins:001510"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "Pathology_Robbins:001511"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "o2",
+          "type": "result"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Aschoff bodies with fibrinoid necrosis and histiocytic infiltrate",
+          "owner_object_id": "o3",
+          "passage_ids": [
+            "Pathology_Robbins:001510"
+          ],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "o1",
+        "r1",
+        "p1",
+        "r2",
+        "p2",
+        "r3",
+        "s1"
+      ]
+    }
+  },
+  "question_id": "mq_8b8dd842ab01c52722c8c767cdbe5adf8a7f7a2caacc7b38d2920f7ea5115ee6",
+  "run_id": "20261221T163148Z_C3_test_ext_37ce6e18",
+  "validity": "valid"
+}

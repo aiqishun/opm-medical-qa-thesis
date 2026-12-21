@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 58,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 24.137,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_168ffe3e6b35c169f1edd2f2a3ef0f7af9423bf095b9ed13c598bcbc33e0ff7f",
+  "raw_text": "{\n  \"answer\": \"D\",\n  \"explanation\": [\n    {\n      \"sentence\": \"Despite progressive breathlessness, the patient has a normal room-air oxygen saturation of 99%.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"Pulse oximetry on room air shows an oxygen saturation of 99%.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Her mixed venous oxygen saturation is low at 55%.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"a mixed venous oxygen saturation of 55% (N= 65–70%)\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"A low hemoglobin concentration reduces arterial oxygen content without lowering arterial saturation, and greater fractional oxygen extraction by the tissues can then lower mixed venous saturation.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:014355\", \"InternalMed_Harrison:001929\"]\n    },\n    {\n      \"sentence\": \"The tachycardia and soft early systolic murmur at the right upper sternal border fit the compensatory increase in blood flow seen with anemia.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Low mixed venous saturation alone does not distinguish anemia from low cardiac output, but the right-sided aortic-area flow murmur and the absence of a specifically accentuated pulmonic component of S2 in the description favor anemia over increased pulmonary vascular resistance.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\"id\":\"o1\",\"label\":\"Hemoglobin concentration\",\"is_question_finding\":false,\"grounding\":\"passages\",\"question_quote\":null,\"passage_ids\":[\"InternalMed_Harrison:014355\"]},\n      {\"id\":\"o2\",\"label\":\"Mixed venous oxygen saturation\",\"is_question_finding\":false,\"grounding\":\"question\",\"question_quote\":\"mixed venous oxygen saturation\",\"passage_ids\":[]},\n      {\"id\":\"o3\",\"label\":\"Room-air arterial oxygen saturation\",\"is_question_finding\":false,\"grounding\":\"question\",\"question_quote\":\"Pulse oximetry on room air shows an oxygen saturation of 99%.\",\"passage_ids\":[]},\n      {\"id\":\"o4\",\"label\":\"Soft early systolic murmur in the aortic area\",\"is_question_finding\":true,\"grounding\":\"question\",\"question_quote\":\"a grade 2/6 early systolic murmur best heard in the 2nd right intercostal space\",\"passage_ids\":[]},\n      {\"id\":\"o5\",\"label\":\"Heart rate\",\"is_question_finding\":false,\"grounding\":\"question\",\"question_quote\":\"pulse is 110/min\",\"passage_ids\":[]},\n      {\"id\":\"o6\",\"label\":\"Progressive breathlessness\",\"is_question_finding\":true,\"grounding\":\"question\",\"question_quote\":\"progressive breathlessness\",\"passage_ids\":[]}\n    ],\n    \"processes\": [\n      {\"id\":\"p1\",\"label\":\"Reduction in circulating hemoglobin and oxygen-carrying capacity\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]},\n      {\"id\":\"p2\",\"label\":\"Increased fractional tissue oxygen extraction\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]},\n      {\"id\":\"p3\",\"label\":\"Compensatory increase in cardiac flow\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]},\n      {\"id\":\"p4\",\"label\":\"Metaboreceptor stimulation from limited oxygen delivery\",\"grounding\":\"passages\",\"question_quote\":null,\"passage_ids\":[\"InternalMed_Harrison:001929\"]}\n    ],\n    \"states\": [\n      {\"id\":\"s1\",\"label\":\"Decreased hemoglobin concentration\",\"owner_object_id\":\"o1\",\"is_question_finding\":false,\"grounding\":\"passages\",\"question_quote\":null,\"passage_ids\":[\"InternalMed_Harrison:014355\"]},\n      {\"id\":\"s2\",\"label\":\"Low at 55%\",\"owner_object_id\":\"o2\",\"is_question_finding\":true,\"grounding\":\"question\",\"question_quote\":\"a mixed venous oxygen saturation of 55% (N= 65–70%)\",\"passage_ids\":[]},\n      {\"id\":\"s3\",\"label\":\"Preserved at 99%\",\"owner_object_id\":\"o3\",\"is_question_finding\":true,\"grounding\":\"question\",\"question_quote\":\"Pulse oximetry on room air shows an oxygen saturation of 99%.\",\"passage_ids\":[]},\n      {\"id\":\"s4\",\"label\":\"Elevated at 110/min\",\"owner_object_id\":\"o5\",\"is_question_finding\":true,\"grounding\":\"question\",\"question_quote\":\"pulse is 110/min\",\"passage_ids\":[]}\n    ],\n    \"relations\": [\n      {\"id\":\"r1\",\"type\":\"output_state\",\"source_id\":\"p1\",\"target_id\":\"s1\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]},\n      {\"id\":\"r2\",\"type\":\"invocation\",\"source_id\":\"p1\",\"target_id\":\"p2\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]},\n      {\"id\":\"r3\",\"type\":\"output_state\",\"source_id\":\"p2\",\"target_id\":\"s2\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]},\n      {\"id\":\"r4\",\"type\":\"invocation\",\"source_id\":\"p1\",\"target_id\":\"p3\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]},\n      {\"id\":\"r5\",\"type\":\"result\",\"source_id\":\"p3\",\"target_id\":\"o4\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]},\n      {\"id\":\"r6\",\"type\":\"output_state\",\"source_id\":\"p3\",\"target_id\":\"s4\",\"grounding\":\"none\",\"question_quote\":null,\"passage_ids\":[]},\n      {\"id\":\"r7\",\"type\":\"invocation\",\"source_id\":\"p1\",\"target_id\":\"p4\",\"grounding\":\"passages\",\"question_quote\":null,\"passage_ids\":[\"InternalMed_Harrison:001929\"]},\n      {\"id\":\"r8\",\"type\":\"result\",\"source_id\":\"p4\",\"target_id\":\"o6\",\"grounding\":\"passages\",\"question_quote\":null,\"passage_ids\":[\"InternalMed_Harrison:001929\"]}\n    ],\n    \"answer_element_id\": \"s1\",\n    \"support_path\": [\"o4\",\"r5\",\"p3\",\"r4\",\"p1\",\"r1\",\"s1\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "6c2ea6500c91b8068c5f330ebcf153709287580dcfaef3fde69ee0abf97f1ccd"
+  },
+  "response_id": "resp_04dda1c5ff716525016b2958b0594087d0833a61facf8113dc",
+  "round": 0,
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 24.137,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 5717,
+    "output_tokens": 1731,
+    "reasoning_tokens": 305
+  }
+}

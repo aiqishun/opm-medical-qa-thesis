@@ -1,0 +1,311 @@
+{
+  "answer": "C",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "His pulse is 48/min and blood pressure is 89/50 mm Hg.",
+        "sentence": "The patient has a pulse of 48/min and a blood pressure of 89/50 mm Hg."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "distal extremities are cold, and capillary refill time is 4 seconds",
+        "sentence": "His cold extremities and 4-second capillary refill indicate poor peripheral perfusion."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step2:000008"
+        ],
+        "question_quote": null,
+        "sentence": "Nonconducted P waves with a constant PR interval on conducted beats indicate Mobitz II second-degree AV block rather than Mobitz I, in which the PR interval progressively lengthens."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step2:000728",
+          "InternalMed_Harrison:012468"
+        ],
+        "question_quote": null,
+        "sentence": "This is hemodynamically unstable bradycardia from AV block, so initiate transcutaneous pacing promptly and prepare for temporary transvenous pacing if needed."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Epinephrine can serve as a bridge if pacing is delayed or ineffective, but cardiac pacing is the best next step because it directly provides ventricular activation despite the block."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p3",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Atrioventricular conduction",
+          "passage_ids": [
+            "First_Aid_Step2:000008"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Ventricular rate",
+          "passage_ids": [
+            "InternalMed_Harrison:012442"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Arterial blood pressure",
+          "passage_ids": [],
+          "question_quote": "blood pressure is 89/50 mm Hg"
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Distal extremities",
+          "passage_ids": [],
+          "question_quote": "distal extremities are cold"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Mobitz II second-degree AV block",
+          "passage_ids": [
+            "First_Aid_Step2:000008"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Slowing of ventricular activation",
+          "passage_ids": [
+            "InternalMed_Harrison:012442"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Cardiac pacing, initially transcutaneous",
+          "passage_ids": [
+            "First_Aid_Step2:000728"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p4",
+          "label": "Bradycardia-induced reduction in cardiac output",
+          "passage_ids": [
+            "InternalMed_Harrison:012468"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "First_Aid_Step2:000008"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:012442"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:012442"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "InternalMed_Harrison:012468"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p4",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r7",
+          "passage_ids": [
+            "First_Aid_Step2:000728",
+            "InternalMed_Harrison:012468"
+          ],
+          "question_quote": null,
+          "source_id": "s2",
+          "target_id": "p3",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r8",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s5",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Every third P wave nonconducted with constant PR on conducted beats",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "a constant PR interval of 0.15 seconds with every third P wave that is nonconducted"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Bradycardic at 48/min",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "His pulse is 48/min"
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Hypotensive at 89/50 mm Hg",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "blood pressure is 89/50 mm Hg"
+        },
+        {
+          "grounding": "question",
+          "id": "s4",
+          "is_question_finding": true,
+          "label": "Cold with 4-second capillary refill",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "distal extremities are cold, and capillary refill time is 4 seconds"
+        },
+        {
+          "grounding": "none",
+          "id": "s5",
+          "is_question_finding": false,
+          "label": "Supported at an adequate paced rate",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r1",
+        "p1",
+        "r2",
+        "p2",
+        "r3",
+        "s2",
+        "r7",
+        "p3"
+      ]
+    }
+  },
+  "question_id": "mq_21369b80b18fbe79a483d8792faef8b417cc3c68c5e5e57571532344860907a3",
+  "run_id": "20261221T130117Z_C2_test_37ce6e18",
+  "validity": "valid"
+}

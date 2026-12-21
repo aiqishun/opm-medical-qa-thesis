@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 49,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 12.829,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_8243aec734b54dee5c1861a9dcd8324f0fd2b6d04d5e1a53dbfc4cb882c5fa41",
+  "raw_text": "{\n  \"answer\": \"D\",\n  \"explanation\": [\n    {\n      \"sentence\": \"Transesophageal echocardiography shows a large, mobile tricuspid vegetation, with no left-sided abnormalities.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"Transesophageal echocardiography shows a large, oscillating vegetation attached to the tricuspid valve.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Moderate tricuspid regurgitation accompanies the vegetations.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"There is moderate tricuspid regurgitation.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Staphylococcus aureus is the most likely organism because right-sided tricuspid endocarditis with a large vegetation is characteristic of this pathogen.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:008120\", \"First_Aid_Step1:000196\"]\n    },\n    {\n      \"sentence\": \"Viridans streptococci more typically cause subacute endocarditis with smaller vegetations on previously abnormal valves.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"First_Aid_Step1:000196\"]\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Staphylococcus aureus\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:008120\"]\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Tricuspid valve\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"tricuspid valve\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Left side of the heart\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"The left side of the heart\",\n        \"passage_ids\": []\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Right-sided tricuspid valve infection\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:008120\"]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Bearing a large oscillating vegetation\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"a large, oscillating vegetation attached to the tricuspid valve\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Moderately regurgitant\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"moderate tricuspid regurgitation\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s3\",\n        \"label\": \"Normal on echocardiography\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"The left side of the heart and the ejection fraction are normal.\",\n        \"passage_ids\": []\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o1\",\n        \"target_id\": \"p1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:008120\"]\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001514\", \"First_Aid_Step1:000196\"]\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012802\"]\n      }\n    ],\n    \"answer_element_id\": \"o1\",\n    \"support_path\": [\"s1\", \"r2\", \"p1\", \"r1\", \"o1\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "142cdfaa4f84612602f6422edf9eea96cbf46b04e629948a1d2092f1a00b1004"
+  },
+  "response_id": "resp_075eca8a18593bfb016b2958103d4887d0ab4678ffe8faca84",
+  "round": 0,
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 12.829,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 6177,
+    "output_tokens": 1061,
+    "reasoning_tokens": 0
+  }
+}

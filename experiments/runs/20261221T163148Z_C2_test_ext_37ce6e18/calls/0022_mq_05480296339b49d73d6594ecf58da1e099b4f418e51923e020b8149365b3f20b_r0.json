@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 22,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 23.334,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_05480296339b49d73d6594ecf58da1e099b4f418e51923e020b8149365b3f20b",
+  "raw_text": "{\n  \"answer\": \"B\",\n  \"explanation\": [\n    {\n      \"sentence\": \"The key auscultatory finding is a wide, fixed split second heart sound.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"a wide fixed split in the second heart sound is detected\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Fixed splitting of S2, a systolic ejection murmur at the upper left sternal border, and a lower left sternal border diastolic rumble are characteristic of an atrial septal defect with a substantial left-to-right shunt.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Pediatrics_Nelson:002017\", \"InternalMed_Harrison:012881\"]\n    },\n    {\n      \"sentence\": \"The shunt volume-loads the right ventricle, prolonging pulmonary ejection and increasing, rather than decreasing, right ventricular size.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Anatomy_Gray:000362\", \"Pediatrics_Nelson:002017\"]\n    },\n    {\n      \"sentence\": \"Right ventricular volume overload can cause paradoxical anterior motion of the interventricular septum during systole, making B the best answer.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"A goose-neck left ventricular outflow tract is characteristic of an atrioventricular septal defect rather than the more typical isolated secundum atrial septal defect.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Atrial septal defect\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Anatomy_Gray:000362\"]\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Second heart sound\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"second heart sound\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Interventricular septum\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Systolic ejection murmur at the left middle and upper sternal border\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"systolic ejection murmur is present which is best heard at the left middle and upper sternal border\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o5\",\n        \"label\": \"Mid-diastolic rumble at the lower left sternal border\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"mid-diastolic rumble is also audible over the lower left sternal border\",\n        \"passage_ids\": []\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Left-to-right interatrial shunting\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Anatomy_Gray:000362\"]\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Right ventricular volume loading\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Anatomy_Gray:000362\", \"Pediatrics_Nelson:002017\"]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Prolonged pulmonary ejection with delayed pulmonic closure\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:002017\", \"First_Aid_Step1:000177\"]\n      },\n      {\n        \"id\": \"p4\",\n        \"label\": \"Increased systolic flow across the pulmonary valve\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Surgery_Schwartz:003322\", \"InternalMed_Harrison:012109\"]\n      },\n      {\n        \"id\": \"p5\",\n        \"label\": \"Increased diastolic flow across the tricuspid valve\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:002017\"]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Widely and fixedly split\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"a wide fixed split in the second heart sound\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Paradoxical anterior movement during systole\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o1\",\n        \"target_id\": \"p1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Anatomy_Gray:000362\"]\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Anatomy_Gray:000362\"]\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:002017\"]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:002017\", \"First_Aid_Step1:000177\"]\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p4\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012109\", \"First_Aid_Step1:000177\"]\n      },\n      {\n        \"id\": \"r7\",\n        \"type\": \"result\",\n        \"source_id\": \"p4\",\n        \"target_id\": \"o4\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Surgery_Schwartz:003322\", \"InternalMed_Harrison:012881\"]\n      },\n      {\n        \"id\": \"r8\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p5\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:002017\"]\n      },\n      {\n        \"id\": \"r9\",\n        \"type\": \"result\",\n        \"source_id\": \"p5\",\n        \"target_id\": \"o5\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:002017\"]\n      }\n    ],\n    \"answer_element_id\": \"s2\",\n    \"support_path\": [\"s1\", \"r4\", \"p3\", \"r3\", \"p2\", \"r5\", \"s2\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "f74dd66eece41e13f2370998ad50dcb043f9663a361f6e2e670978ba39f0d714"
+  },
+  "response_id": "resp_055346ecca5aa4e7016b295611627487d09fc5894f6cfd1578",
+  "round": 0,
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 23.334,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 6220,
+    "output_tokens": 2011,
+    "reasoning_tokens": 76
+  }
+}

@@ -1,0 +1,999 @@
+{
+  "answer": "A",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 0,
+    "last_round": 1,
+    "repair_rounds_used": 1,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "A",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "InternalMed_Harrison:012525",
+            "First_Aid_Step2:000010",
+            "InternalMed_Harrison:021936",
+            "First_Aid_Step1:000183",
+            "Pharmacology_Katzung:001612",
+            "InternalMed_Harrison:012537"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The link uses an instrument relation to represent the prior binge as a trigger for atrial fibrillation rather than as an unchanged object that enables the process.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The repeat ECG tracing is evidence for choosing observation, not an instrument required to carry out observation.",
+            "source": "verifier",
+            "target_id": "r7",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Preserved blood pressure supports the assessment of hemodynamic stability but is not an instrument used to perform observation.",
+            "source": "verifier",
+            "target_id": "r8",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path jumps from the repeat ECG tracing to observation without representing the clinical inference that atrial fibrillation has spontaneously resolved and the patient is hemodynamically stable.",
+            "source": "verifier",
+            "target_id": "p4",
+            "target_known": true
+          }
+        ],
+        "n_findings": 4,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "no P-waves can be identified",
+              "sentence": "His palpitations began the day after heavy alcohol intake, and the initial evaluation showed an irregularly irregular pulse of 90/min with no identifiable P waves on ECG."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step1:000183",
+                "InternalMed_Harrison:021936"
+              ],
+              "question_quote": null,
+              "sentence": "This pattern is typical of atrial fibrillation, and binge drinking can trigger a transient episode even without underlying heart disease, a presentation known as holiday heart syndrome."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a repeat ECG shows normal P waves followed by narrow QRS complexes",
+              "sentence": "An hour later, the repeat ECG showed normal P waves followed by narrow QRS complexes, despite occasional residual palpitations."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012525"
+              ],
+              "question_quote": null,
+              "sentence": "Urgent synchronized cardioversion is indicated for atrial fibrillation causing hemodynamic compromise; in a stable patient, cardioversion is used to restore sinus rhythm if atrial fibrillation persists."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Because he is stable and has spontaneously returned to sinus rhythm, observation is the best next step; occasional palpitations alone do not justify adenosine or an electrical shock."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p4",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Binge alcohol exposure",
+                "passage_ids": [],
+                "question_quote": "he drank several glasses of wine and 9–10 vodka cocktails"
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Cardiac rhythm",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": true,
+                "label": "Repeat ECG tracing with normal P waves and narrow QRS complexes",
+                "passage_ids": [],
+                "question_quote": "a repeat ECG shows normal P waves followed by narrow QRS complexes"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Blood pressure",
+                "passage_ids": [],
+                "question_quote": "his blood pressure"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Alcohol-triggered atrial fibrillation",
+                "passage_ids": [
+                  "First_Aid_Step1:000183"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Spontaneous conversion to sinus rhythm",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "p3",
+                "label": "Repeat ECG recording",
+                "passage_ids": [],
+                "question_quote": "a repeat ECG"
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Observation with rhythm monitoring",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "First_Aid_Step1:000183"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "First_Aid_Step1:000183"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o2",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "question",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": "a repeat ECG shows normal P waves followed by narrow QRS complexes",
+                "source_id": "p3",
+                "target_id": "o3",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p4",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o4",
+                "target_id": "p4",
+                "type": "instrument"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Irregularly irregular rhythm at 90/min with no identifiable P waves",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "pulse is 90/min and irregularly irregular"
+              },
+              {
+                "grounding": "none",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Sinus rhythm",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Preserved at 128/60 mm Hg",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "his blood pressure is 128/60 mm Hg"
+              }
+            ],
+            "support_path": [
+              "o3",
+              "r7",
+              "p4"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Binge alcohol exposure",
+            "question_quote": "he drank several glasses of wine and 9–10 vodka cocktails"
+          },
+          {
+            "id": "o3",
+            "label": "Repeat ECG tracing with normal P waves and narrow QRS complexes",
+            "question_quote": "a repeat ECG shows normal P waves followed by narrow QRS complexes"
+          },
+          {
+            "id": "s1",
+            "label": "Irregularly irregular rhythm at 90/min with no identifiable P waves",
+            "question_quote": "pulse is 90/min and irregularly irregular"
+          },
+          {
+            "id": "s3",
+            "label": "Preserved at 128/60 mm Hg",
+            "question_quote": "his blood pressure is 128/60 mm Hg"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "A",
+        "findings": [
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "First_Aid_Step2:000010"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited Harrison passage describes transient atrial and ventricular arrhythmias after heavy drinking but does not specifically identify atrial fibrillation.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Recording a repeat ECG does not take the cardiac rhythm out of its restored sinus state.",
+            "source": "verifier",
+            "target_id": "r5",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The repeat ECG produces a tracing that documents the already-restored sinus rhythm; it does not put the cardiac rhythm into that state.",
+            "source": "verifier",
+            "target_id": "r10",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Documented sinus rhythm is a reason to choose observation, not an input state that observation takes the cardiac rhythm out of.",
+            "source": "verifier",
+            "target_id": "r7",
+            "target_known": true
+          },
+          {
+            "action": "remove_element",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Ongoing surveillance describes the monitoring activity, not a new cardiac rhythm state produced by observation.",
+            "source": "verifier",
+            "target_id": "r8",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "Option A is consistent with the case, but the support path relies on invalid state transitions instead of showing why documented spontaneous conversion and hemodynamic stability justify observation.",
+            "source": "verifier",
+            "target_id": "p4",
+            "target_known": true
+          }
+        ],
+        "n_findings": 6,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "no P-waves can be identified",
+              "sentence": "His palpitations began the day after heavy alcohol intake, and the initial evaluation showed an irregularly irregular pulse of 90/min with no identifiable P waves on ECG."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step1:000183",
+                "InternalMed_Harrison:021936"
+              ],
+              "question_quote": null,
+              "sentence": "This pattern is typical of atrial fibrillation, and binge drinking can trigger a transient episode even without underlying heart disease, a presentation known as holiday heart syndrome."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a repeat ECG shows normal P waves followed by narrow QRS complexes",
+              "sentence": "An hour later, the repeat ECG showed normal P waves followed by narrow QRS complexes, despite occasional residual palpitations."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012525"
+              ],
+              "question_quote": null,
+              "sentence": "Urgent synchronized cardioversion is indicated for atrial fibrillation causing hemodynamic compromise; in a stable patient, cardioversion is used to restore sinus rhythm if atrial fibrillation persists."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Because he is stable and has spontaneously returned to sinus rhythm, observation is the best next step; occasional palpitations alone do not justify adenosine or an electrical shock."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p4",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Alcohol in wine and vodka cocktails",
+                "passage_ids": [],
+                "question_quote": "he drank several glasses of wine and 9–10 vodka cocktails"
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Cardiac rhythm",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": true,
+                "label": "Repeat ECG tracing with normal P waves and narrow QRS complexes",
+                "passage_ids": [],
+                "question_quote": "a repeat ECG shows normal P waves followed by narrow QRS complexes"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Blood pressure",
+                "passage_ids": [],
+                "question_quote": "his blood pressure"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Alcohol-triggered atrial fibrillation",
+                "passage_ids": [
+                  "First_Aid_Step1:000183"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Spontaneous conversion to sinus rhythm",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "p3",
+                "label": "Repeat ECG recording",
+                "passage_ids": [],
+                "question_quote": "a repeat ECG"
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Observation with rhythm monitoring",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "p5",
+                "label": "Binge alcohol ingestion",
+                "passage_ids": [],
+                "question_quote": "he drank several glasses of wine and 9–10 vodka cocktails"
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "First_Aid_Step1:000183",
+                  "InternalMed_Harrison:021936"
+                ],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "p1",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "First_Aid_Step1:000183"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s2",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "question",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": "a repeat ECG shows normal P waves followed by narrow QRS complexes",
+                "source_id": "p3",
+                "target_id": "o3",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s4",
+                "target_id": "p4",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "question",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": "he drank several glasses of wine and 9–10 vodka cocktails",
+                "source_id": "o1",
+                "target_id": "p5",
+                "type": "consumption"
+              },
+              {
+                "grounding": "none",
+                "id": "r10",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s4",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Irregularly irregular rhythm at 90/min with no identifiable P waves",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "pulse is 90/min and irregularly irregular"
+              },
+              {
+                "grounding": "none",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Restored sinus rhythm before repeat ECG documentation",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Preserved at 128/60 mm Hg",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "his blood pressure is 128/60 mm Hg"
+              },
+              {
+                "grounding": "none",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Restored sinus rhythm documented on repeat ECG",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s5",
+                "is_question_finding": false,
+                "label": "Rhythm under ongoing surveillance for recurrence",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "o3",
+              "r6",
+              "p3",
+              "r10",
+              "s4",
+              "r7",
+              "p4"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Alcohol in wine and vodka cocktails",
+            "question_quote": "he drank several glasses of wine and 9–10 vodka cocktails"
+          },
+          {
+            "id": "o3",
+            "label": "Repeat ECG tracing with normal P waves and narrow QRS complexes",
+            "question_quote": "a repeat ECG shows normal P waves followed by narrow QRS complexes"
+          },
+          {
+            "id": "s1",
+            "label": "Irregularly irregular rhythm at 90/min with no identifiable P waves",
+            "question_quote": "pulse is 90/min and irregularly irregular"
+          },
+          {
+            "id": "s3",
+            "label": "Preserved at 128/60 mm Hg",
+            "question_quote": "his blood pressure is 128/60 mm Hg"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 5,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "no P-waves can be identified",
+        "sentence": "His palpitations began the day after heavy alcohol intake, and the initial evaluation showed an irregularly irregular pulse of 90/min with no identifiable P waves on ECG."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step1:000183",
+          "InternalMed_Harrison:021936"
+        ],
+        "question_quote": null,
+        "sentence": "This pattern is typical of atrial fibrillation, and binge drinking can trigger a transient episode even without underlying heart disease, a presentation known as holiday heart syndrome."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a repeat ECG shows normal P waves followed by narrow QRS complexes",
+        "sentence": "An hour later, the repeat ECG showed normal P waves followed by narrow QRS complexes, despite occasional residual palpitations."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012525"
+        ],
+        "question_quote": null,
+        "sentence": "Urgent synchronized cardioversion is indicated for atrial fibrillation causing hemodynamic compromise; in a stable patient, cardioversion is used to restore sinus rhythm if atrial fibrillation persists."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Because he is stable and has spontaneously returned to sinus rhythm, observation is the best next step; occasional palpitations alone do not justify adenosine or an electrical shock."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p4",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Binge alcohol exposure",
+          "passage_ids": [],
+          "question_quote": "he drank several glasses of wine and 9–10 vodka cocktails"
+        },
+        {
+          "grounding": "none",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Cardiac rhythm",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": true,
+          "label": "Repeat ECG tracing with normal P waves and narrow QRS complexes",
+          "passage_ids": [],
+          "question_quote": "a repeat ECG shows normal P waves followed by narrow QRS complexes"
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Blood pressure",
+          "passage_ids": [],
+          "question_quote": "his blood pressure"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Alcohol-triggered atrial fibrillation",
+          "passage_ids": [
+            "First_Aid_Step1:000183"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Spontaneous conversion to sinus rhythm",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "p3",
+          "label": "Repeat ECG recording",
+          "passage_ids": [],
+          "question_quote": "a repeat ECG"
+        },
+        {
+          "grounding": "none",
+          "id": "p4",
+          "label": "Observation with rhythm monitoring",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "First_Aid_Step1:000183"
+          ],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "First_Aid_Step1:000183"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p2",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o2",
+          "target_id": "p3",
+          "type": "instrument"
+        },
+        {
+          "grounding": "question",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": "a repeat ECG shows normal P waves followed by narrow QRS complexes",
+          "source_id": "p3",
+          "target_id": "o3",
+          "type": "result"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o3",
+          "target_id": "p4",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r8",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o4",
+          "target_id": "p4",
+          "type": "instrument"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Irregularly irregular rhythm at 90/min with no identifiable P waves",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "pulse is 90/min and irregularly irregular"
+        },
+        {
+          "grounding": "none",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "Sinus rhythm",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Preserved at 128/60 mm Hg",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "his blood pressure is 128/60 mm Hg"
+        }
+      ],
+      "support_path": [
+        "o3",
+        "r7",
+        "p4"
+      ]
+    }
+  },
+  "question_id": "mq_856971c5f41e66479ba3e1d9901cb7d8f176b389564bf98f9ea18ee6ba114211",
+  "run_id": "20261221T163148Z_C3_test_ext_37ce6e18",
+  "validity": "valid"
+}

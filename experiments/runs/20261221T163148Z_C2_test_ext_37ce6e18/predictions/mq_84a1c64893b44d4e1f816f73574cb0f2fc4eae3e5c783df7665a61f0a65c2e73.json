@@ -1,0 +1,228 @@
+{
+  "answer": "B",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "B",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "anterior and inferior pericardial eggshell calcification",
+        "sentence": "Chest imaging shows eggshell calcification of the pericardium."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "Mycobacterium tuberculosis is detected by PCR.",
+        "sentence": "PCR detects Mycobacterium tuberculosis."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:009221",
+          "InternalMed_Harrison:012297"
+        ],
+        "question_quote": null,
+        "sentence": "Tuberculous pericarditis can cause chronic pericardial inflammation and scarring, leaving a thickened pericardium that may calcify."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pathology_Robbins:000185"
+        ],
+        "question_quote": null,
+        "sentence": "Calcium salt deposition in injured tissue despite normal systemic calcium metabolism is dystrophic calcification."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Here, deposition in the damaged pericardium favors dystrophic calcification over metastatic calcification, which is driven by a systemic disturbance of calcium or phosphate metabolism."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p2",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Mycobacterium tuberculosis",
+          "passage_ids": [],
+          "question_quote": "Mycobacterium tuberculosis is detected by PCR."
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Pericardium",
+          "passage_ids": [],
+          "question_quote": "thickened pericardium"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Tuberculous pericardial inflammation and scarring",
+          "passage_ids": [
+            "InternalMed_Harrison:009221",
+            "InternalMed_Harrison:013093"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Dystrophic calcification of the injured pericardium",
+          "passage_ids": [
+            "Pathology_Robbins:000185",
+            "InternalMed_Harrison:013093"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:009221"
+          ],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:009221"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:013093",
+            "Pathology_Robbins:000185"
+          ],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p2",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "InternalMed_Harrison:009221"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s3",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Fibrotic and thickened",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "InternalMed_Harrison:009221"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Anterior and inferior eggshell calcification",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "anterior and inferior pericardial eggshell calcification"
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Thickened on echocardiography",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "Echocardiography reveals thickened pericardium"
+        }
+      ],
+      "support_path": [
+        "o1",
+        "r1",
+        "p1",
+        "r2",
+        "s1",
+        "r3",
+        "p2"
+      ]
+    }
+  },
+  "question_id": "mq_84a1c64893b44d4e1f816f73574cb0f2fc4eae3e5c783df7665a61f0a65c2e73",
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "validity": "valid"
+}

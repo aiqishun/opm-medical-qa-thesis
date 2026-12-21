@@ -1,0 +1,294 @@
+{
+  "answer": "A",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "The amputation was complicated by substantial blood loss.",
+        "sentence": "The amputation was complicated by substantial blood loss."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "When standing, the blood pressure is 90/65 mm Hg and the pulse is 115/min.",
+        "sentence": "His systolic pressure falls from 120 to 90 mm Hg on standing, and his pulse rises from 102 to 115/min."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:002391",
+          "Surgery_Schwartz:000635"
+        ],
+        "question_quote": null,
+        "sentence": "The acute onset after blood loss, together with weakness, dizziness, and orthostatic hypotension, favors postoperative hypovolemia."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Surgery_Schwartz:000635"
+        ],
+        "question_quote": null,
+        "sentence": "IV fluid resuscitation is the immediate priority while the cause of the hypotension is evaluated."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Temporarily withholding lisinopril as well is preferable to fluids alone because ACE inhibition can impair the compensatory vasoconstriction needed during volume depletion."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Fludrocortisone does not address acute blood loss, and norepinephrine is not the first step in this patient with preserved supine pressure and likely volume depletion."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p3",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Intravascular volume",
+          "passage_ids": [
+            "Surgery_Schwartz:000635"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Blood pressure",
+          "passage_ids": [],
+          "question_quote": "blood pressure"
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": true,
+          "label": "Current lisinopril therapy",
+          "passage_ids": [],
+          "question_quote": "Current medications are metformin and lisinopril."
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "question",
+          "id": "p1",
+          "label": "Substantial operative blood loss",
+          "passage_ids": [],
+          "question_quote": "The amputation was complicated by substantial blood loss."
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Hypovolemia-related fall in pressure on standing",
+          "passage_ids": [
+            "InternalMed_Harrison:002391"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p3",
+          "label": "IV volume resuscitation with temporary withholding of lisinopril",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p4",
+          "label": "ACE inhibition blunting compensatory vasoconstriction",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "Surgery_Schwartz:000635"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "Physiology_Levy:001435",
+            "InternalMed_Harrison:002391"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "Surgery_Schwartz:000635"
+          ],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p3",
+          "type": "input_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "Surgery_Schwartz:000635"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o3",
+          "target_id": "p4",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r8",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s4",
+          "target_id": "p2",
+          "type": "input_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Depleted",
+          "owner_object_id": "o1",
+          "passage_ids": [
+            "Surgery_Schwartz:000635"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "90/65 mm Hg on standing",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "When standing, the blood pressure is 90/65 mm Hg"
+        },
+        {
+          "grounding": "passages",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Repleted",
+          "owner_object_id": "o1",
+          "passage_ids": [
+            "Surgery_Schwartz:000635"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s4",
+          "is_question_finding": true,
+          "label": "120/70 mm Hg supine",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "blood pressure, 120/70 mm Hg (supine)"
+        }
+      ],
+      "support_path": [
+        "s2",
+        "r3",
+        "p2",
+        "r2",
+        "p1",
+        "r1",
+        "s1",
+        "r4",
+        "p3"
+      ]
+    }
+  },
+  "question_id": "mq_8c65ece9356436096f78d9c3296f51eea1b816c33a7249e696f8a4a078a0d5fa",
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "validity": "valid"
+}

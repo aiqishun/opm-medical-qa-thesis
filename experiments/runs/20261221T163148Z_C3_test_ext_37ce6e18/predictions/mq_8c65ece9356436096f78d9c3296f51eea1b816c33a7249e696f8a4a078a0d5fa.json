@@ -1,0 +1,1524 @@
+{
+  "answer": "A",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 1,
+    "last_round": 2,
+    "repair_rounds_used": 2,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "A",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "Surgery_Schwartz:000635",
+            "InternalMed_Harrison:001229",
+            "InternalMed_Harrison:002391",
+            "Surgery_Schwartz:000796",
+            "Surgery_Schwartz:000861",
+            "Surgery_Schwartz:000795",
+            "Surgery_Schwartz:000636",
+            "InternalMed_Harrison:012086",
+            "Physiology_Levy:001435"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Operative blood loss depletes circulating volume, but it does not directly put blood pressure into the recorded standing state; standing elicits the pressure drop in the volume-depleted patient.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage supports volume depletion as the state treated by fluid infusion, not as the input state for an undifferentiated process that also includes withholding lisinopril.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passages support IV fluid infusion as the process that replenishes circulating volume, so the output state should be linked to the infusion component rather than the combined intervention.",
+            "source": "verifier",
+            "target_id": "r4",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "IV fluids are transferred into the patient during infusion, so they are a consumed input rather than an unchanged instrument.",
+            "source": "verifier",
+            "target_id": "r5",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path justifies IV fluids, which appear in both A and D, but does not connect the rationale for temporarily withholding lisinopril to the selected option.",
+            "source": "verifier",
+            "target_id": "p2",
+            "target_known": true
+          }
+        ],
+        "n_findings": 5,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "The amputation was complicated by substantial blood loss.",
+              "sentence": "The amputation was complicated by substantial blood loss, and the patient developed weakness and dizziness within 24 hours of surgery."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "When standing, the blood pressure is 90/65 mm Hg and the pulse is 115/min.",
+              "sentence": "His blood pressure falls from 120/70 mm Hg supine to 90/65 mm Hg standing, while his pulse rises from 102 to 115/min."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:002391",
+                "InternalMed_Harrison:012086",
+                "Physiology_Levy:001435"
+              ],
+              "question_quote": null,
+              "sentence": "The abrupt onset after blood loss, together with the marked orthostatic pressure drop, favors acute intravascular volume depletion over chronic diabetic autonomic dysfunction."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Surgery_Schwartz:000635"
+              ],
+              "question_quote": null,
+              "sentence": "IV fluid resuscitation is the immediate priority while the cause and severity of the postoperative hypotension are evaluated."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Temporarily withholding lisinopril makes A preferable to fluids alone because ACE inhibition can impair compensatory vasoconstriction during acute volume depletion."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p2",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Circulating blood volume",
+                "passage_ids": [
+                  "Surgery_Schwartz:000636"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Blood pressure",
+                "passage_ids": [],
+                "question_quote": "blood pressure"
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "IV fluids",
+                "passage_ids": [
+                  "Surgery_Schwartz:000635"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": true,
+                "label": "Lisinopril",
+                "passage_ids": [],
+                "question_quote": "lisinopril"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "question",
+                "id": "p1",
+                "label": "Substantial operative blood loss",
+                "passage_ids": [],
+                "question_quote": "The amputation was complicated by substantial blood loss."
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "IV fluid resuscitation with temporary withholding of lisinopril",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "ACE inhibition limiting compensatory vasoconstriction",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "Surgery_Schwartz:000636"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "Physiology_Levy:001435",
+                  "InternalMed_Harrison:002391"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "Surgery_Schwartz:000635"
+                ],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Surgery_Schwartz:000635",
+                  "Surgery_Schwartz:000689"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "Surgery_Schwartz:000635"
+                ],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o4",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "o2",
+                "type": "effect"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Acutely depleted",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "Surgery_Schwartz:000636"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Falls from 120/70 supine to 90/65 mm Hg standing",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "When standing, the blood pressure is 90/65 mm Hg"
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Replenished by volume infusion",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "Surgery_Schwartz:000635",
+                  "Surgery_Schwartz:000689"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r2",
+              "p1",
+              "r1",
+              "s1",
+              "r3",
+              "p2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o4",
+            "label": "Lisinopril",
+            "question_quote": "lisinopril"
+          },
+          {
+            "id": "s2",
+            "label": "Falls from 120/70 supine to 90/65 mm Hg standing",
+            "question_quote": "When standing, the blood pressure is 90/65 mm Hg"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "A",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "ACE inhibition can impair compensation and worsen an orthostatic pressure drop, but it does not itself trigger the standing-induced process as the invocation relation asserts.",
+            "source": "verifier",
+            "target_id": "r7",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Operative blood loss predisposes the patient to orthostatic hypotension by depleting circulating volume, whereas standing triggers the pressure drop.",
+            "source": "verifier",
+            "target_id": "r8",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path treats the observed orthostatic drop as evidence of lisinopril-induced impairment and omits the separate blood-loss and volume-depletion pathway that supports immediate IV fluids.",
+            "source": "verifier",
+            "target_id": "p2",
+            "target_known": true
+          }
+        ],
+        "n_findings": 3,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "The amputation was complicated by substantial blood loss.",
+              "sentence": "The patient developed weakness and dizziness 24 hours after an amputation complicated by substantial blood loss."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "When standing, the blood pressure is 90/65 mm Hg and the pulse is 115/min.",
+              "sentence": "His blood pressure falls from 120/70 mm Hg supine to 90/65 mm Hg standing, while his pulse rises from 102 to 115/min."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Physiology_Levy:001435",
+                "InternalMed_Harrison:002391"
+              ],
+              "question_quote": null,
+              "sentence": "Acute blood loss can cause tachycardia and hypotension, and a marked fall in blood pressure on standing is a sign of volume depletion."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Surgery_Schwartz:000635"
+              ],
+              "question_quote": null,
+              "sentence": "IV fluid resuscitation is the immediate priority while the cause and severity of the postoperative hypotension are evaluated."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Temporarily withholding lisinopril makes A preferable to fluids alone because ACE inhibition can impair compensatory vasoconstriction during acute volume depletion."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p2",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Circulating blood volume",
+                "passage_ids": [
+                  "Surgery_Schwartz:000636"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Blood pressure",
+                "passage_ids": [],
+                "question_quote": "blood pressure"
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "IV fluids",
+                "passage_ids": [
+                  "Surgery_Schwartz:000635"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": true,
+                "label": "Lisinopril",
+                "passage_ids": [],
+                "question_quote": "lisinopril"
+              },
+              {
+                "grounding": "none",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Angiotensin II–mediated vasoconstrictor response",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "question",
+                "id": "p1",
+                "label": "Substantial operative blood loss",
+                "passage_ids": [],
+                "question_quote": "The amputation was complicated by substantial blood loss."
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "IV fluid resuscitation with temporary withholding of lisinopril",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "ACE inhibition limiting compensatory vasoconstriction",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p4",
+                "label": "Standing-induced fall in blood pressure during volume depletion",
+                "passage_ids": [
+                  "InternalMed_Harrison:002391"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p5",
+                "label": "IV fluid infusion",
+                "passage_ids": [
+                  "Surgery_Schwartz:000635"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "Surgery_Schwartz:000636"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:002391"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "Surgery_Schwartz:000635"
+                ],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p5",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Surgery_Schwartz:000635",
+                  "Surgery_Schwartz:000689"
+                ],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "Surgery_Schwartz:000635"
+                ],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p5",
+                "type": "consumption"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o4",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r8",
+                "passage_ids": [
+                  "Surgery_Schwartz:000636",
+                  "InternalMed_Harrison:002391"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r10",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s4",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r11",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s5",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Acutely depleted",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "Surgery_Schwartz:000636"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Falls from 120/70 supine to 90/65 mm Hg standing",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "When standing, the blood pressure is 90/65 mm Hg"
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Replenished by volume infusion",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "Surgery_Schwartz:000635",
+                  "Surgery_Schwartz:000689"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Blunted by lisinopril",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s5",
+                "is_question_finding": false,
+                "label": "Less inhibited as the lisinopril effect wears off",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r2",
+              "p4",
+              "r7",
+              "p3",
+              "r9",
+              "s4",
+              "r10",
+              "p2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o4",
+            "label": "Lisinopril",
+            "question_quote": "lisinopril"
+          },
+          {
+            "id": "s2",
+            "label": "Falls from 120/70 supine to 90/65 mm Hg standing",
+            "question_quote": "When standing, the blood pressure is 90/65 mm Hg"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "A",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The label describes a transition rather than the resulting blood-pressure state; represent the standing pressure of 90/65 mm Hg as the state and leave the fall to p4.",
+            "source": "verifier",
+            "target_id": "s2",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage supports volume infusion for depletion, but the relation attaches that evidence to a combined process that also withholds lisinopril; link the depleted state to the fluid-resuscitation component.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passages support volume replenishment by fluid infusion, so the replenished state should be linked to that component rather than to the combined infusion-and-medication-hold process.",
+            "source": "verifier",
+            "target_id": "r4",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "IV fluids are administered and incorporated into the patient's fluid volume, so they are consumed by the resuscitation process rather than serving as an unchanged instrument.",
+            "source": "verifier",
+            "target_id": "r5",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path justifies IV fluids, which both A and D include, but omits the lisinopril finding and the mechanism that the explanation uses to justify temporarily withholding it.",
+            "source": "verifier",
+            "target_id": "p2",
+            "target_known": true
+          }
+        ],
+        "n_findings": 5,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "The amputation was complicated by substantial blood loss.",
+              "sentence": "The patient developed weakness and dizziness 24 hours after an amputation complicated by substantial blood loss."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "When standing, the blood pressure is 90/65 mm Hg and the pulse is 115/min.",
+              "sentence": "His blood pressure falls from 120/70 mm Hg supine to 90/65 mm Hg standing, while his pulse rises from 102 to 115/min."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Physiology_Levy:001435",
+                "InternalMed_Harrison:002391"
+              ],
+              "question_quote": null,
+              "sentence": "Acute blood loss can cause tachycardia and hypotension, and a marked fall in blood pressure on standing is a sign of volume depletion."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Surgery_Schwartz:000635"
+              ],
+              "question_quote": null,
+              "sentence": "IV fluid resuscitation is the immediate priority while the cause and severity of the postoperative hypotension are evaluated."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Temporarily withholding lisinopril makes A preferable to fluids alone because ACE inhibition can impair compensatory vasoconstriction during acute volume depletion."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p2",
+            "objects": [
+              {
+                "grounding": "none",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Central circulating blood volume",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Blood pressure",
+                "passage_ids": [],
+                "question_quote": "blood pressure"
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "IV fluids",
+                "passage_ids": [
+                  "Surgery_Schwartz:000635"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": true,
+                "label": "Lisinopril",
+                "passage_ids": [],
+                "question_quote": "lisinopril"
+              },
+              {
+                "grounding": "none",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Angiotensin II–mediated vasoconstrictor response",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "question",
+                "id": "p1",
+                "label": "Substantial operative blood loss",
+                "passage_ids": [],
+                "question_quote": "The amputation was complicated by substantial blood loss."
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "IV fluid resuscitation with temporary withholding of lisinopril",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "ACE inhibition limiting compensatory vasoconstriction",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p4",
+                "label": "Standing-induced fall in blood pressure during volume depletion",
+                "passage_ids": [
+                  "InternalMed_Harrison:002391"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p6",
+                "label": "Gravitational venous pooling on standing",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "Surgery_Schwartz:000636"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:002391"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "Surgery_Schwartz:000635"
+                ],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Surgery_Schwartz:000635",
+                  "Surgery_Schwartz:000689"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "Surgery_Schwartz:000635"
+                ],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o4",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p6",
+                "target_id": "s6",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p6",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r10",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s4",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r11",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r12",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p6",
+                "target_id": "p4",
+                "type": "invocation"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Acutely depleted",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "Surgery_Schwartz:000636"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Falls from 120/70 supine to 90/65 mm Hg standing",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "When standing, the blood pressure is 90/65 mm Hg"
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Replenished by volume infusion",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "Surgery_Schwartz:000635",
+                  "Surgery_Schwartz:000689"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Blunted by lisinopril",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s5",
+                "is_question_finding": false,
+                "label": "Less inhibited as the lisinopril effect wears off",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s6",
+                "is_question_finding": false,
+                "label": "Further reduced by upright venous pooling",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r2",
+              "p4",
+              "r12",
+              "p6",
+              "r8",
+              "s1",
+              "r3",
+              "p2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o4",
+            "label": "Lisinopril",
+            "question_quote": "lisinopril"
+          },
+          {
+            "id": "s2",
+            "label": "Falls from 120/70 supine to 90/65 mm Hg standing",
+            "question_quote": "When standing, the blood pressure is 90/65 mm Hg"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 2,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 7,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "The amputation was complicated by substantial blood loss.",
+        "sentence": "The patient developed weakness and dizziness 24 hours after an amputation complicated by substantial blood loss."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "When standing, the blood pressure is 90/65 mm Hg and the pulse is 115/min.",
+        "sentence": "His blood pressure falls from 120/70 mm Hg supine to 90/65 mm Hg standing, while his pulse rises from 102 to 115/min."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Physiology_Levy:001435",
+          "InternalMed_Harrison:002391"
+        ],
+        "question_quote": null,
+        "sentence": "Acute blood loss can cause tachycardia and hypotension, and a marked fall in blood pressure on standing is a sign of volume depletion."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Surgery_Schwartz:000635"
+        ],
+        "question_quote": null,
+        "sentence": "IV fluid resuscitation is the immediate priority while the cause and severity of the postoperative hypotension are evaluated."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Temporarily withholding lisinopril makes A preferable to fluids alone because ACE inhibition can impair compensatory vasoconstriction during acute volume depletion."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p2",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Circulating blood volume",
+          "passage_ids": [
+            "Surgery_Schwartz:000636"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Blood pressure",
+          "passage_ids": [],
+          "question_quote": "blood pressure"
+        },
+        {
+          "grounding": "passages",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "IV fluids",
+          "passage_ids": [
+            "Surgery_Schwartz:000635"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": true,
+          "label": "Lisinopril",
+          "passage_ids": [],
+          "question_quote": "lisinopril"
+        },
+        {
+          "grounding": "none",
+          "id": "o5",
+          "is_question_finding": false,
+          "label": "Angiotensin II–mediated vasoconstrictor response",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "question",
+          "id": "p1",
+          "label": "Substantial operative blood loss",
+          "passage_ids": [],
+          "question_quote": "The amputation was complicated by substantial blood loss."
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "IV fluid resuscitation with temporary withholding of lisinopril",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p3",
+          "label": "ACE inhibition limiting compensatory vasoconstriction",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p4",
+          "label": "Standing-induced fall in blood pressure during volume depletion",
+          "passage_ids": [
+            "InternalMed_Harrison:002391"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p5",
+          "label": "IV fluid infusion",
+          "passage_ids": [
+            "Surgery_Schwartz:000635"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "Surgery_Schwartz:000636"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:002391"
+          ],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "Surgery_Schwartz:000635"
+          ],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p5",
+          "type": "input_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "Surgery_Schwartz:000635",
+            "Surgery_Schwartz:000689"
+          ],
+          "question_quote": null,
+          "source_id": "p5",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "Surgery_Schwartz:000635"
+          ],
+          "question_quote": null,
+          "source_id": "o3",
+          "target_id": "p5",
+          "type": "consumption"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o4",
+          "target_id": "p3",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "p4",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r8",
+          "passage_ids": [
+            "Surgery_Schwartz:000636",
+            "InternalMed_Harrison:002391"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p4",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r9",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r10",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s4",
+          "target_id": "p2",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r11",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s5",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Acutely depleted",
+          "owner_object_id": "o1",
+          "passage_ids": [
+            "Surgery_Schwartz:000636"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Falls from 120/70 supine to 90/65 mm Hg standing",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "When standing, the blood pressure is 90/65 mm Hg"
+        },
+        {
+          "grounding": "passages",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Replenished by volume infusion",
+          "owner_object_id": "o1",
+          "passage_ids": [
+            "Surgery_Schwartz:000635",
+            "Surgery_Schwartz:000689"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "s4",
+          "is_question_finding": false,
+          "label": "Blunted by lisinopril",
+          "owner_object_id": "o5",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "s5",
+          "is_question_finding": false,
+          "label": "Less inhibited as the lisinopril effect wears off",
+          "owner_object_id": "o5",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s2",
+        "r2",
+        "p4",
+        "r7",
+        "p3",
+        "r9",
+        "s4",
+        "r10",
+        "p2"
+      ]
+    }
+  },
+  "question_id": "mq_8c65ece9356436096f78d9c3296f51eea1b816c33a7249e696f8a4a078a0d5fa",
+  "run_id": "20261221T163148Z_C3_test_ext_37ce6e18",
+  "validity": "valid"
+}

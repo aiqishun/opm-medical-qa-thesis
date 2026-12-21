@@ -1,0 +1,1158 @@
+{
+  "answer": "D",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 0,
+    "last_round": 1,
+    "repair_rounds_used": 1,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "D",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "InternalMed_Harrison:002072",
+            "InternalMed_Harrison:007123",
+            "InternalMed_Harrison:007129",
+            "InternalMed_Harrison:012850",
+            "InternalMed_Harrison:002051",
+            "Surgery_Schwartz:003632",
+            "First_Aid_Step2:000006",
+            "First_Aid_Step2:000746"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "InternalMed_Harrison:007123 describes subacute endocarditis without specifying the aortic valve, while InternalMed_Harrison:007129 describes aortic-valve infection without specifying a subacute course, so the process label combines two distinct evidence claims.",
+            "source": "verifier",
+            "target_id": "p2",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The streptococcal population colonizes the valve during infection, so it is a participant that changes location rather than an unchanged instrument.",
+            "source": "verifier",
+            "target_id": "r4",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage lists new or worsening regurgitant murmurs in endocarditis but does not describe infection directly triggering diastolic aortic backflow; the relation skips the valve incompetence represented in the graph.",
+            "source": "verifier",
+            "target_id": "r6",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage lists arterial emboli and peripheral manifestations of endocarditis but does not identify the emboli as septic microemboli.",
+            "source": "verifier",
+            "target_id": "r8",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path assumes streptococcal bloodstream entry from the neoplasm instead of showing how the cardiac findings support endocarditis and how the neoplasm then favors group D streptococci over other causes.",
+            "source": "verifier",
+            "target_id": "o2",
+            "target_known": true
+          }
+        ],
+        "n_findings": 5,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step2:000746",
+                "Surgery_Schwartz:003632"
+              ],
+              "question_quote": null,
+              "sentence": "The new high-pitched, blowing diastolic murmur is characteristic of aortic regurgitation."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:002072",
+                "InternalMed_Harrison:007123"
+              ],
+              "question_quote": null,
+              "sentence": "Low-grade fever, splenomegaly, petechiae, and a new regurgitant murmur favor subacute infective endocarditis."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The painless red macules on both palms are consistent with Janeway lesions."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "biopsy is later performed showing a neoplastic growth in the descending colon",
+              "sentence": "Biopsy identified a neoplastic growth in the descending colon."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Colorectal neoplasia is classically associated with bacteremia and infective endocarditis due to Streptococcus gallolyticus (formerly Streptococcus bovis), a group D streptococcus."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The colonic tumor is therefore a clue to the infecting organism rather than the most likely direct cause of the valve lesion."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o2",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Descending-colon neoplasm",
+                "passage_ids": [],
+                "question_quote": "a neoplastic growth in the descending colon"
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Group D streptococci (Streptococcus gallolyticus)",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Aortic valve",
+                "passage_ids": [
+                  "InternalMed_Harrison:007129"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Cardiac auscultatory findings",
+                "passage_ids": [
+                  "Surgery_Schwartz:003632"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Palmar skin",
+                "passage_ids": [],
+                "question_quote": "both palms"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Streptococcal entry into the bloodstream through neoplastic colonic mucosa",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Subacute aortic-valve infection",
+                "passage_ids": [
+                  "InternalMed_Harrison:007123",
+                  "InternalMed_Harrison:007129"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Diastolic backflow across the aortic valve",
+                "passage_ids": [
+                  "InternalMed_Harrison:002051"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Peripheral septic microembolization",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o2",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:007123"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "InternalMed_Harrison:007123"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "First_Aid_Step2:000746",
+                  "Surgery_Schwartz:003632"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r8",
+                "passage_ids": [
+                  "InternalMed_Harrison:007123"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s4",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "none",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Present in the bloodstream",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Incompetent",
+                "owner_object_id": "o3",
+                "passage_ids": [
+                  "InternalMed_Harrison:007123"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "New high-pitched blowing diastolic murmur",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "a new-onset high-pitched blowing diastolic murmur"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Small painless red macules on both palms",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": "small, painless, red macules on both palms"
+              }
+            ],
+            "support_path": [
+              "o1",
+              "r1",
+              "p1",
+              "r3",
+              "p2",
+              "r4",
+              "o2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Descending-colon neoplasm",
+            "question_quote": "a neoplastic growth in the descending colon"
+          },
+          {
+            "id": "s3",
+            "label": "New high-pitched blowing diastolic murmur",
+            "question_quote": "a new-onset high-pitched blowing diastolic murmur"
+          },
+          {
+            "id": "s4",
+            "label": "Small painless red macules on both palms",
+            "question_quote": "small, painless, red macules on both palms"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "D",
+        "findings": [
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "Surgery_Schwartz:003632"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage lists regurgitant murmurs in endocarditis without identifying aortic-valve incompetence, whereas the Schwartz passage explicitly discusses aortic insufficiency.",
+            "source": "verifier",
+            "target_id": "s2",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The input-state link models valve infection as taking the bacterial population out of the bloodstream, whereas circulating bacteria can seed the valve without ending bacteremia.",
+            "source": "verifier",
+            "target_id": "r4",
+            "target_known": true
+          },
+          {
+            "action": "remove_element",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "applicability",
+            "problem": "Proliferation specifically at the tumor surface is an unnecessary mechanistic detour because the relevant diagnostic clue is the association between colonic neoplasia and group D streptococcal endocarditis.",
+            "source": "verifier",
+            "target_id": "p5",
+            "target_known": true
+          },
+          {
+            "action": "remove_element",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "A result link treats proliferation as creating the organism represented by the answer, rather than increasing the number of bacteria already present.",
+            "source": "verifier",
+            "target_id": "r12",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path uses the murmur alone to infer valve infection and reaches the selected organism through tumor-surface proliferation rather than combining the clinical signs of endocarditis with the colonic neoplasm as a clue to its cause.",
+            "source": "verifier",
+            "target_id": "o2",
+            "target_known": true
+          }
+        ],
+        "n_findings": 5,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step2:000746",
+                "Surgery_Schwartz:003632"
+              ],
+              "question_quote": null,
+              "sentence": "The new high-pitched, blowing diastolic murmur is characteristic of aortic regurgitation."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:002072",
+                "InternalMed_Harrison:007123"
+              ],
+              "question_quote": null,
+              "sentence": "Low-grade fever, splenomegaly, petechiae, and a new regurgitant murmur favor subacute infective endocarditis."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The painless red macules on both palms are consistent with Janeway lesions."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "biopsy is later performed showing a neoplastic growth in the descending colon",
+              "sentence": "Biopsy identified a neoplastic growth in the descending colon."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Colorectal neoplasia is classically associated with bacteremia and infective endocarditis due to Streptococcus gallolyticus, a group D streptococcus formerly classified as Streptococcus bovis."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The colonic tumor is therefore a clue to the infecting organism rather than the most likely direct cause of the valve lesion."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o2",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Descending-colon neoplasm",
+                "passage_ids": [],
+                "question_quote": "a neoplastic growth in the descending colon"
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Group D streptococci (Streptococcus gallolyticus)",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Aortic valve",
+                "passage_ids": [
+                  "InternalMed_Harrison:007129"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Cardiac auscultatory findings",
+                "passage_ids": [
+                  "Surgery_Schwartz:003632"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Palmar skin",
+                "passage_ids": [],
+                "question_quote": "both palms"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Streptococcal entry into the bloodstream through neoplastic colonic mucosa",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Aortic-valve infection",
+                "passage_ids": [
+                  "InternalMed_Harrison:007129"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Diastolic backflow across the aortic valve",
+                "passage_ids": [
+                  "InternalMed_Harrison:002051"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Peripheral septic microembolization",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p5",
+                "label": "Group D streptococcal proliferation at the colonic tumor surface",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p6",
+                "label": "Infectious leaflet damage with loss of aortic-valve closure",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p6",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p6",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "First_Aid_Step2:000746",
+                  "Surgery_Schwartz:003632"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r10",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r11",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p5",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r12",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "o2",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r13",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p6",
+                "type": "invocation"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "none",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Present in the bloodstream",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Incompetent",
+                "owner_object_id": "o3",
+                "passage_ids": [
+                  "InternalMed_Harrison:007123"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "New high-pitched blowing diastolic murmur",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "a new-onset high-pitched blowing diastolic murmur"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Small painless red macules on both palms",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": "small, painless, red macules on both palms"
+              },
+              {
+                "grounding": "none",
+                "id": "s5",
+                "is_question_finding": false,
+                "label": "Established on aortic valve leaflets",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s3",
+              "r7",
+              "p3",
+              "r6",
+              "p6",
+              "r13",
+              "p2",
+              "r4",
+              "s1",
+              "r2",
+              "p1",
+              "r1",
+              "o1",
+              "r11",
+              "p5",
+              "r12",
+              "o2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Descending-colon neoplasm",
+            "question_quote": "a neoplastic growth in the descending colon"
+          },
+          {
+            "id": "s3",
+            "label": "New high-pitched blowing diastolic murmur",
+            "question_quote": "a new-onset high-pitched blowing diastolic murmur"
+          },
+          {
+            "id": "s4",
+            "label": "Small painless red macules on both palms",
+            "question_quote": "small, painless, red macules on both palms"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 5,
+  "output": {
+    "answer": "D",
+    "explanation": [
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step2:000746",
+          "Surgery_Schwartz:003632"
+        ],
+        "question_quote": null,
+        "sentence": "The new high-pitched, blowing diastolic murmur is characteristic of aortic regurgitation."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:002072",
+          "InternalMed_Harrison:007123"
+        ],
+        "question_quote": null,
+        "sentence": "Low-grade fever, splenomegaly, petechiae, and a new regurgitant murmur favor subacute infective endocarditis."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The painless red macules on both palms are consistent with Janeway lesions."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "biopsy is later performed showing a neoplastic growth in the descending colon",
+        "sentence": "Biopsy identified a neoplastic growth in the descending colon."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Colorectal neoplasia is classically associated with bacteremia and infective endocarditis due to Streptococcus gallolyticus (formerly Streptococcus bovis), a group D streptococcus."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The colonic tumor is therefore a clue to the infecting organism rather than the most likely direct cause of the valve lesion."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o2",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Descending-colon neoplasm",
+          "passage_ids": [],
+          "question_quote": "a neoplastic growth in the descending colon"
+        },
+        {
+          "grounding": "none",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Group D streptococci (Streptococcus gallolyticus)",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Aortic valve",
+          "passage_ids": [
+            "InternalMed_Harrison:007129"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Cardiac auscultatory findings",
+          "passage_ids": [
+            "Surgery_Schwartz:003632"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o5",
+          "is_question_finding": false,
+          "label": "Palmar skin",
+          "passage_ids": [],
+          "question_quote": "both palms"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Streptococcal entry into the bloodstream through neoplastic colonic mucosa",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Subacute aortic-valve infection",
+          "passage_ids": [
+            "InternalMed_Harrison:007123",
+            "InternalMed_Harrison:007129"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Diastolic backflow across the aortic valve",
+          "passage_ids": [
+            "InternalMed_Harrison:002051"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p4",
+          "label": "Peripheral septic microembolization",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o2",
+          "target_id": "p2",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "InternalMed_Harrison:007123"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r6",
+          "passage_ids": [
+            "InternalMed_Harrison:007123"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r7",
+          "passage_ids": [
+            "First_Aid_Step2:000746",
+            "Surgery_Schwartz:003632"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r8",
+          "passage_ids": [
+            "InternalMed_Harrison:007123"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p4",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r9",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "s4",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "none",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Present in the bloodstream",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "Incompetent",
+          "owner_object_id": "o3",
+          "passage_ids": [
+            "InternalMed_Harrison:007123"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "New high-pitched blowing diastolic murmur",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "a new-onset high-pitched blowing diastolic murmur"
+        },
+        {
+          "grounding": "question",
+          "id": "s4",
+          "is_question_finding": true,
+          "label": "Small painless red macules on both palms",
+          "owner_object_id": "o5",
+          "passage_ids": [],
+          "question_quote": "small, painless, red macules on both palms"
+        }
+      ],
+      "support_path": [
+        "o1",
+        "r1",
+        "p1",
+        "r3",
+        "p2",
+        "r4",
+        "o2"
+      ]
+    }
+  },
+  "question_id": "mq_28dfd090e8b8f4003eebe36f1b2d15d21262a2c3e78547ec4204f839f1c9e209",
+  "run_id": "20261221T130117Z_C3_test_37ce6e18",
+  "validity": "valid"
+}

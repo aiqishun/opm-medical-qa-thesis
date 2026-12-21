@@ -1,0 +1,295 @@
+{
+  "answer": "A",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step2:000673",
+          "Surgery_Schwartz:001851"
+        ],
+        "question_quote": null,
+        "sentence": "Sudden breathlessness and sharp inspiratory chest pain after knee replacement and five days of bed rest, together with unilateral calf pain, suggest pulmonary embolism from a leg deep vein thrombosis."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "the blood pressure is 85/55 mm Hg",
+        "sentence": "His blood pressure is 85/55 mm Hg."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:013643",
+          "Surgery_Schwartz:001851"
+        ],
+        "question_quote": null,
+        "sentence": "Hypotension in suspected pulmonary embolism signals a high-risk presentation, and if anticoagulation is not contraindicated, it should begin without waiting for imaging."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Fondaparinux is the only anticoagulant listed, and the stem does not establish an absolute contraindication that would favor an inferior vena cava filter."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "In practice, intravenous unfractionated heparin is preferred to subcutaneous fondaparinux in an unstable postoperative patient, alongside resuscitation and urgent assessment for reperfusion."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o4",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Postoperative immobility",
+          "passage_ids": [],
+          "question_quote": "confined to bed for the past 5 days"
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Deep leg vein thrombus",
+          "passage_ids": [
+            "First_Aid_Step2:000673"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Systemic arterial blood pressure",
+          "passage_ids": [],
+          "question_quote": "blood pressure"
+        },
+        {
+          "grounding": "none",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Subcutaneous fondaparinux",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o5",
+          "is_question_finding": false,
+          "label": "Right calf",
+          "passage_ids": [],
+          "question_quote": "his right calf"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Deep leg vein thrombosis",
+          "passage_ids": [
+            "First_Aid_Step2:000673"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Pulmonary arterial obstruction by embolized thrombus",
+          "passage_ids": [
+            "First_Aid_Step2:000673"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p3",
+          "label": "Anticoagulant inhibition of thrombus propagation",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "First_Aid_Step2:000673"
+          ],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "First_Aid_Step2:000673"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "InternalMed_Harrison:013643"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p3",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o4",
+          "target_id": "p3",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r8",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s4",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "none",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Formed and able to propagate",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Hypotensive at 85/55 mm Hg",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "the blood pressure is 85/55 mm Hg"
+        },
+        {
+          "grounding": "none",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Propagation inhibited",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s4",
+          "is_question_finding": true,
+          "label": "Painful on dorsiflexion",
+          "owner_object_id": "o5",
+          "passage_ids": [],
+          "question_quote": "pain in his right calf on dorsiflexion"
+        }
+      ],
+      "support_path": [
+        "s2",
+        "r4",
+        "p2",
+        "r3",
+        "p1",
+        "r2",
+        "s1",
+        "r5",
+        "p3",
+        "r7",
+        "o4"
+      ]
+    }
+  },
+  "question_id": "mq_b9a2286e859a39da42681e86d9acb246d3dbb870ffb2e209270bf4c1d889b463",
+  "run_id": "20261221T130117Z_C2_test_37ce6e18",
+  "validity": "valid"
+}

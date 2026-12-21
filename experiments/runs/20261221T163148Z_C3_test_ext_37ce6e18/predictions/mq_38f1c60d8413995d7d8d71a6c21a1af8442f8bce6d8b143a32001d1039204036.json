@@ -1,0 +1,974 @@
+{
+  "answer": "C",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 0,
+    "last_round": 1,
+    "repair_rounds_used": 1,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "C",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "InternalMed_Harrison:012970",
+            "Surgery_Schwartz:003706",
+            "InternalMed_Harrison:013036",
+            "Pathology_Robbins:001534",
+            "InternalMed_Harrison:013042",
+            "Surgery_Schwartz:003705",
+            "First_Aid_Step2:000021",
+            "Pathoma_Husain:000121",
+            "InternalMed_Harrison:013046"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passages support ventricular wall thickening as a feature of cardiac amyloidosis, but neither establishes the symmetric left ventricular pattern encoded by this relation.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path starts from low QRS voltage alone and traces two causal links backward, omitting the wall-thickness–voltage mismatch and failing to distinguish a best-fit choice among the listed options from a diagnosis of multiple myeloma.",
+            "source": "verifier",
+            "target_id": "p1",
+            "target_known": true
+          }
+        ],
+        "n_findings": 2,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "pitting edema below the knees and jugular venous distention",
+              "sentence": "The patient has dyspnea, pitting edema, jugular venous distention, and bibasilar crackles."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "symmetrical left ventricular hypertrophy, reduced diastolic filling, and an ejection fraction of 55%",
+              "sentence": "Echocardiography shows symmetric left ventricular thickening and impaired diastolic filling despite a preserved ejection fraction of 55%."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "low-voltage QRS complexes",
+              "sentence": "The ECG shows low-voltage QRS complexes."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:013046"
+              ],
+              "question_quote": null,
+              "sentence": "The mismatch between thick ventricular walls and low ECG voltage is a classic clue to cardiac amyloidosis."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathology_Robbins:001534"
+              ],
+              "question_quote": null,
+              "sentence": "Multiple myeloma is the best listed cause because it can produce light-chain (AL) amyloidosis, in which myocardial deposits stiffen the ventricles and impair diastolic filling."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "These findings suggest cardiac amyloidosis but do not by themselves establish the amyloid type or confirm multiple myeloma."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p1",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Ventricular myocardium",
+                "passage_ids": [
+                  "Pathology_Robbins:001534"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "QRS voltage",
+                "passage_ids": [],
+                "question_quote": "low-voltage QRS complexes"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Left ventricular diastolic filling",
+                "passage_ids": [],
+                "question_quote": "reduced diastolic filling"
+              },
+              {
+                "grounding": "passages",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Systemic venous circulation",
+                "passage_ids": [
+                  "InternalMed_Harrison:013042"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Multiple myeloma (clonal plasma-cell proliferation)",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Myocardial AL amyloid deposition",
+                "passage_ids": [
+                  "Pathology_Robbins:001534"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Ventricular stiffening and restriction",
+                "passage_ids": [
+                  "Pathology_Robbins:001534"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p4",
+                "label": "Systemic venous congestion from elevated filling pressures",
+                "passage_ids": [
+                  "InternalMed_Harrison:013042"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "Pathology_Robbins:001534"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:013046",
+                  "InternalMed_Harrison:013036"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "InternalMed_Harrison:013046"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Pathology_Robbins:001534"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "Pathology_Robbins:001534"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "InternalMed_Harrison:013042"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "InternalMed_Harrison:013042"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s4",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Symmetric left ventricular wall thickening",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "symmetrical left ventricular hypertrophy"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Low QRS voltage",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "low-voltage QRS complexes"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Reduced diastolic filling",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "reduced diastolic filling"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Congested, with jugular venous distention and peripheral edema",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "pitting edema below the knees and jugular venous distention"
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r3",
+              "p2",
+              "r1",
+              "p1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Symmetric left ventricular wall thickening",
+            "question_quote": "symmetrical left ventricular hypertrophy"
+          },
+          {
+            "id": "s2",
+            "label": "Low QRS voltage",
+            "question_quote": "low-voltage QRS complexes"
+          },
+          {
+            "id": "s3",
+            "label": "Reduced diastolic filling",
+            "question_quote": "reduced diastolic filling"
+          },
+          {
+            "id": "s4",
+            "label": "Congested, with jugular venous distention and peripheral edema",
+            "question_quote": "pitting edema below the knees and jugular venous distention"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "C",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The state owned by QRS voltage also encodes ventricular wall thickening, which is a state of the myocardium already represented by s1.",
+            "source": "verifier",
+            "target_id": "s2",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:013046"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The link between myocardial amyloid deposition and increased ventricular wall thickness lacks a citation, although Harrison describes thickened walls as a characteristic finding in cardiac amyloidosis.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage describes low voltage with thickened walls as a diagnostic clue, but the output-state relation presents that combined finding as a direct effect of myocardial AL deposition on QRS voltage.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 3,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "pitting edema below the knees and jugular venous distention",
+              "sentence": "The patient has dyspnea, pitting edema, jugular venous distention, and bibasilar crackles."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "symmetrical left ventricular hypertrophy, reduced diastolic filling, and an ejection fraction of 55%",
+              "sentence": "Echocardiography shows symmetric left ventricular thickening and impaired diastolic filling despite a preserved ejection fraction of 55%."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "low-voltage QRS complexes",
+              "sentence": "The ECG shows low-voltage QRS complexes."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:013046"
+              ],
+              "question_quote": null,
+              "sentence": "The mismatch between thick ventricular walls and low ECG voltage is a classic clue to cardiac amyloidosis."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pathology_Robbins:001534"
+              ],
+              "question_quote": null,
+              "sentence": "Multiple myeloma is the best listed cause because it can produce light-chain (AL) amyloidosis, in which myocardial deposits stiffen the ventricles and impair diastolic filling."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "These findings suggest cardiac amyloidosis but do not by themselves establish the amyloid type or confirm multiple myeloma."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p1",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Ventricular myocardium",
+                "passage_ids": [
+                  "Pathology_Robbins:001534"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "QRS voltage",
+                "passage_ids": [],
+                "question_quote": "low-voltage QRS complexes"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Left ventricular diastolic filling",
+                "passage_ids": [],
+                "question_quote": "reduced diastolic filling"
+              },
+              {
+                "grounding": "passages",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Systemic venous circulation",
+                "passage_ids": [
+                  "InternalMed_Harrison:013042"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Multiple myeloma (clonal plasma-cell proliferation)",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Myocardial AL amyloid deposition",
+                "passage_ids": [
+                  "Pathology_Robbins:001534"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Ventricular stiffening and restriction",
+                "passage_ids": [
+                  "Pathology_Robbins:001534"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p4",
+                "label": "Systemic venous congestion from elevated filling pressures",
+                "passage_ids": [
+                  "InternalMed_Harrison:013042"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "Pathology_Robbins:001534"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "InternalMed_Harrison:013046"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Pathology_Robbins:001534"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "Pathology_Robbins:001534"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "InternalMed_Harrison:013042"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "InternalMed_Harrison:013042"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s4",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Symmetric left ventricular wall thickening",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "symmetrical left ventricular hypertrophy"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Low QRS voltage despite increased left ventricular wall thickness",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "low-voltage QRS complexes"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Reduced diastolic filling",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "reduced diastolic filling"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Congested, with jugular venous distention and peripheral edema",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "pitting edema below the knees and jugular venous distention"
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r3",
+              "p2",
+              "r1",
+              "p1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Symmetric left ventricular wall thickening",
+            "question_quote": "symmetrical left ventricular hypertrophy"
+          },
+          {
+            "id": "s2",
+            "label": "Low QRS voltage despite increased left ventricular wall thickness",
+            "question_quote": "low-voltage QRS complexes"
+          },
+          {
+            "id": "s3",
+            "label": "Reduced diastolic filling",
+            "question_quote": "reduced diastolic filling"
+          },
+          {
+            "id": "s4",
+            "label": "Congested, with jugular venous distention and peripheral edema",
+            "question_quote": "pitting edema below the knees and jugular venous distention"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 5,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "pitting edema below the knees and jugular venous distention",
+        "sentence": "The patient has dyspnea, pitting edema, jugular venous distention, and bibasilar crackles."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "symmetrical left ventricular hypertrophy, reduced diastolic filling, and an ejection fraction of 55%",
+        "sentence": "Echocardiography shows symmetric left ventricular thickening and impaired diastolic filling despite a preserved ejection fraction of 55%."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "low-voltage QRS complexes",
+        "sentence": "The ECG shows low-voltage QRS complexes."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:013046"
+        ],
+        "question_quote": null,
+        "sentence": "The mismatch between thick ventricular walls and low ECG voltage is a classic clue to cardiac amyloidosis."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pathology_Robbins:001534"
+        ],
+        "question_quote": null,
+        "sentence": "Multiple myeloma is the best listed cause because it can produce light-chain (AL) amyloidosis, in which myocardial deposits stiffen the ventricles and impair diastolic filling."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "These findings suggest cardiac amyloidosis but do not by themselves establish the amyloid type or confirm multiple myeloma."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p1",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Ventricular myocardium",
+          "passage_ids": [
+            "Pathology_Robbins:001534"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "QRS voltage",
+          "passage_ids": [],
+          "question_quote": "low-voltage QRS complexes"
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Left ventricular diastolic filling",
+          "passage_ids": [],
+          "question_quote": "reduced diastolic filling"
+        },
+        {
+          "grounding": "passages",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Systemic venous circulation",
+          "passage_ids": [
+            "InternalMed_Harrison:013042"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Multiple myeloma (clonal plasma-cell proliferation)",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Myocardial AL amyloid deposition",
+          "passage_ids": [
+            "Pathology_Robbins:001534"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Ventricular stiffening and restriction",
+          "passage_ids": [
+            "Pathology_Robbins:001534"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p4",
+          "label": "Systemic venous congestion from elevated filling pressures",
+          "passage_ids": [
+            "InternalMed_Harrison:013042"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "Pathology_Robbins:001534"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:013046",
+            "InternalMed_Harrison:013036"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:013046"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "Pathology_Robbins:001534"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "Pathology_Robbins:001534"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r6",
+          "passage_ids": [
+            "InternalMed_Harrison:013042"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "p4",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r7",
+          "passage_ids": [
+            "InternalMed_Harrison:013042"
+          ],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "s4",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Symmetric left ventricular wall thickening",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "symmetrical left ventricular hypertrophy"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Low QRS voltage",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "low-voltage QRS complexes"
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Reduced diastolic filling",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "reduced diastolic filling"
+        },
+        {
+          "grounding": "question",
+          "id": "s4",
+          "is_question_finding": true,
+          "label": "Congested, with jugular venous distention and peripheral edema",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "pitting edema below the knees and jugular venous distention"
+        }
+      ],
+      "support_path": [
+        "s2",
+        "r3",
+        "p2",
+        "r1",
+        "p1"
+      ]
+    }
+  },
+  "question_id": "mq_38f1c60d8413995d7d8d71a6c21a1af8442f8bce6d8b143a32001d1039204036",
+  "run_id": "20261221T163148Z_C3_test_ext_37ce6e18",
+  "validity": "valid"
+}

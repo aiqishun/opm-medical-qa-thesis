@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 54,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 22.072,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_abc6691258b02b083d347f330c70091dee11f845f8e138bb13d880402c46bea0",
+  "raw_text": "{\n  \"answer\": \"C\",\n  \"explanation\": [\n    {\n      \"sentence\": \"She has recurrent chest pain radiating to the jaw, with ST-segment elevation but repeatedly normal cardiac enzymes.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"ECG is obtained and shows ST-segment elevation, but her cardiac enzymes are repeatedly found to be within normal ranges.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"This pattern favors Prinzmetal (vasospastic) angina, in which focal coronary artery spasm causes transient myocardial ischemia without necessarily causing myocardial necrosis.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"First_Aid_Step2:000023\", \"InternalMed_Harrison:013327\"]\n    },\n    {\n      \"sentence\": \"A calcium channel blocker plus nitrates is an appropriate regimen: calcium channel blockers help prevent recurrent spasm, and nitrates relieve spasm by relaxing coronary smooth muscle.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Pharmacology_Katzung:000825\", \"Pharmacology_Katzung:000808\", \"Pharmacology_Katzung:000792\"]\n    },\n    {\n      \"sentence\": \"Nitrates alone can relieve attacks but omit the preferred preventive therapy, whereas aspirin and clopidogrel target platelet-mediated thrombosis rather than vasospasm.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Pharmacology_Katzung:000792\", \"Pharmacology_Katzung:000808\", \"Pharmacology_Katzung:000825\"]\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Epicardial coronary artery\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013327\"]\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"ECG ST segment\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"ECG is obtained and shows ST-segment elevation\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Cardiac enzyme levels\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"her cardiac enzymes are repeatedly found to be within normal ranges\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Recurrent chest pain radiating to the jaw\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"recurrent chest pain and pressure radiating to her jaw\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o5\",\n        \"label\": \"Calcium channel blockers and nitrates\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pharmacology_Katzung:000825\"]\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Focal coronary vasospasm\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013327\"]\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Transient myocardial ischemia without infarction\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013327\", \"First_Aid_Step2:000023\"]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Drug-mediated relief and prevention of coronary spasm\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pharmacology_Katzung:000825\", \"Pharmacology_Katzung:000792\", \"Pharmacology_Katzung:000808\"]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Focally constricted\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013328\"]\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Elevated\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"ST-segment elevation\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s3\",\n        \"label\": \"Repeatedly within normal ranges\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"her cardiac enzymes are repeatedly found to be within normal ranges\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s4\",\n        \"label\": \"Relaxed with spasm relieved\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pharmacology_Katzung:000792\", \"Pharmacology_Katzung:000808\"]\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013328\"]\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013327\"]\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013327\", \"First_Aid_Step2:000023\"]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"result\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"o4\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000023\", \"Pharmacology_Katzung:000760\"]\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"input_state\",\n        \"source_id\": \"s1\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pharmacology_Katzung:000792\", \"Pharmacology_Katzung:000808\"]\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"s4\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pharmacology_Katzung:000792\", \"Pharmacology_Katzung:000808\"]\n      },\n      {\n        \"id\": \"r7\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o5\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pharmacology_Katzung:000825\"]\n      }\n    ],\n    \"answer_element_id\": \"o5\",\n    \"support_path\": [\"s2\", \"r3\", \"p2\", \"r2\", \"p1\", \"r1\", \"s1\", \"r5\", \"p3\", \"r7\", \"o5\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "4c479e5582e9001be37bac16900a208821e6ccc10d11e5cfc81e5ed9cc6b3ec2"
+  },
+  "response_id": "resp_08b11f01594818fc016b295864b2f887d0acf32674f91d0510",
+  "round": 0,
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 22.072,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 5969,
+    "output_tokens": 1941,
+    "reasoning_tokens": 94
+  }
+}

@@ -1,0 +1,293 @@
+{
+  "answer": "B",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "B",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "shunting of blood through the ventricular septum during systole",
+        "sentence": "Echocardiography shows systolic flow through the ventricular septum, identifying a ventricular septal defect."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Surgery_Schwartz:003453"
+        ],
+        "question_quote": null,
+        "sentence": "A hemodynamically significant ventricular septal defect allows left-to-right systolic flow, increasing pulmonary blood flow and right ventricular pressure."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The apical diastolic rumble reflects increased mitral inflow from excess pulmonary venous return, which falls after closure and lowers left atrial pressure."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Closure removes the low-resistance outlet into the right ventricle, increasing effective left ventricular afterload and expected left ventricular systolic pressure while lowering right ventricular pressure."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "s5",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Ventricular septal blood flow",
+          "passage_ids": [],
+          "question_quote": "shunting of blood through the ventricular septum"
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Apical heart sounds",
+          "passage_ids": [],
+          "question_quote": "a soft mid-diastolic rumble over the cardiac apex"
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Left atrial, left ventricular, and right ventricular pressures",
+          "passage_ids": [],
+          "question_quote": "Left atrial pressure %%% Left ventricular pressure %%% Right ventricular pressure"
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": true,
+          "label": "Ventricular septal defect",
+          "passage_ids": [],
+          "question_quote": "shunting of blood through the ventricular septum during systole"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Left-to-right systolic shunting",
+          "passage_ids": [
+            "Surgery_Schwartz:003453"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Pulmonary overcirculation increases pulmonary venous return and diastolic mitral inflow",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p3",
+          "label": "Surgical VSD closure eliminates the systolic shunt, reducing pulmonary venous return and RV pressure loading while increasing effective LV afterload",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "Surgery_Schwartz:003453"
+          ],
+          "question_quote": null,
+          "source_id": "o4",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "question",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": "shunting of blood through the ventricular septum during systole",
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "Surgery_Schwartz:003453"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "Surgery_Schwartz:003453"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p3",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r8",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s4",
+          "target_id": "p3",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r9",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s5",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Systolic flow across the ventricular septum",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "shunting of blood through the ventricular septum during systole"
+        },
+        {
+          "grounding": "none",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "No residual shunt",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Soft mid-diastolic apical rumble",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "a soft mid-diastolic rumble over the cardiac apex"
+        },
+        {
+          "grounding": "passages",
+          "id": "s4",
+          "is_question_finding": false,
+          "label": "Preclosure pressure profile with RV pressure loading",
+          "owner_object_id": "o3",
+          "passage_ids": [
+            "Surgery_Schwartz:003453"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "s5",
+          "is_question_finding": false,
+          "label": "After repair: LA pressure decreases, LV systolic pressure increases, and RV pressure decreases",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s3",
+        "r4",
+        "p2",
+        "r3",
+        "p1",
+        "r2",
+        "s1",
+        "r6",
+        "p3",
+        "r9",
+        "s5"
+      ]
+    }
+  },
+  "question_id": "mq_c149d99d178103e08ac085480539c58cad04bea37f5cd21c4003f0253f22f38f",
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "validity": "valid"
+}

@@ -1,0 +1,1434 @@
+{
+  "answer": "C",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 1,
+    "last_round": 2,
+    "repair_rounds_used": 2,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "C",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "InternalMed_Harrison:012188",
+            "InternalMed_Harrison:013243",
+            "Surgery_Schwartz:003551",
+            "Gynecology_Novak:002517",
+            "InternalMed_Harrison:013310"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "InternalMed_Harrison:012188 identifies dipyridamole as a coronary vasodilator but does not establish that it preferentially dilates unobstructed vessels, so the preferential claim should rely on the Novak passage.",
+            "source": "verifier",
+            "target_id": "p1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The Novak passage describes differential vasodilation and perfusion but does not state that the dilation triggers coronary steal, so this link should rely on InternalMed_Harrison:013243.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited excerpts describe increased flow in nondiseased vessels and hypoperfusion on stress imaging, but neither establishes that coronary steal puts the stenotic territory into an absolute low-flow state rather than producing a relative perfusion deficit.",
+            "source": "verifier",
+            "target_id": "r4",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "InternalMed_Harrison:013243 describes pharmacologic stress used to detect ischemia and dipyridamole used to produce steal, but the supplied excerpt does not explicitly establish that steal triggers ischemia.",
+            "source": "verifier",
+            "target_id": "r5",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "Surgery_Schwartz:003551",
+              "InternalMed_Harrison:013257"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The general link between stress-induced ischemia and ST depression on ECG has passage support, while the accompanying T-wave inversion and its lead distribution are findings supplied by the question.",
+            "source": "verifier",
+            "target_id": "r6",
+            "target_known": true
+          }
+        ],
+        "n_findings": 5,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "The patient's symptoms are reproduced following the administration of dipyridamole.",
+              "sentence": "The patient had three months of exertional retrosternal tightness, which recurred after dipyridamole administration."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "new ST depression and T wave inversion in leads V5 and V6",
+              "sentence": "The repeat ECG showed new ST depression and T-wave inversion in V5 and V6."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Gynecology_Novak:002517",
+                "InternalMed_Harrison:013243"
+              ],
+              "question_quote": null,
+              "sentence": "Dipyridamole preferentially dilates unobstructed coronary vessels, increasing flow in those territories and potentially causing coronary steal from myocardium supplied by stenotic vessels."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The recurrence of her usual angina with new ST-T changes during vasodilator stress is most consistent with inducible myocardial ischemia, not acute plaque rupture."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p1",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Dipyridamole",
+                "passage_ids": [],
+                "question_quote": "administration of dipyridamole"
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Unobstructed coronary vessels",
+                "passage_ids": [
+                  "Gynecology_Novak:002517"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Myocardium supplied by stenotic vessels",
+                "passage_ids": [
+                  "Gynecology_Novak:002517"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Repeat ECG",
+                "passage_ids": [],
+                "question_quote": "repeat ECG"
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": true,
+                "label": "Retrosternal chest tightness",
+                "passage_ids": [],
+                "question_quote": "retrosternal chest tightness"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Preferential dilation of unobstructed coronary vasculature",
+                "passage_ids": [
+                  "Gynecology_Novak:002517",
+                  "InternalMed_Harrison:012188"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Coronary steal",
+                "passage_ids": [
+                  "InternalMed_Harrison:013243"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Stress-induced myocardial ischemia",
+                "passage_ids": [
+                  "Surgery_Schwartz:003551"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "Gynecology_Novak:002517"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "Gynecology_Novak:002517"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "Gynecology_Novak:002517",
+                  "InternalMed_Harrison:013243"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "InternalMed_Harrison:013243",
+                  "Gynecology_Novak:002517"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:013243"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s4",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Dilated",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "Gynecology_Novak:002517"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Hypoperfused during stress",
+                "owner_object_id": "o3",
+                "passage_ids": [
+                  "Gynecology_Novak:002517"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "New ST depression and T-wave inversion in V5 and V6",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "new ST depression and T wave inversion in leads V5 and V6"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Reproduced after dipyridamole",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": "symptoms are reproduced following the administration of dipyridamole"
+              }
+            ],
+            "support_path": [
+              "s3",
+              "r6",
+              "p3",
+              "r5",
+              "p2",
+              "r3",
+              "p1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Dipyridamole",
+            "question_quote": "administration of dipyridamole"
+          },
+          {
+            "id": "o5",
+            "label": "Retrosternal chest tightness",
+            "question_quote": "retrosternal chest tightness"
+          },
+          {
+            "id": "s3",
+            "label": "New ST depression and T-wave inversion in V5 and V6",
+            "question_quote": "new ST depression and T wave inversion in leads V5 and V6"
+          },
+          {
+            "id": "s4",
+            "label": "Reproduced after dipyridamole",
+            "question_quote": "symptoms are reproduced following the administration of dipyridamole"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "C",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited Harrison excerpt links dipyridamole-induced coronary steal to increased flow in nondiseased vessels but does not identify preferential dilation as the triggering process.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "Gynecology_Novak:002517"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited Harrison excerpt ends after describing increased flow in nondiseased vessels and does not describe the relative perfusion deficit in myocardium supplied by stenotic vessels.",
+            "source": "verifier",
+            "target_id": "s2",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The citations do not independently establish the relation as drawn: Harrison describes increased flow in nondiseased vessels, while Novak describes differential dilation and hypoperfusion without identifying the latter as an output of coronary steal.",
+            "source": "verifier",
+            "target_id": "r4",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path works backward from ST depression, which indicates ischemia but does not distinguish vasodilator-induced ischemia from other causes, and omits the dipyridamole exposure that supports option C.",
+            "source": "verifier",
+            "target_id": "p1",
+            "target_known": true
+          }
+        ],
+        "n_findings": 4,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "The patient's symptoms are reproduced following the administration of dipyridamole.",
+              "sentence": "The patient had three months of exertional retrosternal tightness, which recurred after dipyridamole administration."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "new ST depression and T wave inversion in leads V5 and V6",
+              "sentence": "The repeat ECG showed new ST depression and T-wave inversion in V5 and V6."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Gynecology_Novak:002517",
+                "InternalMed_Harrison:013243"
+              ],
+              "question_quote": null,
+              "sentence": "Dipyridamole preferentially dilates unobstructed coronary vessels, increasing flow in those territories and creating a relative perfusion deficit in territories supplied by stenotic vessels."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The recurrence of her usual angina with new ST-T changes during vasodilator stress is more consistent with inducible myocardial ischemia than with acute plaque rupture."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p1",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Dipyridamole",
+                "passage_ids": [],
+                "question_quote": "dipyridamole"
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Unobstructed coronary vessels",
+                "passage_ids": [
+                  "Gynecology_Novak:002517"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Myocardium supplied by stenotic vessels",
+                "passage_ids": [
+                  "Gynecology_Novak:002517"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Repeat ECG",
+                "passage_ids": [],
+                "question_quote": "repeat ECG"
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": true,
+                "label": "Retrosternal chest tightness",
+                "passage_ids": [],
+                "question_quote": "retrosternal chest tightness"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Preferential dilation of unobstructed coronary vasculature",
+                "passage_ids": [
+                  "Gynecology_Novak:002517"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Coronary steal",
+                "passage_ids": [
+                  "InternalMed_Harrison:013243"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Stress-induced myocardial ischemia",
+                "passage_ids": [
+                  "Surgery_Schwartz:003551"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "Gynecology_Novak:002517"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "Gynecology_Novak:002517"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "InternalMed_Harrison:013243"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "InternalMed_Harrison:013243",
+                  "Gynecology_Novak:002517"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "InternalMed_Harrison:013257"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s5",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Dilated",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "Gynecology_Novak:002517"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Relatively underperfused compared with unobstructed territories during stress",
+                "owner_object_id": "o3",
+                "passage_ids": [
+                  "Gynecology_Novak:002517",
+                  "InternalMed_Harrison:013243"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "New ST depression",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "new ST depression"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Reproduced after dipyridamole",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": "symptoms are reproduced following the administration of dipyridamole"
+              },
+              {
+                "grounding": "question",
+                "id": "s5",
+                "is_question_finding": true,
+                "label": "New ST depression and T-wave inversion in V5 and V6",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "new ST depression and T wave inversion in leads V5 and V6"
+              }
+            ],
+            "support_path": [
+              "s3",
+              "r6",
+              "p3",
+              "r5",
+              "p2",
+              "r3",
+              "p1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Dipyridamole",
+            "question_quote": "dipyridamole"
+          },
+          {
+            "id": "o5",
+            "label": "Retrosternal chest tightness",
+            "question_quote": "retrosternal chest tightness"
+          },
+          {
+            "id": "s3",
+            "label": "New ST depression",
+            "question_quote": "new ST depression"
+          },
+          {
+            "id": "s4",
+            "label": "Reproduced after dipyridamole",
+            "question_quote": "symptoms are reproduced following the administration of dipyridamole"
+          },
+          {
+            "id": "s5",
+            "label": "New ST depression and T-wave inversion in V5 and V6",
+            "question_quote": "new ST depression and T wave inversion in leads V5 and V6"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "C",
+        "findings": [
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:013243"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The relation is ungrounded even though the Harrison passage describes dipyridamole-induced increases in flow through nondiseased vessels producing coronary steal.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:013243",
+              "Gynecology_Novak:002517"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The relation is ungrounded even though the passages describe increased flow through nondiseased vessels and a corresponding relative perfusion deficit in myocardium supplied by stenotic vessels.",
+            "source": "verifier",
+            "target_id": "r4",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:013243"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The relation is ungrounded even though the Harrison passage describes coronary steal as the mechanism used in pharmacologic stress testing to reveal myocardial ischemia.",
+            "source": "verifier",
+            "target_id": "r5",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:013310",
+              "InternalMed_Harrison:013427"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The relation is ungrounded even though the passages identify recurrent ischemic pain and angina provoked by stress.",
+            "source": "verifier",
+            "target_id": "r7",
+            "target_known": true
+          },
+          {
+            "action": "remove_element",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "applicability",
+            "problem": "This state duplicates the ST depression already represented in s5 and adds no distinct finding.",
+            "source": "verifier",
+            "target_id": "s3",
+            "target_known": true
+          },
+          {
+            "action": "reattach_state",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The output-state relation treats ischemia as changing the repeat ECG itself rather than changing myocardial electrical activity that the ECG records.",
+            "source": "verifier",
+            "target_id": "r8",
+            "target_known": true
+          }
+        ],
+        "n_findings": 6,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "The patient's symptoms are reproduced following the administration of dipyridamole.",
+              "sentence": "The patient had three months of exertional retrosternal tightness, which recurred after dipyridamole administration."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "new ST depression and T wave inversion in leads V5 and V6",
+              "sentence": "The repeat ECG showed new ST depression and T-wave inversion in V5 and V6."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Gynecology_Novak:002517",
+                "InternalMed_Harrison:013243"
+              ],
+              "question_quote": null,
+              "sentence": "Dipyridamole preferentially dilates unobstructed coronary vessels, increasing flow in those territories and creating a relative perfusion deficit in territories supplied by stenotic vessels."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The recurrence of her usual angina with new ST-T changes during vasodilator stress is more consistent with inducible myocardial ischemia than with acute plaque rupture."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p1",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Dipyridamole",
+                "passage_ids": [],
+                "question_quote": "dipyridamole"
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Unobstructed coronary vessels",
+                "passage_ids": [
+                  "Gynecology_Novak:002517"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Myocardium supplied by stenotic vessels",
+                "passage_ids": [
+                  "Gynecology_Novak:002517"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Repeat ECG",
+                "passage_ids": [],
+                "question_quote": "repeat ECG"
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": true,
+                "label": "Retrosternal chest tightness",
+                "passage_ids": [],
+                "question_quote": "retrosternal chest tightness"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Preferential dilation of unobstructed coronary vasculature",
+                "passage_ids": [
+                  "Gynecology_Novak:002517"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Coronary steal",
+                "passage_ids": [
+                  "InternalMed_Harrison:013243"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Stress-induced myocardial ischemia",
+                "passage_ids": [
+                  "Surgery_Schwartz:003551"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "Gynecology_Novak:002517"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "Gynecology_Novak:002517"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "InternalMed_Harrison:013257"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s5",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Dilated",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "Gynecology_Novak:002517"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Relatively underperfused compared with unobstructed territories during stress",
+                "owner_object_id": "o3",
+                "passage_ids": [
+                  "Gynecology_Novak:002517"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "New ST depression",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "new ST depression"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Reproduced after dipyridamole",
+                "owner_object_id": "o5",
+                "passage_ids": [],
+                "question_quote": "symptoms are reproduced following the administration of dipyridamole"
+              },
+              {
+                "grounding": "question",
+                "id": "s5",
+                "is_question_finding": true,
+                "label": "New ST depression and T-wave inversion in V5 and V6",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "new ST depression and T wave inversion in leads V5 and V6"
+              }
+            ],
+            "support_path": [
+              "o1",
+              "r1",
+              "p1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Dipyridamole",
+            "question_quote": "dipyridamole"
+          },
+          {
+            "id": "o5",
+            "label": "Retrosternal chest tightness",
+            "question_quote": "retrosternal chest tightness"
+          },
+          {
+            "id": "s3",
+            "label": "New ST depression",
+            "question_quote": "new ST depression"
+          },
+          {
+            "id": "s4",
+            "label": "Reproduced after dipyridamole",
+            "question_quote": "symptoms are reproduced following the administration of dipyridamole"
+          },
+          {
+            "id": "s5",
+            "label": "New ST depression and T-wave inversion in V5 and V6",
+            "question_quote": "new ST depression and T wave inversion in leads V5 and V6"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 2,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 7,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "The patient's symptoms are reproduced following the administration of dipyridamole.",
+        "sentence": "The patient had three months of exertional retrosternal tightness, which recurred after dipyridamole administration."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "new ST depression and T wave inversion in leads V5 and V6",
+        "sentence": "The repeat ECG showed new ST depression and T-wave inversion in V5 and V6."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Gynecology_Novak:002517",
+          "InternalMed_Harrison:013243"
+        ],
+        "question_quote": null,
+        "sentence": "Dipyridamole preferentially dilates unobstructed coronary vessels, increasing flow in those territories and creating a relative perfusion deficit in territories supplied by stenotic vessels."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The recurrence of her usual angina with new ST-T changes during vasodilator stress is more consistent with inducible myocardial ischemia than with acute plaque rupture."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p1",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Dipyridamole",
+          "passage_ids": [],
+          "question_quote": "dipyridamole"
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Unobstructed coronary vessels",
+          "passage_ids": [
+            "Gynecology_Novak:002517"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Myocardium supplied by stenotic vessels",
+          "passage_ids": [
+            "Gynecology_Novak:002517"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Repeat ECG",
+          "passage_ids": [],
+          "question_quote": "repeat ECG"
+        },
+        {
+          "grounding": "question",
+          "id": "o5",
+          "is_question_finding": true,
+          "label": "Retrosternal chest tightness",
+          "passage_ids": [],
+          "question_quote": "retrosternal chest tightness"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Preferential dilation of unobstructed coronary vasculature",
+          "passage_ids": [
+            "Gynecology_Novak:002517"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Coronary steal",
+          "passage_ids": [
+            "InternalMed_Harrison:013243"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Stress-induced myocardial ischemia",
+          "passage_ids": [
+            "Surgery_Schwartz:003551"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "Gynecology_Novak:002517"
+          ],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "Gynecology_Novak:002517"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:013243"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "InternalMed_Harrison:013243",
+            "Gynecology_Novak:002517"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r6",
+          "passage_ids": [
+            "InternalMed_Harrison:013257"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r8",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s5",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Dilated",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "Gynecology_Novak:002517"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "Relatively underperfused compared with unobstructed territories during stress",
+          "owner_object_id": "o3",
+          "passage_ids": [
+            "Gynecology_Novak:002517",
+            "InternalMed_Harrison:013243"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "New ST depression",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "new ST depression"
+        },
+        {
+          "grounding": "question",
+          "id": "s4",
+          "is_question_finding": true,
+          "label": "Reproduced after dipyridamole",
+          "owner_object_id": "o5",
+          "passage_ids": [],
+          "question_quote": "symptoms are reproduced following the administration of dipyridamole"
+        },
+        {
+          "grounding": "question",
+          "id": "s5",
+          "is_question_finding": true,
+          "label": "New ST depression and T-wave inversion in V5 and V6",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "new ST depression and T wave inversion in leads V5 and V6"
+        }
+      ],
+      "support_path": [
+        "s3",
+        "r6",
+        "p3",
+        "r5",
+        "p2",
+        "r3",
+        "p1"
+      ]
+    }
+  },
+  "question_id": "mq_17fc426f06850f9b9694e4b8d1dd20580528567b15496c5ee52e5e0470c5bcce",
+  "run_id": "20261221T163148Z_C3_test_ext_37ce6e18",
+  "validity": "valid"
+}

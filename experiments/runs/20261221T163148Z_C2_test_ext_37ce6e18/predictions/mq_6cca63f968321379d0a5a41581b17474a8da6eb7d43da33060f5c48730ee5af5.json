@@ -1,0 +1,315 @@
+{
+  "answer": "A",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "A mid-diastolic murmur is present and heard best at the apex.",
+        "sentence": "The patient has exertional dyspnea, lower extremity edema, and a mid-diastolic murmur best heard at the apex."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Surgery_Schwartz:003591",
+          "InternalMed_Harrison:012116"
+        ],
+        "question_quote": null,
+        "sentence": "An apical mid-diastolic rumble is characteristic of mitral stenosis, which causes exertional dyspnea through pulmonary venous congestion."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Surgery_Schwartz:003591"
+        ],
+        "question_quote": null,
+        "sentence": "The left atrium enlarges as it works against the fixed mitral obstruction."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Left atrial enlargement can compress the left recurrent laryngeal nerve and cause hoarseness, a finding known as Ortner syndrome."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o5",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Mid-diastolic murmur best heard at the apex",
+          "passage_ids": [],
+          "question_quote": "A mid-diastolic murmur is present and heard best at the apex."
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Left atrium",
+          "passage_ids": [
+            "Surgery_Schwartz:003591"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": true,
+          "label": "Exertional dyspnea",
+          "passage_ids": [],
+          "question_quote": "exertional dyspnea"
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": true,
+          "label": "Lower extremity edema",
+          "passage_ids": [],
+          "question_quote": "lower extremity edema"
+        },
+        {
+          "grounding": "none",
+          "id": "o5",
+          "is_question_finding": false,
+          "label": "Hoarseness",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Obstruction of left ventricular inflow by mitral stenosis",
+          "passage_ids": [
+            "Surgery_Schwartz:003591"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Turbulent diastolic flow across the stenotic mitral valve",
+          "passage_ids": [
+            "Surgery_Schwartz:003591",
+            "InternalMed_Harrison:012116"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Left atrial dilation",
+          "passage_ids": [
+            "Surgery_Schwartz:003591"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p4",
+          "label": "Compression of the left recurrent laryngeal nerve",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p5",
+          "label": "Pulmonary venous congestion",
+          "passage_ids": [
+            "Surgery_Schwartz:003591"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p6",
+          "label": "Secondary pulmonary hypertension and right-sided heart failure",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "Surgery_Schwartz:003591",
+            "InternalMed_Harrison:012116"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "Surgery_Schwartz:003591"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "o1",
+          "type": "result"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "Surgery_Schwartz:003591"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "Surgery_Schwartz:003591"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "p4",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "o5",
+          "type": "result"
+        },
+        {
+          "grounding": "passages",
+          "id": "r7",
+          "passage_ids": [
+            "Surgery_Schwartz:003591",
+            "Anatomy_Gray:000357"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p5",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r8",
+          "passage_ids": [
+            "Surgery_Schwartz:003591"
+          ],
+          "question_quote": null,
+          "source_id": "p5",
+          "target_id": "o3",
+          "type": "result"
+        },
+        {
+          "grounding": "none",
+          "id": "r9",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p5",
+          "target_id": "p6",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r10",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p6",
+          "target_id": "o4",
+          "type": "result"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Dilated",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "Surgery_Schwartz:003591"
+          ],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "o1",
+        "r2",
+        "p2",
+        "r1",
+        "p1",
+        "r3",
+        "p3",
+        "r5",
+        "p4",
+        "r6",
+        "o5"
+      ]
+    }
+  },
+  "question_id": "mq_6cca63f968321379d0a5a41581b17474a8da6eb7d43da33060f5c48730ee5af5",
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "validity": "valid"
+}

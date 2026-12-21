@@ -1,0 +1,191 @@
+{
+  "answer": "C",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a shortened PR interval, a wide QRS complex, a delta wave",
+        "sentence": "After resuscitation, her ECG shows a short PR interval, a wide QRS complex, and a delta wave."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012154"
+        ],
+        "question_quote": null,
+        "sentence": "This triad is characteristic of Wolff–Parkinson–White ventricular preexcitation."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012154",
+          "Physiology_Levy:001059"
+        ],
+        "question_quote": null,
+        "sentence": "An accessory pathway from the atria to the ventricles bypasses the normal AV conduction delay, activating part of the ventricle early and producing the slurred onset of the widened QRS."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pediatrics_Nelson:002010",
+          "InternalMed_Harrison:012154"
+        ],
+        "question_quote": null,
+        "sentence": "AV block instead delays or interrupts conduction and does not explain the short PR interval with a delta wave."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o1",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Accessory atrioventricular pathway",
+          "passage_ids": [
+            "InternalMed_Harrison:012154",
+            "InternalMed_Harrison:012474"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "PR interval",
+          "passage_ids": [],
+          "question_quote": "PR interval"
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "QRS complex",
+          "passage_ids": [],
+          "question_quote": "QRS complex"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Ventricular preexcitation via bypass conduction",
+          "passage_ids": [
+            "InternalMed_Harrison:012154"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:012154"
+          ],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:012154"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:012154"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s2",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Shortened",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "a shortened PR interval"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Wide with a delta wave",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "a wide QRS complex, a delta wave"
+        }
+      ],
+      "support_path": [
+        "s2",
+        "r3",
+        "p1",
+        "r1",
+        "o1"
+      ]
+    }
+  },
+  "question_id": "mq_60a599c40c2301b1aa101eff8945b290c3a82d3f1a7d222c5763e13c2407d081",
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "validity": "valid"
+}

@@ -1,0 +1,258 @@
+{
+  "answer": "B",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "B",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "he started a new medication to control this arrhythmia about 1 month prior to presentation",
+        "sentence": "Dry cough, worsening dyspnea, and diffuse ground-glass opacities developed after the patient started a new medication for ventricular tachycardia."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:014220"
+        ],
+        "question_quote": null,
+        "sentence": "Dry cough and dyspnea are typical of drug-induced interstitial lung disease."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012595"
+        ],
+        "question_quote": null,
+        "sentence": "Amiodarone is the most likely culprit because it treats ventricular arrhythmias and can cause pneumonitis."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Although amiodarone affects several ion channels, its characteristic class III action is potassium channel blockade, which prolongs cardiac repolarization."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p2",
+      "objects": [
+        {
+          "grounding": "none",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Lungs",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": true,
+          "label": "Dry cough",
+          "passage_ids": [],
+          "question_quote": "persistent dry cough"
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": true,
+          "label": "Worsening dyspnea",
+          "passage_ids": [],
+          "question_quote": "worsening shortness of breath"
+        },
+        {
+          "grounding": "passages",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Amiodarone",
+          "passage_ids": [
+            "InternalMed_Harrison:012595"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "o5",
+          "is_question_finding": false,
+          "label": "Cardiac repolarization duration",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Drug-induced pneumonitis",
+          "passage_ids": [
+            "InternalMed_Harrison:012595",
+            "Pathology_Robbins:001796"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Cardiac potassium channel blockade",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:012595",
+            "Pathology_Robbins:001796"
+          ],
+          "question_quote": null,
+          "source_id": "o4",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "InternalMed_Harrison:014220"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "o2",
+          "type": "result"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "InternalMed_Harrison:014220"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "o3",
+          "type": "result"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o4",
+          "target_id": "p2",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s3",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Diffuse ground-glass opacities on CT",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "computed tomography (CT) scan shows diffuse ground glass changes"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Bilateral patchy opacities on chest radiograph",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "Chest radiograph reveals patchy opacification bilaterally"
+        },
+        {
+          "grounding": "none",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Prolonged",
+          "owner_object_id": "o5",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r2",
+        "p1",
+        "r1",
+        "o4",
+        "r6",
+        "p2"
+      ]
+    }
+  },
+  "question_id": "mq_558fd1c924eb46bb5412f83dc112c3a5b3e6cc4bfdbd6076798991b671f054dd",
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "validity": "valid"
+}

@@ -1,0 +1,178 @@
+{
+  "answer": "A",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "The QR segment",
+        "sentence": "The question asks about the QR segment of the ECG."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012131",
+          "Pharmacology_Katzung:000896"
+        ],
+        "question_quote": null,
+        "sentence": "The QR segment lies in the early QRS complex, which corresponds to ventricular depolarization and the phase 0 upstroke of the ventricular myocyte action potential."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012131",
+          "Physiology_Levy:001130"
+        ],
+        "question_quote": null,
+        "sentence": "Phase 0 is driven by sodium influx through fast sodium channels, whereas transient outward potassium current contributes to the early repolarization of phase 1."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p1",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "QR segment of the ECG",
+          "passage_ids": [],
+          "question_quote": "The QR segment"
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Ventricular myocyte membrane",
+          "passage_ids": [
+            "InternalMed_Harrison:012368",
+            "Physiology_Levy:001130"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Phase 0 rapid depolarization driven by sodium influx",
+          "passage_ids": [
+            "InternalMed_Harrison:012131",
+            "Physiology_Levy:001130"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Propagation of ventricular depolarization",
+          "passage_ids": [
+            "InternalMed_Harrison:012372",
+            "Pharmacology_Katzung:000896"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "Physiology_Levy:001130"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:012131",
+            "Pharmacology_Katzung:000896"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "o1",
+          "type": "result"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Rapidly depolarized",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "Physiology_Levy:001130"
+          ],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "o1",
+        "r3",
+        "p2",
+        "r2",
+        "p1"
+      ]
+    }
+  },
+  "question_id": "mq_2b064c634076ac0274ce0ddb50c79818fe65b9bf4e1c2ebe6f31496a6d44f267",
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "validity": "valid"
+}

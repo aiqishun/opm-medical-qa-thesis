@@ -1,0 +1,1997 @@
+{
+  "answer": "A",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 2,
+    "last_round": 2,
+    "repair_rounds_used": 2,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "A",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "InternalMed_Harrison:001241",
+            "First_Aid_Step2:000400",
+            "InternalMed_Harrison:001213",
+            "Neurology_Adams:001903",
+            "InternalMed_Harrison:012393",
+            "First_Aid_Step2:000399",
+            "Pediatrics_Nelson:002553"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "applicability",
+            "problem": "The label adds “before discharge” to the observed recovery even though discharge is a proposed next step, not part of the documented event.",
+            "source": "verifier",
+            "target_id": "s2",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The result relation treats twitching and contractions as an object created by fainting rather than as movements occurring during the episode.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage describes reduced cerebral perfusion as the cause of fainting, whereas this output-state relation models it as a change produced by fainting.",
+            "source": "verifier",
+            "target_id": "r4",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "An input-state relation implies that discharge takes the patient out of the awake, unconfused state, but recovery is a finding that informs disposition, not a state that discharge reverses.",
+            "source": "verifier",
+            "target_id": "r9",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The selected option is consistent with the explanation, but the support path jumps from recovery to discharge without representing the low-risk assessment based on the prodrome, brief episode, and reassuring examination and ECG.",
+            "source": "verifier",
+            "target_id": "p4",
+            "target_known": true
+          }
+        ],
+        "n_findings": 5,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "upon standing up, felt a warm and tingling sensation followed by an episode of syncope that lasted for about 5 seconds",
+              "sentence": "After standing in the bathroom, she felt warm and tingly, lost consciousness for about five seconds, and awoke without confusion."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "normal sinus rhythm with a normal axis and normal voltages",
+              "sentence": "The neurologic examination is unremarkable, and the ECG shows normal sinus rhythm, axis, and voltages."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:001213",
+                "First_Aid_Step2:000399"
+              ],
+              "question_quote": null,
+              "sentence": "The prodrome, brief loss of consciousness, and rapid, complete recovery favor reflex syncope."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Brief limb jerks can accompany syncope and do not by themselves establish an epileptic seizure."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step2:000400"
+              ],
+              "question_quote": null,
+              "sentence": "Prolonged jerking or confusion after the event would make a seizure more likely."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Discharge with reassurance is the best next step because this low-risk presentation does not warrant EEG, echocardiography, or serum toxicology."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p4",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Patient",
+                "passage_ids": [],
+                "question_quote": "A 23-year-old woman"
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Cerebral perfusion",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": true,
+                "label": "Upper-extremity twitching and contractions",
+                "passage_ids": [],
+                "question_quote": "twitching and contractile motions of her upper extremities"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "ECG",
+                "passage_ids": [],
+                "question_quote": "An ECG"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "question",
+                "id": "p1",
+                "label": "Standing up",
+                "passage_ids": [],
+                "question_quote": "standing up"
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Reflex fainting with transient cerebral hypoperfusion",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Spontaneous restoration of cerebral perfusion and consciousness",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Discharge with reassurance",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213",
+                  "First_Aid_Step2:000399"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "o3",
+                "type": "result"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null,
+                "source_id": "s4",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r8",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s2",
+                "target_id": "p4",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r10",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s3",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Unconscious for about five seconds",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "an episode of syncope that lasted for about 5 seconds"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Awake without confusion before discharge",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "When the patient awoke, she recalled falling and the events leading up to her fainting and was not confused."
+              },
+              {
+                "grounding": "none",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Discharged after reassurance",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Transiently reduced",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s5",
+                "is_question_finding": false,
+                "label": "Restored",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s6",
+                "is_question_finding": true,
+                "label": "Normal sinus rhythm, axis, and voltages",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "normal sinus rhythm with a normal axis and normal voltages"
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r7",
+              "p3",
+              "r8",
+              "s2",
+              "r9",
+              "p4"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o3",
+            "label": "Upper-extremity twitching and contractions",
+            "question_quote": "twitching and contractile motions of her upper extremities"
+          },
+          {
+            "id": "s1",
+            "label": "Unconscious for about five seconds",
+            "question_quote": "an episode of syncope that lasted for about 5 seconds"
+          },
+          {
+            "id": "s2",
+            "label": "Awake without confusion before discharge",
+            "question_quote": "When the patient awoke, she recalled falling and the events leading up to her fainting and was not confused."
+          },
+          {
+            "id": "s6",
+            "label": "Normal sinus rhythm, axis, and voltages",
+            "question_quote": "normal sinus rhythm with a normal axis and normal voltages"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "A",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The low-risk profile is the clinical reason to recommend discharge, not an instrument used to carry out the discharge.",
+            "source": "verifier",
+            "target_id": "r9",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The quoted stem describes ED presentation after fainting, but the invocation skips that presentation and depicts the faint itself as triggering the evaluation.",
+            "source": "verifier",
+            "target_id": "r12",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:001241"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The link from initial syncope evaluation to risk classification is uncited even though Harrison explicitly describes risk stratification as a result of that assessment.",
+            "source": "verifier",
+            "target_id": "r14",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path reaches the correct option but asserts a low-risk profile without connecting the reassuring ECG and examination or explaining why the witnessed jerks do not outweigh the brief episode and clear recovery.",
+            "source": "verifier",
+            "target_id": "p4",
+            "target_known": true
+          }
+        ],
+        "n_findings": 4,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "upon standing up, felt a warm and tingling sensation followed by an episode of syncope that lasted for about 5 seconds",
+              "sentence": "After standing in the bathroom, she felt warm and tingly, lost consciousness for about five seconds, and awoke without confusion."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "normal sinus rhythm with a normal axis and normal voltages",
+              "sentence": "The neurologic examination is unremarkable, and the ECG shows normal sinus rhythm, axis, and voltages."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:001213",
+                "First_Aid_Step2:000399"
+              ],
+              "question_quote": null,
+              "sentence": "The prodrome, brief loss of consciousness, and rapid, complete recovery favor reflex syncope."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Brief limb jerks can accompany syncope and do not by themselves establish an epileptic seizure."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step2:000400"
+              ],
+              "question_quote": null,
+              "sentence": "Prolonged jerking or confusion after the event would make a seizure more likely."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Discharge with reassurance is the best next step because this low-risk presentation does not warrant EEG, echocardiography, or serum toxicology."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p4",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Patient",
+                "passage_ids": [],
+                "question_quote": "A 23-year-old woman"
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Cerebral perfusion",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Upper-extremity motor activity",
+                "passage_ids": [],
+                "question_quote": "twitching and contractile motions of her upper extremities"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "ECG",
+                "passage_ids": [],
+                "question_quote": "An ECG"
+              },
+              {
+                "grounding": "none",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Low-risk syncope profile: postural prodrome, brief loss of consciousness, clear recovery, and reassuring neurologic examination and ECG",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "question",
+                "id": "p1",
+                "label": "Standing up",
+                "passage_ids": [],
+                "question_quote": "standing up"
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Fainting from transient cerebral hypoperfusion",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Spontaneous restoration of cerebral perfusion and consciousness",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Discharge with reassurance",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p5",
+                "label": "Reflex circulatory response that lowers cerebral perfusion",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p6",
+                "label": "Initial syncope evaluation by history, examination, and ECG",
+                "passage_ids": [
+                  "InternalMed_Harrison:001241"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p5",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213",
+                  "First_Aid_Step2:000399"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s7",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null,
+                "source_id": "s4",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r8",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o5",
+                "target_id": "p4",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r10",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r11",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "question",
+                "id": "r12",
+                "passage_ids": [],
+                "question_quote": "presents to the emergency department after fainting",
+                "source_id": "p2",
+                "target_id": "p6",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r13",
+                "passage_ids": [
+                  "InternalMed_Harrison:001241"
+                ],
+                "question_quote": null,
+                "source_id": "o4",
+                "target_id": "p6",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r14",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p6",
+                "target_id": "o5",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r15",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s8",
+                "target_id": "p4",
+                "type": "input_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Unconscious for about five seconds",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "an episode of syncope that lasted for about 5 seconds"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Awake without confusion",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "When the patient awoke, she recalled falling and the events leading up to her fainting and was not confused."
+              },
+              {
+                "grounding": "none",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Discharged after reassurance",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Transiently reduced",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s5",
+                "is_question_finding": false,
+                "label": "Restored",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s6",
+                "is_question_finding": true,
+                "label": "Normal sinus rhythm, axis, and voltages",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "normal sinus rhythm with a normal axis and normal voltages"
+              },
+              {
+                "grounding": "question",
+                "id": "s7",
+                "is_question_finding": true,
+                "label": "Twitching and contractions during unconsciousness",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "While the patient was unconscious, bystanders observed twitching and contractile motions of her upper extremities."
+              },
+              {
+                "grounding": "question",
+                "id": "s8",
+                "is_question_finding": true,
+                "label": "In the emergency department",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "presents to the emergency department"
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r8",
+              "p3",
+              "r7",
+              "s1",
+              "r2",
+              "p2",
+              "r12",
+              "p6",
+              "r14",
+              "o5",
+              "r9",
+              "p4"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Unconscious for about five seconds",
+            "question_quote": "an episode of syncope that lasted for about 5 seconds"
+          },
+          {
+            "id": "s2",
+            "label": "Awake without confusion",
+            "question_quote": "When the patient awoke, she recalled falling and the events leading up to her fainting and was not confused."
+          },
+          {
+            "id": "s6",
+            "label": "Normal sinus rhythm, axis, and voltages",
+            "question_quote": "normal sinus rhythm with a normal axis and normal voltages"
+          },
+          {
+            "id": "s7",
+            "label": "Twitching and contractions during unconsciousness",
+            "question_quote": "While the patient was unconscious, bystanders observed twitching and contractile motions of her upper extremities."
+          },
+          {
+            "id": "s8",
+            "label": "In the emergency department",
+            "question_quote": "presents to the emergency department"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "A",
+        "findings": [
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:001241",
+              "First_Aid_Step2:000400"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The low-risk classification is uncited even though the passages describe syncope risk stratification and identify clear vasovagal fainting in young patients without cardiac disease or risk factors as a lower-risk presentation.",
+            "source": "verifier",
+            "target_id": "o5",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:001241"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "First_Aid_Step2:000400 describes which jerking patterns favor seizure but does not state that eyewitness accounts inform the initial evaluation, whereas InternalMed_Harrison:001241 explicitly does.",
+            "source": "verifier",
+            "target_id": "r18",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path reaches discharge through emergency department arrival, which explains where discharge can occur but not why it is appropriate, and bypasses the evaluation and low-risk classification that justify the selected option.",
+            "source": "verifier",
+            "target_id": "p4",
+            "target_known": true
+          }
+        ],
+        "n_findings": 3,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "upon standing up, felt a warm and tingling sensation followed by an episode of syncope that lasted for about 5 seconds",
+              "sentence": "After standing in the bathroom, she felt warm and tingly, lost consciousness for about five seconds, and awoke without confusion."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "normal sinus rhythm with a normal axis and normal voltages",
+              "sentence": "The neurologic examination is unremarkable, and the ECG shows normal sinus rhythm, axis, and voltages."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:001213",
+                "First_Aid_Step2:000399"
+              ],
+              "question_quote": null,
+              "sentence": "The prodrome, brief loss of consciousness, and rapid, complete recovery favor reflex syncope."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Brief limb jerks can accompany syncope and do not by themselves establish an epileptic seizure."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step2:000400"
+              ],
+              "question_quote": null,
+              "sentence": "Prolonged jerking or confusion after the event would make a seizure more likely."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Discharge with reassurance is the best next step because this low-risk presentation does not warrant EEG, echocardiography, or serum toxicology."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p4",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Patient",
+                "passage_ids": [],
+                "question_quote": "A 23-year-old woman"
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Cerebral perfusion",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Upper-extremity motor activity",
+                "passage_ids": [],
+                "question_quote": "twitching and contractile motions of her upper extremities"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "ECG",
+                "passage_ids": [],
+                "question_quote": "An ECG"
+              },
+              {
+                "grounding": "none",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Low-risk syncope classification",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o6",
+                "is_question_finding": true,
+                "label": "Unremarkable neurologic examination findings",
+                "passage_ids": [],
+                "question_quote": "Cranial nerves II-XII are grossly intact, and cerebellar function and gait are unremarkable."
+              },
+              {
+                "grounding": "question",
+                "id": "o7",
+                "is_question_finding": true,
+                "label": "Eyewitness account of arm twitching during the brief loss of consciousness",
+                "passage_ids": [],
+                "question_quote": "While the patient was unconscious, bystanders observed twitching and contractile motions of her upper extremities."
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "question",
+                "id": "p1",
+                "label": "Standing up",
+                "passage_ids": [],
+                "question_quote": "standing up"
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Fainting from transient cerebral hypoperfusion",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Spontaneous restoration of cerebral perfusion and consciousness",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Discharge with reassurance",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p5",
+                "label": "Reflex circulatory response that lowers cerebral perfusion",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p6",
+                "label": "Initial syncope evaluation by history, examination, and ECG",
+                "passage_ids": [
+                  "InternalMed_Harrison:001241"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "p7",
+                "label": "Presentation to the emergency department",
+                "passage_ids": [],
+                "question_quote": "presents to the emergency department"
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p5",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213",
+                  "First_Aid_Step2:000399"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s7",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null,
+                "source_id": "s4",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r7",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r8",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "question",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": "presents to the emergency department",
+                "source_id": "p7",
+                "target_id": "s8",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r10",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r11",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r12",
+                "passage_ids": [
+                  "InternalMed_Harrison:001241"
+                ],
+                "question_quote": null,
+                "source_id": "p7",
+                "target_id": "p6",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r13",
+                "passage_ids": [
+                  "InternalMed_Harrison:001241"
+                ],
+                "question_quote": null,
+                "source_id": "o4",
+                "target_id": "p6",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r14",
+                "passage_ids": [
+                  "InternalMed_Harrison:001241"
+                ],
+                "question_quote": null,
+                "source_id": "p6",
+                "target_id": "o5",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r15",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s8",
+                "target_id": "p4",
+                "type": "input_state"
+              },
+              {
+                "grounding": "question",
+                "id": "r16",
+                "passage_ids": [],
+                "question_quote": "presents to the emergency department after fainting",
+                "source_id": "p2",
+                "target_id": "p7",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r17",
+                "passage_ids": [
+                  "InternalMed_Harrison:001241",
+                  "First_Aid_Step2:000400"
+                ],
+                "question_quote": null,
+                "source_id": "o6",
+                "target_id": "p6",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r18",
+                "passage_ids": [
+                  "InternalMed_Harrison:001241",
+                  "First_Aid_Step2:000400"
+                ],
+                "question_quote": null,
+                "source_id": "o7",
+                "target_id": "p6",
+                "type": "instrument"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Unconscious for about five seconds",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "an episode of syncope that lasted for about 5 seconds"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Awake without confusion",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "When the patient awoke, she recalled falling and the events leading up to her fainting and was not confused."
+              },
+              {
+                "grounding": "none",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Discharged after reassurance",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Transiently reduced",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s5",
+                "is_question_finding": false,
+                "label": "Restored",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "InternalMed_Harrison:001213"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s6",
+                "is_question_finding": true,
+                "label": "Normal sinus rhythm, axis, and voltages",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "normal sinus rhythm with a normal axis and normal voltages"
+              },
+              {
+                "grounding": "question",
+                "id": "s7",
+                "is_question_finding": true,
+                "label": "Twitching and contractions during unconsciousness",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "While the patient was unconscious, bystanders observed twitching and contractile motions of her upper extremities."
+              },
+              {
+                "grounding": "question",
+                "id": "s8",
+                "is_question_finding": true,
+                "label": "In the emergency department",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "presents to the emergency department"
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r8",
+              "p3",
+              "r7",
+              "s1",
+              "r2",
+              "p2",
+              "r16",
+              "p7",
+              "r9",
+              "s8",
+              "r15",
+              "p4"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o6",
+            "label": "Unremarkable neurologic examination findings",
+            "question_quote": "Cranial nerves II-XII are grossly intact, and cerebellar function and gait are unremarkable."
+          },
+          {
+            "id": "o7",
+            "label": "Eyewitness account of arm twitching during the brief loss of consciousness",
+            "question_quote": "While the patient was unconscious, bystanders observed twitching and contractile motions of her upper extremities."
+          },
+          {
+            "id": "s1",
+            "label": "Unconscious for about five seconds",
+            "question_quote": "an episode of syncope that lasted for about 5 seconds"
+          },
+          {
+            "id": "s2",
+            "label": "Awake without confusion",
+            "question_quote": "When the patient awoke, she recalled falling and the events leading up to her fainting and was not confused."
+          },
+          {
+            "id": "s6",
+            "label": "Normal sinus rhythm, axis, and voltages",
+            "question_quote": "normal sinus rhythm with a normal axis and normal voltages"
+          },
+          {
+            "id": "s7",
+            "label": "Twitching and contractions during unconsciousness",
+            "question_quote": "While the patient was unconscious, bystanders observed twitching and contractile motions of her upper extremities."
+          },
+          {
+            "id": "s8",
+            "label": "In the emergency department",
+            "question_quote": "presents to the emergency department"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 2,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "budget_exhausted"
+  },
+  "invalid_reason": null,
+  "n_calls": 7,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "upon standing up, felt a warm and tingling sensation followed by an episode of syncope that lasted for about 5 seconds",
+        "sentence": "After standing in the bathroom, she felt warm and tingly, lost consciousness for about five seconds, and awoke without confusion."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "normal sinus rhythm with a normal axis and normal voltages",
+        "sentence": "The neurologic examination is unremarkable, and the ECG shows normal sinus rhythm, axis, and voltages."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:001213",
+          "First_Aid_Step2:000399"
+        ],
+        "question_quote": null,
+        "sentence": "The prodrome, brief loss of consciousness, and rapid, complete recovery favor reflex syncope."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Brief limb jerks can accompany syncope and do not by themselves establish an epileptic seizure."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step2:000400"
+        ],
+        "question_quote": null,
+        "sentence": "Prolonged jerking or confusion after the event would make a seizure more likely."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Discharge with reassurance is the best next step because this low-risk presentation does not warrant EEG, echocardiography, or serum toxicology."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p4",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Patient",
+          "passage_ids": [],
+          "question_quote": "A 23-year-old woman"
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Cerebral perfusion",
+          "passage_ids": [
+            "InternalMed_Harrison:001213"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Upper-extremity motor activity",
+          "passage_ids": [],
+          "question_quote": "twitching and contractile motions of her upper extremities"
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "ECG",
+          "passage_ids": [],
+          "question_quote": "An ECG"
+        },
+        {
+          "grounding": "none",
+          "id": "o5",
+          "is_question_finding": false,
+          "label": "Low-risk syncope classification",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o6",
+          "is_question_finding": true,
+          "label": "Unremarkable neurologic examination findings",
+          "passage_ids": [],
+          "question_quote": "Cranial nerves II-XII are grossly intact, and cerebellar function and gait are unremarkable."
+        },
+        {
+          "grounding": "question",
+          "id": "o7",
+          "is_question_finding": true,
+          "label": "Eyewitness account of arm twitching during the brief loss of consciousness",
+          "passage_ids": [],
+          "question_quote": "While the patient was unconscious, bystanders observed twitching and contractile motions of her upper extremities."
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "question",
+          "id": "p1",
+          "label": "Standing up",
+          "passage_ids": [],
+          "question_quote": "standing up"
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Fainting from transient cerebral hypoperfusion",
+          "passage_ids": [
+            "InternalMed_Harrison:001213"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Spontaneous restoration of cerebral perfusion and consciousness",
+          "passage_ids": [
+            "InternalMed_Harrison:001213"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p4",
+          "label": "Discharge with reassurance",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p5",
+          "label": "Reflex circulatory response that lowers cerebral perfusion",
+          "passage_ids": [
+            "InternalMed_Harrison:001213"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p6",
+          "label": "Initial syncope evaluation by history, examination, and ECG",
+          "passage_ids": [
+            "InternalMed_Harrison:001241"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "p7",
+          "label": "Presentation to the emergency department",
+          "passage_ids": [],
+          "question_quote": "presents to the emergency department"
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p5",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:001213",
+            "First_Aid_Step2:000399"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s7",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "InternalMed_Harrison:001213"
+          ],
+          "question_quote": null,
+          "source_id": "p5",
+          "target_id": "s4",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "InternalMed_Harrison:001213"
+          ],
+          "question_quote": null,
+          "source_id": "s4",
+          "target_id": "p3",
+          "type": "input_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r6",
+          "passage_ids": [
+            "InternalMed_Harrison:001213"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s5",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r7",
+          "passage_ids": [
+            "InternalMed_Harrison:001213"
+          ],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p3",
+          "type": "input_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r8",
+          "passage_ids": [
+            "InternalMed_Harrison:001213"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "question",
+          "id": "r9",
+          "passage_ids": [],
+          "question_quote": "presents to the emergency department",
+          "source_id": "p7",
+          "target_id": "s8",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r10",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r11",
+          "passage_ids": [
+            "InternalMed_Harrison:001213"
+          ],
+          "question_quote": null,
+          "source_id": "p5",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r12",
+          "passage_ids": [
+            "InternalMed_Harrison:001241"
+          ],
+          "question_quote": null,
+          "source_id": "p7",
+          "target_id": "p6",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r13",
+          "passage_ids": [
+            "InternalMed_Harrison:001241"
+          ],
+          "question_quote": null,
+          "source_id": "o4",
+          "target_id": "p6",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r14",
+          "passage_ids": [
+            "InternalMed_Harrison:001241"
+          ],
+          "question_quote": null,
+          "source_id": "p6",
+          "target_id": "o5",
+          "type": "result"
+        },
+        {
+          "grounding": "none",
+          "id": "r15",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s8",
+          "target_id": "p4",
+          "type": "input_state"
+        },
+        {
+          "grounding": "question",
+          "id": "r16",
+          "passage_ids": [],
+          "question_quote": "presents to the emergency department after fainting",
+          "source_id": "p2",
+          "target_id": "p7",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r17",
+          "passage_ids": [
+            "InternalMed_Harrison:001241",
+            "First_Aid_Step2:000400"
+          ],
+          "question_quote": null,
+          "source_id": "o6",
+          "target_id": "p6",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r18",
+          "passage_ids": [
+            "InternalMed_Harrison:001241",
+            "First_Aid_Step2:000400"
+          ],
+          "question_quote": null,
+          "source_id": "o7",
+          "target_id": "p6",
+          "type": "instrument"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Unconscious for about five seconds",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "an episode of syncope that lasted for about 5 seconds"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Awake without confusion",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "When the patient awoke, she recalled falling and the events leading up to her fainting and was not confused."
+        },
+        {
+          "grounding": "none",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Discharged after reassurance",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "s4",
+          "is_question_finding": false,
+          "label": "Transiently reduced",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "InternalMed_Harrison:001213"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "s5",
+          "is_question_finding": false,
+          "label": "Restored",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "InternalMed_Harrison:001213"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s6",
+          "is_question_finding": true,
+          "label": "Normal sinus rhythm, axis, and voltages",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "normal sinus rhythm with a normal axis and normal voltages"
+        },
+        {
+          "grounding": "question",
+          "id": "s7",
+          "is_question_finding": true,
+          "label": "Twitching and contractions during unconsciousness",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "While the patient was unconscious, bystanders observed twitching and contractile motions of her upper extremities."
+        },
+        {
+          "grounding": "question",
+          "id": "s8",
+          "is_question_finding": true,
+          "label": "In the emergency department",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "presents to the emergency department"
+        }
+      ],
+      "support_path": [
+        "s2",
+        "r8",
+        "p3",
+        "r7",
+        "s1",
+        "r2",
+        "p2",
+        "r16",
+        "p7",
+        "r9",
+        "s8",
+        "r15",
+        "p4"
+      ]
+    }
+  },
+  "question_id": "mq_3e3cf85f51d7eadfc07bb7ecd7336eba3dffb85e7c7aec639ebf8428580c08a9",
+  "run_id": "20261221T163148Z_C3_test_ext_37ce6e18",
+  "validity": "valid"
+}

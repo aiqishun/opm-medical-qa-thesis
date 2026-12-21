@@ -1,0 +1,424 @@
+{
+  "answer": "A",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 0,
+    "last_round": 0,
+    "repair_rounds_used": 0,
+    "rounds": [
+      {
+        "accept": true,
+        "answer": "A",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "InternalMed_Harrison:002077",
+            "InternalMed_Harrison:000945",
+            "InternalMed_Harrison:000959",
+            "InternalMed_Harrison:000953",
+            "InternalMed_Harrison:000962"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [],
+        "n_findings": 0,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "20 minutes after the onset of severe anterior chest pain and shortness of breath",
+              "sentence": "This hypertensive man developed abrupt, severe anterior chest pain and dyspnea."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "high-pitched, blowing, diastolic murmur is heard over the right upper sternal border",
+              "sentence": "The key finding is a high-pitched, blowing diastolic murmur at the right upper sternal border."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "This murmur is consistent with aortic regurgitation."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:000962"
+              ],
+              "question_quote": null,
+              "sentence": "Proximal aortic dissection can cause acute aortic regurgitation."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "An aortic intimal tear initiates dissection by allowing blood to enter and split the aortic media."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Pulmonary embolism and pneumothorax can present abruptly, but neither explains an aortic regurgitation murmur."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o1",
+            "objects": [
+              {
+                "grounding": "none",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Aortic intimal tear",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": true,
+                "label": "Chest pain",
+                "passage_ids": [],
+                "question_quote": "chest pain"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": true,
+                "label": "Cardiac murmur",
+                "passage_ids": [],
+                "question_quote": "murmur is heard"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Proximal aortic dissection",
+                "passage_ids": [
+                  "InternalMed_Harrison:000962"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Acute aortic regurgitation",
+                "passage_ids": [
+                  "InternalMed_Harrison:000962"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "InternalMed_Harrison:000962"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Abrupt, severe anterior chest pain",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "20 minutes after the onset of severe anterior chest pain"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "High-pitched, blowing, diastolic at the right upper sternal border",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "high-pitched, blowing, diastolic murmur is heard over the right upper sternal border"
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r4",
+              "p2",
+              "r3",
+              "p1",
+              "r1",
+              "o1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o2",
+            "label": "Chest pain",
+            "question_quote": "chest pain"
+          },
+          {
+            "id": "o3",
+            "label": "Cardiac murmur",
+            "question_quote": "murmur is heard"
+          },
+          {
+            "id": "s1",
+            "label": "Abrupt, severe anterior chest pain",
+            "question_quote": "20 minutes after the onset of severe anterior chest pain"
+          },
+          {
+            "id": "s2",
+            "label": "High-pitched, blowing, diastolic at the right upper sternal border",
+            "question_quote": "high-pitched, blowing, diastolic murmur is heard over the right upper sternal border"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "accepted"
+  },
+  "invalid_reason": null,
+  "n_calls": 3,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "20 minutes after the onset of severe anterior chest pain and shortness of breath",
+        "sentence": "This hypertensive man developed abrupt, severe anterior chest pain and dyspnea."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "high-pitched, blowing, diastolic murmur is heard over the right upper sternal border",
+        "sentence": "The key finding is a high-pitched, blowing diastolic murmur at the right upper sternal border."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "This murmur is consistent with aortic regurgitation."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:000962"
+        ],
+        "question_quote": null,
+        "sentence": "Proximal aortic dissection can cause acute aortic regurgitation."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "An aortic intimal tear initiates dissection by allowing blood to enter and split the aortic media."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Pulmonary embolism and pneumothorax can present abruptly, but neither explains an aortic regurgitation murmur."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o1",
+      "objects": [
+        {
+          "grounding": "none",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Aortic intimal tear",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": true,
+          "label": "Chest pain",
+          "passage_ids": [],
+          "question_quote": "chest pain"
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": true,
+          "label": "Cardiac murmur",
+          "passage_ids": [],
+          "question_quote": "murmur is heard"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Proximal aortic dissection",
+          "passage_ids": [
+            "InternalMed_Harrison:000962"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Acute aortic regurgitation",
+          "passage_ids": [
+            "InternalMed_Harrison:000962"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:000962"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Abrupt, severe anterior chest pain",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "20 minutes after the onset of severe anterior chest pain"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "High-pitched, blowing, diastolic at the right upper sternal border",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "high-pitched, blowing, diastolic murmur is heard over the right upper sternal border"
+        }
+      ],
+      "support_path": [
+        "s2",
+        "r4",
+        "p2",
+        "r3",
+        "p1",
+        "r1",
+        "o1"
+      ]
+    }
+  },
+  "question_id": "mq_2bc0b8698b792d7234e0fe5e222a3eba105d9bf1a132c316ce03afab0aee4fbc",
+  "run_id": "20261221T163148Z_C3_test_ext_37ce6e18",
+  "validity": "valid"
+}

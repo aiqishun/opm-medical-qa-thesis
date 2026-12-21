@@ -1,0 +1,1496 @@
+{
+  "answer": "D",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 1,
+    "last_round": 2,
+    "repair_rounds_used": 2,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "D",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "Pathology_Robbins:001810",
+            "Gynecology_Novak:002486",
+            "Surgery_Schwartz:001851",
+            "First_Aid_Step2:000672",
+            "InternalMed_Harrison:013643",
+            "First_Aid_Step2:000673"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Deep venous thrombosis forms the source clot, but clot detachment and migration, not thrombus formation itself, trigger pulmonary embolization.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The thrombus is a possible finding of Doppler ultrasonography, not an instrument that enables the scan, which can be performed even when no thrombus is present.",
+            "source": "verifier",
+            "target_id": "r7",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path traces hypotension back to a possible leg thrombus but does not show why hemodynamic instability favors bedside Doppler as an adjunct over transport for a ventilation-perfusion scan.",
+            "source": "verifier",
+            "target_id": "p3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 3,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "He felt a sudden difficulty in breathing",
+              "sentence": "After knee replacement and five days of bed rest, the patient developed sudden dyspnea, pleuritic chest pain, and right calf pain."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step2:000673"
+              ],
+              "question_quote": null,
+              "sentence": "Surgery and immobility predispose to deep venous thrombosis, and sudden dyspnea with pleuritic pain is characteristic of pulmonary embolism."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "the blood pressure is 85/55 mm Hg",
+              "sentence": "His blood pressure is 85/55 mm Hg."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Of the listed options, bedside lower-extremity Doppler is the best immediate test: a proximal DVT would support treatment for presumed pulmonary embolism without transporting this unstable patient for a ventilation-perfusion scan, although a negative study would not exclude pulmonary embolism."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Suspected high-risk pulmonary embolism also calls for urgent resuscitation and reperfusion assessment, with intravenous unfractionated heparin preferred over subcutaneous fondaparinux if anticoagulation is safe."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:013643"
+              ],
+              "question_quote": null,
+              "sentence": "An inferior vena cava filter can help prevent further emboli but does not treat the current pulmonary obstruction."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p3",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Postoperative immobility",
+                "passage_ids": [],
+                "question_quote": "confined to bed for the past 5 days"
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Deep leg venous thrombus",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Systemic blood pressure",
+                "passage_ids": [],
+                "question_quote": "the blood pressure"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": true,
+                "label": "Sudden dyspnea",
+                "passage_ids": [],
+                "question_quote": "sudden difficulty in breathing"
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": true,
+                "label": "Right calf pain on dorsiflexion",
+                "passage_ids": [],
+                "question_quote": "pain in his right calf on dorsiflexion"
+              },
+              {
+                "grounding": "none",
+                "id": "o6",
+                "is_question_finding": false,
+                "label": "Bedside leg-vein ultrasound findings",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Deep venous thrombosis",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Pulmonary arterial embolization with acute right ventricular compromise",
+                "passage_ids": [
+                  "First_Aid_Step2:000673",
+                  "Pathology_Robbins:001810"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Bedside lower-extremity Doppler ultrasonography",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o2",
+                "type": "result"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Pathology_Robbins:001810",
+                  "InternalMed_Harrison:013643"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "o4",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o5",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o2",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "o6",
+                "type": "result"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Hypotensive at 85/55 mm Hg",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "the blood pressure is 85/55 mm Hg"
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r4",
+              "p2",
+              "r3",
+              "p1",
+              "r2",
+              "o2",
+              "r7",
+              "p3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Postoperative immobility",
+            "question_quote": "confined to bed for the past 5 days"
+          },
+          {
+            "id": "o4",
+            "label": "Sudden dyspnea",
+            "question_quote": "sudden difficulty in breathing"
+          },
+          {
+            "id": "o5",
+            "label": "Right calf pain on dorsiflexion",
+            "question_quote": "pain in his right calf on dorsiflexion"
+          },
+          {
+            "id": "s1",
+            "label": "Hypotensive at 85/55 mm Hg",
+            "question_quote": "the blood pressure is 85/55 mm Hg"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "D",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Detachment and migration change the thrombus’s location rather than consume it.",
+            "source": "verifier",
+            "target_id": "r9",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path ends by identifying the veins that Doppler examines, but it does not show why hypotension and suspected proximal DVT favor a bedside study over transport for a V/Q scan or why Doppler is an adjunct rather than a substitute for urgent PE management.",
+            "source": "verifier",
+            "target_id": "p3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 2,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "sudden difficulty in breathing",
+              "sentence": "After knee replacement and five days of bed rest, the patient developed sudden dyspnea, pleuritic chest pain, and right calf pain."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step2:000673"
+              ],
+              "question_quote": null,
+              "sentence": "Surgery and immobility predispose to deep venous thrombosis, and sudden dyspnea with pleuritic pain is characteristic of pulmonary embolism."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "the blood pressure is 85/55 mm Hg",
+              "sentence": "His blood pressure is 85/55 mm Hg."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Of the listed options, bedside lower-extremity Doppler is the best immediate adjunct because it can detect a proximal DVT without transporting this unstable patient for a ventilation-perfusion scan."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "A positive proximal study supports treatment for presumed pulmonary embolism, but a negative study does not exclude it."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Bedside testing should not delay resuscitation or urgent reperfusion assessment, and intravenous unfractionated heparin is preferred over subcutaneous fondaparinux when anticoagulation is safe."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:013643"
+              ],
+              "question_quote": null,
+              "sentence": "An inferior vena cava filter can help prevent further emboli but does not treat the current pulmonary obstruction."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p3",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Postoperative immobility",
+                "passage_ids": [],
+                "question_quote": "confined to bed for the past 5 days"
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Deep leg venous thrombus",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Systemic blood pressure",
+                "passage_ids": [],
+                "question_quote": "the blood pressure"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": true,
+                "label": "Sudden dyspnea",
+                "passage_ids": [],
+                "question_quote": "sudden difficulty in breathing"
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": true,
+                "label": "Right calf pain on dorsiflexion",
+                "passage_ids": [],
+                "question_quote": "pain in his right calf on dorsiflexion"
+              },
+              {
+                "grounding": "none",
+                "id": "o6",
+                "is_question_finding": false,
+                "label": "Bedside leg-vein ultrasound findings",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o7",
+                "is_question_finding": false,
+                "label": "Deep leg veins",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Deep venous thrombosis",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Pulmonary arterial embolization with acute right ventricular compromise",
+                "passage_ids": [
+                  "First_Aid_Step2:000673",
+                  "Pathology_Robbins:001810"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Bedside lower-extremity Doppler ultrasonography without patient transport",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p4",
+                "label": "Detachment and migration of the leg venous thrombus",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o2",
+                "type": "result"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Pathology_Robbins:001810",
+                  "InternalMed_Harrison:013643"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "o4",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o5",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o7",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "o6",
+                "type": "result"
+              },
+              {
+                "grounding": "passages",
+                "id": "r9",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null,
+                "source_id": "o2",
+                "target_id": "p4",
+                "type": "consumption"
+              },
+              {
+                "grounding": "passages",
+                "id": "r10",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o7",
+                "type": "effect"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Hypotensive at 85/55 mm Hg",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "the blood pressure is 85/55 mm Hg"
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r4",
+              "p2",
+              "r3",
+              "p4",
+              "r9",
+              "o2",
+              "r2",
+              "p1",
+              "r10",
+              "o7",
+              "r7",
+              "p3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Postoperative immobility",
+            "question_quote": "confined to bed for the past 5 days"
+          },
+          {
+            "id": "o4",
+            "label": "Sudden dyspnea",
+            "question_quote": "sudden difficulty in breathing"
+          },
+          {
+            "id": "o5",
+            "label": "Right calf pain on dorsiflexion",
+            "question_quote": "pain in his right calf on dorsiflexion"
+          },
+          {
+            "id": "s1",
+            "label": "Hypotensive at 85/55 mm Hg",
+            "question_quote": "the blood pressure is 85/55 mm Hg"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "D",
+        "findings": [
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path traces hypotension back to a possible leg thrombus but does not connect the calf finding and hemodynamic instability to the reason bedside Doppler is preferred over transport for V/Q imaging.",
+            "source": "verifier",
+            "target_id": "p3",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The input-state relation says resuscitation takes the blood pressure out of the hypotensive state, but the modeled outcome specifies only hemodynamic support, not correction of hypotension.",
+            "source": "verifier",
+            "target_id": "r13",
+            "target_known": true
+          }
+        ],
+        "n_findings": 2,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "sudden difficulty in breathing",
+              "sentence": "After knee replacement and five days of bed rest, the patient developed sudden dyspnea, pleuritic chest pain, and right calf pain."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step2:000673"
+              ],
+              "question_quote": null,
+              "sentence": "Surgery and immobility predispose to deep venous thrombosis, and sudden dyspnea with pleuritic pain is characteristic of pulmonary embolism."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "the blood pressure is 85/55 mm Hg",
+              "sentence": "His blood pressure is 85/55 mm Hg."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Of the listed options, bedside lower-extremity Doppler is the best immediate adjunct because it can detect a proximal DVT without transporting this unstable patient for a ventilation-perfusion scan."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "A positive proximal study supports treatment for presumed pulmonary embolism, but a negative study does not exclude it."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Bedside testing should not delay resuscitation or urgent reperfusion assessment, and intravenous unfractionated heparin is preferred over subcutaneous fondaparinux when anticoagulation is safe."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:013643"
+              ],
+              "question_quote": null,
+              "sentence": "An inferior vena cava filter can help prevent further emboli but does not treat the current pulmonary obstruction."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p3",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Postoperative immobility",
+                "passage_ids": [],
+                "question_quote": "confined to bed for the past 5 days"
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Deep leg venous thrombus",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Systemic blood pressure",
+                "passage_ids": [],
+                "question_quote": "the blood pressure"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": true,
+                "label": "Sudden dyspnea",
+                "passage_ids": [],
+                "question_quote": "sudden difficulty in breathing"
+              },
+              {
+                "grounding": "question",
+                "id": "o5",
+                "is_question_finding": true,
+                "label": "Right calf pain on dorsiflexion",
+                "passage_ids": [],
+                "question_quote": "pain in his right calf on dorsiflexion"
+              },
+              {
+                "grounding": "none",
+                "id": "o6",
+                "is_question_finding": false,
+                "label": "Bedside leg-vein ultrasound findings",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o7",
+                "is_question_finding": false,
+                "label": "Deep leg veins",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Deep venous thrombosis",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Pulmonary arterial embolization with acute right ventricular compromise",
+                "passage_ids": [
+                  "First_Aid_Step2:000673",
+                  "Pathology_Robbins:001810"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Bedside lower-extremity Doppler for proximal DVT alongside resuscitation, without transport for V/Q imaging",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p4",
+                "label": "Detachment and migration of the leg venous thrombus",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p5",
+                "label": "Emergency hemodynamic resuscitation for high-risk pulmonary embolism",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o2",
+                "type": "result"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "Pathology_Robbins:001810",
+                  "InternalMed_Harrison:013643"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "o4",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o5",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o7",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "o6",
+                "type": "result"
+              },
+              {
+                "grounding": "passages",
+                "id": "r9",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null,
+                "source_id": "s2",
+                "target_id": "p4",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r10",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o7",
+                "type": "effect"
+              },
+              {
+                "grounding": "passages",
+                "id": "r11",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r12",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r13",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p5",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r14",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "s4",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Hypotensive at 85/55 mm Hg",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "the blood pressure is 85/55 mm Hg"
+              },
+              {
+                "grounding": "passages",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Located in the deep leg veins",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Detached and carried toward the pulmonary circulation",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "First_Aid_Step2:000673"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Supported during acute circulatory compromise",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r4",
+              "p2",
+              "r3",
+              "p4",
+              "r9",
+              "s2",
+              "r11",
+              "p1",
+              "r10",
+              "o7",
+              "r7",
+              "p3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Postoperative immobility",
+            "question_quote": "confined to bed for the past 5 days"
+          },
+          {
+            "id": "o4",
+            "label": "Sudden dyspnea",
+            "question_quote": "sudden difficulty in breathing"
+          },
+          {
+            "id": "o5",
+            "label": "Right calf pain on dorsiflexion",
+            "question_quote": "pain in his right calf on dorsiflexion"
+          },
+          {
+            "id": "s1",
+            "label": "Hypotensive at 85/55 mm Hg",
+            "question_quote": "the blood pressure is 85/55 mm Hg"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 2,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 7,
+  "output": {
+    "answer": "D",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "sudden difficulty in breathing",
+        "sentence": "After knee replacement and five days of bed rest, the patient developed sudden dyspnea, pleuritic chest pain, and right calf pain."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step2:000673"
+        ],
+        "question_quote": null,
+        "sentence": "Surgery and immobility predispose to deep venous thrombosis, and sudden dyspnea with pleuritic pain is characteristic of pulmonary embolism."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "the blood pressure is 85/55 mm Hg",
+        "sentence": "His blood pressure is 85/55 mm Hg."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Of the listed options, bedside lower-extremity Doppler is the best immediate adjunct because it can detect a proximal DVT without transporting this unstable patient for a ventilation-perfusion scan."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "A positive proximal study supports treatment for presumed pulmonary embolism, but a negative study does not exclude it."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Bedside testing should not delay resuscitation or urgent reperfusion assessment, and intravenous unfractionated heparin is preferred over subcutaneous fondaparinux when anticoagulation is safe."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:013643"
+        ],
+        "question_quote": null,
+        "sentence": "An inferior vena cava filter can help prevent further emboli but does not treat the current pulmonary obstruction."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p3",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Postoperative immobility",
+          "passage_ids": [],
+          "question_quote": "confined to bed for the past 5 days"
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Deep leg venous thrombus",
+          "passage_ids": [
+            "First_Aid_Step2:000673"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Systemic blood pressure",
+          "passage_ids": [],
+          "question_quote": "the blood pressure"
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": true,
+          "label": "Sudden dyspnea",
+          "passage_ids": [],
+          "question_quote": "sudden difficulty in breathing"
+        },
+        {
+          "grounding": "question",
+          "id": "o5",
+          "is_question_finding": true,
+          "label": "Right calf pain on dorsiflexion",
+          "passage_ids": [],
+          "question_quote": "pain in his right calf on dorsiflexion"
+        },
+        {
+          "grounding": "none",
+          "id": "o6",
+          "is_question_finding": false,
+          "label": "Bedside leg-vein ultrasound findings",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "o7",
+          "is_question_finding": false,
+          "label": "Deep leg veins",
+          "passage_ids": [
+            "First_Aid_Step2:000673"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Deep venous thrombosis",
+          "passage_ids": [
+            "First_Aid_Step2:000673"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Pulmonary arterial embolization with acute right ventricular compromise",
+          "passage_ids": [
+            "First_Aid_Step2:000673",
+            "Pathology_Robbins:001810"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p3",
+          "label": "Bedside lower-extremity Doppler ultrasonography without patient transport",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p4",
+          "label": "Detachment and migration of the leg venous thrombus",
+          "passage_ids": [
+            "First_Aid_Step2:000673"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "First_Aid_Step2:000673"
+          ],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "First_Aid_Step2:000673"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "o2",
+          "type": "result"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "First_Aid_Step2:000673"
+          ],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "Pathology_Robbins:001810",
+            "InternalMed_Harrison:013643"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "First_Aid_Step2:000673"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "o4",
+          "type": "result"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "o5",
+          "type": "result"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o7",
+          "target_id": "p3",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r8",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "o6",
+          "type": "result"
+        },
+        {
+          "grounding": "passages",
+          "id": "r9",
+          "passage_ids": [
+            "First_Aid_Step2:000673"
+          ],
+          "question_quote": null,
+          "source_id": "o2",
+          "target_id": "p4",
+          "type": "consumption"
+        },
+        {
+          "grounding": "passages",
+          "id": "r10",
+          "passage_ids": [
+            "First_Aid_Step2:000673"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "o7",
+          "type": "effect"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Hypotensive at 85/55 mm Hg",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "the blood pressure is 85/55 mm Hg"
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r4",
+        "p2",
+        "r3",
+        "p4",
+        "r9",
+        "o2",
+        "r2",
+        "p1",
+        "r10",
+        "o7",
+        "r7",
+        "p3"
+      ]
+    }
+  },
+  "question_id": "mq_b9a2286e859a39da42681e86d9acb246d3dbb870ffb2e209270bf4c1d889b463",
+  "run_id": "20261221T130117Z_C3_test_37ce6e18",
+  "validity": "valid"
+}

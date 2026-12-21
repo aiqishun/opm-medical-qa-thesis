@@ -1,0 +1,247 @@
+{
+  "answer": "B",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "B",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "Sitting alleviates the pain and lying supine aggravates it.",
+        "sentence": "His sharp central chest pain improves with sitting and worsens when he lies supine."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a friction rub is heard at the left sternal border",
+        "sentence": "A friction rub is heard at the left sternal border."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Surgery_Schwartz:003702"
+        ],
+        "question_quote": null,
+        "sentence": "Positional chest pain and a pericardial friction rub are characteristic of acute pericarditis."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:013077"
+        ],
+        "question_quote": null,
+        "sentence": "Aspirin and ibuprofen treat the acute inflammation, but colchicine is the best choice for reducing the risk of recurrence."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o4",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Pericardium",
+          "passage_ids": [
+            "InternalMed_Harrison:013086"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": true,
+          "label": "Positional chest pain",
+          "passage_ids": [],
+          "question_quote": "Sitting alleviates the pain and lying supine aggravates it."
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": true,
+          "label": "Left sternal border friction rub",
+          "passage_ids": [],
+          "question_quote": "a friction rub is heard at the left sternal border"
+        },
+        {
+          "grounding": "passages",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Colchicine",
+          "passage_ids": [
+            "InternalMed_Harrison:013077"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Acute pericardial inflammation",
+          "passage_ids": [
+            "Surgery_Schwartz:003702"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Suppression of pericardial inflammation by inhibition of neutrophil migration",
+          "passage_ids": [
+            "InternalMed_Harrison:013077"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "Surgery_Schwartz:003702"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "o2",
+          "type": "result"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "Surgery_Schwartz:003702",
+            "Surgery_Schwartz:003700"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "o3",
+          "type": "result"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "Surgery_Schwartz:003702"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "InternalMed_Harrison:013077"
+          ],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p2",
+          "type": "input_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "InternalMed_Harrison:013077"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r6",
+          "passage_ids": [
+            "InternalMed_Harrison:013077"
+          ],
+          "question_quote": null,
+          "source_id": "o4",
+          "target_id": "p2",
+          "type": "instrument"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Acutely inflamed",
+          "owner_object_id": "o1",
+          "passage_ids": [
+            "Surgery_Schwartz:003702"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "Inflammation controlled with lower recurrence risk",
+          "owner_object_id": "o1",
+          "passage_ids": [
+            "InternalMed_Harrison:013077"
+          ],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "o3",
+        "r2",
+        "p1",
+        "r3",
+        "s1",
+        "r4",
+        "p2",
+        "r6",
+        "o4"
+      ]
+    }
+  },
+  "question_id": "mq_def84b7b3a006424edf254db6e52c586f5e955f57198fc960df69545c56355cd",
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "validity": "valid"
+}

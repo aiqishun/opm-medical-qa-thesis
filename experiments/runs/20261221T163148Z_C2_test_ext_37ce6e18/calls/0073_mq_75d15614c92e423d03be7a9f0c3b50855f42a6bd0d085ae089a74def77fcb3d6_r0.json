@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 73,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 17.136,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_75d15614c92e423d03be7a9f0c3b50855f42a6bd0d085ae089a74def77fcb3d6",
+  "raw_text": "{\n  \"answer\": \"C\",\n  \"explanation\": [\n    {\n      \"sentence\": \"Despite successful angioplasty and stenting of the occluded left anterior descending artery, the next-day echocardiogram showed reduced left ventricular function and regional wall motion abnormalities.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"Echocardiogram the following day shows decreased left ventricular function and regional wall motion abnormalities.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"By day 14, the ejection fraction and regional wall motion had normalized.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"14 days later shows a normal ejection fraction and no regional wall motion abnormalities\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"This delayed recovery after reperfusion is characteristic of myocardial stunning: viable myocardium remains temporarily dysfunctional even after blood flow is restored.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Pathology_Robbins:001471\", \"InternalMed_Harrison:012281\"]\n    },\n    {\n      \"sentence\": \"Myocardial hibernation is associated with chronic ischemia, whereas ventricular remodeling involves progressive ventricular dilation and dysfunction rather than this transient loss of function.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Left anterior descending coronary artery\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"left anterior descending coronary artery\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Left ventricular myocardium\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Balloon angioplasty and stenting\",\n        \"grounding\": \"question\",\n        \"question_quote\": \"successful balloon angioplasty and stenting\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Myocardial stunning after ischemia and reperfusion\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Physiology_Levy:001224\", \"Pathology_Robbins:001471\"]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Recovery of myocardial contractility\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Physiology_Levy:001224\", \"InternalMed_Harrison:012281\"]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Completely occluded\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"complete blockage in his left anterior descending coronary artery\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Patent after intervention\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s3\",\n        \"label\": \"Reduced function and abnormal regional wall motion the day after reperfusion\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"Echocardiogram the following day shows decreased left ventricular function and regional wall motion abnormalities.\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s4\",\n        \"label\": \"Normal ejection fraction and regional wall motion at day 14\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"14 days later shows a normal ejection fraction and no regional wall motion abnormalities\",\n        \"passage_ids\": []\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"input_state\",\n        \"source_id\": \"s1\",\n        \"target_id\": \"p1\",\n        \"grounding\": \"question\",\n        \"question_quote\": \"successful balloon angioplasty and stenting of a complete blockage in his left anterior descending coronary artery\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001471\", \"Physiology_Levy:001224\"]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathology_Robbins:001471\", \"InternalMed_Harrison:012281\"]\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"input_state\",\n        \"source_id\": \"s3\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Physiology_Levy:001224\", \"InternalMed_Harrison:012281\"]\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"s4\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Physiology_Levy:001224\", \"InternalMed_Harrison:012281\"]\n      }\n    ],\n    \"answer_element_id\": \"p2\",\n    \"support_path\": [\"s4\", \"r6\", \"p3\", \"r5\", \"s3\", \"r4\", \"p2\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "33c64afedc1b05f38bffa66af08c1cc7d233dda96c9b50f77227c7ea68384446"
+  },
+  "response_id": "resp_07d8386303ef3cfd016b2959f3a3d087d0a95ef10259659623",
+  "round": 0,
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 17.136,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 5779,
+    "output_tokens": 1458,
+    "reasoning_tokens": 0
+  }
+}

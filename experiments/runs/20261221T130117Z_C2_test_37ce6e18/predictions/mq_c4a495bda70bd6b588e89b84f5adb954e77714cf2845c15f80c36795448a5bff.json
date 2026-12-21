@@ -1,0 +1,202 @@
+{
+  "answer": "C",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "LDL-cholesterol 186 mg/dL",
+        "sentence": "The key laboratory abnormality is an LDL cholesterol of 186 mg/dL."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:013175",
+          "InternalMed_Harrison:019495"
+        ],
+        "question_quote": null,
+        "sentence": "Because this LDL level is below 190 mg/dL, the decision to start a statin for primary prevention depends on overall cardiovascular risk rather than the LDL level alone."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:013177",
+          "InternalMed_Harrison:013200"
+        ],
+        "question_quote": null,
+        "sentence": "His low HDL and his father's myocardial infarction at age 54 strengthen the case for LDL-lowering treatment."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "A fasting glucose of 105 mg/dL indicates prediabetes rather than diabetes and calls primarily for lifestyle changes."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "His weight and blood pressure also warrant attention, but neither is a laboratory abnormality, and a single office blood pressure reading does not establish hypertension."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "s1",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Circulating LDL cholesterol",
+          "passage_ids": [],
+          "question_quote": "LDL-cholesterol"
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Statin",
+          "passage_ids": [
+            "InternalMed_Harrison:019495"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Accumulation of LDL in the circulation",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Statin-mediated LDL lowering",
+          "passage_ids": [
+            "InternalMed_Harrison:019495",
+            "InternalMed_Harrison:013200"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:019495"
+          ],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p2",
+          "type": "input_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:019495"
+          ],
+          "question_quote": null,
+          "source_id": "o2",
+          "target_id": "p2",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "InternalMed_Harrison:013200"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "High LDL cholesterol (186 mg/dL)",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "LDL-cholesterol 186 mg/dL"
+        },
+        {
+          "grounding": "passages",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "Lowered LDL cholesterol",
+          "owner_object_id": "o1",
+          "passage_ids": [
+            "InternalMed_Harrison:019495",
+            "InternalMed_Harrison:013200"
+          ],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s1"
+      ]
+    }
+  },
+  "question_id": "mq_c4a495bda70bd6b588e89b84f5adb954e77714cf2845c15f80c36795448a5bff",
+  "run_id": "20261221T130117Z_C2_test_37ce6e18",
+  "validity": "valid"
+}

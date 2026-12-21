@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 31,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 21.434,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_b8a94d1fa84e2ccb62c1da202e3d164a36eca7a91733b50f660a3e70d9fa7a87",
+  "raw_text": "{\n  \"answer\": \"A\",\n  \"explanation\": [\n    {\n      \"sentence\": \"Catheterization shows a pulmonary artery pressure of 30 mm Hg and a wedge pressure of 13 mm Hg, and echocardiography shows a dilated, thick-walled right ventricle.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"a pulmonary artery pressure of 30 mm Hg and a pulmonary capillary wedge pressure of 13 mm Hg\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"These findings favor chronic pulmonary hypertension with right ventricular pressure overload rather than elevated left-sided filling pressure.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:012211\", \"InternalMed_Harrison:012654\"]\n    },\n    {\n      \"sentence\": \"The key clue is that pulmonary artery pressure falls significantly after inhaled nitric oxide.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"a significant drop in pulmonary artery pressure after the administration of inhaled nitric oxide\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"In eligible patients with pulmonary arterial hypertension, a positive acute vasodilator test supports treatment with a calcium channel blocker.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:013798\"]\n    },\n    {\n      \"sentence\": \"Diltiazem is the only calcium channel blocker listed, making it the intended answer.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"In practice, the stem does not report the size of the pressure drop or the cardiac output response needed to establish a formally positive test.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:013798\"]\n    },\n    {\n      \"sentence\": \"If the pulmonary hypertension is due to COPD, treatment should focus on the underlying lung disease rather than routine use of diltiazem.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:013800\", \"Pediatrics_Nelson:001949\"]\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Pulmonary artery pressure\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"pulmonary artery pressure\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Right ventricle\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"right ventricle\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Diltiazem\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Inhaled nitric oxide\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"inhaled nitric oxide\",\n        \"passage_ids\": []\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Chronic pulmonary pressure overload and right ventricular remodeling\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012211\", \"InternalMed_Harrison:012650\"]\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Acute pulmonary vasodilation with inhaled nitric oxide\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013798\"]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Calcium channel blocker-mediated pulmonary vasodilation in a responder\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013798\"]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Baseline pressure of 30 mm Hg\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"a pulmonary artery pressure of 30 mm Hg\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Significantly reduced after inhaled nitric oxide\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"a significant drop in pulmonary artery pressure after the administration of inhaled nitric oxide\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s3\",\n        \"label\": \"Dilated with increased wall thickness\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"a dilated right ventricle with increased wall thickness\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s4\",\n        \"label\": \"Reduced with effective calcium channel blockade\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012211\", \"InternalMed_Harrison:012650\"]\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o4\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013798\"]\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"input_state\",\n        \"source_id\": \"s1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:013798\"]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"question\",\n        \"question_quote\": \"a significant drop in pulmonary artery pressure after the administration of inhaled nitric oxide\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"input_state\",\n        \"source_id\": \"s1\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o3\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r7\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"s4\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"answer_element_id\": \"o3\",\n    \"support_path\": [\"s2\", \"r4\", \"p2\", \"r3\", \"s1\", \"r5\", \"p3\", \"r6\", \"o3\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "cb1643b3b7057bfc1b0c45b6d9935782ad6f8f0896f2a6e464a30cfeef818193"
+  },
+  "response_id": "resp_0d5fecaf2b7c82df016b2956beabc887d089c6fe6b1b3bdde1",
+  "round": 0,
+  "run_id": "20261221T163148Z_C2_test_ext_37ce6e18",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 21.434,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 5904,
+    "output_tokens": 1845,
+    "reasoning_tokens": 60
+  }
+}
