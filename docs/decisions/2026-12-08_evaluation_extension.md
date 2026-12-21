@@ -353,3 +353,15 @@ its $60 cap.
 **Afterwards.** The outcome is added below and committed with the new records.
 The statistics (`stats_test.py`, `stats_combined.py`) are run only after the
 author's confirmation.
+
+**Outcome** (added after the fill). The fill ran on 2026-12-21 from 04:26:13 to
+04:26:41 UTC, at commit `28348428beb50d66ca76aa016022975c80402a06` with a clean
+working tree. That commit added this section up to "Afterwards"; its sha256 is
+recorded in `fills/01.json`. All 11 inputs were judged on the first send. No 503
+or other API error occurred, so no retry was needed. All 11 responses name
+`gpt-6.2-astra`, completed, and are valid against their schemas. The 11 calls
+cost $0.0889 of the $2 cap; the judge run now costs $39.4827 in total, within
+its $60 cap. New files: `calls/5334_…` to `calls/5344_…` and `fills/01.json`.
+No existing file was changed, and the 11 failed records remain. In scoring, all
+5,333 judge inputs now have a valid judgment from `gpt-6.2-astra`, and no API
+failure remains. No score or statistic has been computed yet.
