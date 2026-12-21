@@ -1560,3 +1560,7 @@ time in its heading is three minutes late. The heading is left as written.
 - The variant is chosen by the rule above, from the pilot retrieval metrics
   only.
 - The prompts, schemas and configs of C1–C3 and the judge do not change.
+
+Added 2026-12-21 JST: experiment 2, which plans, retrieves and judges on the
+evaluation questions after the tag `thesis-test-v2` (order of the 2026-12-10
+19:05 JST entry), is recorded in `docs/decisions/2026-12-21_experiment2.md`.

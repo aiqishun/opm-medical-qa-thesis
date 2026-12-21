@@ -1,0 +1,219 @@
+# Decision: experiment 2, retrieval v2 against BM25 on the 123 evaluation questions
+
+Recorded 2026-12-21 JST on the branch `exp2-integration`, before the tag
+`thesis-test-v2`. At this time no query plan, v2 retrieval, relevance judgment
+or run exists for any evaluation question (`test`, `test_ext`).
+
+The development of retrieval v2 and the order up to the tag are recorded in
+`docs/decisions/2026-12-09_retrieval_v2_development.md` (entry of 2026-12-10
+19:05 JST). The evaluation set and Experiment 1 on it are recorded in
+`docs/decisions/2026-12-08_evaluation_extension.md`.
+
+## The author's decisions (verbatim)
+
+```text
+必须遵守（全部沿用）：
+- C1–C3 和 judge 的 prompt、schema、config、模型设置一律不改；freeze_config.py --check 始终通过；28 题和 95 题已冻结的结果仍要逐字节重现。
+- data/versions/ 下已有的版本不改；已提交的运行、judge、检索和相关性判断结果不改、不重跑。
+- 打 tag thesis-test-v2 之前，不在任何评测题（test、test_ext）上做查询规划、检索、相关性判断或运行。
+- 不提交教科书原文、由原文算出的向量，以及含原文的文件。API key 只从环境变量 OPENAI_API_KEY 读取。
+- 评测分区的输出里不出现参考答案和逐题对错；参考答案只由打分脚本在进程内读取。
+
+1. 比较方式：同一条件下，检索 v2 与 BM25 按题配对比较。BM25 一侧直接用实验 1 已有的结果（28 题来自 thesis-test-v1，95 题来自 thesis-test-v1.1），不重跑。v2 一侧在 tag thesis-test-v2 上运行 C1、C2、C3（C4 = C3 第 0 轮），只换 E_q（kc30-noorig-concept），其他与实验 1 完全相同；judge 也与实验 1 相同（28 题用 judge.json 和 key findings v1，95 题用 judge_ext.json 和 v1.1）。
+2. 主要比较（只有这一个）：C3 的关系严格支持率，v2 − BM25，123 题，按题配对 bootstrap（10,000 次，种子 20261129），95% 百分位区间。支持率的算法与实验 1 的统计脚本相同。
+3. 次要指标（全部是探索性的，不做多重比较校正）：C2 和 C4 的同一指标；句子和元素的严格支持率；宽松支持率；关系里依据为 none 的比例；关键发现覆盖率；准确率（精确 McNemar 检验）；结构有效率；答案–图一致性；支持路径的依据情况（按事后诊断第 3 项的方法）；费用。
+4. 检索质量：用冻结的相关性 judge，对每道评测题的 BM25 top-10 和 v2 top-10 的并集打标签，规则与 pilot 相同（按题和段落 id 去重、用种子打乱顺序、无效输出不重试并计为 irrelevant）。报告 mechanism@10、P@10、nDCG@10（理想 DCG 用这两路检索的全部已判段落）、至少有一个 mechanism 段落的题数，以及 v2 − BM25 的配对 bootstrap 区间。correct-option evidence@10 和 distractor evidence@10 作为诊断报告；它们是否只算探索性结果，按 60 对人工抽查已定的规则决定。
+5. 12-09 22:32 条目里预先登记的诊断照做：答对的题和答错的题分开报告支持指标。
+6. 描述性统计：每题 BM25 与 v2 的 top-10 共有几个段落；没有有效查询规划、退回 BM25 的题数；查询规划里"点出某个选项"的计数。
+7. 所有结果按三种口径报告：123 题合并、28 题（test 分区）、95 题（training 分区）。只输出聚合结果。
+8. 提交方式：运行结果和 judge 结果与实验 1 相同（experiments/runs/ 下的运行目录等）。查询规划照 pilot 的方式提交。检索结果只提交段落 id 和分数；retrieve_evidence_v2.py 会同时写出 12 个变体，评测题上只使用和提交 kc30-noorig-concept，其余 11 个留在仓库外、不读取。相关性 judge 的结果只提交 id、label 和 supports_options，不提交 reason（与 pilot 相同）。
+9. 费用上限（OpenAI）：查询规划 $2；相关性 judge $30；C1 $3、C2 $7、C3 $30（两个分区合计）；judge $75。每一步调用前先核对当前价格，报告调用次数和费用估计。
+10. 局限：BM25 一侧在 12-01 和 12-20 运行，v2 一侧在之后运行，无法完全排除服务端模型的变化；运行时核对返回的模型 id 与实验 1 相同，不同就停下。v2 的查询反映了规划模型对病例的理解，可能为错误的假设找到"支持"（12-09 记录的设计取舍），第 5 项的诊断就是为此而做的。
+```
+
+## The decisions in English
+
+**Rules carried over.**
+- The prompts, schemas, configs and model settings of C1–C3 and the judge do
+  not change. `scripts/freeze_config.py --check` passes at all times. The frozen
+  results of the 28 and of the 95 questions are still reproduced byte for byte.
+- No version under `data/versions/` changes. No committed run, judge,
+  retrieval or relevance-judge result changes or is run again.
+- Until the tag `thesis-test-v2`, no query planning, retrieval, relevance
+  judgment or run is made on any evaluation question (`test`, `test_ext`).
+- No textbook text, no vector computed from it and no file containing it is
+  committed. The API key is read only from the environment variable
+  `OPENAI_API_KEY`.
+- No output of an evaluation split shows a reference answer or a per-question
+  correctness. Only the scoring scripts read the reference answers, in process.
+
+**1. The comparison.** Within each condition, retrieval v2 is compared with
+BM25, paired by question.
+- BM25 side: the existing results of Experiment 1, not run again: the 28
+  questions from `thesis-test-v1`, the 95 from `thesis-test-v1.1`.
+- v2 side: C1, C2 and C3 (C4 = C3 round 0) are run at the tag
+  `thesis-test-v2`. Only E_q changes, to `kc30-noorig-concept`; everything
+  else is as in Experiment 1.
+- The judge is also as in Experiment 1: `configs/judge.json` with key findings
+  v1 for the 28 questions, `configs/judge_ext.json` with key findings v1.1 for
+  the 95.
+
+**2. Primary comparison (the only one).** The strict supported-element rate of
+the relations of C3, v2 − BM25, over the 123 questions: a question-level paired
+bootstrap (10,000 replicates, seed 20261129), 95% percentile interval. The rate
+is computed as by the statistics script of Experiment 1
+(`scripts/stats_test.py`).
+
+**3. Secondary metrics.** All exploratory, with no correction for multiple
+comparisons:
+- the same metric for C2 and C4;
+- the strict supported-element rates of sentences and of elements;
+- the lenient supported-element rates;
+- the share of relations with grounding `none`;
+- key-finding coverage;
+- accuracy, with exact McNemar tests;
+- structural validity;
+- answer–graph consistency;
+- the grounding of the support path, by the method of item 3 of the post hoc
+  diagnostics;
+- cost.
+
+**4. Retrieval quality.**
+- The frozen relevance judge labels, for each evaluation question, the union
+  of the BM25 top 10 and the v2 top 10. The rules are those of the pilot:
+  pairs deduplicated by question id and passage id, the order shuffled with
+  the seed, an invalid output not retried and counted as `irrelevant`.
+- Reported, with the paired bootstrap interval of v2 − BM25:
+  - mechanism@10;
+  - P@10;
+  - nDCG@10, the ideal DCG taken from all judged passages of the two
+    retrievals;
+  - the number of questions with at least one mechanism passage.
+- Correct-option evidence@10 and distractor evidence@10 are reported as
+  diagnostics. Whether they count as exploratory only is decided by the rule
+  already recorded for the manual check of 60 pairs (2026-12-10 17:40 and
+  18:00 JST).
+
+**5. Pre-registered diagnostic.** The diagnostic pre-registered on 2026-12-09
+at 22:32 JST is made: the support metrics are reported separately for the
+correctly and the incorrectly answered questions.
+
+**6. Descriptive statistics.**
+- Per question, the number of passages that the BM25 top 10 and the v2 top 10
+  share.
+- The number of questions without a valid query plan, which fall back to
+  BM25.
+- The number of query plans that single out an option.
+
+**7. Three views.** Every result is reported for:
+- the 123 questions together;
+- the 28 questions (`test`, from the source test partition);
+- the 95 questions (`test_ext`, from the source training partition).
+
+Only aggregate results are output.
+
+**8. Records.**
+- Runs and judge results: committed as in Experiment 1, for example the run
+  directories under `experiments/runs/`.
+- Query plans: committed as on the pilot.
+- Retrievals: only passage ids and scores are committed.
+  `scripts/retrieve_evidence_v2.py` writes the 12 variants at once. On the
+  evaluation questions, only `kc30-noorig-concept` is used and committed. The
+  other 11 stay outside the repository and are not read.
+- Relevance judge: only ids, `label` and `supports_options` are committed,
+  not the reason (as on the pilot).
+
+**9. Cost caps (OpenAI, US dollars).**
+
+| step | cap |
+|---|---:|
+| query planning | 2 |
+| relevance judge | 30 |
+| C1 | 3 |
+| C2 | 7 |
+| C3 | 30 |
+| judge | 75 |
+
+The caps of C1, C2 and C3 cover both splits together. Before each step, the
+current prices are checked, and the number of calls and the cost estimate are
+reported.
+
+**10. Limitations.**
+- The BM25 side ran on 2026-12-01 and 2026-12-20, the v2 side runs later. A
+  change of the model on the server cannot be fully excluded.
+  - At run time, the model id returned by the API is checked against
+    Experiment 1. If it differs, the run stops.
+- The v2 queries reflect the planning model's understanding of the case. They
+  can find "support" for a wrong hypothesis: the design trade-off recorded on
+  2026-12-09. The diagnostic of item 5 is made for this reason.
+
+## The BM25 side
+
+From the committed statistics of Experiment 1. Nothing here is run again.
+
+| split | questions | tag | C1, C2, C3 runs | judge run |
+|---|---:|---|---|---|
+| `test` | 28 | `thesis-test-v1` | `20261201T081217Z_C1_test_8cce9b9`, `20261201T081545Z_C2_test_8cce9b9`, `20261201T082650Z_C3_test_8cce9b9` | `20261201T092437Z_judge_test_0d2cdce` |
+| `test_ext` | 95 | `thesis-test-v1.1` | `20261220T140134Z_{C1,C2,C3}_test_ext_b3fc9c12` | `20261220T161738Z_judge_test_ext_30fd6c4b` |
+
+- E_q: `experiments/retrieval/medqa-textbooks-en-v1__bm25_k10/test.jsonl` and
+  `experiments/retrieval/medqa-textbooks-en-v1__bm25_k10__thesis-v0.3/test_ext.jsonl`.
+- Returned model ids in Experiment 1 (`model_returned` of the call records):
+  - C1–C3: `gpt-6.2-sol` in all 965 calls;
+  - judge: `gpt-6.2-astra` in all 6,929 calls with a response. The 11 calls
+    that failed with HTTP 503 returned none; they were filled on 2026-12-21.
+- On the pilot, the final query planning returned `gpt-6.2-sol` (20 calls) and
+  the relevance judge `gpt-6.2-astra` (593 calls).
+
+## Proposed implementation (not decided by the author)
+
+Claude Code proposes the following for points the decisions above leave open.
+They are written into the code of step 2 so that it can be tested. None is
+used on an evaluation question before the author has confirmed it, and each
+can still be changed before the tag.
+
+1. **Pooling.** The 123 questions are resampled together, not stratified by
+   split, as in `scripts/stats_combined.py`. A rate is the sum of the
+   numerators over the sum of the denominators of the resampled questions.
+   The paired difference v2 − BM25 is the difference of the two rates on the
+   same resampled questions.
+2. **Relevance judge.** One run per split (`test`, then `test_ext`). The seed
+   is that of `configs/retrieval_relevance_judge.json` (20261209), as on the
+   pilot. The cap of 30 USD covers both runs.
+3. **Caps across the two splits.** Each run gets `--max-cost-usd` equal to its
+   step's cap minus the recorded cost of the same step on the other split.
+4. **Retrieval outputs.** `retrieve_evidence_v2.py` writes the 12 variants of
+   a split to a directory outside the repository. The directory of
+   `kc30-noorig-concept` is then copied byte for byte into the repository, as
+   `experiments/retrieval/medqa-textbooks-en-v1__hybrid-v2-kc30-noorig-concept_k10__<split>/`
+   (`manifest.json` and `<split>.jsonl`). The v2 runs take E_q from there with
+   `--retrieval-dir`.
+5. **Model check (decision 10).** A wrapper script calls the frozen runners
+   with a client that compares each response's model with the expected one:
+   `gpt-6.2-sol` for query planning and C1–C3, `gpt-6.2-astra` for the
+   relevance judge and the judge. No frozen file changes.
+   - A response with another model is kept in the call record but marked as an
+     API failure, so no plan, prediction or judgment is made from it.
+   - After that, no further request is sent. The wrapper exits with status 4.
+6. **Support-path grounding** (decision 3 and the diagnostic of decision 5).
+   Computed for C2, C4 and C3. Item 3 of the post hoc diagnostics covered C4
+   and C3 only.
+7. **The diagnostic of decision 5.** Reported for both sides, BM25 and v2, so
+   that the two can be compared.
+8. **Structural validity and the share of relations with grounding `none`.**
+   Treated like the other rates: per-question counts, the bootstrap, and the
+   paired difference v2 − BM25.
+
+## Status of the manual check of 60 pairs
+
+The rule for correct-option and distractor evidence@10 (decision 4) depends on
+the author's labels of the sheet
+`relevance_check_20261210T072842Z_relevance_pilot_9e36ec8.xlsx`, outside the
+repository. On 2026-12-21 its file time is still that of its creation
+(2026-12-10 17:05 JST), and no comparison exists. So the rule cannot be
+applied yet.
+
+## Further entries
+
+Every further decision on experiment 2 is appended here with its time and
+committed before the step that depends on it is run.
