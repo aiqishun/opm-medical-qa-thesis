@@ -35,6 +35,17 @@ question, a reservation of max_calls_per_question x (RESERVE_INPUT_TOKENS input
 + max_output_tokens output) at the model's prices is checked against the cap,
 so the cap is not exceeded unless a call uses more than RESERVE_INPUT_TOKENS
 input tokens. A run stopped at the cap can be completed with ``--resume``.
+
+E_q: by default the BM25 retrieval of the split (``retrieval_dir`` in
+``src/experiment/inputs.py``: ``RETRIEVAL_DIR``, or ``EXT_RETRIEVAL_DIR`` for
+``test_ext``), as before. ``--retrieval-dir DIR`` takes E_q from
+``DIR/<split>.jsonl`` instead; no prompt, schema or config changes. With the
+option, the runner refuses to start, before any call, unless the corpus sha256
+recorded in ``DIR/manifest.json`` matches the current passage file and corpus
+manifest, and every question of the split (not only the first ``--limit``) has
+a non-empty retrieval record. The run manifest records the path and sha256 of
+the retrieval file and of its manifest, as before. ``--resume`` must use the
+same retrieval file as the run.
 """
 
 from __future__ import annotations
@@ -112,7 +123,36 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--resume", type=Path, metavar="RUN_DIR",
                         help="run only the questions of RUN_DIR that have no prediction (same commit and config)")
     parser.add_argument("--note", default="", help="free-text note stored in the resume record")
+    parser.add_argument("--retrieval-dir", type=Path,
+                        help="take E_q from this directory (default: the split's BM25 E_q); checked before any call")
     return parser.parse_args(argv)
+
+
+def retrieval_problem(retrieval_dir: Path, split: str, question_path: Path, corpus_passages: Path) -> str | None:
+    """Why ``--retrieval-dir`` cannot be used for this split (None if it can)."""
+    manifest_path = retrieval_dir / "manifest.json"
+    retrieval_path = retrieval_dir / f"{split}.jsonl"
+    for path in (manifest_path, retrieval_path):
+        if not path.is_file():
+            return f"{path} does not exist"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    corpus_manifest_path = corpus_passages.parent / "manifest.json"
+    corpus_manifest = json.loads(corpus_manifest_path.read_text(encoding="utf-8"))
+    recorded = manifest.get("corpus_passages_sha256")
+    if not recorded:
+        return f"{manifest_path} records no corpus_passages_sha256"
+    if recorded != sha256_file(corpus_passages):
+        return f"{retrieval_dir} was retrieved from another passage file than {rel(corpus_passages)}"
+    if recorded != corpus_manifest.get("passages_sha256"):
+        return f"the corpus manifest {rel(corpus_manifest_path)} names other passages than {retrieval_dir} used"
+    if "corpus_manifest_sha256" in manifest and manifest["corpus_manifest_sha256"] != sha256_file(corpus_manifest_path):
+        return f"{retrieval_dir} records another corpus manifest than {rel(corpus_manifest_path)}"
+    retrieval = data.load_retrieval(retrieval_path)
+    lacking = [q.id for q in data.load_questions(question_path) if not retrieval.get(q.id)]
+    if lacking:
+        return (f"{len(lacking)} question(s) of the {split} split have no or an empty retrieval record "
+                f"in {retrieval_path}, e.g. {lacking[:3]}")
+    return None
 
 
 def resolve_config(args: argparse.Namespace) -> ModelConfig:
@@ -176,9 +216,15 @@ def main(argv: list[str] | None = None,
         return 2
 
     question_path = data.question_file(args.split)
-    retrieval_path = data.retrieval_dir(args.split) / f"{args.split}.jsonl"
-    retrieval_manifest = data.retrieval_dir(args.split) / "manifest.json"
+    retrieval_dir = data.retrieval_dir(args.split) if args.retrieval_dir is None else args.retrieval_dir
+    retrieval_path = retrieval_dir / f"{args.split}.jsonl"
+    retrieval_manifest = retrieval_dir / "manifest.json"
     corpus_manifest = data.CORPUS_PASSAGES.parent / "manifest.json"
+    if args.retrieval_dir is not None:
+        problem = retrieval_problem(args.retrieval_dir, args.split, question_path, data.CORPUS_PASSAGES)
+        if problem:
+            print(f"error: --retrieval-dir: {problem}", file=sys.stderr)
+            return 2
     if not passages_match(corpus_manifest, retrieval_manifest):
         print("error: passages.jsonl does not match the corpus or retrieval manifest", file=sys.stderr)
         return 2
@@ -215,6 +261,10 @@ def main(argv: list[str] | None = None,
             for key, digest in inputs[name].items():
                 if key != "path" and recorded.get(name, {}).get(key) != digest:
                     problems.append(f"{name} {key} differs")
+        recorded_retrieval = recorded.get("retrieval", {}).get("path")
+        if any(p.startswith("retrieval ") for p in problems) and recorded_retrieval != rel(retrieval_path):
+            problems.append(f"run used the retrieval {recorded_retrieval}, "
+                            f"not {rel(retrieval_path)} (see --retrieval-dir)")
         if recorded.get("corpus_manifest_sha256") != inputs["corpus_manifest_sha256"]:
             problems.append("corpus manifest differs")
         if problems:
