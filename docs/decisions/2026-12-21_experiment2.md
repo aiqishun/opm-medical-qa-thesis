@@ -217,3 +217,109 @@ applied yet.
 
 Every further decision on experiment 2 is appended here with its time and
 committed before the step that depends on it is run.
+
+### 2026-12-21 20:20 JST: step 3, the parts of FROZEN_v2.json recomputed before the tag
+
+Recorded before `configs/FROZEN_v2.json` is changed.
+
+**Why.** After the merge (step 0), `scripts/freeze_config_v2.py --check`
+reports three differences, and the part `evaluation_inputs_v0_3` was left
+pending on 2026-12-10 (19:05 JST entry of the retrieval v2 record) until the
+merge. The three differences:
+1. `v1_code`: `scripts/run_judge.py` differs from `thesis-test-v1`. It comes
+   from 4e6b79ad ("Judge and statistics support for the extension split",
+   branch eval-ext-v0.3), which is in `thesis-test-v1.1`. No effect on the
+   pilot.
+2. `retrieval_v2.code`: `scripts/score_retrieval.py`. The merge b56a0dfd
+   replaced `score_run.DATASET_DIR`, which 6f31ecac (eval-ext-v0.3) removed,
+   by `data.dataset_dir("pilot")`, the same directory; step 2 (b5aadbe3) then
+   added the evaluation splits.
+3. `retrieval_v2.code`: `scripts/run_condition.py`, from ab5f1202 (main; also
+   in eval-ext-v0.3 and `thesis-test-v1.1`), 6f31ecac (eval-ext-v0.3, in
+   `thesis-test-v1.1`) and the merge resolution b56a0dfd.
+
+Step 2 (b5aadbe3) also changed `scripts/plan_retrieval_queries.py`,
+`scripts/retrieve_evidence_v2.py`, `scripts/judge_retrieval_relevance.py`,
+`src/evidence/hybrid.py` and `src/evidence/relevance.py`, which are in the
+same code list.
+
+**Recomputed: three parts, nothing else.** `v1` (the content of
+`configs/FROZEN.json`) and every other part of `retrieval_v2` stay as written
+on 2026-12-10; `prepared_date` stays 2026-12-10 and `tag` stays empty.
+`configs/FROZEN.json` and `scripts/freeze_config.py` are not changed.
+1. `evaluation_inputs_v0_3`: from pending to frozen, with the sha256 of
+   - the input files of thesis-v0.3: `data/versions/thesis-v0.3/inputs/`
+     `pilot_questions.jsonl`, `reviewed_train_questions.jsonl`,
+     `test_all_questions.jsonl`, `test_ext_questions.jsonl`,
+     `test_questions.jsonl`;
+   - key findings v1.1: `data/judge/key_findings/v1.1/key_findings.json`,
+     `manifest.json` and `manual_edits.json` (the same three files as key
+     findings v1 in `FROZEN.json`);
+   - `configs/judge_ext.json`;
+   - the two E_q of the BM25 side:
+     `experiments/retrieval/medqa-textbooks-en-v1__bm25_k10/manifest.json` and
+     `test.jsonl`;
+     `experiments/retrieval/medqa-textbooks-en-v1__bm25_k10__thesis-v0.3/manifest.json`
+     and `test_ext.jsonl`.
+
+   `--check` also reports a file added to or removed from
+   `data/versions/thesis-v0.3/inputs/`. Nothing under `evaluator_only/` is
+   hashed or read.
+2. `v1_code`: the comparison tag changes from `thesis-test-v1` to
+   `thesis-test-v1.1`.
+   - The author's condition holds: `git diff thesis-test-v1.1 HEAD` over the
+     six paths of `v1_code` is empty and there is no untracked file in them,
+     so `src/agents`, `src/llm`, `src/evidence_graph` and `src/judge` have no
+     change beyond `thesis-test-v1.1`. The only difference from
+     `thesis-test-v1` is the change below, which is in `thesis-test-v1.1`.
+   - The changes between the two tags in these paths
+     (`git diff thesis-test-v1 thesis-test-v1.1`): only
+     `scripts/run_judge.py`, in one commit, 4e6b79ad, 29 lines added and 12
+     removed:
+     - the extension split `test_ext` is accepted, with the safeguards of
+       `test` (`--i-confirm-judge-frozen`, clean tree, frozen judge config,
+       frozen key findings, judge files equal to the latest tag);
+     - for `test_ext`, the judge config must be the one whose sha256
+       `configs/judge_ext.json` pins, the key findings must be v1.1 (also
+       pinned there), and `--max-cost-usd` is required;
+     - for `test_ext`, `data/judge/key_findings/v1.1` is added to the paths
+       that must equal the latest tag (`EXT_FROZEN_PATHS`);
+     - the manifest of a `test_ext` run has the field `extension_config`;
+       other runs do not;
+     - the error messages name the split. For `test` the checks are those of
+       before; for the pilot nothing changes.
+   - `src/agents`, `src/llm`, `src/evidence_graph`, `src/judge` and
+     `scripts/score_judge.py`: no change between the two tags.
+3. `retrieval_v2.code`: the sha256 of the 12 files of the list are computed
+   again. Seven change: `scripts/run_condition.py`,
+   `scripts/score_retrieval.py`, `scripts/plan_retrieval_queries.py`,
+   `scripts/retrieve_evidence_v2.py`, `scripts/judge_retrieval_relevance.py`,
+   `src/evidence/hybrid.py`, `src/evidence/relevance.py`. Five stay:
+   `src/evidence/bm25.py`, `corpus.py`, `medcpt.py`, `query_plan.py`,
+   `rerank.py`.
+   - Added to the list (proposed; my reading of "the files changed in step
+     2", which includes the files step 2 created): `src/experiment/guards.py`,
+     `scripts/copy_selected_retrieval.py`, `scripts/run_with_model_check.py`
+     and `scripts/stats_exp2.py`. Frozen, the safeguards, the copy, the model
+     check and the statistics of experiment 2 cannot change after the tag
+     without `--check` showing it. The author may decide otherwise.
+
+**Condition.** The update is made only after the pilot reproduction check of
+step 2 has passed with the criterion of 2026-12-10 22:15 JST (passage ids and
+their order identical, scores within 1e-6).
+
+**How.** A new mode of `scripts/freeze_config_v2.py`, `--update-before-tag
+--date 2026-12-21`:
+- runs once: only while `evaluation_inputs_v0_3` is pending;
+- for `v1_code`, refuses unless the paths do not differ from
+  `thesis-test-v1.1` and every path that differs from `thesis-test-v1` is
+  among those changed between the two tags;
+- recomputes the three parts above, then runs the whole check on the result
+  and writes nothing if any difference remains;
+- appends to a list `updates` the date, this entry and the values it replaced
+  (the previous tag of `v1_code` and the previous hashes of the code files),
+  so the file still shows what was frozen on 2026-12-10.
+
+Afterwards `scripts/freeze_config.py --check` and
+`scripts/freeze_config_v2.py --check` must both pass. The result is committed
+and pushed to exp2-integration. Nothing is merged into main and no tag is set.
