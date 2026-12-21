@@ -152,7 +152,7 @@
     "retry_policy": "at most 1 retry, only on network or rate-limit errors; SDK auto-retry disabled"
   },
   "v1_code": {
-    "unchanged_since_tag": "thesis-test-v1",
+    "unchanged_since_tag": "thesis-test-v1.1",
     "paths": [
       "src/agents",
       "src/llm",
@@ -279,23 +279,102 @@
       }
     },
     "code": {
-      "scripts/plan_retrieval_queries.py": "b41d73109b0945bd300bac5d6238fbe64e78b4c400d7bc479d4e8dc368e64e2e",
-      "scripts/retrieve_evidence_v2.py": "d2e600643d51038432d6a217787e18aad9d6a68e6d47a27a9d77370a21ff3123",
-      "scripts/judge_retrieval_relevance.py": "a47724566140fd2516eb7089b9fa0cfd7510fa27f94c2c9d4d838972ee291e6a",
-      "scripts/score_retrieval.py": "0fafd21efc8fde0a8e2e5a8b6cc8a4ee1ee7a5c12bd2769a60346bd69cf9fa56",
-      "scripts/run_condition.py": "aece3e95ce54c25fb1b8eaec849dbaea7b3c73956f2d4f9e27f11517e18369aa",
+      "scripts/plan_retrieval_queries.py": "d3aeb6a2a7c3e31b50dd767876b72df762672ebc6706cd400de33e2c499992be",
+      "scripts/retrieve_evidence_v2.py": "77447fc6583d0686ffe70721cef78bdbfc293900b10c969b4f698104bb43cade",
+      "scripts/judge_retrieval_relevance.py": "fe50b0df87bcf4762c185480d86e56fc3a5520216e8a3987d57fcacd6be4697b",
+      "scripts/score_retrieval.py": "596795db89fd3c509f1126d231974e1c64dadd558e5a391812104a861659f180",
+      "scripts/run_condition.py": "9e225517479026957e6e22624986a96da137d081611ab1ee521477add73ee7f2",
       "src/evidence/bm25.py": "bc1d2bcef54d170499f2d2f01c0c0338abdd451586a63413a139245e76e0312e",
       "src/evidence/corpus.py": "642a7e638f0e78ec8f054af2b2be1e11ff4ee5d73e6165145c396419ad941907",
-      "src/evidence/hybrid.py": "8acc5917f408dfdb2f90439348de48d6579813e03b255b71507b07881200e905",
+      "src/evidence/hybrid.py": "9c652448486034ac447f6b239621e3ab927a58ee728271f983089b3c1f09f466",
       "src/evidence/medcpt.py": "43213c40919a3f2a1dc81407a82c5dd96b61c702134e21fa20b844d21f615b2b",
       "src/evidence/query_plan.py": "f7b2b091cfae973013e56565867761a6afc4f33835eed4b5cd37478119a70f12",
-      "src/evidence/relevance.py": "4bdc35d13db927c8ea27bcdbcbad6811dd9bf567c0320a3b0bfa0fec3016b657",
-      "src/evidence/rerank.py": "a79fc1459e6679fbcbba6ab9c0662a0cadc6ec05cc5c55f8657484b7087e7342"
+      "src/evidence/relevance.py": "7fa6a7d5cdce1a864d9367a5250f23fccdcce3f17cd084b6e6af7ddc2b0d2016",
+      "src/evidence/rerank.py": "a79fc1459e6679fbcbba6ab9c0662a0cadc6ec05cc5c55f8657484b7087e7342",
+      "src/experiment/guards.py": "329c109ffc6f8855cb9afe8b8523b01b4cf19ca83ccbf181120c1ba40a580d4e",
+      "scripts/copy_selected_retrieval.py": "fc11871ba13663672bde2b68372a145e8e3bc9567fb1d9b5bc1a63ffae064ba7",
+      "scripts/run_with_model_check.py": "b1acf48e219ba1ee6c3a83cecffacf214e6af9a2fc7b7309979003f185f6f7e3",
+      "scripts/stats_exp2.py": "ca00ce45456964d7b2133d78d72bd7e82f7deb86b0eceda24936b53782bc8ec6"
     }
   },
   "evaluation_inputs_v0_3": {
-    "status": "pending",
-    "files": {},
-    "note": "added after eval-ext-v0.3 and retrieval-v2 are merged into main, before the tag thesis-test-v2"
-  }
+    "status": "frozen",
+    "groups": {
+      "question_inputs_v0_3": [
+        "data/versions/thesis-v0.3/inputs/pilot_questions.jsonl",
+        "data/versions/thesis-v0.3/inputs/reviewed_train_questions.jsonl",
+        "data/versions/thesis-v0.3/inputs/test_all_questions.jsonl",
+        "data/versions/thesis-v0.3/inputs/test_ext_questions.jsonl",
+        "data/versions/thesis-v0.3/inputs/test_questions.jsonl"
+      ],
+      "key_findings_v1_1": [
+        "data/judge/key_findings/v1.1/key_findings.json",
+        "data/judge/key_findings/v1.1/manifest.json",
+        "data/judge/key_findings/v1.1/manual_edits.json"
+      ],
+      "judge_ext_config": [
+        "configs/judge_ext.json"
+      ],
+      "bm25_e_q": [
+        "experiments/retrieval/medqa-textbooks-en-v1__bm25_k10/manifest.json",
+        "experiments/retrieval/medqa-textbooks-en-v1__bm25_k10/test.jsonl",
+        "experiments/retrieval/medqa-textbooks-en-v1__bm25_k10__thesis-v0.3/manifest.json",
+        "experiments/retrieval/medqa-textbooks-en-v1__bm25_k10__thesis-v0.3/test_ext.jsonl"
+      ]
+    },
+    "files": {
+      "data/versions/thesis-v0.3/inputs/pilot_questions.jsonl": "9278e0de8beda332475b8fb110f6ee754bc86215c5f6168a252ad7172a3ffff4",
+      "data/versions/thesis-v0.3/inputs/reviewed_train_questions.jsonl": "109907e775a01ca957736d0504f735c19fd2fc9635a7cf2abdfca3a511fd654d",
+      "data/versions/thesis-v0.3/inputs/test_all_questions.jsonl": "f582ad0e526fe98adb58829f547fbed26b8945bcb5e299568a8033179f840b04",
+      "data/versions/thesis-v0.3/inputs/test_ext_questions.jsonl": "7948653a01f614a486f37aeed91a5d47860cb73549590c0ddcfed2e69c7ada94",
+      "data/versions/thesis-v0.3/inputs/test_questions.jsonl": "3dfced534efac5ff9d750e1ab13b0e0a6dedfc25264dd6fec104fead83c7d158",
+      "data/judge/key_findings/v1.1/key_findings.json": "99fc887d974221d34d4feca746d1ea63c96ba170696df838ea7a34d486e7cc63",
+      "data/judge/key_findings/v1.1/manifest.json": "92cbd8333cd576c7edab7ddcc71f1986f0623e2b84625cd050f5cee9f217d655",
+      "data/judge/key_findings/v1.1/manual_edits.json": "aaf865ccbfb85a9214eb7de028aae7b4379d98c0129842427bdd0f6c8e664f52",
+      "configs/judge_ext.json": "778ac0102a61e5009dd5f701114c0912e645da790dd75b0fe4f86f1f4c71766f",
+      "experiments/retrieval/medqa-textbooks-en-v1__bm25_k10/manifest.json": "a7c536db4af39ef030868989d24b3fd8ee23504574dc0c9004307ecf8e4aaf01",
+      "experiments/retrieval/medqa-textbooks-en-v1__bm25_k10/test.jsonl": "6c2c2e593d035bf08bb42e4f0a15dde2e1d7e6b570293d624f34d12fe34424d9",
+      "experiments/retrieval/medqa-textbooks-en-v1__bm25_k10__thesis-v0.3/manifest.json": "1cd1f524230fc100db747072a3804eb739bce402d2a92f8cd5c5e9d1e4d84128",
+      "experiments/retrieval/medqa-textbooks-en-v1__bm25_k10__thesis-v0.3/test_ext.jsonl": "e85eb5333a79be0ab45197f2c47639123237b2d0beee20589c74b5a6ed416e3c"
+    }
+  },
+  "updates": [
+    {
+      "date": "2026-12-21",
+      "decision_record": "docs/decisions/2026-12-21_experiment2.md (2026-12-21 20:20 JST)",
+      "parts": [
+        "evaluation_inputs_v0_3",
+        "v1_code",
+        "retrieval_v2.code"
+      ],
+      "replaced": {
+        "v1_code.unchanged_since_tag": "thesis-test-v1",
+        "retrieval_v2.code": {
+          "scripts/plan_retrieval_queries.py": "b41d73109b0945bd300bac5d6238fbe64e78b4c400d7bc479d4e8dc368e64e2e",
+          "scripts/retrieve_evidence_v2.py": "d2e600643d51038432d6a217787e18aad9d6a68e6d47a27a9d77370a21ff3123",
+          "scripts/judge_retrieval_relevance.py": "a47724566140fd2516eb7089b9fa0cfd7510fa27f94c2c9d4d838972ee291e6a",
+          "scripts/score_retrieval.py": "0fafd21efc8fde0a8e2e5a8b6cc8a4ee1ee7a5c12bd2769a60346bd69cf9fa56",
+          "scripts/run_condition.py": "aece3e95ce54c25fb1b8eaec849dbaea7b3c73956f2d4f9e27f11517e18369aa",
+          "src/evidence/hybrid.py": "8acc5917f408dfdb2f90439348de48d6579813e03b255b71507b07881200e905",
+          "src/evidence/relevance.py": "4bdc35d13db927c8ea27bcdbcbad6811dd9bf567c0320a3b0bfa0fec3016b657"
+        },
+        "evaluation_inputs_v0_3": {
+          "status": "pending",
+          "files": {},
+          "note": "added after eval-ext-v0.3 and retrieval-v2 are merged into main, before the tag thesis-test-v2"
+        }
+      },
+      "added": {
+        "retrieval_v2.code": [
+          "src/experiment/guards.py",
+          "scripts/copy_selected_retrieval.py",
+          "scripts/run_with_model_check.py",
+          "scripts/stats_exp2.py"
+        ]
+      },
+      "v1_code_changed_between_tags": [
+        "scripts/run_judge.py"
+      ]
+    }
+  ]
 }
