@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -196,8 +197,8 @@ def test_combined_statistics_pool_the_questions(both_stats):
         assert accuracy[split] == {c: e["estimate"] for c, e in s["bootstrap"]["metrics"]["accuracy"].items()}
     text = (out / "report_combined.md").read_text()
     assert "6 questions = 3 (test, `t1`) + 3 (test_ext, `t1`)" in text
-    for path in out.iterdir():
-        assert GOLD_SENTINEL not in path.read_text() and '"correct"' not in path.read_text()
+    for path in out.iterdir():  # aggregate counts only: no question ID, so no per-question result
+        assert GOLD_SENTINEL not in path.read_text() and not re.search(r"\b[qe][0-2]\b", path.read_text())
 
 
 def test_combined_statistics_refuse_wrong_or_changed_inputs(both_stats, capsys):
@@ -225,3 +226,125 @@ def test_combined_statistics_refuse_different_settings_or_shared_questions(both_
             stats_combined.combine(changed, 5, 1)
     with pytest.raises(ValueError, match="share questions"):
         stats_combined.combine({"test": parts["test"], "test_ext": parts["test"]}, 5, 1)
+
+
+# --------------------------------------------------------------------------- pooled report sections
+
+SECTION_ORDER = ["Answers and outputs", "C3 repair", "Judge (same tables as the pilot report)", "Estimates by split",
+                 "Statistics (exploratory)", "Cost (USD)"]
+
+
+@pytest.mark.parametrize("stats_dir, tag, split", [("test_v1", "thesis-test-v1", "test"),
+                                                   ("test_ext_v1", "thesis-test-v1.1", "test_ext")])
+def test_pooling_one_recorded_split_reproduces_its_report(stats_dir, tag, split):
+    """The pooled sections use the definitions of score_run.py and score_judge.py: one split alone gives its report."""
+    recorded = stats_combined.read_recorded(ROOT / "experiments/scores" / stats_dir)
+    text = stats_combined.report_sections(stats_combined.pool([recorded]), recorded["stats"], tag, split)
+    assert text == (ROOT / "experiments/scores" / stats_dir / "report.md").read_text(encoding="utf-8")
+
+
+def test_the_combined_report_adds_up_the_counts_of_both_splits(both_stats):
+    for split in ("test", "test_ext"):  # the same reproduction on the fake splits
+        recorded = stats_combined.read_recorded(both_stats[split])
+        assert stats_combined.report_sections(stats_combined.pool([recorded]), recorded["stats"], "t1", split) \
+            == (both_stats[split] / "report.md").read_text()
+    assert _combine(both_stats) == 0
+    out = both_stats["root"] / "combined"
+    text = (out / "report_combined.md").read_text()
+    assert [line[3:] for line in text.splitlines() if line.startswith("## ")] == SECTION_ORDER
+    combined = json.loads((out / "stats_combined.json").read_text())
+    pooled = combined["pooled_counts"]
+    parts = [stats_combined.read_recorded(both_stats[s]) for s in ("test", "test_ext")]
+    for cond in stats_combined.ORDER:
+        scores = [p["scores"][cond] for p in parts]
+        answers = pooled["scores"][cond]["answers"]
+        assert answers["correct"] == sum(s["answers"]["correct"] for s in scores) and answers["n_questions"] == 6
+        assert f"| accuracy |" in text and f"{answers['correct']}/6 (" in text
+        if "graph" in scores[0]:
+            for key in ("validated", "all_checks_passed", "support_path_valid"):
+                assert pooled["scores"][cond]["graph"][key] == sum(s["graph"][key] for s in scores)
+        judged = pooled["judge"]["conditions"][cond]
+        metrics = combined["bootstrap"]["metrics"]
+        for unit in ("sentence", "element", "relation"):
+            assert judged["units"][unit]["items"] == sum(p["judge"]["conditions"][cond]["units"][unit]["items"]
+                                                         for p in parts)
+            strict = metrics.get(f"{unit}_strict", {}).get(cond)
+            if strict and strict["denominator"]:
+                assert judged["units"][unit]["supported_element_rate"] == pytest.approx(strict["estimate"])
+                assert judged["units"][unit]["supported_element_rate_lenient"] == pytest.approx(
+                    metrics[f"{unit}_lenient"][cond]["estimate"])
+        assert judged["coverage"]["coverage_rate"] == pytest.approx(metrics["coverage"][cond]["estimate"])
+        if cond in metrics.get("restatement_accuracy", {}):
+            assert judged["restatement"]["accuracy"] == pytest.approx(metrics["restatement_accuracy"][cond]["estimate"])
+    repair = [p["scores"]["C3"]["repair"] for p in parts]
+    assert pooled["scores"]["C3"]["repair"]["entered_repair"] == sum(r["entered_repair"] for r in repair)
+    totals = [p["stats"] for p in parts]  # the total cost row equals the sum of both reports' totals
+    single = [float((both_stats[s] / "report.md").read_text().rsplit("| total (C1 + C2 + C3 + judge) | ", 1)[1]
+                    .split(" ")[0]) for s in ("test", "test_ext")]
+    assert pooled["costs"]["total (C1 + C2 + C3 + judge)"] == pytest.approx(sum(single), abs=1e-4) and totals
+
+
+def _edit(path, change):
+    content = json.loads(path.read_text())
+    change(content)
+    path.write_text(json.dumps(content))
+
+
+@pytest.mark.parametrize("name, change, message", [
+    ("score_C2.json", lambda s: s["answers"].update(abstain=s["answers"]["abstain"] + 1),
+     "score_C2.json does not match the runs"),
+    ("judge_score.json", lambda j: j["conditions"]["C1"]["coverage"].update(pairs=j["conditions"]["C1"]["coverage"]
+                                                                           ["pairs"] + 1),
+     "judge_score.json does not match the judge run"),
+    ("stats.json", lambda s: s["bootstrap"]["metrics"]["coverage"]["C1"].update(
+        denominator=s["bootstrap"]["metrics"]["coverage"]["C1"]["denominator"] + 1),
+     "coverage counts of C1 do not match the runs"),
+])
+def test_combined_statistics_refuse_recorded_counts_that_differ_from_the_runs(both_stats, capsys, name, change,
+                                                                              message):
+    _edit(both_stats["test_ext"] / name, change)
+    with pytest.raises(SystemExit) as exc:
+        _combine(both_stats)
+    assert exc.value.code == 2 and message in capsys.readouterr().err
+    assert not (both_stats["root"] / "combined").exists()
+
+
+def test_pooling_refuses_inconsistent_parts(both_stats):
+    parts = [stats_combined.read_recorded(both_stats[s]) for s in ("test", "test_ext")]
+    changed = copy.deepcopy(parts)
+    changed[1]["judge"]["conditions"]["C2"]["coverage"]["covered"] += 1
+    with pytest.raises(ValueError, match="stats.json and judge_score.json disagree"):
+        stats_combined.pool(changed)
+    changed = copy.deepcopy(parts)
+    changed[1]["scores"]["C1"]["graph"] = changed[1]["scores"]["C2"]["graph"]
+    with pytest.raises(ValueError, match="which conditions have a graph"):
+        stats_combined.pool(changed)
+
+
+def test_pooled_rates_follow_the_definitions_of_the_scorers(both_stats):
+    """Restatement and coverage divide by valid judgments; shares include unlabelled items; rounds sort as numbers."""
+    parts = [stats_combined.read_recorded(both_stats[s]) for s in ("test", "test_ext")]
+    for p in parts:  # one invalid restatement and one invalid coverage judgment in each split: counted, not valid
+        p["judge"]["conditions"]["C2"]["restatement"]["judged"] += 1
+        p["judge"]["conditions"]["C2"]["coverage"]["pairs"] += 1
+    judged = stats_combined.pool(parts)["judge"]["conditions"]["C2"]
+    assert judged["restatement"]["judged"] == judged["restatement"]["valid"] + 2
+    assert judged["coverage"]["pairs"] == judged["coverage"]["valid"] + 2
+    for metric, key, field in (("restatement_accuracy", "restatement", "correct"), ("coverage", "coverage", "covered")):
+        valid = sum(p["stats"]["bootstrap"]["metrics"][metric]["C2"]["denominator"] for p in parts)
+        assert judged[key]["valid"] == valid
+        assert judged[key]["accuracy" if key == "restatement" else "coverage_rate"] == pytest.approx(
+            sum(p["judge"]["conditions"]["C2"][key][field] for p in parts) / valid)
+    grounding = stats_combined.pool_grounding([{"counts": {"question": 1, "passages": 1, "none": 0}, "unlabelled": 2,
+                                                "question_quotes_checked": 1, "question_quotes_verbatim": 1}] * 2)
+    assert grounding["shares"]["question"] == pytest.approx(2 / 8) and grounding["items"] == 8
+    repair = {"questions": 1, "entered_repair": 1, "stop_reasons": {"no_progress": 1}, "answer_changes": {},
+              "invalid_agent_outputs": {}, "findings_per_round": {"10": {"questions": 1, "total": 3, "zero": 0}}}
+    pooled = stats_combined.pool_repair([{**repair, "repair_rounds_used": {"2": 1, "10": 1}, "selected_round": {"10": 1}},
+                                         {**repair, "repair_rounds_used": {"0": 1}, "selected_round": {"2": 1},
+                                          "stop_reasons": {"accepted": 1},
+                                          "findings_per_round": {"2": {"questions": 2, "total": 3, "zero": 1}}}])
+    assert list(pooled["repair_rounds_used"]) == ["0", "2", "10"] and list(pooled["selected_round"]) == ["2", "10"]
+    assert list(pooled["stop_reasons"]) == ["accepted", "no_progress"] and list(pooled["findings_per_round"]) == ["2", "10"]
+    assert [r["mean"] for r in pooled["findings_per_round"].values()] == [1.5, 3]
+    assert isinstance(pooled["findings_per_round"]["10"]["mean"], int)  # as statistics.mean of whole counts
