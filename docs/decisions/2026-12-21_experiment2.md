@@ -352,3 +352,36 @@ sent in full: the pilot reproduction check of step 2 was still running, and
 `configs/FROZEN_v2.json` had not been updated. Both are done before the tag
 and recorded below, followed by the run plan. If either does not pass, work
 stops before the tag.
+
+### 2026-12-21 20:40 JST: step 2, the pilot reproduction check after the code changes: passed
+
+The heading of the entry before this one says 20:35 JST; it was committed at
+20:31 JST (94e81c35). The heading is left as written.
+
+**The run.** As on 2026-12-10 (22:15 JST entry), offline, with the code of
+step 2:
+- run id `20261221T110455Z_hybrid-v2_pilot_0ec0ecaa`: commit 0ec0ecaa (the
+  last code commit of step 2's retrieval changes), clean tree,
+  `HF_HUB_OFFLINE=1`, MPS, under `caffeinate -is`;
+- the query plans `20261209T133313Z_plan_pilot_7b9081a` and the vectors
+  `20261209T135712Z_medcpt-article_all_a96a1d8`, as in step 3 of retrieval v2;
+- a new, empty score cache: `pairs_from_cache` 0, `pairs_scored` 41,726;
+- wall clock 2,025 s (Cross-Encoder 1,904 s); step 3 of retrieval v2: 1,940 s.
+- The outputs (all 12 variants) and the cache stay in
+  `../opm-medical-qa-thesis-local/reproduction_check_exp2/`.
+
+**Outcome: passed.** Committed:
+`experiments/retrieval_checks/reproduction_kc30-noorig-concept_pilot_exp2.json`
+(written by `scripts/compare_retrieval_runs.py` at 94e81c35, clean tree).
+- kc30-noorig-concept, all 20 questions: the passage ids of E_q identical, in
+  the same order; the largest score difference 0 at 6 decimal places (the
+  criterion allowed 1e-6). The RRF scores, channel ranks, candidate counts and
+  skipped duplicates are identical as well.
+- The other 11 variants: identical in the same respects, 20 questions each.
+- Raw Cross-Encoder scores: all 41,726 pairs are in the step-3 cache of
+  retrieval v2 (`455d33492e7f8b33.jsonl`, in the main checkout) and all are
+  equal. The cache settings differ only in the provenance fields added at
+  step 4 of retrieval v2, as on 2026-12-10.
+
+So the pilot results of retrieval v2 are unchanged by the code of step 2, and
+the update of `FROZEN_v2.json` (20:20 JST entry) can be made.
