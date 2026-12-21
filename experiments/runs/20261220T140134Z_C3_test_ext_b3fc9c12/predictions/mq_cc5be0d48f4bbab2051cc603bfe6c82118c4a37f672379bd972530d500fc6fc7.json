@@ -1,0 +1,765 @@
+{
+  "answer": "A",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 1,
+    "last_round": 1,
+    "repair_rounds_used": 1,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "A",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "First_Aid_Step2:000010",
+            "Physiology_Levy:001074",
+            "First_Aid_Step1:000183",
+            "Pharmacology_Katzung:002057"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path shows why carvedilol can cause hypotension but omits the key comparison in the explanation: propranolol lacks carvedilol’s vascular α1-receptor blockade.",
+            "source": "verifier",
+            "target_id": "s3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "irregular QRS complexes without any discrete P waves",
+              "sentence": "The patient has an irregularly irregular pulse, and his ECG shows irregular QRS complexes without discrete P waves."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step2:000010"
+              ],
+              "question_quote": null,
+              "sentence": "This pattern is characteristic of atrial fibrillation, for which beta blockers are used to control the ventricular rate."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "Pharmacotherapy with carvedilol is initiated",
+              "sentence": "Carvedilol was started in this patient."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Unlike propranolol, carvedilol also blocks vascular α1 receptors, causing vasodilation and making hypotension more likely."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Both drugs can cause bradycardia and bronchospasm through beta blockade, so neither effect distinguishes carvedilol in the way hypotension does."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s3",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Electrocardiogram",
+                "passage_ids": [],
+                "question_quote": "ECG"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Arterial pulse",
+                "passage_ids": [],
+                "question_quote": "pulse"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": true,
+                "label": "Carvedilol therapy",
+                "passage_ids": [],
+                "question_quote": "Pharmacotherapy with carvedilol is initiated"
+              },
+              {
+                "grounding": "none",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Arterial blood pressure",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Atrial fibrillation with variable AV nodal activation",
+                "passage_ids": [
+                  "Physiology_Levy:001074"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Ventricular rate slowing through beta blockade",
+                "passage_ids": [
+                  "First_Aid_Step2:000010"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Vasodilation through vascular α1-receptor blockade",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "Physiology_Levy:001074"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "Physiology_Levy:001074"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "o2",
+                "type": "effect"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Irregular QRS complexes without discrete P waves",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "irregular QRS complexes without any discrete P waves"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Irregularly irregular",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "irregularly irregular pulse"
+              },
+              {
+                "grounding": "none",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Hypotension",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "o3",
+              "r4",
+              "p3",
+              "r5",
+              "s3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o3",
+            "label": "Carvedilol therapy",
+            "question_quote": "Pharmacotherapy with carvedilol is initiated"
+          },
+          {
+            "id": "s1",
+            "label": "Irregular QRS complexes without discrete P waves",
+            "question_quote": "irregular QRS complexes without any discrete P waves"
+          },
+          {
+            "id": "s2",
+            "label": "Irregularly irregular",
+            "question_quote": "irregularly irregular pulse"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": true,
+        "answer": "A",
+        "findings": [],
+        "n_findings": 0,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "irregular QRS complexes without any discrete P waves",
+              "sentence": "The patient has an irregularly irregular pulse, and his ECG shows irregular QRS complexes without discrete P waves."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step2:000010"
+              ],
+              "question_quote": null,
+              "sentence": "This pattern is characteristic of atrial fibrillation, for which beta blockers are used to control the ventricular rate."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "Pharmacotherapy with carvedilol is initiated",
+              "sentence": "Carvedilol was started in this patient."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Unlike propranolol, carvedilol also blocks vascular α1 receptors, causing vasodilation and making hypotension more likely."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Both drugs can cause bradycardia and bronchospasm through beta blockade, so neither effect distinguishes carvedilol in the way hypotension does."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s3",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Electrocardiogram",
+                "passage_ids": [],
+                "question_quote": "ECG"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Arterial pulse",
+                "passage_ids": [],
+                "question_quote": "pulse"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": true,
+                "label": "Carvedilol therapy",
+                "passage_ids": [],
+                "question_quote": "Pharmacotherapy with carvedilol is initiated"
+              },
+              {
+                "grounding": "none",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Arterial blood pressure",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Atrial fibrillation with variable AV nodal activation",
+                "passage_ids": [
+                  "Physiology_Levy:001074"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Ventricular rate slowing through beta blockade",
+                "passage_ids": [
+                  "First_Aid_Step2:000010"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Vasodilation through carvedilol’s vascular α1-receptor blockade, which propranolol lacks",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "Physiology_Levy:001074"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "Physiology_Levy:001074"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "o2",
+                "type": "effect"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Irregular QRS complexes without discrete P waves",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "irregular QRS complexes without any discrete P waves"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Irregularly irregular",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "irregularly irregular pulse"
+              },
+              {
+                "grounding": "none",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Hypotension",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "o3",
+              "r4",
+              "p3",
+              "r5",
+              "s3"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o3",
+            "label": "Carvedilol therapy",
+            "question_quote": "Pharmacotherapy with carvedilol is initiated"
+          },
+          {
+            "id": "s1",
+            "label": "Irregular QRS complexes without discrete P waves",
+            "question_quote": "irregular QRS complexes without any discrete P waves"
+          },
+          {
+            "id": "s2",
+            "label": "Irregularly irregular",
+            "question_quote": "irregularly irregular pulse"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "accepted"
+  },
+  "invalid_reason": null,
+  "n_calls": 5,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "irregular QRS complexes without any discrete P waves",
+        "sentence": "The patient has an irregularly irregular pulse, and his ECG shows irregular QRS complexes without discrete P waves."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step2:000010"
+        ],
+        "question_quote": null,
+        "sentence": "This pattern is characteristic of atrial fibrillation, for which beta blockers are used to control the ventricular rate."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "Pharmacotherapy with carvedilol is initiated",
+        "sentence": "Carvedilol was started in this patient."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Unlike propranolol, carvedilol also blocks vascular α1 receptors, causing vasodilation and making hypotension more likely."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Both drugs can cause bradycardia and bronchospasm through beta blockade, so neither effect distinguishes carvedilol in the way hypotension does."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "s3",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Electrocardiogram",
+          "passage_ids": [],
+          "question_quote": "ECG"
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Arterial pulse",
+          "passage_ids": [],
+          "question_quote": "pulse"
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": true,
+          "label": "Carvedilol therapy",
+          "passage_ids": [],
+          "question_quote": "Pharmacotherapy with carvedilol is initiated"
+        },
+        {
+          "grounding": "none",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Arterial blood pressure",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Atrial fibrillation with variable AV nodal activation",
+          "passage_ids": [
+            "Physiology_Levy:001074"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Ventricular rate slowing through beta blockade",
+          "passage_ids": [
+            "First_Aid_Step2:000010"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p3",
+          "label": "Vasodilation through carvedilol’s vascular α1-receptor blockade, which propranolol lacks",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "Physiology_Levy:001074"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "Physiology_Levy:001074"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o3",
+          "target_id": "p2",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o3",
+          "target_id": "p3",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "o2",
+          "type": "effect"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Irregular QRS complexes without discrete P waves",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "irregular QRS complexes without any discrete P waves"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Irregularly irregular",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "irregularly irregular pulse"
+        },
+        {
+          "grounding": "none",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Hypotension",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "o3",
+        "r4",
+        "p3",
+        "r5",
+        "s3"
+      ]
+    }
+  },
+  "question_id": "mq_cc5be0d48f4bbab2051cc603bfe6c82118c4a37f672379bd972530d500fc6fc7",
+  "run_id": "20261220T140134Z_C3_test_ext_b3fc9c12",
+  "validity": "valid"
+}

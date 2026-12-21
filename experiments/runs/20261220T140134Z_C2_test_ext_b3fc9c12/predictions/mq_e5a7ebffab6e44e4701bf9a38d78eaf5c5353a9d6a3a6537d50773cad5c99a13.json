@@ -1,0 +1,238 @@
+{
+  "answer": "C",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "bounding peripheral radial pulses and a continuous 'machine-like' murmur",
+        "sentence": "Examination reveals bounding radial pulses and a continuous machine-like murmur."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "In a premature newborn, these findings point to a patent ductus arteriosus, which allows continuous flow from the aorta into the pulmonary artery after birth."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Indomethacin promotes ductal closure by inhibiting prostaglandin synthesis."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step1:000416"
+        ],
+        "question_quote": null,
+        "sentence": "The ductus arteriosus develops from the left sixth aortic arch, so the answer is C."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o1",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Left sixth aortic arch",
+          "passage_ids": [
+            "First_Aid_Step1:000416"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Distal segment of the left sixth aortic arch",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Ductus arteriosus",
+          "passage_ids": [
+            "First_Aid_Step1:000416"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": true,
+          "label": "Continuous machine-like murmur",
+          "passage_ids": [],
+          "question_quote": "continuous 'machine-like' murmur"
+        },
+        {
+          "grounding": "question",
+          "id": "o5",
+          "is_question_finding": false,
+          "label": "Peripheral radial pulses",
+          "passage_ids": [],
+          "question_quote": "peripheral radial pulses"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Embryonic remodeling into the ductus arteriosus",
+          "passage_ids": [
+            "First_Aid_Step1:000416"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Continuous postnatal aorta-to-pulmonary artery shunting with diastolic runoff",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "o2",
+          "type": "aggregation"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o2",
+          "target_id": "p1",
+          "type": "consumption"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "First_Aid_Step1:000416"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "o3",
+          "type": "result"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o3",
+          "target_id": "p2",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "o4",
+          "type": "result"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "none",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Patent after birth",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Bounding",
+          "owner_object_id": "o5",
+          "passage_ids": [],
+          "question_quote": "bounding peripheral radial pulses"
+        }
+      ],
+      "support_path": [
+        "o4",
+        "r5",
+        "p2",
+        "r4",
+        "o3",
+        "r3",
+        "p1",
+        "r2",
+        "o2",
+        "r1",
+        "o1"
+      ]
+    }
+  },
+  "question_id": "mq_e5a7ebffab6e44e4701bf9a38d78eaf5c5353a9d6a3a6537d50773cad5c99a13",
+  "run_id": "20261220T140134Z_C2_test_ext_b3fc9c12",
+  "validity": "valid"
+}

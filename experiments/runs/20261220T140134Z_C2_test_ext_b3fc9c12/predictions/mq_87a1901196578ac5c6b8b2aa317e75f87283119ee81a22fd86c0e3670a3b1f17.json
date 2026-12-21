@@ -1,0 +1,221 @@
+{
+  "answer": "B",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "B",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "ST-segment elevation in leads II and III, aVF, and reciprocal segment depression in precordial leads V1–V6",
+        "sentence": "The initial ECG shows ST-segment elevation in leads II, III, and aVF with reciprocal precordial ST depression."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step2:000027",
+          "InternalMed_Harrison:012161"
+        ],
+        "question_quote": null,
+        "sentence": "This pattern indicates an acute inferior ST-elevation myocardial infarction, with possible posterior involvement."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pathoma_Husain:000108"
+        ],
+        "question_quote": null,
+        "sentence": "Ventricular fibrillation is consistent with the arrhythmic complications of acute myocardial infarction."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pathoma_Husain:000108"
+        ],
+        "question_quote": null,
+        "sentence": "The characteristic microscopic finding in infarcted myocardium is coagulative necrosis (B)."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "s2",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Inferior myocardium",
+          "passage_ids": [
+            "Anatomy_Gray:000378"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Initial ECG",
+          "passage_ids": [],
+          "question_quote": "His ECG"
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Ventricular rhythm",
+          "passage_ids": [],
+          "question_quote": "ventricular fibrillation"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Acute inferior myocardial ischemia",
+          "passage_ids": [
+            "InternalMed_Harrison:012157"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Ischemic myocardial infarction",
+          "passage_ids": [
+            "Pathoma_Husain:000106"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:012157",
+            "First_Aid_Step2:000027"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "Pathoma_Husain:000106"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "Pathoma_Husain:000108"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s3",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Inferior ST elevation with reciprocal precordial ST depression",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "ST-segment elevation in leads II and III, aVF, and reciprocal segment depression in precordial leads V1–V6"
+        },
+        {
+          "grounding": "passages",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "Coagulative necrosis",
+          "owner_object_id": "o1",
+          "passage_ids": [
+            "Pathoma_Husain:000108"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Ventricular fibrillation",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "ventricular fibrillation"
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r1",
+        "p1",
+        "r2",
+        "p2",
+        "r3",
+        "s2"
+      ]
+    }
+  },
+  "question_id": "mq_87a1901196578ac5c6b8b2aa317e75f87283119ee81a22fd86c0e3670a3b1f17",
+  "run_id": "20261220T140134Z_C2_test_ext_b3fc9c12",
+  "validity": "valid"
+}

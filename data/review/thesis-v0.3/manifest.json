@@ -1,0 +1,193 @@
+{
+  "agent_input_fields": [
+    "id",
+    "question",
+    "options"
+  ],
+  "build_script_sha256": "706a58fc7b5134abef83c57ad62580b9e122676febbfdf4406f650010bba0aa8",
+  "candidate_screening_fields": [
+    "question"
+  ],
+  "checks": {
+    "other_counts_equal_parent_manifest": [
+      "raw_rows",
+      "raw_unique_cases",
+      "raw_original_splits",
+      "raw_repeated_stem_groups",
+      "raw_cross_split_stem_groups",
+      "legacy_source_occurrences",
+      "legacy_unique_candidates",
+      "prospective_test_candidates"
+    ],
+    "test_candidate_ids_equal_parent": {
+      "expected": 51,
+      "identical": true,
+      "regenerated": 51
+    },
+    "train_candidates_equal_parent_manifest": {
+      "expected": 456,
+      "regenerated": 456
+    }
+  },
+  "counts": {
+    "exposed_stems": 934,
+    "legacy_source_occurrences": 1481,
+    "legacy_unique_candidates": 935,
+    "prospective_test_candidates": 51,
+    "prospective_train_candidates": 456,
+    "raw_cross_split_stem_groups": 0,
+    "raw_original_splits": {
+      "test": 1273,
+      "train": 10178
+    },
+    "raw_repeated_stem_groups": 2,
+    "raw_rows": 11451,
+    "raw_unique_cases": 11451
+  },
+  "decision_record": "docs/decisions/2026-12-08_evaluation_extension.md",
+  "fields_read_from_raw_records": [
+    "question",
+    "options",
+    "split"
+  ],
+  "files": {
+    "reserve_candidates.jsonl": "ce3935e798192d117cc0d0d743849b056d25110823b02c20ca215a3f05075ef0"
+  },
+  "notes": [
+    "Every raw and inherited record is reduced to question, options and split when parsed; no answer field is read.",
+    "Screening reads the question stem only, with the thesis-v0.1 terms and exclusions.",
+    "Every reserve candidate comes from the source training partition.",
+    "review_rank and review_batch fix the review order; they do not depend on any label, answer or model output."
+  ],
+  "parent_version": "thesis-v0.1",
+  "question_only_screening_terms": [
+    "angina",
+    "aortic coarctation",
+    "aortic stenosis",
+    "arrhythmia",
+    "atrial fibrillation",
+    "cardiac arrest",
+    "cardiomyopathy",
+    "coarctation",
+    "coarctation of the aorta",
+    "coronary artery disease",
+    "ecg",
+    "echocardiography",
+    "ekg",
+    "endocarditis",
+    "heart failure",
+    "mitral prolapse",
+    "mitral regurgitation",
+    "mitral valve prolapse",
+    "murmur",
+    "myocardial infarction",
+    "myocarditis",
+    "patent ductus arteriosus",
+    "pda",
+    "pericarditis",
+    "pulmonary embolism",
+    "pulmonary embolus",
+    "tetralogy of fallot",
+    "tof",
+    "valvular disease",
+    "ventricular tachycardia"
+  ],
+  "review_order": {
+    "batch_size": 100,
+    "batch_sizes": {
+      "1": 100,
+      "2": 100,
+      "3": 100,
+      "4": 100,
+      "5": 56
+    },
+    "code": "scripts/build_thesis_dataset.py: choose_pilot (unchanged)",
+    "method": "ascending SHA-256 of the compact JSON array [seed, id]",
+    "seed": 20261208
+  },
+  "scope_rules": {
+    "path": "data/review/thesis-v0.2/scope_rules.md",
+    "sha256": "842b840449fcf6102270d666afd28e254961648b2eb112766de0da31e87cca60"
+  },
+  "shared_code_sha256": {
+    "scripts/build_thesis_dataset.py": "0044190588c6ca9ba736d7e75c801db582570dcacb177777fa451f6542fad3fb",
+    "scripts/prepare_medqa.py": "cc381bc48b872e3e9298a9e03e273165eee798837a5686a0b75918fe6751b190"
+  },
+  "source_partition": "train",
+  "source_partition_counts": {
+    "train": 456
+  },
+  "sources": [
+    {
+      "bytes": 18491601,
+      "fields_read": [
+        "question",
+        "options",
+        "split"
+      ],
+      "path": "external_raw/medqa_full.jsonl",
+      "role": "local_raw_source_not_bundled",
+      "sha256": "1b404642b2698fc8cd6618bad6c94281441909e51f13c44c27802e111b895d0f"
+    },
+    {
+      "bytes": 1203043,
+      "fields_read": [
+        "question",
+        "options",
+        "split"
+      ],
+      "path": "medqa_opm_task/data/processed/medqa_cardiology_llm_relevant.jsonl",
+      "role": "inherited_processed_candidate_source",
+      "sha256": "761d9dfcfa08674f4ff7e19434a82489b20025df54e66f8ac4629699a0546055"
+    },
+    {
+      "bytes": 1751544,
+      "fields_read": [
+        "question",
+        "options",
+        "split"
+      ],
+      "path": "medqa_opm_task/data/processed/medqa_cardiology_real_high_confidence.jsonl",
+      "role": "inherited_processed_candidate_source",
+      "sha256": "436d9acb9203cb743f294cf7879fba06f276fbf7a3a766301922c3583292ed9c"
+    },
+    {
+      "bytes": 20393,
+      "fields_read": [
+        "question"
+      ],
+      "path": "annotations/manual_sanity_check_20.csv",
+      "role": "previous_graph_annotation_exposure",
+      "sha256": "65ab302c6bdc12f3e31722be51704eaab55a5fcc7a0d4c9e57e4768fd2150ab0"
+    },
+    {
+      "bytes": 22413,
+      "fields_read": [
+        "question"
+      ],
+      "path": "annotations/opm_extraction_gold_20.csv",
+      "role": "previous_graph_annotation_exposure",
+      "sha256": "1a2c18a8b36cc3ebdc3b1fa5c3c6aee6f5df1f0cae2e6decd4c6f6404847e40f"
+    },
+    {
+      "bytes": 5738,
+      "fields_read": [
+        "counts"
+      ],
+      "path": "data/versions/thesis-v0.1/manifest.json",
+      "role": "parent_version_check",
+      "sha256": "668b34c8a95287ac8af213bc618fc19674148338f1aa5736b85cf4932c32c7d0"
+    },
+    {
+      "bytes": 55023,
+      "fields_read": [
+        "id"
+      ],
+      "path": "data/versions/thesis-v0.1/inputs/prospective_test_questions.jsonl",
+      "role": "parent_version_check",
+      "sha256": "90c30126fb0922902ea9ab9a92814383233ba36be05ef81bc5b7853d7285ae11"
+    }
+  ],
+  "stage": "reserve_candidates_pending_review",
+  "version": "thesis-v0.3"
+}

@@ -1,0 +1,1044 @@
+{
+  "answer": "D",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 0,
+    "last_round": 1,
+    "repair_rounds_used": 1,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "D",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "Pharmacology_Katzung:002520",
+            "Anatomy_Gray:000380"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The radiograph’s normality makes the V/Q scan more likely to be diagnostic; it does not enable the scan itself.",
+            "source": "verifier",
+            "target_id": "r5",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path reaches the selected test from the normal chest radiograph alone, omitting both the findings that suggest pulmonary embolism and the acute creatinine rise that favors V/Q scanning over CT angiography.",
+            "source": "verifier",
+            "target_id": "p2",
+            "target_known": true
+          }
+        ],
+        "n_findings": 2,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "The patient was returning from a business trip to China, when he suddenly felt short of breath during the taxi ride home from the airport.",
+              "sentence": "The patient developed sudden dyspnea after air travel and has sinus tachycardia and an oxygen saturation of 93% on room air."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Anatomy_Gray:000380"
+              ],
+              "question_quote": null,
+              "sentence": "This presentation suggests acute pulmonary embolism, as illustrated by the case of dyspnea and reduced oxygen saturation after a long-haul flight with emboli confirmed by CT pulmonary angiography."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a creatinine of 2.4 mg/dL and a BUN of 32 mg/dL as compared to his baseline creatinine of 0.9 mg/dL",
+              "sentence": "His creatinine has risen from 0.9 to 2.4 mg/dL, and his chest radiograph is normal."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "A ventilation–perfusion scan is the best confirmatory test here: it avoids iodinated contrast in the setting of acute kidney injury, and the normal chest radiograph makes the scan more likely to be diagnostic."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "A segmental perfusion defect with preserved ventilation supports pulmonary embolism; neither an elevated D-dimer nor an abnormal arterial blood gas confirms it."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p2",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Pulmonary arterial embolus",
+                "passage_ids": [
+                  "Anatomy_Gray:000380"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Patient",
+                "passage_ids": [],
+                "question_quote": "A 71-year-old man"
+              },
+              {
+                "grounding": "none",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Regional lung ventilation and perfusion",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": true,
+                "label": "Normal chest radiograph",
+                "passage_ids": [],
+                "question_quote": "A chest radiograph is within normal limits."
+              },
+              {
+                "grounding": "none",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Ventilation–perfusion scan result",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Pulmonary arterial obstruction",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Contrast-free ventilation–perfusion scanning and interpretation",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Potential renal deterioration after iodinated contrast exposure",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o4",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "o5",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s2",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s4",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Sudden dyspnea",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "he suddenly felt short of breath"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Creatinine acutely elevated to 2.4 mg/dL from 0.9 mg/dL",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "a creatinine of 2.4 mg/dL and a BUN of 32 mg/dL as compared to his baseline creatinine of 0.9 mg/dL"
+              },
+              {
+                "grounding": "none",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Regionally reduced perfusion with preserved ventilation",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Further decline in renal function",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "o4",
+              "r5",
+              "p2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o4",
+            "label": "Normal chest radiograph",
+            "question_quote": "A chest radiograph is within normal limits."
+          },
+          {
+            "id": "s1",
+            "label": "Sudden dyspnea",
+            "question_quote": "he suddenly felt short of breath"
+          },
+          {
+            "id": "s2",
+            "label": "Creatinine acutely elevated to 2.4 mg/dL from 0.9 mg/dL",
+            "question_quote": "a creatinine of 2.4 mg/dL and a BUN of 32 mg/dL as compared to his baseline creatinine of 0.9 mg/dL"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "D",
+        "findings": [
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "Anatomy_Gray:000380",
+              "Pharmacology_Katzung:002520"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The link between pulmonary embolic obstruction and sudden dyspnea is uncited even though the supplied cases illustrate acute dyspnea with confirmed pulmonary emboli.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Regional ventilation and perfusion are what scintigraphy measures, not instruments that enable it; the scan can show a regional defect even when perfusion there is absent.",
+            "source": "verifier",
+            "target_id": "r4",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path reaches the ventilation–perfusion scan by following its image-production relation backward, but it never shows why the creatinine rise favors avoiding iodinated contrast or how the normal radiograph and a ventilation–perfusion mismatch support confirming suspected embolism.",
+            "source": "verifier",
+            "target_id": "p2",
+            "target_known": true
+          }
+        ],
+        "n_findings": 3,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "The patient was returning from a business trip to China, when he suddenly felt short of breath during the taxi ride home from the airport.",
+              "sentence": "The patient developed sudden dyspnea after air travel and has sinus tachycardia and an oxygen saturation of 93% on room air."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Anatomy_Gray:000380"
+              ],
+              "question_quote": null,
+              "sentence": "This presentation suggests acute pulmonary embolism, as illustrated by the case of dyspnea and reduced oxygen saturation after a long-haul flight with emboli confirmed by CT pulmonary angiography."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a creatinine of 2.4 mg/dL and a BUN of 32 mg/dL as compared to his baseline creatinine of 0.9 mg/dL",
+              "sentence": "His creatinine has risen from 0.9 to 2.4 mg/dL, and his chest radiograph is normal."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "A ventilation–perfusion scan is the best confirmatory test here: it avoids iodinated contrast in the setting of acute kidney injury, and the normal chest radiograph makes the scan more likely to be diagnostic."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "A segmental perfusion defect with preserved ventilation supports pulmonary embolism; neither an elevated D-dimer nor an abnormal arterial blood gas confirms it."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p2",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Pulmonary arterial embolus",
+                "passage_ids": [
+                  "Anatomy_Gray:000380"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Patient",
+                "passage_ids": [],
+                "question_quote": "A 71-year-old man"
+              },
+              {
+                "grounding": "none",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Regional lung ventilation and perfusion",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": true,
+                "label": "Normal chest radiograph",
+                "passage_ids": [],
+                "question_quote": "A chest radiograph is within normal limits."
+              },
+              {
+                "grounding": "none",
+                "id": "o5",
+                "is_question_finding": false,
+                "label": "Ventilation–perfusion images",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o6",
+                "is_question_finding": false,
+                "label": "Iodinated contrast medium",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o7",
+                "is_question_finding": false,
+                "label": "Pulmonary arteries",
+                "passage_ids": [
+                  "Anatomy_Gray:000380"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o8",
+                "is_question_finding": false,
+                "label": "Lungs",
+                "passage_ids": [],
+                "question_quote": "Pulmonary exam"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Pulmonary arterial obstruction",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Ventilation–perfusion scintigraphy without iodinated contrast",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Contrast-associated deterioration of renal function",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p4",
+                "label": "CT pulmonary angiography",
+                "passage_ids": [
+                  "Anatomy_Gray:000380"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "p5",
+                "label": "Chest radiographic imaging",
+                "passage_ids": [],
+                "question_quote": "A chest radiograph"
+              },
+              {
+                "grounding": "none",
+                "id": "p6",
+                "label": "Correlation of perfusion defects with ventilation images and radiographic lung findings",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o4",
+                "target_id": "p6",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "o5",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s2",
+                "target_id": "p3",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o6",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r10",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o6",
+                "target_id": "p4",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r11",
+                "passage_ids": [
+                  "Anatomy_Gray:000380"
+                ],
+                "question_quote": null,
+                "source_id": "o7",
+                "target_id": "p4",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r12",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o7",
+                "type": "effect"
+              },
+              {
+                "grounding": "none",
+                "id": "r13",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o8",
+                "target_id": "o3",
+                "type": "exhibition"
+              },
+              {
+                "grounding": "none",
+                "id": "r14",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o8",
+                "target_id": "p5",
+                "type": "instrument"
+              },
+              {
+                "grounding": "question",
+                "id": "r15",
+                "passage_ids": [],
+                "question_quote": "A chest radiograph is within normal limits.",
+                "source_id": "p5",
+                "target_id": "o4",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r16",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o5",
+                "target_id": "p6",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r17",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o8",
+                "type": "effect"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Sudden dyspnea",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "he suddenly felt short of breath"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Creatinine acutely elevated to 2.4 mg/dL from 0.9 mg/dL",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "a creatinine of 2.4 mg/dL and a BUN of 32 mg/dL as compared to his baseline creatinine of 0.9 mg/dL"
+              },
+              {
+                "grounding": "none",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Regionally reduced perfusion with preserved ventilation",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Further decline in renal function",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r7",
+              "p3",
+              "r9",
+              "o6",
+              "r10",
+              "p4",
+              "r11",
+              "o7",
+              "r12",
+              "p1",
+              "r17",
+              "o8",
+              "r14",
+              "p5",
+              "r15",
+              "o4",
+              "r5",
+              "p6",
+              "r16",
+              "o5",
+              "r6",
+              "p2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o4",
+            "label": "Normal chest radiograph",
+            "question_quote": "A chest radiograph is within normal limits."
+          },
+          {
+            "id": "s1",
+            "label": "Sudden dyspnea",
+            "question_quote": "he suddenly felt short of breath"
+          },
+          {
+            "id": "s2",
+            "label": "Creatinine acutely elevated to 2.4 mg/dL from 0.9 mg/dL",
+            "question_quote": "a creatinine of 2.4 mg/dL and a BUN of 32 mg/dL as compared to his baseline creatinine of 0.9 mg/dL"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 5,
+  "output": {
+    "answer": "D",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "The patient was returning from a business trip to China, when he suddenly felt short of breath during the taxi ride home from the airport.",
+        "sentence": "The patient developed sudden dyspnea after air travel and has sinus tachycardia and an oxygen saturation of 93% on room air."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Anatomy_Gray:000380"
+        ],
+        "question_quote": null,
+        "sentence": "This presentation suggests acute pulmonary embolism, as illustrated by the case of dyspnea and reduced oxygen saturation after a long-haul flight with emboli confirmed by CT pulmonary angiography."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a creatinine of 2.4 mg/dL and a BUN of 32 mg/dL as compared to his baseline creatinine of 0.9 mg/dL",
+        "sentence": "His creatinine has risen from 0.9 to 2.4 mg/dL, and his chest radiograph is normal."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "A ventilation–perfusion scan is the best confirmatory test here: it avoids iodinated contrast in the setting of acute kidney injury, and the normal chest radiograph makes the scan more likely to be diagnostic."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "A segmental perfusion defect with preserved ventilation supports pulmonary embolism; neither an elevated D-dimer nor an abnormal arterial blood gas confirms it."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p2",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Pulmonary arterial embolus",
+          "passage_ids": [
+            "Anatomy_Gray:000380"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Patient",
+          "passage_ids": [],
+          "question_quote": "A 71-year-old man"
+        },
+        {
+          "grounding": "none",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Regional lung ventilation and perfusion",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": true,
+          "label": "Normal chest radiograph",
+          "passage_ids": [],
+          "question_quote": "A chest radiograph is within normal limits."
+        },
+        {
+          "grounding": "none",
+          "id": "o5",
+          "is_question_finding": false,
+          "label": "Ventilation–perfusion scan result",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Pulmonary arterial obstruction",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Contrast-free ventilation–perfusion scanning and interpretation",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p3",
+          "label": "Potential renal deterioration after iodinated contrast exposure",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o3",
+          "target_id": "p2",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o4",
+          "target_id": "p2",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "o5",
+          "type": "result"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s2",
+          "target_id": "p3",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r8",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s4",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Sudden dyspnea",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "he suddenly felt short of breath"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Creatinine acutely elevated to 2.4 mg/dL from 0.9 mg/dL",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "a creatinine of 2.4 mg/dL and a BUN of 32 mg/dL as compared to his baseline creatinine of 0.9 mg/dL"
+        },
+        {
+          "grounding": "none",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Regionally reduced perfusion with preserved ventilation",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "s4",
+          "is_question_finding": false,
+          "label": "Further decline in renal function",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "o4",
+        "r5",
+        "p2"
+      ]
+    }
+  },
+  "question_id": "mq_be572f654cd8a3c8fbbc19b067068be0bb42c62d53c572ecf01be70e42864390",
+  "run_id": "20261220T140134Z_C3_test_ext_b3fc9c12",
+  "validity": "valid"
+}

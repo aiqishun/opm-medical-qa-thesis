@@ -1,0 +1,229 @@
+{
+  "answer": "A",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "The patient's symptoms are reproduced during adenosine stress testing.",
+        "sentence": "Adenosine stress testing reproduces the patient's chest pain."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "new ST depression of > 1 mm in leads V2, V3, and V4",
+        "sentence": "During the test, the ECG shows new ST depression of more than 1 mm in leads V2–V4."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:013243"
+        ],
+        "question_quote": null,
+        "sentence": "Adenosine increases flow through nondiseased coronary vessels and can divert blood flow away from territories supplied by stenotic arteries, a phenomenon called coronary steal."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012164"
+        ],
+        "question_quote": null,
+        "sentence": "The resulting subendocardial ischemia explains the new ST depression."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Unlike exercise stress, adenosine stress primarily provokes ischemia by altering coronary perfusion rather than by increasing myocardial oxygen demand."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p2",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Adenosine",
+          "passage_ids": [],
+          "question_quote": "adenosine stress testing"
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Stress ECG",
+          "passage_ids": [],
+          "question_quote": "ECG during stress testing"
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": true,
+          "label": "Retrosternal chest pain and tightness",
+          "passage_ids": [],
+          "question_quote": "retrosternal chest pain and tightness"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Adenosine-mediated vasodilation in nondiseased coronary beds",
+          "passage_ids": [
+            "InternalMed_Harrison:013243"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Diversion of blood flow from stenotic coronary arteries (coronary steal)",
+          "passage_ids": [
+            "InternalMed_Harrison:013243"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Transient subendocardial ischemia",
+          "passage_ids": [
+            "InternalMed_Harrison:012164",
+            "InternalMed_Harrison:013243"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:013243"
+          ],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:013243"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:013243"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "InternalMed_Harrison:012164"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s2",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "New ST depression >1 mm in V2–V4",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "new ST depression of > 1 mm in leads V2, V3, and V4"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Reproduced during adenosine stress testing",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "The patient's symptoms are reproduced during adenosine stress testing."
+        }
+      ],
+      "support_path": [
+        "o1",
+        "r1",
+        "p1",
+        "r2",
+        "p2"
+      ]
+    }
+  },
+  "question_id": "mq_f0a34892e72d3aabeed4f2a143ecca645a60579c4f631decfd7960553a66b06a",
+  "run_id": "20261220T140134Z_C2_test_ext_b3fc9c12",
+  "validity": "valid"
+}

@@ -1,0 +1,1106 @@
+{
+  "answer": "A",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 1,
+    "last_round": 2,
+    "repair_rounds_used": 2,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "A",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "First_Aid_Step1:000171",
+            "InternalMed_Harrison:012740",
+            "Pathology_Robbins:001444",
+            "First_Aid_Step1:000186",
+            "Surgery_Schwartz:003366",
+            "Pediatrics_Nelson:001533"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The embryonic failure of septation leaves a common trunk that enables postnatal blood mixing, rather than directly triggering the mixing as the invocation relation implies.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Blood mixing changes arterial oxygenation rather than directly putting the lips into a blue state, so the relation omits the intervening systemic arterial desaturation.",
+            "source": "verifier",
+            "target_id": "r4",
+            "target_known": true
+          }
+        ],
+        "n_findings": 2,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a single vessel exiting from the heart",
+              "sentence": "The newborn has episodes of blue lips, and echocardiography shows a single vessel exiting the heart."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Surgery_Schwartz:003366"
+              ],
+              "question_quote": null,
+              "sentence": "A single common arterial outlet indicates persistent truncus arteriosus, in which the embryonic outflow tract fails to divide into the aorta and pulmonary artery."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Failure of cardiac neural crest cell migration impairs formation of the aorticopulmonary septum, leaving the common trunk undivided."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Surgery_Schwartz:003366"
+              ],
+              "question_quote": null,
+              "sentence": "The role of the neural crest is supported by experiments in which neural crest ablation produced persistent truncus arteriosus."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step1:000186",
+                "Surgery_Schwartz:003366"
+              ],
+              "question_quote": null,
+              "sentence": "Infundibular septal displacement can also cause cyanosis, but it does so through right ventricular outflow obstruction and right-to-left shunting, not through persistence of a common arterial trunk."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p1",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Embryonic arterial outflow tract",
+                "passage_ids": [
+                  "Surgery_Schwartz:003366"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Lips",
+                "passage_ids": [],
+                "question_quote": "his lips"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Failure of cardiac neural crest cell migration",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Failure of aorticopulmonary septation",
+                "passage_ids": [
+                  "Surgery_Schwartz:003366"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Mixing of oxygenated and deoxygenated blood in the common trunk",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "Surgery_Schwartz:003366"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s2",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Single vessel exiting the heart",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "a single vessel exiting from the heart"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Episodically blue",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "multiple episodes of his lips turning blue"
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r2",
+              "p2",
+              "r1",
+              "p1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Single vessel exiting the heart",
+            "question_quote": "a single vessel exiting from the heart"
+          },
+          {
+            "id": "s2",
+            "label": "Episodically blue",
+            "question_quote": "multiple episodes of his lips turning blue"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "A",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Failure of aorticopulmonary septation leaves the existing embryonic outflow tract undivided rather than creating a new arterial trunk, so a result relation misrepresents the mechanism.",
+            "source": "verifier",
+            "target_id": "r5",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a single vessel exiting from the heart",
+              "sentence": "The newborn has episodes of blue lips, and echocardiography shows a single vessel exiting the heart."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Surgery_Schwartz:003366"
+              ],
+              "question_quote": null,
+              "sentence": "A single common arterial outlet indicates persistent truncus arteriosus, in which the embryonic outflow tract fails to divide into the aorta and pulmonary artery."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Failure of cardiac neural crest cell migration impairs formation of the aorticopulmonary septum, leaving the common trunk undivided."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Surgery_Schwartz:003366"
+              ],
+              "question_quote": null,
+              "sentence": "The role of the neural crest is supported by experiments in which neural crest ablation produced persistent truncus arteriosus."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step1:000186",
+                "Surgery_Schwartz:003366"
+              ],
+              "question_quote": null,
+              "sentence": "Infundibular septal displacement can also cause cyanosis, but it does so through right ventricular outflow obstruction and right-to-left shunting, not through persistence of a common arterial trunk."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p1",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Embryonic arterial outflow tract",
+                "passage_ids": [
+                  "Surgery_Schwartz:003366"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Lips",
+                "passage_ids": [],
+                "question_quote": "his lips"
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Persistent common arterial trunk",
+                "passage_ids": [
+                  "Surgery_Schwartz:003366"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Systemic arterial blood",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Failure of cardiac neural crest cell migration",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Failure of aorticopulmonary septation",
+                "passage_ids": [
+                  "Surgery_Schwartz:003366"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Mixing of oxygenated and deoxygenated blood in the common trunk",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Systemic arterial desaturation",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p5",
+                "label": "Increase in deoxygenated hemoglobin in the labial microcirculation",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "Surgery_Schwartz:003366"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "Surgery_Schwartz:003366"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "o3",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "p5",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "s2",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Single vessel exiting the heart",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "a single vessel exiting from the heart"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Episodically blue",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "multiple episodes of his lips turning blue"
+              },
+              {
+                "grounding": "none",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Reduced oxygen saturation",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r2",
+              "p2",
+              "r1",
+              "p1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Single vessel exiting the heart",
+            "question_quote": "a single vessel exiting from the heart"
+          },
+          {
+            "id": "s2",
+            "label": "Episodically blue",
+            "question_quote": "multiple episodes of his lips turning blue"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "A",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The instrument link names the embryonic outflow tract generally, but it is the persistent undivided common trunk that enables the postnatal blood mixing described by p3.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a single vessel exiting from the heart",
+              "sentence": "The newborn has episodes of blue lips, and echocardiography shows a single vessel exiting the heart."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Surgery_Schwartz:003366"
+              ],
+              "question_quote": null,
+              "sentence": "A single common arterial outlet indicates persistent truncus arteriosus, in which the embryonic outflow tract fails to divide into the aorta and pulmonary artery."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Failure of cardiac neural crest cell migration impairs formation of the aorticopulmonary septum, leaving the common trunk undivided."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Surgery_Schwartz:003366"
+              ],
+              "question_quote": null,
+              "sentence": "The role of the neural crest is supported by experiments in which neural crest ablation produced persistent truncus arteriosus."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step1:000186",
+                "Surgery_Schwartz:003366"
+              ],
+              "question_quote": null,
+              "sentence": "Infundibular septal displacement can also cause cyanosis, but it does so through right ventricular outflow obstruction and right-to-left shunting, not through persistence of a common arterial trunk."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p1",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Embryonic arterial outflow tract",
+                "passage_ids": [
+                  "Surgery_Schwartz:003366"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Lips",
+                "passage_ids": [],
+                "question_quote": "his lips"
+              },
+              {
+                "grounding": "none",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Systemic arterial blood",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Failure of cardiac neural crest cell migration",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Failure of aorticopulmonary septation",
+                "passage_ids": [
+                  "Surgery_Schwartz:003366"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Mixing of oxygenated and deoxygenated blood in the common trunk",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Systemic arterial desaturation",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p5",
+                "label": "Increase in deoxygenated hemoglobin in the labial microcirculation",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "Surgery_Schwartz:003366"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p3",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "p4",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "p5",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "s2",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Single vessel exiting the heart",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "a single vessel exiting from the heart"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Episodically blue",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "multiple episodes of his lips turning blue"
+              },
+              {
+                "grounding": "none",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Reduced oxygen saturation",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r2",
+              "p2",
+              "r1",
+              "p1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Single vessel exiting the heart",
+            "question_quote": "a single vessel exiting from the heart"
+          },
+          {
+            "id": "s2",
+            "label": "Episodically blue",
+            "question_quote": "multiple episodes of his lips turning blue"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 2,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 7,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a single vessel exiting from the heart",
+        "sentence": "The newborn has episodes of blue lips, and echocardiography shows a single vessel exiting the heart."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Surgery_Schwartz:003366"
+        ],
+        "question_quote": null,
+        "sentence": "A single common arterial outlet indicates persistent truncus arteriosus, in which the embryonic outflow tract fails to divide into the aorta and pulmonary artery."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Failure of cardiac neural crest cell migration impairs formation of the aorticopulmonary septum, leaving the common trunk undivided."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Surgery_Schwartz:003366"
+        ],
+        "question_quote": null,
+        "sentence": "The role of the neural crest is supported by experiments in which neural crest ablation produced persistent truncus arteriosus."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step1:000186",
+          "Surgery_Schwartz:003366"
+        ],
+        "question_quote": null,
+        "sentence": "Infundibular septal displacement can also cause cyanosis, but it does so through right ventricular outflow obstruction and right-to-left shunting, not through persistence of a common arterial trunk."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p1",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Embryonic arterial outflow tract",
+          "passage_ids": [
+            "Surgery_Schwartz:003366"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Lips",
+          "passage_ids": [],
+          "question_quote": "his lips"
+        },
+        {
+          "grounding": "passages",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Persistent common arterial trunk",
+          "passage_ids": [
+            "Surgery_Schwartz:003366"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Systemic arterial blood",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Failure of cardiac neural crest cell migration",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Failure of aorticopulmonary septation",
+          "passage_ids": [
+            "Surgery_Schwartz:003366"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p3",
+          "label": "Mixing of oxygenated and deoxygenated blood in the common trunk",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p4",
+          "label": "Systemic arterial desaturation",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p5",
+          "label": "Increase in deoxygenated hemoglobin in the labial microcirculation",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "Surgery_Schwartz:003366"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o3",
+          "target_id": "p3",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "p4",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "Surgery_Schwartz:003366"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "o3",
+          "type": "result"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "p5",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r8",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p5",
+          "target_id": "s2",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Single vessel exiting the heart",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "a single vessel exiting from the heart"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Episodically blue",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "multiple episodes of his lips turning blue"
+        },
+        {
+          "grounding": "none",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Reduced oxygen saturation",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r2",
+        "p2",
+        "r1",
+        "p1"
+      ]
+    }
+  },
+  "question_id": "mq_9e5fbddfdd120d796a024785444169684b9669414c113c3c0c30e5de490520cb",
+  "run_id": "20261220T140134Z_C3_test_ext_b3fc9c12",
+  "validity": "valid"
+}

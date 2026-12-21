@@ -1,0 +1,722 @@
+{
+  "answer": "C",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 0,
+    "last_round": 1,
+    "repair_rounds_used": 1,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "C",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "Pediatrics_Nelson:002010",
+            "InternalMed_Harrison:012514",
+            "First_Aid_Step2:000010",
+            "First_Aid_Step2:000011",
+            "InternalMed_Harrison:012607"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The input_state relation implies that 2:1 atrioventricular block takes the atrial impulses out of their approximately 300/min generation state, but the block changes which impulses reach the ventricles, not how often the atria generate them.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "pulse rate is 152/min and is regular",
+              "sentence": "The ECG suggests atrial flutter, and the pulse is regular at 152 beats per minute."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012514"
+              ],
+              "question_quote": null,
+              "sentence": "Typical atrial flutter often has 2:1 atrioventricular block: only every other atrial impulse conducts to the ventricles, so an atrial rate near 300 produces a regular ventricular rate near 150."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012514",
+                "InternalMed_Harrison:012607"
+              ],
+              "question_quote": null,
+              "sentence": "Flutter produces organized sawtooth waves, although some may be partly hidden on the ECG."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step2:000010"
+              ],
+              "question_quote": null,
+              "sentence": "No discernible P waves with an irregular ventricular response instead favors atrial fibrillation."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p2",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Atrial impulses",
+                "passage_ids": [
+                  "InternalMed_Harrison:012514"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Pulse",
+                "passage_ids": [],
+                "question_quote": "pulse rate"
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Atrial flutter waves",
+                "passage_ids": [
+                  "InternalMed_Harrison:012514"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Atrial flutter (atrial macroreentry)",
+                "passage_ids": [
+                  "InternalMed_Harrison:012514"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "2:1 atrioventricular block",
+                "passage_ids": [
+                  "InternalMed_Harrison:012514",
+                  "InternalMed_Harrison:012607"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:012514"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:012514"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o3",
+                "type": "result"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "InternalMed_Harrison:012514"
+                ],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p2",
+                "type": "input_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "InternalMed_Harrison:012514"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:012514"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Generated at approximately 300 per minute",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "InternalMed_Harrison:012514"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Regular at 152 per minute",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "pulse rate is 152/min and is regular"
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Only alternate impulses conducted to the ventricles",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "InternalMed_Harrison:012514"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r5",
+              "p2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s2",
+            "label": "Regular at 152 per minute",
+            "question_quote": "pulse rate is 152/min and is regular"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "C",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The invocation relation treats atrial macroreentry as directly triggering a separate 2:1 AV block process, whereas 2:1 describes how the AV node often conducts the rapid atrial impulse train.",
+            "source": "verifier",
+            "target_id": "r3",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "pulse rate is 152/min and is regular",
+              "sentence": "The ECG suggests atrial flutter, and the pulse is regular at 152 beats per minute."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012514"
+              ],
+              "question_quote": null,
+              "sentence": "Typical atrial flutter often has 2:1 atrioventricular block: only every other atrial impulse conducts to the ventricles, so an atrial rate near 300 produces a regular ventricular rate near 150."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012514",
+                "InternalMed_Harrison:012607"
+              ],
+              "question_quote": null,
+              "sentence": "Flutter produces organized sawtooth waves, although some may be partly hidden on the ECG."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step2:000010"
+              ],
+              "question_quote": null,
+              "sentence": "No discernible P waves with an irregular ventricular response instead favors atrial fibrillation."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p2",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Atrial impulses",
+                "passage_ids": [
+                  "InternalMed_Harrison:012514"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Pulse",
+                "passage_ids": [],
+                "question_quote": "pulse rate"
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Atrial flutter waves",
+                "passage_ids": [
+                  "InternalMed_Harrison:012514"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Atrial flutter (atrial macroreentry)",
+                "passage_ids": [
+                  "InternalMed_Harrison:012514"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "2:1 atrioventricular block",
+                "passage_ids": [
+                  "InternalMed_Harrison:012514",
+                  "InternalMed_Harrison:012607"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:012514"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:012514"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o3",
+                "type": "result"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "InternalMed_Harrison:012514"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "InternalMed_Harrison:012514"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:012514"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Generated at approximately 300 per minute",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "InternalMed_Harrison:012514"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Regular at 152 per minute",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "pulse rate is 152/min and is regular"
+              },
+              {
+                "grounding": "passages",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Only alternate impulses conducted to the ventricles",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "InternalMed_Harrison:012514"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r5",
+              "p2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s2",
+            "label": "Regular at 152 per minute",
+            "question_quote": "pulse rate is 152/min and is regular"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 5,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "pulse rate is 152/min and is regular",
+        "sentence": "The ECG suggests atrial flutter, and the pulse is regular at 152 beats per minute."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012514"
+        ],
+        "question_quote": null,
+        "sentence": "Typical atrial flutter often has 2:1 atrioventricular block: only every other atrial impulse conducts to the ventricles, so an atrial rate near 300 produces a regular ventricular rate near 150."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012514",
+          "InternalMed_Harrison:012607"
+        ],
+        "question_quote": null,
+        "sentence": "Flutter produces organized sawtooth waves, although some may be partly hidden on the ECG."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step2:000010"
+        ],
+        "question_quote": null,
+        "sentence": "No discernible P waves with an irregular ventricular response instead favors atrial fibrillation."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p2",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Atrial impulses",
+          "passage_ids": [
+            "InternalMed_Harrison:012514"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Pulse",
+          "passage_ids": [],
+          "question_quote": "pulse rate"
+        },
+        {
+          "grounding": "passages",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Atrial flutter waves",
+          "passage_ids": [
+            "InternalMed_Harrison:012514"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Atrial flutter (atrial macroreentry)",
+          "passage_ids": [
+            "InternalMed_Harrison:012514"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "2:1 atrioventricular block",
+          "passage_ids": [
+            "InternalMed_Harrison:012514",
+            "InternalMed_Harrison:012607"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:012514"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:012514"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "o3",
+          "type": "result"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:012514"
+          ],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p2",
+          "type": "input_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "InternalMed_Harrison:012514"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "InternalMed_Harrison:012514"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Generated at approximately 300 per minute",
+          "owner_object_id": "o1",
+          "passage_ids": [
+            "InternalMed_Harrison:012514"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Regular at 152 per minute",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "pulse rate is 152/min and is regular"
+        },
+        {
+          "grounding": "passages",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Only alternate impulses conducted to the ventricles",
+          "owner_object_id": "o1",
+          "passage_ids": [
+            "InternalMed_Harrison:012514"
+          ],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s2",
+        "r5",
+        "p2"
+      ]
+    }
+  },
+  "question_id": "mq_7cadc503088c65de976f02dc95136c2f54adcb35e80d508f78da7111dac7941f",
+  "run_id": "20261220T140134Z_C3_test_ext_b3fc9c12",
+  "validity": "valid"
+}

@@ -1,0 +1,792 @@
+{
+  "answer": "C",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 1,
+    "last_round": 1,
+    "repair_rounds_used": 1,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "C",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "First_Aid_Step1:000177",
+            "InternalMed_Harrison:012873",
+            "InternalMed_Harrison:012959",
+            "InternalMed_Harrison:012110",
+            "Pediatrics_Nelson:002024",
+            "InternalMed_Harrison:002032",
+            "InternalMed_Harrison:002041"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "InternalMed_Harrison:002032 describes the murmur of aortic stenosis but does not describe the obstruction of systolic ejection asserted by this process; the existing First_Aid_Step1:000177 citation supports that mechanism.",
+            "source": "verifier",
+            "target_id": "p1",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a harsh crescendo-decrescendo systolic murmur heard over the right sternal boarder, with radiation to his carotids",
+              "sentence": "This 77-year-old man has worsening exertional dyspnea and a harsh crescendo–decrescendo systolic murmur at the right sternal border that radiates to the carotids."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step1:000177",
+                "InternalMed_Harrison:002032"
+              ],
+              "question_quote": null,
+              "sentence": "This murmur pattern and exertional dyspnea are characteristic of aortic stenosis, which in older adults is most often due to age-related valve calcification."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step1:000177"
+              ],
+              "question_quote": null,
+              "sentence": "Aortic stenosis can delay aortic valve closure so that A2 follows P2, producing a paradoxically split S2 that is heard on expiration and narrows or disappears on inspiration."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step1:000177",
+                "InternalMed_Harrison:012110"
+              ],
+              "question_quote": null,
+              "sentence": "In contrast, fixed splitting is characteristic of an atrial septal defect, and the associated systolic flow murmur is usually loudest at the mid-left sternal border."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s2",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Aortic valve",
+                "passage_ids": [
+                  "First_Aid_Step1:000177"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": true,
+                "label": "Harsh crescendo–decrescendo systolic murmur at the right sternal border radiating to the carotids",
+                "passage_ids": [],
+                "question_quote": "a harsh crescendo-decrescendo systolic murmur heard over the right sternal boarder, with radiation to his carotids"
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Second heart sound (S2)",
+                "passage_ids": [
+                  "First_Aid_Step1:000177"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": true,
+                "label": "Exertional dyspnea limiting stair climbing",
+                "passage_ids": [],
+                "question_quote": "unable to climb more than one flight of stairs without having to stop to catch his breath"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Obstruction of systolic ejection through the stenotic aortic valve",
+                "passage_ids": [
+                  "First_Aid_Step1:000177",
+                  "InternalMed_Harrison:002032"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Delayed aortic valve closure after pulmonic valve closure",
+                "passage_ids": [
+                  "First_Aid_Step1:000177"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Age-related aortic valve calcification",
+                "passage_ids": [
+                  "First_Aid_Step1:000177"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "First_Aid_Step1:000177"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "First_Aid_Step1:000177"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "InternalMed_Harrison:002032"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o2",
+                "type": "result"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "First_Aid_Step1:000177"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "First_Aid_Step1:000177"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "First_Aid_Step1:000177"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o4",
+                "type": "result"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Stenotic",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "First_Aid_Step1:000177"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Paradoxically split",
+                "owner_object_id": "o3",
+                "passage_ids": [
+                  "First_Aid_Step1:000177"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "o2",
+              "r3",
+              "p1",
+              "r4",
+              "p2",
+              "r5",
+              "s2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o2",
+            "label": "Harsh crescendo–decrescendo systolic murmur at the right sternal border radiating to the carotids",
+            "question_quote": "a harsh crescendo-decrescendo systolic murmur heard over the right sternal boarder, with radiation to his carotids"
+          },
+          {
+            "id": "o4",
+            "label": "Exertional dyspnea limiting stair climbing",
+            "question_quote": "unable to climb more than one flight of stairs without having to stop to catch his breath"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": true,
+        "answer": "C",
+        "findings": [],
+        "n_findings": 0,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a harsh crescendo-decrescendo systolic murmur heard over the right sternal boarder, with radiation to his carotids",
+              "sentence": "This 77-year-old man has worsening exertional dyspnea and a harsh crescendo–decrescendo systolic murmur at the right sternal border that radiates to the carotids."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step1:000177",
+                "InternalMed_Harrison:002032"
+              ],
+              "question_quote": null,
+              "sentence": "This murmur pattern and exertional dyspnea are characteristic of aortic stenosis, which in older adults is most often due to age-related valve calcification."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step1:000177"
+              ],
+              "question_quote": null,
+              "sentence": "Aortic stenosis can delay aortic valve closure so that A2 follows P2, producing a paradoxically split S2 that is heard on expiration and narrows or disappears on inspiration."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "First_Aid_Step1:000177",
+                "InternalMed_Harrison:012110"
+              ],
+              "question_quote": null,
+              "sentence": "In contrast, fixed splitting is characteristic of an atrial septal defect, and the associated systolic flow murmur is usually loudest at the mid-left sternal border."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "s2",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Aortic valve",
+                "passage_ids": [
+                  "First_Aid_Step1:000177"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": true,
+                "label": "Harsh crescendo–decrescendo systolic murmur at the right sternal border radiating to the carotids",
+                "passage_ids": [],
+                "question_quote": "a harsh crescendo-decrescendo systolic murmur heard over the right sternal boarder, with radiation to his carotids"
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Second heart sound (S2)",
+                "passage_ids": [
+                  "First_Aid_Step1:000177"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": true,
+                "label": "Exertional dyspnea limiting stair climbing",
+                "passage_ids": [],
+                "question_quote": "unable to climb more than one flight of stairs without having to stop to catch his breath"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Obstruction of systolic ejection through the stenotic aortic valve",
+                "passage_ids": [
+                  "First_Aid_Step1:000177"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Delayed aortic valve closure after pulmonic valve closure",
+                "passage_ids": [
+                  "First_Aid_Step1:000177"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Age-related aortic valve calcification",
+                "passage_ids": [
+                  "First_Aid_Step1:000177"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "First_Aid_Step1:000177"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "First_Aid_Step1:000177"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "InternalMed_Harrison:002032"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o2",
+                "type": "result"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "First_Aid_Step1:000177"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "First_Aid_Step1:000177"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r6",
+                "passage_ids": [
+                  "First_Aid_Step1:000177"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o4",
+                "type": "result"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Stenotic",
+                "owner_object_id": "o1",
+                "passage_ids": [
+                  "First_Aid_Step1:000177"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "s2",
+                "is_question_finding": false,
+                "label": "Paradoxically split",
+                "owner_object_id": "o3",
+                "passage_ids": [
+                  "First_Aid_Step1:000177"
+                ],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "o2",
+              "r3",
+              "p1",
+              "r4",
+              "p2",
+              "r5",
+              "s2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o2",
+            "label": "Harsh crescendo–decrescendo systolic murmur at the right sternal border radiating to the carotids",
+            "question_quote": "a harsh crescendo-decrescendo systolic murmur heard over the right sternal boarder, with radiation to his carotids"
+          },
+          {
+            "id": "o4",
+            "label": "Exertional dyspnea limiting stair climbing",
+            "question_quote": "unable to climb more than one flight of stairs without having to stop to catch his breath"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "accepted"
+  },
+  "invalid_reason": null,
+  "n_calls": 5,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a harsh crescendo-decrescendo systolic murmur heard over the right sternal boarder, with radiation to his carotids",
+        "sentence": "This 77-year-old man has worsening exertional dyspnea and a harsh crescendo–decrescendo systolic murmur at the right sternal border that radiates to the carotids."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step1:000177",
+          "InternalMed_Harrison:002032"
+        ],
+        "question_quote": null,
+        "sentence": "This murmur pattern and exertional dyspnea are characteristic of aortic stenosis, which in older adults is most often due to age-related valve calcification."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step1:000177"
+        ],
+        "question_quote": null,
+        "sentence": "Aortic stenosis can delay aortic valve closure so that A2 follows P2, producing a paradoxically split S2 that is heard on expiration and narrows or disappears on inspiration."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "First_Aid_Step1:000177",
+          "InternalMed_Harrison:012110"
+        ],
+        "question_quote": null,
+        "sentence": "In contrast, fixed splitting is characteristic of an atrial septal defect, and the associated systolic flow murmur is usually loudest at the mid-left sternal border."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "s2",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Aortic valve",
+          "passage_ids": [
+            "First_Aid_Step1:000177"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": true,
+          "label": "Harsh crescendo–decrescendo systolic murmur at the right sternal border radiating to the carotids",
+          "passage_ids": [],
+          "question_quote": "a harsh crescendo-decrescendo systolic murmur heard over the right sternal boarder, with radiation to his carotids"
+        },
+        {
+          "grounding": "passages",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Second heart sound (S2)",
+          "passage_ids": [
+            "First_Aid_Step1:000177"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": true,
+          "label": "Exertional dyspnea limiting stair climbing",
+          "passage_ids": [],
+          "question_quote": "unable to climb more than one flight of stairs without having to stop to catch his breath"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Obstruction of systolic ejection through the stenotic aortic valve",
+          "passage_ids": [
+            "First_Aid_Step1:000177"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Delayed aortic valve closure after pulmonic valve closure",
+          "passage_ids": [
+            "First_Aid_Step1:000177"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Age-related aortic valve calcification",
+          "passage_ids": [
+            "First_Aid_Step1:000177"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "First_Aid_Step1:000177"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "First_Aid_Step1:000177"
+          ],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:002032"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "o2",
+          "type": "result"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "First_Aid_Step1:000177"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "First_Aid_Step1:000177"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r6",
+          "passage_ids": [
+            "First_Aid_Step1:000177"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "o4",
+          "type": "result"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Stenotic",
+          "owner_object_id": "o1",
+          "passage_ids": [
+            "First_Aid_Step1:000177"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "Paradoxically split",
+          "owner_object_id": "o3",
+          "passage_ids": [
+            "First_Aid_Step1:000177"
+          ],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "o2",
+        "r3",
+        "p1",
+        "r4",
+        "p2",
+        "r5",
+        "s2"
+      ]
+    }
+  },
+  "question_id": "mq_de3988769e928f3e81c41601097427e6a6f7bbf2cb503b3c879c479d8151fe78",
+  "run_id": "20261220T140134Z_C3_test_ext_b3fc9c12",
+  "validity": "valid"
+}

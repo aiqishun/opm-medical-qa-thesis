@@ -1,0 +1,59 @@
+{
+  "agent": "reasoning_repair",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 117,
+  "condition": "C3",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 15.488,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c3_reasoning_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c3_reasoning/system.md",
+      "sha256": "7937167caeb6e787786c1135854176b8eef81fa0b5aa675dea9dc67a4490d874"
+    },
+    "user": {
+      "path": "prompts/c3_reasoning/user_repair.md",
+      "sha256": "a8c5ee22aef4d8c3002d2743bd6a4696191f0d1a776b5104e93a46a238359d8a"
+    }
+  },
+  "question_id": "mq_60a599c40c2301b1aa101eff8945b290c3a82d3f1a7d222c5763e13c2407d081",
+  "raw_text": "{\n  \"answer\": \"C\",\n  \"explanation\": [\n    {\n      \"sentence\": \"After defibrillation restored sinus rhythm, the ECG showed a short PR interval, a wide QRS complex, a delta wave, and T-wave inversion.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"a shortened PR interval, a wide QRS complex, a delta wave, and an inverted T wave\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"An accessory atrioventricular pathway that conducts from atrium to ventricle bypasses the normal AV nodal delay, causing ventricular preexcitation and a short PR interval.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:012500\", \"Pediatrics_Nelson:001995\"]\n    },\n    {\n      \"sentence\": \"Early activation of part of the ventricle produces the slurred onset of the QRS complex (the delta wave) and widens the QRS, yielding the characteristic Wolff–Parkinson–White pattern.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"A wandering atrial pacemaker instead produces changing P-wave shapes with a normal QRS, while AV block typically prolongs the PR interval or prevents some atrial impulses from reaching the ventricles.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Pediatrics_Nelson:002005\", \"Pediatrics_Nelson:002010\"]\n    },\n    {\n      \"sentence\": \"The post-shock ECG identifies the conduction abnormality but does not establish the exact rhythm at collapse.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Accessory pathway from atria to ventricles\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012500\"]\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Ventricular myocardium\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012371\"]\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"PR interval\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Physiology_Levy:001059\"]\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"QRS complex\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Physiology_Levy:001059\"]\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Anterograde conduction bypassing the AV node and preexciting the ventricles\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012500\", \"Pediatrics_Nelson:001995\"]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Preexcited\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012500\"]\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"Shortened\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"shortened PR interval\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s3\",\n        \"label\": \"Wide with a delta wave\",\n        \"owner_object_id\": \"o4\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"a wide QRS complex, a delta wave\",\n        \"passage_ids\": []\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o1\",\n        \"target_id\": \"p1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012500\"]\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:012500\"]\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pediatrics_Nelson:001995\"]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s3\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"answer_element_id\": \"o1\",\n    \"support_path\": [\"s3\", \"r4\", \"p1\", \"r1\", \"o1\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "7937167caeb6e787786c1135854176b8eef81fa0b5aa675dea9dc67a4490d874",
+    "user": "6b1b136a705bceb587f28c0c19269bdf7707a2c4e3ef9f48fd9e7ab91038051e"
+  },
+  "response_id": "resp_03a1e786d65acb75016b27e6a17efc87d080ec0d1bd47e0aed",
+  "round": 1,
+  "run_id": "20261220T140134Z_C3_test_ext_b3fc9c12",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 15.488,
+  "usage": {
+    "cached_input_tokens": 3480,
+    "input_tokens": 9169,
+    "output_tokens": 1325,
+    "reasoning_tokens": 24
+  }
+}

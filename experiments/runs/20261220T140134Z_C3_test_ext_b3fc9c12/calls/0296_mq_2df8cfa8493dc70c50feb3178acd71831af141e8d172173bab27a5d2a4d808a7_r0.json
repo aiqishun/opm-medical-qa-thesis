@@ -1,0 +1,59 @@
+{
+  "agent": "reasoning",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 296,
+  "condition": "C3",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 24.22,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c3_reasoning_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c3_reasoning/system.md",
+      "sha256": "7937167caeb6e787786c1135854176b8eef81fa0b5aa675dea9dc67a4490d874"
+    },
+    "user": {
+      "path": "prompts/c3_reasoning/user.md",
+      "sha256": "e4ab67a9ea7fcdce5d7264c08023691a878ae984e4330850aca75723ddfa696f"
+    }
+  },
+  "question_id": "mq_2df8cfa8493dc70c50feb3178acd71831af141e8d172173bab27a5d2a4d808a7",
+  "raw_text": "{\n  \"answer\": \"A\",\n  \"explanation\": [\n    {\n      \"sentence\": \"The patient presents one hour after sudden chest pain, shortness of breath, and sweating began.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"1 hour after the sudden onset of shortness of breath, severe chest pain, and sweating\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"ST-segment elevations in leads II, III, and aVF indicate an inferior STEMI.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"First_Aid_Step2:000027\"]\n    },\n    {\n      \"sentence\": \"The nearest hospital with a cardiac catheterization unit is more than two hours away.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"The next hospital with a cardiac catheterization unit is more than 2 hours away.\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"The goal is to initiate PCI within 120 minutes of first medical contact.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:013365\"]\n    },\n    {\n      \"sentence\": \"Because timely PCI is unavailable, the reperfusion drug in this case is a fibrinolytic.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"Tissue plasminogen activators convert plasminogen to plasmin, which cleaves fibrin and dissolves the existing clot.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"Pathoma_Husain:000054\", \"Gynecology_Novak:004148\"]\n    },\n    {\n      \"sentence\": \"Prevention of thromboxane formation is aspirin's antiplatelet action, not the mechanism of fibrinolytic reperfusion.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:013365\", \"Pathoma_Husain:000054\"]\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"Coronary artery\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Inferior ECG leads II, III, and avF\",\n        \"is_question_finding\": false,\n        \"grounding\": \"question\",\n        \"question_quote\": \"leads II, III, and avF\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Administered reperfusion medication\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"Reperfusion pharmacotherapy is initiated.\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o4\",\n        \"label\": \"Plasminogen\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathoma_Husain:000054\"]\n      },\n      {\n        \"id\": \"o5\",\n        \"label\": \"Plasmin\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathoma_Husain:000054\"]\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Acute coronary thrombotic occlusion\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Inferior myocardial ischemic injury\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000027\", \"InternalMed_Harrison:012170\"]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Conversion of plasminogen to plasmin\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathoma_Husain:000054\"]\n      },\n      {\n        \"id\": \"p4\",\n        \"label\": \"Fibrin cleavage and clot dissolution\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Gynecology_Novak:004148\"]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Occluded by thrombus\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s2\",\n        \"label\": \"ST-segment elevation\",\n        \"owner_object_id\": \"o2\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"ST-segment elevations in leads II, III, and avF\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"s3\",\n        \"label\": \"Reopened with restored flow\",\n        \"owner_object_id\": \"o1\",\n        \"is_question_finding\": false,\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s2\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"First_Aid_Step2:000027\", \"InternalMed_Harrison:012170\"]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o3\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"consumption\",\n        \"source_id\": \"o4\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathoma_Husain:000054\"]\n      },\n      {\n        \"id\": \"r6\",\n        \"type\": \"result\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"o5\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Pathoma_Husain:000054\"]\n      },\n      {\n        \"id\": \"r7\",\n        \"type\": \"instrument\",\n        \"source_id\": \"o5\",\n        \"target_id\": \"p4\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"Gynecology_Novak:004148\"]\n      },\n      {\n        \"id\": \"r8\",\n        \"type\": \"input_state\",\n        \"source_id\": \"s1\",\n        \"target_id\": \"p4\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r9\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p4\",\n        \"target_id\": \"s3\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"answer_element_id\": \"p3\",\n    \"support_path\": [\"o3\", \"r4\", \"p3\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "7937167caeb6e787786c1135854176b8eef81fa0b5aa675dea9dc67a4490d874",
+    "user": "f51bb822678c7f4c0cf4ead23ae8209abc7e673bd99e18ae8558df77d37f2807"
+  },
+  "response_id": "resp_0c7561fe4a51df40016b27f075e47487d096358d0680d998a7",
+  "round": 0,
+  "run_id": "20261220T140134Z_C3_test_ext_b3fc9c12",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 24.22,
+  "usage": {
+    "cached_input_tokens": 3480,
+    "input_tokens": 7112,
+    "output_tokens": 2116,
+    "reasoning_tokens": 232
+  }
+}

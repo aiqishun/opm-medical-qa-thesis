@@ -1,0 +1,211 @@
+{
+  "answer": "C",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "Current medications include salmeterol, amlodipine, lisinopril, and vardenafil.",
+        "sentence": "The patient takes vardenafil."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "Five minutes later, his pulse is 137/min and his blood pressure is 78/40 mm Hg.",
+        "sentence": "Five minutes after sublingual nitroglycerin, his blood pressure was 78/40 mm Hg and his pulse was 137/min."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Nitroglycerin increases nitric oxide signaling, which activates soluble guanylyl cyclase and increases cyclic GMP production."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Vardenafil inhibits phosphodiesterase type 5, slowing cyclic GMP breakdown and amplifying nitroglycerin-induced vasodilation."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The resulting elevation in cyclic GMP explains the abrupt hypotension."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "s1",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Vardenafil",
+          "passage_ids": [],
+          "question_quote": "Current medications include salmeterol, amlodipine, lisinopril, and vardenafil."
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": true,
+          "label": "Sublingual nitroglycerin",
+          "passage_ids": [],
+          "question_quote": "Sublingual nitroglycerin is administered."
+        },
+        {
+          "grounding": "none",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Cyclic GMP level in vascular smooth muscle",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Blood pressure",
+          "passage_ids": [],
+          "question_quote": "blood pressure"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Cyclic GMP accumulation from NO-stimulated synthesis and PDE5 inhibition",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Vascular smooth muscle relaxation and vasodilation",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o2",
+          "target_id": "p1",
+          "type": "consumption"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "none",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Elevated",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Low at 78/40 mm Hg five minutes after nitroglycerin",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "Five minutes later, his pulse is 137/min and his blood pressure is 78/40 mm Hg."
+        }
+      ],
+      "support_path": [
+        "o1",
+        "r1",
+        "p1",
+        "r3",
+        "s1"
+      ]
+    }
+  },
+  "question_id": "mq_e39b939048c15c62af78fb7f4bc24fca8dc20011316b52c89475e2ad80648518",
+  "run_id": "20261220T140134Z_C2_test_ext_b3fc9c12",
+  "validity": "valid"
+}

@@ -1,0 +1,198 @@
+{
+  "answer": "A",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "The QR segment best correlates with what part of the action potential of the ventricular myocyte shown in Image B?",
+        "sentence": "The question asks which ventricular action-potential phase corresponds to the QR segment of the ECG."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The QR segment is part of the QRS complex, which reflects ventricular depolarization rather than repolarization."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Physiology_Levy:001007",
+          "InternalMed_Harrison:012368"
+        ],
+        "question_quote": null,
+        "sentence": "In ventricular myocytes, rapid sodium influx through fast voltage-gated sodium channels produces the phase 0 depolarizing upstroke."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Physiology_Levy:001130"
+        ],
+        "question_quote": null,
+        "sentence": "Transient potassium efflux instead produces the early partial repolarization of phase 1."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p1",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "QR segment on the ECG",
+          "passage_ids": [],
+          "question_quote": "The QR segment"
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Fast voltage-gated sodium channels",
+          "passage_ids": [
+            "Physiology_Levy:001130",
+            "First_Aid_Step1:000179"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Ventricular myocyte membrane potential",
+          "passage_ids": [
+            "Physiology_Levy:001130"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Phase 0: rapid ventricular myocyte depolarization driven by sodium influx",
+          "passage_ids": [
+            "Physiology_Levy:001007",
+            "InternalMed_Harrison:012368"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Propagation of depolarization across the ventricular myocardium during the QR segment",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "Physiology_Levy:001007"
+          ],
+          "question_quote": null,
+          "source_id": "o2",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "Physiology_Levy:001130"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "o1",
+          "type": "result"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Rapidly depolarized",
+          "owner_object_id": "o3",
+          "passage_ids": [
+            "Physiology_Levy:001130"
+          ],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "o1",
+        "r4",
+        "p2",
+        "r3",
+        "p1"
+      ]
+    }
+  },
+  "question_id": "mq_2b064c634076ac0274ce0ddb50c79818fe65b9bf4e1c2ebe6f31496a6d44f267",
+  "run_id": "20261220T140134Z_C2_test_ext_b3fc9c12",
+  "validity": "valid"
+}

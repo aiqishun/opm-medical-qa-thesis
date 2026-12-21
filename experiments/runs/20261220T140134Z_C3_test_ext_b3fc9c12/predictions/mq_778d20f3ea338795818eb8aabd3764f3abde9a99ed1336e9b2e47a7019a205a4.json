@@ -1,0 +1,814 @@
+{
+  "answer": "A",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 1,
+    "last_round": 1,
+    "repair_rounds_used": 1,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "A",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "Anatomy_Gray:000390",
+            "Anatomy_Gray:000278",
+            "First_Aid_Step2:000047"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The motor vehicle collision is an event that triggers rapid-deceleration shear and tearing, not an unchanged object that serves as an instrument.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "First_Aid_Step2:000047"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The link from hemorrhage to low arterial blood pressure is uncited even though the passage identifies hypovolemia from blood loss as a mechanism of hypotension.",
+            "source": "verifier",
+            "target_id": "r5",
+            "target_known": true
+          }
+        ],
+        "n_findings": 2,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a hand-sized hematoma on the anterior chest wall",
+              "sentence": "The patient was a restrained passenger in a motor vehicle collision and has an anterior chest-wall hematoma."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "His pulse is 140/min and blood pressure is 85/60 mm Hg.",
+              "sentence": "He is confused and hypotensive, and his ECG shows sinus tachycardia."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Rapid deceleration can tear the aortic isthmus, where the relatively mobile arch meets the more fixed descending thoracic aorta."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Bleeding from an isthmus tear can explain the shock, while sinus tachycardia without reported ischemic changes is less suggestive of left main coronary injury."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o2",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Motor vehicle collision",
+                "passage_ids": [],
+                "question_quote": "motor vehicle collision"
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Aortic isthmus",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Arterial blood pressure",
+                "passage_ids": [],
+                "question_quote": "blood pressure"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Cardiac rhythm",
+                "passage_ids": [],
+                "question_quote": "An ECG shows sinus tachycardia."
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Rapid-deceleration shear and tearing",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Hemorrhage causing circulatory shock",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Compensatory sympathetic activation",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o2",
+                "type": "effect"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "none",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Torn",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Low at 85/60 mm Hg",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "blood pressure is 85/60 mm Hg"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Sinus tachycardia",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "sinus tachycardia"
+              }
+            ],
+            "support_path": [
+              "o1",
+              "r1",
+              "p1",
+              "r3",
+              "o2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Motor vehicle collision",
+            "question_quote": "motor vehicle collision"
+          },
+          {
+            "id": "s2",
+            "label": "Low at 85/60 mm Hg",
+            "question_quote": "blood pressure is 85/60 mm Hg"
+          },
+          {
+            "id": "s3",
+            "label": "Sinus tachycardia",
+            "question_quote": "sinus tachycardia"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": true,
+        "answer": "A",
+        "findings": [],
+        "n_findings": 0,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a hand-sized hematoma on the anterior chest wall",
+              "sentence": "The patient was a restrained passenger in a motor vehicle collision and has an anterior chest-wall hematoma."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "His pulse is 140/min and blood pressure is 85/60 mm Hg.",
+              "sentence": "He is confused and hypotensive, and his ECG shows sinus tachycardia."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Rapid deceleration can tear the aortic isthmus, where the relatively mobile arch meets the more fixed descending thoracic aorta."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Bleeding from an isthmus tear can explain the shock, while sinus tachycardia without reported ischemic changes is less suggestive of left main coronary injury."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o2",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Anterior chest wall",
+                "passage_ids": [],
+                "question_quote": "anterior chest wall"
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Aortic isthmus",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Arterial blood pressure",
+                "passage_ids": [],
+                "question_quote": "blood pressure"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Cardiac rhythm",
+                "passage_ids": [],
+                "question_quote": "An ECG shows sinus tachycardia."
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Rapid-deceleration shear and tearing",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Hemorrhage causing circulatory shock",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Compensatory sympathetic activation",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "p4",
+                "label": "Motor vehicle collision involving a restrained passenger",
+                "passage_ids": [],
+                "question_quote": "motor vehicle collision in which he was a restrained passenger"
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "p1",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "o2",
+                "type": "effect"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "First_Aid_Step2:000047"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s4",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "none",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Torn",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Low at 85/60 mm Hg",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "blood pressure is 85/60 mm Hg"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Sinus tachycardia",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "sinus tachycardia"
+              },
+              {
+                "grounding": "question",
+                "id": "s4",
+                "is_question_finding": true,
+                "label": "Hand-sized hematoma",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "a hand-sized hematoma on the anterior chest wall"
+              }
+            ],
+            "support_path": [
+              "s4",
+              "r8",
+              "p4",
+              "r1",
+              "p1",
+              "r3",
+              "o2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s2",
+            "label": "Low at 85/60 mm Hg",
+            "question_quote": "blood pressure is 85/60 mm Hg"
+          },
+          {
+            "id": "s3",
+            "label": "Sinus tachycardia",
+            "question_quote": "sinus tachycardia"
+          },
+          {
+            "id": "s4",
+            "label": "Hand-sized hematoma",
+            "question_quote": "a hand-sized hematoma on the anterior chest wall"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "accepted"
+  },
+  "invalid_reason": null,
+  "n_calls": 5,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a hand-sized hematoma on the anterior chest wall",
+        "sentence": "The patient was a restrained passenger in a motor vehicle collision and has an anterior chest-wall hematoma."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "His pulse is 140/min and blood pressure is 85/60 mm Hg.",
+        "sentence": "He is confused and hypotensive, and his ECG shows sinus tachycardia."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Rapid deceleration can tear the aortic isthmus, where the relatively mobile arch meets the more fixed descending thoracic aorta."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Bleeding from an isthmus tear can explain the shock, while sinus tachycardia without reported ischemic changes is less suggestive of left main coronary injury."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o2",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Anterior chest wall",
+          "passage_ids": [],
+          "question_quote": "anterior chest wall"
+        },
+        {
+          "grounding": "none",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Aortic isthmus",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Arterial blood pressure",
+          "passage_ids": [],
+          "question_quote": "blood pressure"
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Cardiac rhythm",
+          "passage_ids": [],
+          "question_quote": "An ECG shows sinus tachycardia."
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Rapid-deceleration shear and tearing",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Hemorrhage causing circulatory shock",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p3",
+          "label": "Compensatory sympathetic activation",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "p4",
+          "label": "Motor vehicle collision involving a restrained passenger",
+          "passage_ids": [],
+          "question_quote": "motor vehicle collision in which he was a restrained passenger"
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "p1",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "o2",
+          "type": "effect"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "First_Aid_Step2:000047"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r8",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "s4",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "none",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Torn",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Low at 85/60 mm Hg",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "blood pressure is 85/60 mm Hg"
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Sinus tachycardia",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "sinus tachycardia"
+        },
+        {
+          "grounding": "question",
+          "id": "s4",
+          "is_question_finding": true,
+          "label": "Hand-sized hematoma",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "a hand-sized hematoma on the anterior chest wall"
+        }
+      ],
+      "support_path": [
+        "s4",
+        "r8",
+        "p4",
+        "r1",
+        "p1",
+        "r3",
+        "o2"
+      ]
+    }
+  },
+  "question_id": "mq_778d20f3ea338795818eb8aabd3764f3abde9a99ed1336e9b2e47a7019a205a4",
+  "run_id": "20261220T140134Z_C3_test_ext_b3fc9c12",
+  "validity": "valid"
+}

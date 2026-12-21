@@ -1,0 +1,1159 @@
+{
+  "answer": "A",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 1,
+    "last_round": 2,
+    "repair_rounds_used": 2,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "A",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "InternalMed_Harrison:013243",
+            "InternalMed_Harrison:012164",
+            "InternalMed_Harrison:012451",
+            "InternalMed_Harrison:012242",
+            "InternalMed_Harrison:013310"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage describes preferentially increased flow in nondiseased vessels but does not explicitly describe preferential vasodilation.",
+            "source": "verifier",
+            "target_id": "p1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage supports adenosine increasing flow in nondiseased vessels, not the specific link to preferential vasodilation as currently labeled.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage identifies increased flow in nondiseased vessels as the trigger for coronary steal, whereas this relation names preferential vasodilation as the trigger.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage discusses pharmacologic stress to detect myocardial ischemia but does not state that coronary steal specifically produces subendocardial ischemia.",
+            "source": "verifier",
+            "target_id": "r4",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path reaches the selected mechanism, runs forward to the observed ST depression, and then retraces the same links back to the mechanism instead of using the ECG finding as the starting evidence for option A.",
+            "source": "verifier",
+            "target_id": "p2",
+            "target_known": true
+          }
+        ],
+        "n_findings": 5,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "new ST depression of > 1 mm in leads V2, V3, and V4",
+              "sentence": "Adenosine stress testing reproduces the patient's chest pain and produces new ST depression greater than 1 mm in V2–V4."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:013243"
+              ],
+              "question_quote": null,
+              "sentence": "Adenosine preferentially increases flow in nondiseased coronary vessels, creating a coronary steal effect."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The vascular bed downstream of a significant stenosis has limited vasodilator reserve, so flow is preferentially directed toward healthier territories, leaving the stenotic territory underperfused."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012164"
+              ],
+              "question_quote": null,
+              "sentence": "Subendocardial ischemia can manifest as ST-segment depression."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Thus, the key mechanism is diversion of flow away from the stenotic territory, not the rise in myocardial oxygen demand typical of exercise stress."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p2",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Adenosine used for stress testing",
+                "passage_ids": [],
+                "question_quote": "adenosine stress testing"
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Myocardium supplied by a stenotic coronary artery",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Stress ECG ST segments in V2–V4",
+                "passage_ids": [],
+                "question_quote": "ST depression of > 1 mm in leads V2, V3, and V4"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": true,
+                "label": "Chest pain",
+                "passage_ids": [],
+                "question_quote": "retrosternal chest pain"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Preferential vasodilation of nondiseased coronary beds",
+                "passage_ids": [
+                  "InternalMed_Harrison:013243"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Coronary steal: diversion of blood flow away from stenotic territories",
+                "passage_ids": [
+                  "InternalMed_Harrison:013243"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Subendocardial ischemia",
+                "passage_ids": [
+                  "InternalMed_Harrison:012164"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:013243"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:013243"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r4",
+                "passage_ids": [
+                  "InternalMed_Harrison:013243"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:012164"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "none",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Inadequately perfused during stress",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "New ST depression greater than 1 mm during stress",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "new ST depression of > 1 mm in leads V2, V3, and V4"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Reproduced during adenosine stress",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "symptoms are reproduced during adenosine stress testing"
+              }
+            ],
+            "support_path": [
+              "o1",
+              "r1",
+              "p1",
+              "r2",
+              "p2",
+              "r4",
+              "p3",
+              "r5",
+              "s2",
+              "r5",
+              "p3",
+              "r4",
+              "p2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Adenosine used for stress testing",
+            "question_quote": "adenosine stress testing"
+          },
+          {
+            "id": "o4",
+            "label": "Chest pain",
+            "question_quote": "retrosternal chest pain"
+          },
+          {
+            "id": "s2",
+            "label": "New ST depression greater than 1 mm during stress",
+            "question_quote": "new ST depression of > 1 mm in leads V2, V3, and V4"
+          },
+          {
+            "id": "s3",
+            "label": "Reproduced during adenosine stress",
+            "question_quote": "symptoms are reproduced during adenosine stress testing"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "A",
+        "findings": [
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The designated support path infers coronary steal from ST depression and subendocardial ischemia alone, but those findings do not distinguish flow diversion from increased oxygen demand without the adenosine-specific mechanism already represented in the graph.",
+            "source": "verifier",
+            "target_id": "p2",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "new ST depression of > 1 mm in leads V2, V3, and V4",
+              "sentence": "Adenosine stress testing reproduces the patient's chest pain and produces new ST depression greater than 1 mm in V2–V4."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:013243"
+              ],
+              "question_quote": null,
+              "sentence": "Adenosine preferentially increases flow in nondiseased coronary vessels, creating a coronary steal effect."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The vascular bed downstream of a significant stenosis has limited vasodilator reserve, so flow is preferentially directed toward healthier territories, leaving the stenotic territory underperfused."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012164"
+              ],
+              "question_quote": null,
+              "sentence": "Subendocardial ischemia can manifest as ST-segment depression."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Thus, the key mechanism is diversion of flow away from the stenotic territory, not the rise in myocardial oxygen demand typical of exercise stress."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p2",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Adenosine used for stress testing",
+                "passage_ids": [],
+                "question_quote": "adenosine stress testing"
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Myocardium supplied by a stenotic coronary artery",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Stress ECG ST segments in V2–V4",
+                "passage_ids": [],
+                "question_quote": "ST depression of > 1 mm in leads V2, V3, and V4"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": true,
+                "label": "Chest pain",
+                "passage_ids": [],
+                "question_quote": "retrosternal chest pain"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Preferential increase in flow through nondiseased coronary vessels",
+                "passage_ids": [
+                  "InternalMed_Harrison:013243"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Coronary steal: diversion of blood flow away from stenotic territories",
+                "passage_ids": [
+                  "InternalMed_Harrison:013243"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Subendocardial ischemia",
+                "passage_ids": [
+                  "InternalMed_Harrison:012164"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:013243"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:013243"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:012164"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "none",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Inadequately perfused during stress",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "New ST depression greater than 1 mm during stress",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "new ST depression of > 1 mm in leads V2, V3, and V4"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Reproduced during adenosine stress",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "symptoms are reproduced during adenosine stress testing"
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r5",
+              "p3",
+              "r4",
+              "p2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Adenosine used for stress testing",
+            "question_quote": "adenosine stress testing"
+          },
+          {
+            "id": "o4",
+            "label": "Chest pain",
+            "question_quote": "retrosternal chest pain"
+          },
+          {
+            "id": "s2",
+            "label": "New ST depression greater than 1 mm during stress",
+            "question_quote": "new ST depression of > 1 mm in leads V2, V3, and V4"
+          },
+          {
+            "id": "s3",
+            "label": "Reproduced during adenosine stress",
+            "question_quote": "symptoms are reproduced during adenosine stress testing"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "A",
+        "findings": [
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path detours through adenosine via r7 rather than following r4 backward from subendocardial ischemia to coronary steal, so it omits the causal link that explains the observed ST depression.",
+            "source": "verifier",
+            "target_id": "p2",
+            "target_known": true
+          }
+        ],
+        "n_findings": 1,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "new ST depression of > 1 mm in leads V2, V3, and V4",
+              "sentence": "Adenosine stress testing reproduces the patient's chest pain and produces new ST depression greater than 1 mm in V2–V4."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:013243"
+              ],
+              "question_quote": null,
+              "sentence": "Adenosine preferentially increases flow in nondiseased coronary vessels, creating a coronary steal effect."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The vascular bed downstream of a significant stenosis has limited vasodilator reserve, so flow is preferentially directed toward healthier territories, leaving the stenotic territory underperfused."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012164"
+              ],
+              "question_quote": null,
+              "sentence": "Subendocardial ischemia can manifest as ST-segment depression."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Thus, the key mechanism is diversion of flow away from the stenotic territory, not the rise in myocardial oxygen demand typical of exercise stress."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p2",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": true,
+                "label": "Adenosine used for stress testing",
+                "passage_ids": [],
+                "question_quote": "adenosine stress testing"
+              },
+              {
+                "grounding": "none",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Myocardium supplied by a stenotic coronary artery",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Stress ECG ST segments in V2–V4",
+                "passage_ids": [],
+                "question_quote": "ST depression of > 1 mm in leads V2, V3, and V4"
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": true,
+                "label": "Chest pain",
+                "passage_ids": [],
+                "question_quote": "retrosternal chest pain"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Preferential increase in flow through nondiseased coronary vessels",
+                "passage_ids": [
+                  "InternalMed_Harrison:013243"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Coronary steal: diversion of blood flow away from stenotic territories",
+                "passage_ids": [
+                  "InternalMed_Harrison:013243"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p3",
+                "label": "Subendocardial ischemia",
+                "passage_ids": [
+                  "InternalMed_Harrison:012164"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:013243"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:013243"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r5",
+                "passage_ids": [
+                  "InternalMed_Harrison:012164"
+                ],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p3",
+                "type": "instrument"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "none",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Inadequately perfused during stress",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "New ST depression greater than 1 mm during stress",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "new ST depression of > 1 mm in leads V2, V3, and V4"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Reproduced during adenosine stress",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "symptoms are reproduced during adenosine stress testing"
+              }
+            ],
+            "support_path": [
+              "s2",
+              "r5",
+              "p3",
+              "r7",
+              "o1",
+              "r1",
+              "p1",
+              "r2",
+              "p2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o1",
+            "label": "Adenosine used for stress testing",
+            "question_quote": "adenosine stress testing"
+          },
+          {
+            "id": "o4",
+            "label": "Chest pain",
+            "question_quote": "retrosternal chest pain"
+          },
+          {
+            "id": "s2",
+            "label": "New ST depression greater than 1 mm during stress",
+            "question_quote": "new ST depression of > 1 mm in leads V2, V3, and V4"
+          },
+          {
+            "id": "s3",
+            "label": "Reproduced during adenosine stress",
+            "question_quote": "symptoms are reproduced during adenosine stress testing"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 2,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 7,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "new ST depression of > 1 mm in leads V2, V3, and V4",
+        "sentence": "Adenosine stress testing reproduces the patient's chest pain and produces new ST depression greater than 1 mm in V2–V4."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:013243"
+        ],
+        "question_quote": null,
+        "sentence": "Adenosine preferentially increases flow in nondiseased coronary vessels, creating a coronary steal effect."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The vascular bed downstream of a significant stenosis has limited vasodilator reserve, so flow is preferentially directed toward healthier territories, leaving the stenotic territory underperfused."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012164"
+        ],
+        "question_quote": null,
+        "sentence": "Subendocardial ischemia can manifest as ST-segment depression."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Thus, the key mechanism is diversion of flow away from the stenotic territory, not the rise in myocardial oxygen demand typical of exercise stress."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p2",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Adenosine used for stress testing",
+          "passage_ids": [],
+          "question_quote": "adenosine stress testing"
+        },
+        {
+          "grounding": "none",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Myocardium supplied by a stenotic coronary artery",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Stress ECG ST segments in V2–V4",
+          "passage_ids": [],
+          "question_quote": "ST depression of > 1 mm in leads V2, V3, and V4"
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": true,
+          "label": "Chest pain",
+          "passage_ids": [],
+          "question_quote": "retrosternal chest pain"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Preferential increase in flow through nondiseased coronary vessels",
+          "passage_ids": [
+            "InternalMed_Harrison:013243"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Coronary steal: diversion of blood flow away from stenotic territories",
+          "passage_ids": [
+            "InternalMed_Harrison:013243"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Subendocardial ischemia",
+          "passage_ids": [
+            "InternalMed_Harrison:012164"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:013243"
+          ],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:013243"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "InternalMed_Harrison:012164"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s3",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "none",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Inadequately perfused during stress",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "New ST depression greater than 1 mm during stress",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "new ST depression of > 1 mm in leads V2, V3, and V4"
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Reproduced during adenosine stress",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "symptoms are reproduced during adenosine stress testing"
+        }
+      ],
+      "support_path": [
+        "s2",
+        "r5",
+        "p3",
+        "r4",
+        "p2"
+      ]
+    }
+  },
+  "question_id": "mq_f0a34892e72d3aabeed4f2a143ecca645a60579c4f631decfd7960553a66b06a",
+  "run_id": "20261220T140134Z_C3_test_ext_b3fc9c12",
+  "validity": "valid"
+}

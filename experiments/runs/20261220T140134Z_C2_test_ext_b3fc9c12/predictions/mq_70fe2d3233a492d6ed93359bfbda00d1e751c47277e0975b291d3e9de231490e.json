@@ -1,0 +1,267 @@
+{
+  "answer": "A",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "right heart catheterization was performed, which confirmed the suspected diagnosis of pulmonary artery hypertension",
+        "sentence": "Right heart catheterization confirmed pulmonary arterial hypertension in this patient with systemic sclerosis, exertional dyspnea, and right ventricular hypertrophy."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:013811",
+          "Pharmacology_Katzung:001238"
+        ],
+        "question_quote": null,
+        "sentence": "Bosentan is a dual endothelin receptor antagonist that blocks endothelin-1 from binding to both ETA and ETB receptors."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:013811"
+        ],
+        "question_quote": null,
+        "sentence": "By blocking ETA-mediated pulmonary vasoconstriction, bosentan lowers pulmonary vascular resistance."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pharmacology_Katzung:001243"
+        ],
+        "question_quote": null,
+        "sentence": "PDE-5 inhibitors such as sildenafil and calcium channel blockers such as nifedipine are distinct drug classes."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p2",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": true,
+          "label": "Bosentan",
+          "passage_ids": [],
+          "question_quote": "bosentan"
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Pulmonary arterial circulation",
+          "passage_ids": [
+            "InternalMed_Harrison:013811"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Right ventricle",
+          "passage_ids": [],
+          "question_quote": "right ventricle"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Endothelin-1–mediated pulmonary vasoconstriction",
+          "passage_ids": [
+            "InternalMed_Harrison:013811"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Dual ETA and ETB receptor antagonism",
+          "passage_ids": [
+            "InternalMed_Harrison:013811",
+            "Pharmacology_Katzung:001238"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p3",
+          "label": "Reduction of pulmonary vascular resistance",
+          "passage_ids": [
+            "InternalMed_Harrison:013811"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p4",
+          "label": "Right ventricular remodeling under pressure overload",
+          "passage_ids": [
+            "Pediatrics_Nelson:002015"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:013811",
+            "Pharmacology_Katzung:001238"
+          ],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p2",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:013811"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "InternalMed_Harrison:013811"
+          ],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p3",
+          "type": "input_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "InternalMed_Harrison:013811"
+          ],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p4",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r7",
+          "passage_ids": [
+            "Pediatrics_Nelson:002015"
+          ],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "s3",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Catheterization-confirmed pulmonary arterial hypertension",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "right heart catheterization was performed, which confirmed the suspected diagnosis of pulmonary artery hypertension"
+        },
+        {
+          "grounding": "passages",
+          "id": "s2",
+          "is_question_finding": false,
+          "label": "Lower pulmonary vascular resistance after bosentan",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "InternalMed_Harrison:013811"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Hypertrophied",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "right ventricle hypertrophy"
+        }
+      ],
+      "support_path": [
+        "o1",
+        "r1",
+        "p2"
+      ]
+    }
+  },
+  "question_id": "mq_70fe2d3233a492d6ed93359bfbda00d1e751c47277e0975b291d3e9de231490e",
+  "run_id": "20261220T140134Z_C2_test_ext_b3fc9c12",
+  "validity": "valid"
+}

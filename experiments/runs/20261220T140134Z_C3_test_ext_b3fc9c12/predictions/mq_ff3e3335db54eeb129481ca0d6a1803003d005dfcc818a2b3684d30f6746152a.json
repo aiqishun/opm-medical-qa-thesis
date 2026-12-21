@@ -1,0 +1,367 @@
+{
+  "answer": "D",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 0,
+    "last_round": 0,
+    "repair_rounds_used": 0,
+    "rounds": [
+      {
+        "accept": true,
+        "answer": "D",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "InternalMed_Harrison:012206",
+            "Pediatrics_Nelson:002024",
+            "Pharmacology_Katzung:000673",
+            "InternalMed_Harrison:012143",
+            "First_Aid_Step2:000672"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [],
+        "n_findings": 0,
+        "output": {
+          "answer": "D",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "mild concentric left ventricular hypertrophy but is otherwise normal",
+              "sentence": "The key finding is mild concentric left ventricular hypertrophy on an otherwise normal echocardiogram."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012206"
+              ],
+              "question_quote": null,
+              "sentence": "Systemic hypertension increases left ventricular afterload, producing pressure overload and concentric wall thickening."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012206",
+                "First_Aid_Step2:000672"
+              ],
+              "question_quote": null,
+              "sentence": "Aortic regurgitation instead causes volume overload and left ventricular dilation, whereas pulmonary hypertension primarily overloads the right ventricle."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Mitral stenosis raises left atrial pressure rather than left ventricular afterload and does not explain isolated concentric left ventricular hypertrophy."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Systemic hypertension is therefore the most likely cause, although blood pressure measurements are needed to confirm it."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o1",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Systemic hypertension",
+                "passage_ids": [
+                  "InternalMed_Harrison:012206"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Left ventricle",
+                "passage_ids": [
+                  "InternalMed_Harrison:012206"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Left ventricular pressure loading from increased afterload",
+                "passage_ids": [
+                  "InternalMed_Harrison:012206"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Concentric left ventricular remodeling",
+                "passage_ids": [
+                  "InternalMed_Harrison:012206"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:012206"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:012206"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "InternalMed_Harrison:012206"
+                ],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s1",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Mild concentric hypertrophy on echocardiography",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "Trans-thoracic echocardiogram shows mild concentric left ventricular hypertrophy"
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r3",
+              "p2",
+              "r2",
+              "p1",
+              "r1",
+              "o1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Mild concentric hypertrophy on echocardiography",
+            "question_quote": "Trans-thoracic echocardiogram shows mild concentric left ventricular hypertrophy"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "accepted"
+  },
+  "invalid_reason": null,
+  "n_calls": 3,
+  "output": {
+    "answer": "D",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "mild concentric left ventricular hypertrophy but is otherwise normal",
+        "sentence": "The key finding is mild concentric left ventricular hypertrophy on an otherwise normal echocardiogram."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012206"
+        ],
+        "question_quote": null,
+        "sentence": "Systemic hypertension increases left ventricular afterload, producing pressure overload and concentric wall thickening."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012206",
+          "First_Aid_Step2:000672"
+        ],
+        "question_quote": null,
+        "sentence": "Aortic regurgitation instead causes volume overload and left ventricular dilation, whereas pulmonary hypertension primarily overloads the right ventricle."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Mitral stenosis raises left atrial pressure rather than left ventricular afterload and does not explain isolated concentric left ventricular hypertrophy."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Systemic hypertension is therefore the most likely cause, although blood pressure measurements are needed to confirm it."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o1",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Systemic hypertension",
+          "passage_ids": [
+            "InternalMed_Harrison:012206"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Left ventricle",
+          "passage_ids": [
+            "InternalMed_Harrison:012206"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Left ventricular pressure loading from increased afterload",
+          "passage_ids": [
+            "InternalMed_Harrison:012206"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Concentric left ventricular remodeling",
+          "passage_ids": [
+            "InternalMed_Harrison:012206"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:012206"
+          ],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:012206"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:012206"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s1",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Mild concentric hypertrophy on echocardiography",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "Trans-thoracic echocardiogram shows mild concentric left ventricular hypertrophy"
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r3",
+        "p2",
+        "r2",
+        "p1",
+        "r1",
+        "o1"
+      ]
+    }
+  },
+  "question_id": "mq_ff3e3335db54eeb129481ca0d6a1803003d005dfcc818a2b3684d30f6746152a",
+  "run_id": "20261220T140134Z_C3_test_ext_b3fc9c12",
+  "validity": "valid"
+}

@@ -1,0 +1,722 @@
+{
+  "answer": "C",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 1,
+    "last_round": 1,
+    "repair_rounds_used": 1,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "C",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "Pediatrics_Nelson:001995",
+            "Pediatrics_Nelson:002010",
+            "Physiology_Levy:001059",
+            "Physiology_Levy:001074",
+            "InternalMed_Harrison:012605",
+            "InternalMed_Harrison:012500",
+            "Pediatrics_Nelson:002005",
+            "First_Aid_Step1:000181",
+            "InternalMed_Harrison:012371"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "InternalMed_Harrison:012371 describes normal ventricular activation but does not support partial early activation through an accessory pathway.",
+            "source": "verifier",
+            "target_id": "s1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "Pediatrics_Nelson:001995 links AV nodal bypass to a shortened PR interval but does not identify the accessory atrioventricular pathway as the structure that enables the bypass.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          }
+        ],
+        "n_findings": 2,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a shortened PR interval, a wide QRS complex, a delta wave, and an inverted T wave",
+              "sentence": "After defibrillation restored sinus rhythm, the ECG showed a short PR interval, a wide QRS complex, a delta wave, and T-wave inversion."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012500",
+                "Pediatrics_Nelson:001995"
+              ],
+              "question_quote": null,
+              "sentence": "An accessory atrioventricular pathway that conducts from atrium to ventricle bypasses the normal AV nodal delay, causing ventricular preexcitation and a short PR interval."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Early activation of part of the ventricle produces the slurred onset of the QRS complex (the delta wave) and widens the QRS, yielding the characteristic Wolff–Parkinson–White pattern."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pediatrics_Nelson:002005",
+                "Pediatrics_Nelson:002010"
+              ],
+              "question_quote": null,
+              "sentence": "A wandering atrial pacemaker instead produces changing P-wave shapes with a normal QRS, while AV block typically prolongs the PR interval or prevents some atrial impulses from reaching the ventricles."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The post-shock ECG identifies the conduction abnormality but does not establish the exact rhythm at collapse."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o1",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Accessory pathway from atria to ventricles",
+                "passage_ids": [
+                  "InternalMed_Harrison:012500"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Ventricular myocardium",
+                "passage_ids": [
+                  "InternalMed_Harrison:012371"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "PR interval",
+                "passage_ids": [
+                  "Physiology_Levy:001059"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "QRS complex",
+                "passage_ids": [
+                  "Physiology_Levy:001059"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Anterograde conduction bypassing the AV node and preexciting the ventricles",
+                "passage_ids": [
+                  "InternalMed_Harrison:012500",
+                  "Pediatrics_Nelson:001995"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:012500",
+                  "Pediatrics_Nelson:001995"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:012500"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "Pediatrics_Nelson:001995"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Partially activated earlier than by the normal conduction route",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "InternalMed_Harrison:012500",
+                  "InternalMed_Harrison:012371"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Shortened",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "shortened PR interval"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Wide with a delta wave",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "a wide QRS complex, a delta wave"
+              }
+            ],
+            "support_path": [
+              "s3",
+              "r4",
+              "p1",
+              "r1",
+              "o1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s2",
+            "label": "Shortened",
+            "question_quote": "shortened PR interval"
+          },
+          {
+            "id": "s3",
+            "label": "Wide with a delta wave",
+            "question_quote": "a wide QRS complex, a delta wave"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": true,
+        "answer": "C",
+        "findings": [],
+        "n_findings": 0,
+        "output": {
+          "answer": "C",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "a shortened PR interval, a wide QRS complex, a delta wave, and an inverted T wave",
+              "sentence": "After defibrillation restored sinus rhythm, the ECG showed a short PR interval, a wide QRS complex, a delta wave, and T-wave inversion."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "InternalMed_Harrison:012500",
+                "Pediatrics_Nelson:001995"
+              ],
+              "question_quote": null,
+              "sentence": "An accessory atrioventricular pathway that conducts from atrium to ventricle bypasses the normal AV nodal delay, causing ventricular preexcitation and a short PR interval."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Early activation of part of the ventricle produces the slurred onset of the QRS complex (the delta wave) and widens the QRS, yielding the characteristic Wolff–Parkinson–White pattern."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Pediatrics_Nelson:002005",
+                "Pediatrics_Nelson:002010"
+              ],
+              "question_quote": null,
+              "sentence": "A wandering atrial pacemaker instead produces changing P-wave shapes with a normal QRS, while AV block typically prolongs the PR interval or prevents some atrial impulses from reaching the ventricles."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The post-shock ECG identifies the conduction abnormality but does not establish the exact rhythm at collapse."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "o1",
+            "objects": [
+              {
+                "grounding": "passages",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Accessory pathway from atria to ventricles",
+                "passage_ids": [
+                  "InternalMed_Harrison:012500"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Ventricular myocardium",
+                "passage_ids": [
+                  "InternalMed_Harrison:012371"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "PR interval",
+                "passage_ids": [
+                  "Physiology_Levy:001059"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "passages",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "QRS complex",
+                "passage_ids": [
+                  "Physiology_Levy:001059"
+                ],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Anterograde conduction bypassing the AV node and preexciting the ventricles",
+                "passage_ids": [
+                  "InternalMed_Harrison:012500",
+                  "Pediatrics_Nelson:001995"
+                ],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:012500"
+                ],
+                "question_quote": null,
+                "source_id": "o1",
+                "target_id": "p1",
+                "type": "instrument"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:012500"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r3",
+                "passage_ids": [
+                  "Pediatrics_Nelson:001995"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s3",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "passages",
+                "id": "s1",
+                "is_question_finding": false,
+                "label": "Preexcited",
+                "owner_object_id": "o2",
+                "passage_ids": [
+                  "InternalMed_Harrison:012500"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Shortened",
+                "owner_object_id": "o3",
+                "passage_ids": [],
+                "question_quote": "shortened PR interval"
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Wide with a delta wave",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": "a wide QRS complex, a delta wave"
+              }
+            ],
+            "support_path": [
+              "s3",
+              "r4",
+              "p1",
+              "r1",
+              "o1"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s2",
+            "label": "Shortened",
+            "question_quote": "shortened PR interval"
+          },
+          {
+            "id": "s3",
+            "label": "Wide with a delta wave",
+            "question_quote": "a wide QRS complex, a delta wave"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "accepted"
+  },
+  "invalid_reason": null,
+  "n_calls": 5,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a shortened PR interval, a wide QRS complex, a delta wave, and an inverted T wave",
+        "sentence": "After defibrillation restored sinus rhythm, the ECG showed a short PR interval, a wide QRS complex, a delta wave, and T-wave inversion."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012500",
+          "Pediatrics_Nelson:001995"
+        ],
+        "question_quote": null,
+        "sentence": "An accessory atrioventricular pathway that conducts from atrium to ventricle bypasses the normal AV nodal delay, causing ventricular preexcitation and a short PR interval."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Early activation of part of the ventricle produces the slurred onset of the QRS complex (the delta wave) and widens the QRS, yielding the characteristic Wolff–Parkinson–White pattern."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pediatrics_Nelson:002005",
+          "Pediatrics_Nelson:002010"
+        ],
+        "question_quote": null,
+        "sentence": "A wandering atrial pacemaker instead produces changing P-wave shapes with a normal QRS, while AV block typically prolongs the PR interval or prevents some atrial impulses from reaching the ventricles."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The post-shock ECG identifies the conduction abnormality but does not establish the exact rhythm at collapse."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o1",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Accessory pathway from atria to ventricles",
+          "passage_ids": [
+            "InternalMed_Harrison:012500"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Ventricular myocardium",
+          "passage_ids": [
+            "InternalMed_Harrison:012371"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "PR interval",
+          "passage_ids": [
+            "Physiology_Levy:001059"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "QRS complex",
+          "passage_ids": [
+            "Physiology_Levy:001059"
+          ],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Anterograde conduction bypassing the AV node and preexciting the ventricles",
+          "passage_ids": [
+            "InternalMed_Harrison:012500",
+            "Pediatrics_Nelson:001995"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:012500"
+          ],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:012500"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "Pediatrics_Nelson:001995"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s3",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "passages",
+          "id": "s1",
+          "is_question_finding": false,
+          "label": "Preexcited",
+          "owner_object_id": "o2",
+          "passage_ids": [
+            "InternalMed_Harrison:012500"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Shortened",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "shortened PR interval"
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Wide with a delta wave",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "a wide QRS complex, a delta wave"
+        }
+      ],
+      "support_path": [
+        "s3",
+        "r4",
+        "p1",
+        "r1",
+        "o1"
+      ]
+    }
+  },
+  "question_id": "mq_60a599c40c2301b1aa101eff8945b290c3a82d3f1a7d222c5763e13c2407d081",
+  "run_id": "20261220T140134Z_C3_test_ext_b3fc9c12",
+  "validity": "valid"
+}

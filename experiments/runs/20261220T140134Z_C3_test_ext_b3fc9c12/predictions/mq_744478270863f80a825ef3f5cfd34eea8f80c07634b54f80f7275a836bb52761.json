@@ -1,0 +1,738 @@
+{
+  "answer": "B",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 0,
+    "last_round": 1,
+    "repair_rounds_used": 1,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "B",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "InternalMed_Harrison:012286",
+            "Physiology_Levy:002122",
+            "Pathology_Robbins:000651",
+            "Pathoma_Husain:000012",
+            "InternalMed_Harrison:013044"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:013044"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The deposition process is ungrounded even though Harrison describes amyloid self-assembly and links natriuretic peptide to age-related amyloid accumulation; the stem supplies the atrial location.",
+            "source": "verifier",
+            "target_id": "p1",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:013044"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The precursor relation is ungrounded even though Harrison supports the general mechanism of natriuretic peptide becoming incorporated into amyloid deposits.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          },
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "InternalMed_Harrison:013044"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The output-state relation is ungrounded even though Harrison describes how self-assembled amyloid deposits in tissue; the stem identifies the affected tissue as the atria.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          }
+        ],
+        "n_findings": 3,
+        "output": {
+          "answer": "B",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "92-year-old woman with a history of arrhythmia was discovered to have amyloid deposition in her atria upon autopsy",
+              "sentence": "At autopsy, this 92-year-old woman had amyloid deposits in her atria."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "there was no amyloid found in any other organs",
+              "sentence": "No amyloid was found in any other organs."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The atrial localization favors isolated atrial amyloidosis due to atrial natriuretic peptide (ANP) rather than transthyretin amyloidosis."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Physiology_Levy:002122"
+              ],
+              "question_quote": null,
+              "sentence": "Atrial myocytes synthesize ANP, which lowers blood pressure and promotes renal salt and water excretion."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "ANP also relaxes vascular smooth muscle, producing vasodilation (B)."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p2",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Cardiac atria",
+                "passage_ids": [],
+                "question_quote": "her atria"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Other organs",
+                "passage_ids": [],
+                "question_quote": "any other organs"
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Atrial natriuretic peptide (ANP)",
+                "passage_ids": [
+                  "Physiology_Levy:002122"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Blood vessels",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "none",
+                "id": "p1",
+                "label": "Local aggregation and deposition of ANP as atrial amyloid",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Vasodilation via vascular smooth muscle relaxation",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p1",
+                "type": "consumption"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Containing amyloid deposits",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "amyloid deposition in her atria"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "No amyloid detected",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "there was no amyloid found in any other organs"
+              },
+              {
+                "grounding": "none",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Dilated",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r1",
+              "p1",
+              "r2",
+              "o3",
+              "r3",
+              "p2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Containing amyloid deposits",
+            "question_quote": "amyloid deposition in her atria"
+          },
+          {
+            "id": "s2",
+            "label": "No amyloid detected",
+            "question_quote": "there was no amyloid found in any other organs"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "B",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited Harrison passage links natriuretic peptide misfolding to age-related amyloidosis but does not state that the resulting deposits localize to the atria.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "Harrison refers to an unspecified natriuretic peptide and Levy describes normal ANP physiology, so neither passage establishes that ANP specifically is incorporated into the amyloid deposits.",
+            "source": "verifier",
+            "target_id": "r2",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path reaches vasodilation but treats atrial deposition alone as sufficient to identify ANP, leaving out the absence of deposits in other organs that supports the inference of isolated atrial amyloidosis.",
+            "source": "verifier",
+            "target_id": "p2",
+            "target_known": true
+          }
+        ],
+        "n_findings": 3,
+        "output": {
+          "answer": "B",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "92-year-old woman with a history of arrhythmia was discovered to have amyloid deposition in her atria upon autopsy",
+              "sentence": "At autopsy, this 92-year-old woman had amyloid deposits in her atria."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "there was no amyloid found in any other organs",
+              "sentence": "No amyloid was found in any other organs."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "The atrial localization favors isolated atrial amyloidosis due to atrial natriuretic peptide (ANP) rather than transthyretin amyloidosis."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Physiology_Levy:002122"
+              ],
+              "question_quote": null,
+              "sentence": "Atrial myocytes synthesize ANP, which lowers blood pressure and promotes renal salt and water excretion."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "ANP also relaxes vascular smooth muscle, producing vasodilation (B)."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p2",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Cardiac atria",
+                "passage_ids": [],
+                "question_quote": "her atria"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Other organs",
+                "passage_ids": [],
+                "question_quote": "any other organs"
+              },
+              {
+                "grounding": "passages",
+                "id": "o3",
+                "is_question_finding": false,
+                "label": "Atrial natriuretic peptide (ANP)",
+                "passage_ids": [
+                  "Physiology_Levy:002122"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "o4",
+                "is_question_finding": false,
+                "label": "Blood vessels",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "passages",
+                "id": "p1",
+                "label": "Natriuretic peptide self-assembly and amyloid deposition",
+                "passage_ids": [
+                  "InternalMed_Harrison:013044"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p2",
+                "label": "Vasodilation via vascular smooth muscle relaxation",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "InternalMed_Harrison:013044"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "passages",
+                "id": "r2",
+                "passage_ids": [
+                  "InternalMed_Harrison:013044",
+                  "Physiology_Levy:002122"
+                ],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p1",
+                "type": "consumption"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p2",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s3",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Containing amyloid deposits",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "amyloid deposition in her atria"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "No amyloid detected",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "there was no amyloid found in any other organs"
+              },
+              {
+                "grounding": "none",
+                "id": "s3",
+                "is_question_finding": false,
+                "label": "Dilated",
+                "owner_object_id": "o4",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s1",
+              "r1",
+              "p1",
+              "r2",
+              "o3",
+              "r3",
+              "p2"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Containing amyloid deposits",
+            "question_quote": "amyloid deposition in her atria"
+          },
+          {
+            "id": "s2",
+            "label": "No amyloid detected",
+            "question_quote": "there was no amyloid found in any other organs"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 5,
+  "output": {
+    "answer": "B",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "92-year-old woman with a history of arrhythmia was discovered to have amyloid deposition in her atria upon autopsy",
+        "sentence": "At autopsy, this 92-year-old woman had amyloid deposits in her atria."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "there was no amyloid found in any other organs",
+        "sentence": "No amyloid was found in any other organs."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "The atrial localization favors isolated atrial amyloidosis due to atrial natriuretic peptide (ANP) rather than transthyretin amyloidosis."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Physiology_Levy:002122"
+        ],
+        "question_quote": null,
+        "sentence": "Atrial myocytes synthesize ANP, which lowers blood pressure and promotes renal salt and water excretion."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "ANP also relaxes vascular smooth muscle, producing vasodilation (B)."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p2",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Cardiac atria",
+          "passage_ids": [],
+          "question_quote": "her atria"
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Other organs",
+          "passage_ids": [],
+          "question_quote": "any other organs"
+        },
+        {
+          "grounding": "passages",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Atrial natriuretic peptide (ANP)",
+          "passage_ids": [
+            "Physiology_Levy:002122"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Blood vessels",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "none",
+          "id": "p1",
+          "label": "Local aggregation and deposition of ANP as atrial amyloid",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p2",
+          "label": "Vasodilation via vascular smooth muscle relaxation",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o3",
+          "target_id": "p1",
+          "type": "consumption"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o3",
+          "target_id": "p2",
+          "type": "instrument"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s3",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Containing amyloid deposits",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "amyloid deposition in her atria"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "No amyloid detected",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "there was no amyloid found in any other organs"
+        },
+        {
+          "grounding": "none",
+          "id": "s3",
+          "is_question_finding": false,
+          "label": "Dilated",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r1",
+        "p1",
+        "r2",
+        "o3",
+        "r3",
+        "p2"
+      ]
+    }
+  },
+  "question_id": "mq_744478270863f80a825ef3f5cfd34eea8f80c07634b54f80f7275a836bb52761",
+  "run_id": "20261220T140134Z_C3_test_ext_b3fc9c12",
+  "validity": "valid"
+}

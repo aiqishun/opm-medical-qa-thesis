@@ -81,6 +81,26 @@ highest original ID, and each new quote must appear literally in the stem.
 `manual_edits.json` records the edits and their reasons. `manifest.json` records
 the SHA-256 hashes of the frozen data, audit log, source draft and question files.
 
+**v1.1 (evaluation extension, 2026-12-20).** `data/judge/key_findings/v1.1/`
+contains the 48 questions of v1, copied unchanged, and the 95 questions of
+`test_ext`. The draft of the 95 questions (`20261220T124503Z_draft_65371950`, 720
+findings) used the frozen extraction prompt, schema and model. Claude Code
+pre-filled suggested edits without any reference answer; the author reviewed all
+95 questions and decided. Result: 13 deletions and 27 additions, 734 findings.
+`mq_2b064c63` has no finding left and does not count towards coverage. The
+manifest records how the review was done (`review_note`) and the hashes of v1
+(`base`). v1 itself is not changed and remains the version pinned in
+`configs/judge.json`. For `test_ext`, `configs/judge_ext.json` pins v1.1 and the
+sha256 of the unchanged `configs/judge.json`; `scripts/run_judge.py` accepts only
+these two files for that split and requires `--max-cost-usd`. The statistics of
+each split come from `scripts/stats_test.py`, those of all 123 questions from
+`scripts/stats_combined.py`. Command of the freeze:
+
+```bash
+python scripts/freeze_key_findings.py data/judge/key_findings/20261220T124503Z_draft_65371950 \
+    <edits.json> data/judge/key_findings/v1.1 --base data/judge/key_findings/v1
+```
+
 ## Metrics (`scripts/score_judge.py`)
 
 These are reported per condition, separately for explanation sentences, graph

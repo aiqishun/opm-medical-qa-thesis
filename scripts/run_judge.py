@@ -38,7 +38,11 @@ Test split: allowed only with ``--i-confirm-judge-frozen``, a clean working
 tree, a frozen judge config (prompt and schema sha256 checked on load), the
 frozen key findings (sha256 checked), and judge code, prompts, schemas,
 configs and key findings identical to the most recent tag (JUDGE_FROZEN_PATHS).
-Runs on the test split never mix with pilot runs.
+Runs of different splits never mix.
+
+Extension split (``test_ext``): the same safeguards. The judge config must be
+the one pinned in ``configs/judge_ext.json``, which also pins the key findings
+(v1.1), and ``--max-cost-usd`` is required.
 """
 
 from __future__ import annotations
@@ -64,7 +68,9 @@ from judge.items import VIEWS, RunSpec, collect, sample_questions, shuffled_hash
 from llm.client import LLMClient, OpenAIResponsesClient  # noqa: E402
 
 OUT_DIR = ROOT / "experiments/judge"
+EXT_CONFIG = ROOT / "configs/judge_ext.json"
 JUDGE_FROZEN_PATHS = ["src", "prompts", "schemas", "configs", "scripts/run_judge.py", "data/judge/key_findings/v1"]
+EXT_FROZEN_PATHS = [*JUDGE_FROZEN_PATHS, "data/judge/key_findings/v1.1"]
 CHARS_PER_TOKEN = 4.0
 
 
@@ -173,33 +179,44 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], LLMClient] 
     parser.add_argument("--out-dir", type=Path, default=OUT_DIR)
     parser.add_argument("--allow-dirty", action="store_true")
     parser.add_argument("--i-confirm-judge-frozen", action="store_true",
-                        help="required for the test split: the judge is frozen and tagged")
+                        help="required for the held-out splits: the judge is frozen and tagged")
     args = parser.parse_args(argv)
 
     manifests = {spec.label: json.loads((spec.run_dir / "manifest.json").read_text()) for spec in args.runs}
     splits = {m["split"] for m in manifests.values()}
-    if len(splits) != 1 or not splits <= {"pilot", "test"}:
-        print(f"error: all judged runs must be from one split, pilot or test (got {sorted(splits)})", file=sys.stderr)
+    if len(splits) != 1 or not splits <= set(data.SPLIT_FILES):
+        print(f"error: all judged runs must be from one split, {', '.join(data.SPLIT_FILES)} (got {sorted(splits)})",
+              file=sys.stderr)
         return 2
     [split] = splits
     git = git_info(root)
     config = JudgeConfig.load(args.config)
-    frozen_tag = None
-    if split == "test":
+    frozen_tag, ext = None, None
+    if data.is_held_out(split):
         if not args.i_confirm_judge_frozen:
-            print("error: the test split requires --i-confirm-judge-frozen", file=sys.stderr)
+            print(f"error: the {split} split requires --i-confirm-judge-frozen", file=sys.stderr)
             return 2
         if git["dirty"] is not False or args.allow_dirty:
-            print("error: the test split may not be judged from a dirty working tree", file=sys.stderr)
+            print(f"error: the {split} split may not be judged from a dirty working tree", file=sys.stderr)
             return 2
         if not config.frozen:
             print("error: the judge config has no frozen block", file=sys.stderr)
             return 2
-        if args.key_findings is None or sha256_file(args.key_findings) != config.frozen["key_findings"]["sha256"]:
-            print("error: the test split requires the frozen key findings", file=sys.stderr)
+        pinned, frozen_paths = config.frozen["key_findings"], JUDGE_FROZEN_PATHS
+        if split in data.EXT_SPLITS:
+            ext = json.loads(EXT_CONFIG.read_text(encoding="utf-8"))
+            if sha256_file(args.config) != ext["base_config"]["sha256"]:
+                print(f"error: {args.config} is not the judge config pinned in {EXT_CONFIG.name}", file=sys.stderr)
+                return 2
+            if args.max_cost_usd is None:
+                print(f"error: the {split} split requires --max-cost-usd", file=sys.stderr)
+                return 2
+            pinned, frozen_paths = ext["key_findings"], EXT_FROZEN_PATHS
+        if args.key_findings is None or sha256_file(args.key_findings) != pinned["sha256"]:
+            print(f"error: the {split} split requires the frozen key findings ({pinned['path']})", file=sys.stderr)
             return 2
         frozen_tag = latest_tag(root)
-        changed = changed_since(root, frozen_tag, JUDGE_FROZEN_PATHS) if frozen_tag else ["(no tag)"]
+        changed = changed_since(root, frozen_tag, frozen_paths) if frozen_tag else ["(no tag)"]
         if changed:
             print(f"error: judge files differ from tag {frozen_tag}: {changed[:5]}", file=sys.stderr)
             return 2
@@ -258,7 +275,7 @@ def main(argv: list[str] | None = None, client_factory: Callable[[], LLMClient] 
         "key_findings": kf_meta, "estimate": est, "limit_tasks": args.limit_tasks, "git": git,
         "question_sample": ({"n": args.sample_questions, "seed": sample_seed, "question_ids": sampled}
                             if sampled else None),
-        "cost_cap_usd": cap, "workers": args.workers,
+        "cost_cap_usd": cap, "workers": args.workers, **({"extension_config": ext} if ext else {}),
         "blinding": "judge input contains only question, options, item content and cited passage text; "
                     "no condition label, run id, reasoning trace or reference answer",
     })

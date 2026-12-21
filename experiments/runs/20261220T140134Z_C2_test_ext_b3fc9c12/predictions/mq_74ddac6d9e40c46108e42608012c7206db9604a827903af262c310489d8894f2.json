@@ -1,0 +1,202 @@
+{
+  "answer": "C",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "C",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "a grade 3/6 harsh holosystolic murmur at the left lower sternal border and a soft mid-diastolic murmur over the cardiac apex",
+        "sentence": "This 4-week-old infant has a harsh holosystolic murmur at the left lower sternal border and a soft mid-diastolic murmur at the apex."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012113",
+          "InternalMed_Harrison:002031"
+        ],
+        "question_quote": null,
+        "sentence": "A ventricular septal defect explains the holosystolic murmur because the pressure gradient between the ventricles drives left-to-right flow throughout systole."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:002059"
+        ],
+        "question_quote": null,
+        "sentence": "The same shunt can increase diastolic flow across the mitral valve, producing the soft apical murmur."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Pediatrics_Nelson:002019"
+        ],
+        "question_quote": null,
+        "sentence": "A patent ductus arteriosus can also produce an apical flow murmur, but its characteristic murmur is continuous and left infraclavicular rather than holosystolic at the lower sternal border."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p1",
+      "objects": [
+        {
+          "grounding": "passages",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Ventricular septal defect",
+          "passage_ids": [
+            "InternalMed_Harrison:002031",
+            "InternalMed_Harrison:012113"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Precordial heart sounds",
+          "passage_ids": [],
+          "question_quote": "a grade 3/6 harsh holosystolic murmur at the left lower sternal border and a soft mid-diastolic murmur over the cardiac apex"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Left-to-right shunting through the ventricular septum",
+          "passage_ids": [
+            "InternalMed_Harrison:002031",
+            "InternalMed_Harrison:012113"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Increased diastolic flow across the mitral valve",
+          "passage_ids": [
+            "InternalMed_Harrison:002059"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "passages",
+          "id": "r1",
+          "passage_ids": [
+            "InternalMed_Harrison:002031"
+          ],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:012113",
+            "InternalMed_Harrison:002031"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:002059"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "InternalMed_Harrison:002059"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s2",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Harsh grade 3/6 holosystolic murmur at the left lower sternal border",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "grade 3/6 harsh holosystolic murmur at the left lower sternal border"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Soft mid-diastolic murmur at the apex",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "soft mid-diastolic murmur over the cardiac apex"
+        }
+      ],
+      "support_path": [
+        "s1",
+        "r2",
+        "p1"
+      ]
+    }
+  },
+  "question_id": "mq_74ddac6d9e40c46108e42608012c7206db9604a827903af262c310489d8894f2",
+  "run_id": "20261220T140134Z_C2_test_ext_b3fc9c12",
+  "validity": "valid"
+}

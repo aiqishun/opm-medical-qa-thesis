@@ -1,0 +1,1030 @@
+{
+  "answer": "A",
+  "condition": "C3",
+  "extra": {
+    "budget": 2,
+    "final_round": 0,
+    "last_round": 1,
+    "repair_rounds_used": 1,
+    "rounds": [
+      {
+        "accept": false,
+        "answer": "A",
+        "evidence": {
+          "copy_flags": [],
+          "recommended": [
+            "Neurology_Adams:002253",
+            "Pharmacology_Katzung:001642"
+          ],
+          "unknown_ids": [],
+          "valid": true
+        },
+        "findings": [
+          {
+            "action": "add_evidence",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [
+              "Neurology_Adams:002253"
+            ],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The standing-to-hypotension link lacks a citation for the general mechanism that assuming an upright posture can provoke hypotension in people susceptible to reflex syncope.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "The input-state link treats reassuring recovery as a state that discharge ends, although discharge changes the patient's disposition rather than her alertness or orientation.",
+            "source": "verifier",
+            "target_id": "r7",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path reaches option A but infers hypoperfusion from nonspecific arm twitching and moves from recovery to discharge without incorporating the standing trigger, prodrome, and reassuring evaluation that make the episode low risk.",
+            "source": "verifier",
+            "target_id": "p5",
+            "target_known": true
+          }
+        ],
+        "n_findings": 3,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "upon standing up, felt a warm and tingling sensation followed by an episode of syncope that lasted for about 5 seconds",
+              "sentence": "After standing in the bathroom, she felt warm and tingly and lost consciousness for about five seconds."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "When the patient awoke, she recalled falling and the events leading up to her fainting and was not confused.",
+              "sentence": "Witnesses saw her arms twitch while she was unconscious, but she awoke without confusion."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Neurology_Adams:002253"
+              ],
+              "question_quote": null,
+              "sentence": "Upright tilt can provoke hypotension and fainting in people susceptible to reflex syncope."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Brief jerks can accompany transient cerebral hypoperfusion, and the standing trigger, prodrome, and rapid recovery without confusion favor reflex syncope over an epileptic seizure."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "An ECG is notable for normal sinus rhythm with a normal axis and normal voltages.",
+              "sentence": "Her vital signs, neurologic examination, and ECG are unremarkable."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Discharge with reassurance is appropriate for this low-risk episode; routine EEG, echocardiography, and serum toxicology are not indicated."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p5",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Patient",
+                "passage_ids": [],
+                "question_quote": "A 23-year-old woman"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Upper extremities",
+                "passage_ids": [],
+                "question_quote": "her upper extremities"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "question",
+                "id": "p1",
+                "label": "Standing up",
+                "passage_ids": [],
+                "question_quote": "upon standing up"
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Reflex hypotension",
+                "passage_ids": [
+                  "Neurology_Adams:002253"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Transient cerebral hypoperfusion",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Restoration of cerebral perfusion",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p5",
+                "label": "Discharge with reassurance",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "none",
+                "id": "r1",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p4",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s2",
+                "target_id": "p5",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "s4",
+                "type": "output_state"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Unconscious for about five seconds",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "an episode of syncope that lasted for about 5 seconds"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Awake without confusion, before discharge",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "When the patient awoke, she recalled falling and the events leading up to her fainting and was not confused."
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Twitching during unconsciousness",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "While the patient was unconscious, bystanders observed twitching and contractile motions of her upper extremities."
+              },
+              {
+                "grounding": "none",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Discharged after reassurance",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "support_path": [
+              "s3",
+              "r4",
+              "p3",
+              "r3",
+              "s1",
+              "r5",
+              "p4",
+              "r6",
+              "s2",
+              "r7",
+              "p5"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "s1",
+            "label": "Unconscious for about five seconds",
+            "question_quote": "an episode of syncope that lasted for about 5 seconds"
+          },
+          {
+            "id": "s2",
+            "label": "Awake without confusion, before discharge",
+            "question_quote": "When the patient awoke, she recalled falling and the events leading up to her fainting and was not confused."
+          },
+          {
+            "id": "s3",
+            "label": "Twitching during unconsciousness",
+            "question_quote": "While the patient was unconscious, bystanders observed twitching and contractile motions of her upper extremities."
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 0,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      },
+      {
+        "accept": false,
+        "answer": "A",
+        "findings": [
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "evidence_support",
+            "problem": "The cited passage supports hypotension provoked by sustained head-up tilt, not the specific claim that actively standing up triggers reflex hypotension.",
+            "source": "verifier",
+            "target_id": "r1",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Restoring cerebral perfusion returns the patient to an alert state, already represented by s2, rather than creating a separate object representing alertness.",
+            "source": "verifier",
+            "target_id": "r10",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "Restored alertness is a clinical finding that supports the decision to discharge, not an instrument used to carry out discharge.",
+            "source": "verifier",
+            "target_id": "r11",
+            "target_known": true
+          },
+          {
+            "action": "revise_relation",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "relation_semantics",
+            "problem": "A normal ECG informs risk assessment and disposition rather than serving as an instrument for carrying out discharge.",
+            "source": "verifier",
+            "target_id": "r12",
+            "target_known": true
+          },
+          {
+            "action": "revise_answer_link",
+            "add_evidence_without_candidates": false,
+            "candidate_passage_ids": [],
+            "candidates_not_in_Eq": [],
+            "check": "answer_consistency",
+            "problem": "The support path reaches discharge through restored alertness alone without linking the brief prodromal episode, rapid recovery, and reassuring examination and ECG to the low-risk assessment that justifies discharge.",
+            "source": "verifier",
+            "target_id": "p5",
+            "target_known": true
+          }
+        ],
+        "n_findings": 5,
+        "output": {
+          "answer": "A",
+          "explanation": [
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "upon standing up, felt a warm and tingling sensation followed by an episode of syncope that lasted for about 5 seconds",
+              "sentence": "After standing in the bathroom, she felt warm and tingly and lost consciousness for about five seconds."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "When the patient awoke, she recalled falling and the events leading up to her fainting and was not confused.",
+              "sentence": "Witnesses saw her arms twitch while she was unconscious, but she awoke without confusion."
+            },
+            {
+              "grounding": "passages",
+              "passage_ids": [
+                "Neurology_Adams:002253"
+              ],
+              "question_quote": null,
+              "sentence": "Upright tilt can provoke hypotension and fainting in people susceptible to reflex syncope."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Brief jerks can accompany transient cerebral hypoperfusion, and the standing trigger, prodrome, and rapid recovery without confusion favor reflex syncope over an epileptic seizure."
+            },
+            {
+              "grounding": "question",
+              "passage_ids": [],
+              "question_quote": "An ECG is notable for normal sinus rhythm with a normal axis and normal voltages.",
+              "sentence": "Her vital signs, neurologic examination, and ECG are unremarkable."
+            },
+            {
+              "grounding": "none",
+              "passage_ids": [],
+              "question_quote": null,
+              "sentence": "Discharge with reassurance is appropriate for this low-risk episode; routine EEG, echocardiography, and serum toxicology are not indicated."
+            }
+          ],
+          "graph": {
+            "answer_element_id": "p5",
+            "objects": [
+              {
+                "grounding": "question",
+                "id": "o1",
+                "is_question_finding": false,
+                "label": "Patient",
+                "passage_ids": [],
+                "question_quote": "A 23-year-old woman"
+              },
+              {
+                "grounding": "question",
+                "id": "o2",
+                "is_question_finding": false,
+                "label": "Upper extremities",
+                "passage_ids": [],
+                "question_quote": "her upper extremities"
+              },
+              {
+                "grounding": "question",
+                "id": "o3",
+                "is_question_finding": true,
+                "label": "Restored baseline alertness",
+                "passage_ids": [],
+                "question_quote": "When the patient awoke, she recalled falling and the events leading up to her fainting and was not confused."
+              },
+              {
+                "grounding": "question",
+                "id": "o4",
+                "is_question_finding": true,
+                "label": "Normal ECG findings",
+                "passage_ids": [],
+                "question_quote": "normal sinus rhythm with a normal axis and normal voltages"
+              }
+            ],
+            "processes": [
+              {
+                "grounding": "question",
+                "id": "p1",
+                "label": "Standing up",
+                "passage_ids": [],
+                "question_quote": "upon standing up"
+              },
+              {
+                "grounding": "passages",
+                "id": "p2",
+                "label": "Reflex hypotension",
+                "passage_ids": [
+                  "Neurology_Adams:002253"
+                ],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p3",
+                "label": "Transient cerebral hypoperfusion",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p4",
+                "label": "Restoration of cerebral perfusion",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "none",
+                "id": "p5",
+                "label": "Discharge with reassurance",
+                "passage_ids": [],
+                "question_quote": null
+              }
+            ],
+            "relations": [
+              {
+                "grounding": "passages",
+                "id": "r1",
+                "passage_ids": [
+                  "Neurology_Adams:002253"
+                ],
+                "question_quote": null,
+                "source_id": "p1",
+                "target_id": "p2",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r2",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "p3",
+                "type": "invocation"
+              },
+              {
+                "grounding": "none",
+                "id": "r3",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s1",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r4",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p3",
+                "target_id": "s3",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r5",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s1",
+                "target_id": "p4",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r6",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "s2",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r7",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "s6",
+                "target_id": "p5",
+                "type": "input_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r8",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p5",
+                "target_id": "s4",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r9",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p2",
+                "target_id": "s5",
+                "type": "output_state"
+              },
+              {
+                "grounding": "none",
+                "id": "r10",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "p4",
+                "target_id": "o3",
+                "type": "result"
+              },
+              {
+                "grounding": "none",
+                "id": "r11",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o3",
+                "target_id": "p5",
+                "type": "instrument"
+              },
+              {
+                "grounding": "none",
+                "id": "r12",
+                "passage_ids": [],
+                "question_quote": null,
+                "source_id": "o4",
+                "target_id": "p5",
+                "type": "instrument"
+              }
+            ],
+            "states": [
+              {
+                "grounding": "question",
+                "id": "s1",
+                "is_question_finding": true,
+                "label": "Unconscious for about five seconds",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "an episode of syncope that lasted for about 5 seconds"
+              },
+              {
+                "grounding": "question",
+                "id": "s2",
+                "is_question_finding": true,
+                "label": "Awake without confusion",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "When the patient awoke, she recalled falling and the events leading up to her fainting and was not confused."
+              },
+              {
+                "grounding": "question",
+                "id": "s3",
+                "is_question_finding": true,
+                "label": "Twitching during unconsciousness",
+                "owner_object_id": "o2",
+                "passage_ids": [],
+                "question_quote": "While the patient was unconscious, bystanders observed twitching and contractile motions of her upper extremities."
+              },
+              {
+                "grounding": "none",
+                "id": "s4",
+                "is_question_finding": false,
+                "label": "Discharged after reassurance",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": null
+              },
+              {
+                "grounding": "question",
+                "id": "s5",
+                "is_question_finding": true,
+                "label": "Warm and tingling after standing",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "upon standing up, felt a warm and tingling sensation"
+              },
+              {
+                "grounding": "question",
+                "id": "s6",
+                "is_question_finding": true,
+                "label": "In the emergency department",
+                "owner_object_id": "o1",
+                "passage_ids": [],
+                "question_quote": "presents to the emergency department"
+              }
+            ],
+            "support_path": [
+              "s5",
+              "r9",
+              "p2",
+              "r2",
+              "p3",
+              "r3",
+              "s1",
+              "r5",
+              "p4",
+              "r10",
+              "o3",
+              "r11",
+              "p5"
+            ]
+          }
+        },
+        "provided_passage_issues": [],
+        "question_findings": [
+          {
+            "id": "o3",
+            "label": "Restored baseline alertness",
+            "question_quote": "When the patient awoke, she recalled falling and the events leading up to her fainting and was not confused."
+          },
+          {
+            "id": "o4",
+            "label": "Normal ECG findings",
+            "question_quote": "normal sinus rhythm with a normal axis and normal voltages"
+          },
+          {
+            "id": "s1",
+            "label": "Unconscious for about five seconds",
+            "question_quote": "an episode of syncope that lasted for about 5 seconds"
+          },
+          {
+            "id": "s2",
+            "label": "Awake without confusion",
+            "question_quote": "When the patient awoke, she recalled falling and the events leading up to her fainting and was not confused."
+          },
+          {
+            "id": "s3",
+            "label": "Twitching during unconsciousness",
+            "question_quote": "While the patient was unconscious, bystanders observed twitching and contractile motions of her upper extremities."
+          },
+          {
+            "id": "s5",
+            "label": "Warm and tingling after standing",
+            "question_quote": "upon standing up, felt a warm and tingling sensation"
+          },
+          {
+            "id": "s6",
+            "label": "In the emergency department",
+            "question_quote": "presents to the emergency department"
+          }
+        ],
+        "reasoning_valid": true,
+        "round": 1,
+        "validation": {
+          "all_passed": true,
+          "checks": {
+            "citation_validity": {
+              "issues": [],
+              "passed": true
+            },
+            "connectivity": {
+              "issues": [],
+              "passed": true
+            },
+            "endpoint_types": {
+              "issues": [],
+              "passed": true
+            },
+            "grounding_rules": {
+              "issues": [],
+              "passed": true
+            },
+            "question_quotes": {
+              "issues": [],
+              "passed": true
+            },
+            "schema": {
+              "issues": [],
+              "passed": true
+            },
+            "state_ownership": {
+              "issues": [],
+              "passed": true
+            },
+            "unique_ids": {
+              "issues": [],
+              "passed": true
+            }
+          },
+          "support_path_valid": true
+        },
+        "verifier_invalid_reason": null,
+        "verifier_valid": true
+      }
+    ],
+    "selection_rule": "fewest_findings_earliest_on_tie_verified_first",
+    "stop_reason": "no_progress"
+  },
+  "invalid_reason": null,
+  "n_calls": 5,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "upon standing up, felt a warm and tingling sensation followed by an episode of syncope that lasted for about 5 seconds",
+        "sentence": "After standing in the bathroom, she felt warm and tingly and lost consciousness for about five seconds."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "When the patient awoke, she recalled falling and the events leading up to her fainting and was not confused.",
+        "sentence": "Witnesses saw her arms twitch while she was unconscious, but she awoke without confusion."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "Neurology_Adams:002253"
+        ],
+        "question_quote": null,
+        "sentence": "Upright tilt can provoke hypotension and fainting in people susceptible to reflex syncope."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Brief jerks can accompany transient cerebral hypoperfusion, and the standing trigger, prodrome, and rapid recovery without confusion favor reflex syncope over an epileptic seizure."
+      },
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "An ECG is notable for normal sinus rhythm with a normal axis and normal voltages.",
+        "sentence": "Her vital signs, neurologic examination, and ECG are unremarkable."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "Discharge with reassurance is appropriate for this low-risk episode; routine EEG, echocardiography, and serum toxicology are not indicated."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "p5",
+      "objects": [
+        {
+          "grounding": "question",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Patient",
+          "passage_ids": [],
+          "question_quote": "A 23-year-old woman"
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Upper extremities",
+          "passage_ids": [],
+          "question_quote": "her upper extremities"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "question",
+          "id": "p1",
+          "label": "Standing up",
+          "passage_ids": [],
+          "question_quote": "upon standing up"
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Reflex hypotension",
+          "passage_ids": [
+            "Neurology_Adams:002253"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p3",
+          "label": "Transient cerebral hypoperfusion",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p4",
+          "label": "Restoration of cerebral perfusion",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "none",
+          "id": "p5",
+          "label": "Discharge with reassurance",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r2",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "p3",
+          "type": "invocation"
+        },
+        {
+          "grounding": "none",
+          "id": "r3",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r4",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p3",
+          "target_id": "s3",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r5",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s1",
+          "target_id": "p4",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r6",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p4",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r7",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "s2",
+          "target_id": "p5",
+          "type": "input_state"
+        },
+        {
+          "grounding": "none",
+          "id": "r8",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "p5",
+          "target_id": "s4",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Unconscious for about five seconds",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "an episode of syncope that lasted for about 5 seconds"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Awake without confusion, before discharge",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": "When the patient awoke, she recalled falling and the events leading up to her fainting and was not confused."
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Twitching during unconsciousness",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "While the patient was unconscious, bystanders observed twitching and contractile motions of her upper extremities."
+        },
+        {
+          "grounding": "none",
+          "id": "s4",
+          "is_question_finding": false,
+          "label": "Discharged after reassurance",
+          "owner_object_id": "o1",
+          "passage_ids": [],
+          "question_quote": null
+        }
+      ],
+      "support_path": [
+        "s3",
+        "r4",
+        "p3",
+        "r3",
+        "s1",
+        "r5",
+        "p4",
+        "r6",
+        "s2",
+        "r7",
+        "p5"
+      ]
+    }
+  },
+  "question_id": "mq_3e3cf85f51d7eadfc07bb7ecd7336eba3dffb85e7c7aec639ebf8428580c08a9",
+  "run_id": "20261220T140134Z_C3_test_ext_b3fc9c12",
+  "validity": "valid"
+}

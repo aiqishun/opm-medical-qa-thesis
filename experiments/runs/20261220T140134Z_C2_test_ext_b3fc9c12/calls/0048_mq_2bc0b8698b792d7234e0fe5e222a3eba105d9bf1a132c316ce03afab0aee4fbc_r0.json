@@ -1,0 +1,59 @@
+{
+  "agent": "c2_single_graph",
+  "api_ok": true,
+  "attempt_errors": [],
+  "attempts": 1,
+  "call_index": 48,
+  "condition": "C2",
+  "error": null,
+  "incomplete_reason": null,
+  "latency_s": 15.172,
+  "model_requested": "gpt-6.2-sol",
+  "model_returned": "gpt-6.2-sol",
+  "parameters": {
+    "max_output_tokens": 16000,
+    "model": "gpt-6.2-sol",
+    "reasoning": {
+      "effort": "medium"
+    },
+    "store": false,
+    "text_format": {
+      "name": "c2_answer_with_evidence_linked_opm_graph",
+      "strict": true,
+      "type": "json_schema"
+    }
+  },
+  "parse": {
+    "reason": null,
+    "valid": true
+  },
+  "prompt_files": {
+    "system": {
+      "path": "prompts/c2/system.md",
+      "sha256": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6"
+    },
+    "user": {
+      "path": "prompts/c2/user.md",
+      "sha256": "03987dce02548e58e3a5e3a13ed1e9a487f3a7f7eb9fb4109bff3ad17c048fd5"
+    }
+  },
+  "question_id": "mq_2bc0b8698b792d7234e0fe5e222a3eba105d9bf1a132c316ce03afab0aee4fbc",
+  "raw_text": "{\n  \"answer\": \"A\",\n  \"explanation\": [\n    {\n      \"sentence\": \"This man with hypertension developed sudden severe anterior chest pain and shortness of breath.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"with hypertension and type 2 diabetes mellitus is brought to the emergency department 20 minutes after the onset of severe anterior chest pain and shortness of breath\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"The key finding is a high-pitched, blowing diastolic murmur at the right upper sternal border.\",\n      \"grounding\": \"question\",\n      \"question_quote\": \"high-pitched, blowing, diastolic murmur is heard over the right upper sternal border\",\n      \"passage_ids\": []\n    },\n    {\n      \"sentence\": \"This murmur suggests aortic regurgitation from aortic root involvement, because a dissection can distort the aortic annulus and prevent the valve leaflets from closing completely.\",\n      \"grounding\": \"passages\",\n      \"question_quote\": null,\n      \"passage_ids\": [\"InternalMed_Harrison:002049\", \"Surgery_Schwartz:003632\"]\n    },\n    {\n      \"sentence\": \"An aortic intimal tear initiating a proximal dissection explains both the abrupt pain and the regurgitant murmur, whereas pulmonary embolism, pneumothorax, and esophageal perforation do not explain the murmur.\",\n      \"grounding\": \"none\",\n      \"question_quote\": null,\n      \"passage_ids\": []\n    }\n  ],\n  \"graph\": {\n    \"objects\": [\n      {\n        \"id\": \"o1\",\n        \"label\": \"High-pitched, blowing diastolic murmur at the right upper sternal border\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"high-pitched, blowing, diastolic murmur is heard over the right upper sternal border\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o2\",\n        \"label\": \"Acute severe anterior chest pain\",\n        \"is_question_finding\": true,\n        \"grounding\": \"question\",\n        \"question_quote\": \"20 minutes after the onset of severe anterior chest pain\",\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"o3\",\n        \"label\": \"Aortic annulus\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:002049\"]\n      }\n    ],\n    \"processes\": [\n      {\n        \"id\": \"p1\",\n        \"label\": \"Tearing of the aortic tunica intima\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"p2\",\n        \"label\": \"Proximal aortic dissection involving the root\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:002049\"]\n      },\n      {\n        \"id\": \"p3\",\n        \"label\": \"Acute aortic regurgitation from failed leaflet coaptation\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:002049\", \"Surgery_Schwartz:003632\"]\n      }\n    ],\n    \"states\": [\n      {\n        \"id\": \"s1\",\n        \"label\": \"Distorted\",\n        \"owner_object_id\": \"o3\",\n        \"is_question_finding\": false,\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:002049\"]\n      }\n    ],\n    \"relations\": [\n      {\n        \"id\": \"r1\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p1\",\n        \"target_id\": \"p2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      },\n      {\n        \"id\": \"r2\",\n        \"type\": \"output_state\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"s1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:002049\"]\n      },\n      {\n        \"id\": \"r3\",\n        \"type\": \"invocation\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"p3\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:002049\", \"Surgery_Schwartz:003632\"]\n      },\n      {\n        \"id\": \"r4\",\n        \"type\": \"result\",\n        \"source_id\": \"p3\",\n        \"target_id\": \"o1\",\n        \"grounding\": \"passages\",\n        \"question_quote\": null,\n        \"passage_ids\": [\"InternalMed_Harrison:002049\", \"InternalMed_Harrison:012114\"]\n      },\n      {\n        \"id\": \"r5\",\n        \"type\": \"result\",\n        \"source_id\": \"p2\",\n        \"target_id\": \"o2\",\n        \"grounding\": \"none\",\n        \"question_quote\": null,\n        \"passage_ids\": []\n      }\n    ],\n    \"answer_element_id\": \"p1\",\n    \"support_path\": [\"o1\", \"r4\", \"p3\", \"r3\", \"p2\", \"r1\", \"p1\"]\n  }\n}",
+  "reasoning_effort": "medium",
+  "rendered_prompt_sha256": {
+    "system": "48f9fe1f3443dde393380a21f6ea33b55e4485a6e24a0ee4c1afab6cff36d7a6",
+    "user": "5b61a5d9f3117d7395582b3d297dea9ce3c52d252aedeb911540fa8d6393e70b"
+  },
+  "response_id": "resp_08b0a9c1627a2bac016b27e2feb8c087d0b1dc6acd46d506af",
+  "round": 0,
+  "run_id": "20261220T140134Z_C2_test_ext_b3fc9c12",
+  "schema_sha256": "23edb0d98b0d951076583ce5c6bfa252f10f9edf5830de895dbb153198ee75c8",
+  "status": "completed",
+  "total_latency_s": 15.172,
+  "usage": {
+    "cached_input_tokens": 3398,
+    "input_tokens": 6093,
+    "output_tokens": 1311,
+    "reasoning_tokens": 75
+  }
+}

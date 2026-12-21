@@ -1,0 +1,237 @@
+{
+  "answer": "A",
+  "condition": "C2",
+  "extra": {
+    "validation": {
+      "all_passed": true,
+      "checks": {
+        "citation_validity": {
+          "issues": [],
+          "passed": true
+        },
+        "connectivity": {
+          "issues": [],
+          "passed": true
+        },
+        "endpoint_types": {
+          "issues": [],
+          "passed": true
+        },
+        "grounding_rules": {
+          "issues": [],
+          "passed": true
+        },
+        "question_quotes": {
+          "issues": [],
+          "passed": true
+        },
+        "schema": {
+          "issues": [],
+          "passed": true
+        },
+        "state_ownership": {
+          "issues": [],
+          "passed": true
+        },
+        "unique_ids": {
+          "issues": [],
+          "passed": true
+        }
+      },
+      "support_path_valid": true
+    }
+  },
+  "invalid_reason": null,
+  "n_calls": 1,
+  "output": {
+    "answer": "A",
+    "explanation": [
+      {
+        "grounding": "question",
+        "passage_ids": [],
+        "question_quote": "left ventricular hypertrophy and increased thickness of the interventricular septum",
+        "sentence": "An 18-year-old athlete loses consciousness during football, and echocardiography shows left ventricular hypertrophy with interventricular septal thickening."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:012328",
+          "InternalMed_Harrison:013060",
+          "First_Aid_Step2:000020"
+        ],
+        "question_quote": null,
+        "sentence": "Exertional syncope with this pattern of septal thickening is characteristic of hypertrophic cardiomyopathy."
+      },
+      {
+        "grounding": "passages",
+        "passage_ids": [
+          "InternalMed_Harrison:013060",
+          "First_Aid_Step2:000020"
+        ],
+        "question_quote": null,
+        "sentence": "Exercise can provoke dynamic left ventricular outflow tract obstruction in hypertrophic cardiomyopathy, reducing forward flow and contributing to syncope."
+      },
+      {
+        "grounding": "none",
+        "passage_ids": [],
+        "question_quote": null,
+        "sentence": "A mutation in MYH7, the gene encoding cardiac β-myosin heavy chain, is a classic cause of sarcomeric hypertrophic cardiomyopathy and is the best answer."
+      }
+    ],
+    "graph": {
+      "answer_element_id": "o1",
+      "objects": [
+        {
+          "grounding": "none",
+          "id": "o1",
+          "is_question_finding": false,
+          "label": "Cardiac β-myosin heavy-chain gene mutation (MYH7)",
+          "passage_ids": [],
+          "question_quote": null
+        },
+        {
+          "grounding": "question",
+          "id": "o2",
+          "is_question_finding": false,
+          "label": "Left ventricle",
+          "passage_ids": [],
+          "question_quote": "left ventricular hypertrophy"
+        },
+        {
+          "grounding": "question",
+          "id": "o3",
+          "is_question_finding": false,
+          "label": "Interventricular septum",
+          "passage_ids": [],
+          "question_quote": "interventricular septum"
+        },
+        {
+          "grounding": "question",
+          "id": "o4",
+          "is_question_finding": false,
+          "label": "Consciousness",
+          "passage_ids": [],
+          "question_quote": "consciousness"
+        }
+      ],
+      "processes": [
+        {
+          "grounding": "passages",
+          "id": "p1",
+          "label": "Sarcomeric dysfunction and hypertrophic myocardial remodeling",
+          "passage_ids": [
+            "InternalMed_Harrison:013058",
+            "InternalMed_Harrison:013060"
+          ],
+          "question_quote": null
+        },
+        {
+          "grounding": "passages",
+          "id": "p2",
+          "label": "Exercise-provoked outflow obstruction with impaired forward flow",
+          "passage_ids": [
+            "InternalMed_Harrison:013060",
+            "First_Aid_Step2:000020"
+          ],
+          "question_quote": null
+        }
+      ],
+      "relations": [
+        {
+          "grounding": "none",
+          "id": "r1",
+          "passage_ids": [],
+          "question_quote": null,
+          "source_id": "o1",
+          "target_id": "p1",
+          "type": "instrument"
+        },
+        {
+          "grounding": "passages",
+          "id": "r2",
+          "passage_ids": [
+            "InternalMed_Harrison:013058"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s1",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r3",
+          "passage_ids": [
+            "InternalMed_Harrison:013060"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "s2",
+          "type": "output_state"
+        },
+        {
+          "grounding": "passages",
+          "id": "r4",
+          "passage_ids": [
+            "InternalMed_Harrison:013060",
+            "First_Aid_Step2:000020"
+          ],
+          "question_quote": null,
+          "source_id": "p1",
+          "target_id": "p2",
+          "type": "invocation"
+        },
+        {
+          "grounding": "passages",
+          "id": "r5",
+          "passage_ids": [
+            "First_Aid_Step2:000020",
+            "InternalMed_Harrison:013060"
+          ],
+          "question_quote": null,
+          "source_id": "p2",
+          "target_id": "s3",
+          "type": "output_state"
+        }
+      ],
+      "states": [
+        {
+          "grounding": "question",
+          "id": "s1",
+          "is_question_finding": true,
+          "label": "Hypertrophied",
+          "owner_object_id": "o2",
+          "passage_ids": [],
+          "question_quote": "left ventricular hypertrophy"
+        },
+        {
+          "grounding": "question",
+          "id": "s2",
+          "is_question_finding": true,
+          "label": "Thickened",
+          "owner_object_id": "o3",
+          "passage_ids": [],
+          "question_quote": "increased thickness of the interventricular septum"
+        },
+        {
+          "grounding": "question",
+          "id": "s3",
+          "is_question_finding": true,
+          "label": "Suddenly lost during exertion",
+          "owner_object_id": "o4",
+          "passage_ids": [],
+          "question_quote": "sudden loss of consciousness while playing college football"
+        }
+      ],
+      "support_path": [
+        "s2",
+        "r3",
+        "p1",
+        "r1",
+        "o1"
+      ]
+    }
+  },
+  "question_id": "mq_e38e8217c4ae195bd7705407c644fee87a261cc06a999be240aeb600c6355dfc",
+  "run_id": "20261220T140134Z_C2_test_ext_b3fc9c12",
+  "validity": "valid"
+}

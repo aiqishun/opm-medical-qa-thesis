@@ -4,6 +4,12 @@ This module may only read model inputs: question files under the dataset's
 ``inputs/`` directory, the fixed retrieval sets (passage identifiers only) and
 the local evidence corpus. Reference answers are never loaded here; scoring is
 done by a separate script.
+
+Splits: ``pilot`` (development) and ``test`` (the 28 original questions) belong
+to thesis-v0.2. ``test_ext`` (the 95 extension questions) belongs to thesis-v0.3
+and has its own retrieval directory, so the frozen retrieval files of the other
+two splits are never touched. ``test`` and ``test_ext`` are held-out splits:
+every safeguard of the test split applies to both (``is_held_out``).
 """
 
 from __future__ import annotations
@@ -18,7 +24,15 @@ INPUTS_DIR = DATASET_DIR / "inputs"
 RETRIEVAL_DIR = ROOT / "experiments/retrieval/medqa-textbooks-en-v1__bm25_k10"
 CORPUS_PASSAGES = ROOT / "data/corpus/medqa-textbooks-en-v1/passages.jsonl"
 
-SPLIT_FILES = {"pilot": "pilot_questions.jsonl", "test": "test_questions.jsonl"}
+# Evaluation extension (docs/decisions/2026-12-08_evaluation_extension.md)
+EXT_DATASET_DIR = ROOT / "data/versions/thesis-v0.3"
+EXT_INPUTS_DIR = EXT_DATASET_DIR / "inputs"
+EXT_RETRIEVAL_DIR = ROOT / "experiments/retrieval/medqa-textbooks-en-v1__bm25_k10__thesis-v0.3"
+
+SPLIT_FILES = {"pilot": "pilot_questions.jsonl", "test": "test_questions.jsonl",
+               "test_ext": "test_ext_questions.jsonl"}
+EXT_SPLITS = frozenset({"test_ext"})
+HELD_OUT_SPLITS = frozenset({"test", "test_ext"})
 ALLOWED_QUESTION_FIELDS = {"id", "question", "options"}
 OPTION_LABELS = ("A", "B", "C", "D")
 
@@ -37,8 +51,21 @@ class EvidencePassage:
     text: str
 
 
+def is_held_out(split: str) -> bool:
+    return split in HELD_OUT_SPLITS
+
+
+def dataset_dir(split: str) -> Path:
+    return EXT_DATASET_DIR if split in EXT_SPLITS else DATASET_DIR
+
+
+def retrieval_dir(split: str) -> Path:
+    return EXT_RETRIEVAL_DIR if split in EXT_SPLITS else RETRIEVAL_DIR
+
+
 def question_file(split: str, inputs_dir: Path | None = None) -> Path:
-    inputs_dir = INPUTS_DIR if inputs_dir is None else inputs_dir
+    if inputs_dir is None:
+        inputs_dir = EXT_INPUTS_DIR if split in EXT_SPLITS else INPUTS_DIR
     if split not in SPLIT_FILES:
         raise ValueError(f"unknown split {split!r}; expected one of {sorted(SPLIT_FILES)}")
     path = (inputs_dir / SPLIT_FILES[split]).resolve()
