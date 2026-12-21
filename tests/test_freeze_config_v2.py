@@ -183,3 +183,87 @@ def test_write_refuses_before_writing(world, capsys, breakage, message):
     assert _main(world, "--write", "--date", "2026-12-10") == 2
     assert message in capsys.readouterr().err
     assert not (world / fz.OUT).exists()
+
+
+# --------------------------------------------------------------------------- the update before the tag (2026-12-21)
+
+def _ready_for_update(root: Path) -> dict:
+    """The world after the merge: run_judge.py changed up to thesis-test-v1.1, the v0.3 inputs, new code files."""
+    frozen = _written(root)
+    _write(root, "scripts/run_judge.py", "# scripts/run_judge.py, with the extension split\n")
+    _git(root, "add", "scripts/run_judge.py")
+    _git(root, "commit", "-q", "-m", "extension split")
+    _git(root, "tag", fz.V1_1_TAG)
+    for name in ("pilot_questions.jsonl", "test_questions.jsonl", "test_ext_questions.jsonl"):
+        _write(root, f"{fz.V03_INPUTS}/{name}", f"{{\"{name}\": 1}}\n")
+    for rel in [p for group in fz.EVALUATION_INPUTS.values() for p in group]:
+        _write(root, rel, f"text of {rel}\n")
+    _write(root, "scripts/run_condition.py", "changed by the merge\n")
+    for rel in fz.EXP2_CODE:
+        _write(root, rel, f"text of {rel}\n")
+    return frozen
+
+
+def test_the_update_recomputes_three_parts_once(world, capsys):
+    before = _ready_for_update(world)
+    capsys.readouterr()
+    assert _main(world, "--check") == 1
+    out = capsys.readouterr().out
+    assert "v1_code: scripts/run_judge.py: differs from thesis-test-v1" in out
+    assert "retrieval_v2 code: scripts/run_condition.py" in out
+
+    assert _main(world, "--update-before-tag", "--date", "2026-12-21") == 0
+    after = json.loads((world / fz.OUT).read_text())
+    unchanged = ("prepared_date", "tag", "planned_tag", "decision_record", "v1")
+    assert {k: after[k] for k in unchanged} == {k: before[k] for k in unchanged}
+    assert {k: v for k, v in after["retrieval_v2"].items() if k != "code"} == \
+        {k: v for k, v in before["retrieval_v2"].items() if k != "code"}
+    assert after["v1_code"] == {"unchanged_since_tag": "thesis-test-v1.1", "paths": fz.V1_CODE}
+    assert list(after["retrieval_v2"]["code"]) == fz.CODE + fz.EXP2_CODE
+    v03 = after["evaluation_inputs_v0_3"]
+    assert v03["status"] == "frozen" and v03["groups"]["question_inputs_v0_3"] == [
+        f"{fz.V03_INPUTS}/{n}" for n in ("pilot_questions.jsonl", "test_ext_questions.jsonl", "test_questions.jsonl")]
+    assert len(v03["files"]) == 3 + 3 + 1 + 4 and not any("evaluator_only" in p for p in v03["files"])
+    [update] = after["updates"]
+    assert update["date"] == "2026-12-21" and update["decision_record"] == fz.UPDATE_RECORD
+    assert update["replaced"]["v1_code.unchanged_since_tag"] == "thesis-test-v1"
+    assert update["replaced"]["retrieval_v2.code"] == {"scripts/run_condition.py":
+                                                       before["retrieval_v2"]["code"]["scripts/run_condition.py"]}
+    assert update["replaced"]["evaluation_inputs_v0_3"]["status"] == "pending"
+    assert update["added"]["retrieval_v2.code"] == fz.EXP2_CODE
+    assert update["v1_code_changed_between_tags"] == ["scripts/run_judge.py"]
+
+    capsys.readouterr()
+    assert _main(world, "--check") == 0
+    out = capsys.readouterr().out
+    assert "no difference from thesis-test-v1.1" in out and "evaluation_inputs_v0_3: 11 files, all hashes match" in out
+    text = (world / fz.OUT).read_bytes()
+    assert _main(world, "--update-before-tag", "--date", "2026-12-22") == 2  # once
+    assert "has been made" in capsys.readouterr().err and (world / fz.OUT).read_bytes() == text
+
+    _write(world, f"{fz.V03_INPUTS}/extra.jsonl", "{}\n")
+    assert _main(world, "--check") == 1
+    assert f"files added or removed in {fz.V03_INPUTS}" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("breakage, message", [
+    (_modify("src/agents/a.py"), "v1_code differs from thesis-test-v1.1: src/agents/a.py"),
+    (lambda root: _write(root, "src/judge/new.py", "x\n"), "v1_code differs from thesis-test-v1.1: src/judge/new.py"),
+    (_modify("prompts/retrieval_query_plan/system.md"), "not updated; differences remain"),
+    (_modify("prompts/c1/system.md"), "v1: prompts/c1/system.md"),
+    (lambda root: (root / fz.EVALUATION_INPUTS["judge_ext_config"][0]).unlink(), "judge_ext.json"),
+])
+def test_the_update_refuses_and_writes_nothing(world, capsys, breakage, message):
+    _ready_for_update(world)
+    breakage(world)
+    before = (world / fz.OUT).read_bytes()
+    capsys.readouterr()
+    assert _main(world, "--update-before-tag", "--date", "2026-12-21") == 2
+    assert message in capsys.readouterr().err
+    assert (world / fz.OUT).read_bytes() == before and not (world / (fz.OUT + ".incomplete")).exists()
+
+
+def test_the_update_needs_a_date(world):
+    _ready_for_update(world)
+    with pytest.raises(SystemExit):
+        _main(world, "--update-before-tag")

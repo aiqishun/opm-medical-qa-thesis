@@ -3,6 +3,7 @@
 
     python3 scripts/freeze_config_v2.py --write --date 2026-12-10
     python3 scripts/freeze_config_v2.py --check
+    python3 scripts/freeze_config_v2.py --update-before-tag --date 2026-12-21
 
 Decided in docs/decisions/2026-12-09_retrieval_v2_development.md (2026-12-10 19:05 JST).
 
@@ -22,12 +23,28 @@ Decided in docs/decisions/2026-12-09_retrieval_v2_development.md (2026-12-10 19:
 ``--check`` recomputes everything and exits 1 on any difference. The pending
 v0.3 part is reported, not counted as a difference. scripts/freeze_config.py
 and configs/FROZEN.json are not changed.
+
+``--update-before-tag`` (docs/decisions/2026-12-21_experiment2.md, 2026-12-21
+20:20 JST) runs once, while the v0.3 part is pending, and recomputes three
+parts only:
+- ``evaluation_inputs_v0_3``: the v0.3 input files, key findings v1.1,
+  configs/judge_ext.json and the two BM25 E_q of the evaluation splits
+  (``EVALUATION_INPUTS``);
+- ``v1_code``: compared with the tag thesis-test-v1.1 instead of
+  thesis-test-v1, only if the paths do not differ from thesis-test-v1.1 and
+  every path that differs from thesis-test-v1 changed between the two tags;
+- ``retrieval_v2.code``: the hashes of ``CODE`` and of the files added for
+  experiment 2 (``EXP2_CODE``).
+It writes nothing if any other difference remains, and appends to ``updates``
+the values it replaced.
 """
 
 from __future__ import annotations
 
 import argparse
+import copy
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -64,6 +81,21 @@ CODE = ["scripts/plan_retrieval_queries.py", "scripts/retrieve_evidence_v2.py", 
         *(f"src/evidence/{name}.py" for name in ("bm25", "corpus", "hybrid", "medcpt", "query_plan", "relevance",
                                                  "rerank"))]
 PROMPT_FILES_OF_V1 = "prompt, schema and config files of C1-C3 and the judge"
+# --update-before-tag (docs/decisions/2026-12-21_experiment2.md, 2026-12-21 20:20 JST)
+UPDATE_RECORD = "docs/decisions/2026-12-21_experiment2.md (2026-12-21 20:20 JST)"
+V1_1_TAG = "thesis-test-v1.1"
+V03_INPUTS = "data/versions/thesis-v0.3/inputs"
+EVALUATION_INPUTS = {
+    "key_findings_v1_1": [f"data/judge/key_findings/v1.1/{name}"
+                          for name in ("key_findings.json", "manifest.json", "manual_edits.json")],
+    "judge_ext_config": ["configs/judge_ext.json"],
+    "bm25_e_q": ["experiments/retrieval/medqa-textbooks-en-v1__bm25_k10/manifest.json",
+                 "experiments/retrieval/medqa-textbooks-en-v1__bm25_k10/test.jsonl",
+                 "experiments/retrieval/medqa-textbooks-en-v1__bm25_k10__thesis-v0.3/manifest.json",
+                 "experiments/retrieval/medqa-textbooks-en-v1__bm25_k10__thesis-v0.3/test_ext.jsonl"],
+}
+EXP2_CODE = ["src/experiment/guards.py", "scripts/copy_selected_retrieval.py", "scripts/run_with_model_check.py",
+             "scripts/stats_exp2.py"]
 
 
 class FreezeError(Exception):
@@ -106,6 +138,29 @@ def v1_files(v1: dict[str, Any]) -> tuple[dict[str, str], dict[str, str]]:
     for group in v1["data"].values():
         every.update(group)
     return prompt_files, every
+
+
+def dir_files(root: Path, directory: str) -> list[str]:
+    return sorted(str(f.relative_to(root)) for f in (root / directory).iterdir()
+                  if f.is_file() and not f.name.startswith("."))
+
+
+def evaluation_inputs(root: Path) -> tuple[dict[str, list[str]], dict[str, str]]:
+    """(groups of paths, sha256 of every file) of the v0.3 part."""
+    groups = {"question_inputs_v0_3": dir_files(root, V03_INPUTS), **EVALUATION_INPUTS}
+    every = [p for paths in groups.values() for p in paths]
+    missing = [p for p in every if not (root / p).is_file()]
+    if missing:
+        raise FreezeError(f"evaluation_inputs_v0_3: missing files: {missing}")
+    return groups, hashes(root, every)
+
+
+def changed_between(root: Path, first: str, second: str, paths: list[str]) -> list[str]:
+    result = subprocess.run(["git", "diff", "--name-only", first, second, "--", *paths], cwd=root,
+                            capture_output=True, text=True)
+    if result.returncode != 0:
+        raise FreezeError(f"git diff {first} {second} failed: {result.stderr.strip()}")
+    return result.stdout.split()
 
 
 def code_differences(root: Path, tag: str, paths: list[str]) -> list[str]:
@@ -229,7 +284,46 @@ def check(root: Path, recorded: dict[str, Any]) -> tuple[list[str], list[str]]:
         lines.append(f"evaluation_inputs_v0_3: {len(pending['files'])} files, "
                      + ("all hashes match" if not bad else f"changed or missing: {bad}"))
         problems += [f"evaluation_inputs_v0_3: {p}" for p in bad]
+        listed = pending.get("groups", {}).get("question_inputs_v0_3")
+        if listed is not None and (root / V03_INPUTS).is_dir() and dir_files(root, V03_INPUTS) != listed:
+            problems.append(f"evaluation_inputs_v0_3: files added or removed in {V03_INPUTS}: "
+                            f"{sorted(set(dir_files(root, V03_INPUTS)) ^ set(listed))}")
     return problems, lines
+
+
+def update_before_tag(root: Path, recorded: dict[str, Any], date: str) -> tuple[dict[str, Any], list[str]]:
+    """FROZEN_v2.json with the three parts recomputed, and the report lines of its check."""
+    if recorded["evaluation_inputs_v0_3"]["status"] != "pending":
+        raise FreezeError("evaluation_inputs_v0_3 is not pending: the update before the tag has been made")
+    old_tag, paths = recorded["v1_code"]["unchanged_since_tag"], recorded["v1_code"]["paths"]
+    left = code_differences(root, V1_1_TAG, paths)
+    if left:
+        raise FreezeError(f"v1_code differs from {V1_1_TAG}: {'; '.join(left)}")
+    between = changed_between(root, old_tag, V1_1_TAG, paths)
+    since_old = [d.split(": ")[0] for d in code_differences(root, old_tag, paths)]
+    outside = [p for p in since_old if p not in between]
+    if outside:
+        raise FreezeError(f"v1_code: {outside} differ from {old_tag} but did not change up to {V1_1_TAG}")
+    previous_code = recorded["retrieval_v2"]["code"]
+    code = hashes(root, CODE + [p for p in EXP2_CODE if p not in CODE])
+    groups, files = evaluation_inputs(root)
+    updated = copy.deepcopy(recorded)
+    updated["v1_code"] = {"unchanged_since_tag": V1_1_TAG, "paths": paths}
+    updated["retrieval_v2"]["code"] = code
+    updated["evaluation_inputs_v0_3"] = {"status": "frozen", "groups": groups, "files": files}
+    updated.setdefault("updates", []).append({
+        "date": date, "decision_record": UPDATE_RECORD,
+        "parts": ["evaluation_inputs_v0_3", "v1_code", "retrieval_v2.code"],
+        "replaced": {"v1_code.unchanged_since_tag": old_tag,
+                     "retrieval_v2.code": {p: d for p, d in previous_code.items() if code.get(p) != d},
+                     "evaluation_inputs_v0_3": recorded["evaluation_inputs_v0_3"]},
+        "added": {"retrieval_v2.code": [p for p in code if p not in previous_code]},
+        "v1_code_changed_between_tags": between,
+    })
+    problems, lines = check(root, updated)
+    if problems:
+        raise FreezeError("not updated; differences remain:\n  " + "\n  ".join(problems))
+    return updated, lines
 
 
 def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
@@ -237,6 +331,8 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--write", action="store_true")
     mode.add_argument("--check", action="store_true")
+    mode.add_argument("--update-before-tag", action="store_true",
+                      help="recompute evaluation_inputs_v0_3, v1_code and retrieval_v2.code once (see above)")
     parser.add_argument("--date")
     args = parser.parse_args(argv)
     out = root / OUT
@@ -263,6 +359,20 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
     if not out.exists():
         print(f"error: {OUT} does not exist", file=sys.stderr)
         return 2
+    if args.update_before_tag:
+        if not args.date:
+            parser.error("--update-before-tag needs --date")
+        try:
+            updated, lines = update_before_tag(root, read_json(root, OUT), args.date)
+        except FreezeError as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 2
+        work = out.with_name(out.name + ".incomplete")
+        work.write_text(json.dumps(updated, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        os.replace(work, out)
+        print("\n".join(lines))
+        print(f"updated {OUT}: evaluation_inputs_v0_3, v1_code, retrieval_v2.code")
+        return 0
     problems, lines = check(root, read_json(root, OUT))
     print("\n".join(lines))
     if problems:
