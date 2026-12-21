@@ -323,3 +323,32 @@ their order identical, scores within 1e-6).
 Afterwards `scripts/freeze_config.py --check` and
 `scripts/freeze_config_v2.py --check` must both pass. The result is committed
 and pushed to exp2-integration. Nothing is merged into main and no tag is set.
+
+### 2026-12-21 20:35 JST: the author's confirmation before the tag
+
+**The author's words (verbatim).**
+
+```text
+第 4 步的汇报确认。打 tag 之前，先在 docs/decisions/2026-12-21_experiment2.md 末尾加一条（写明时间），记下作者的确认，commit，push：
+- "Proposed implementation (not decided by the author)" 的 8 条全部确认。
+- 第 3 步把 src/experiment/guards.py、scripts/copy_selected_retrieval.py、scripts/run_with_model_check.py、scripts/stats_exp2.py 加进 FROZEN_v2 的代码清单：确认。
+
+然后：
+1. 把 exp2-integration 合并进 main（只做快进），push。在 main 上用 Python 3.11 跑全部测试和两个 --check。
+2. 都通过后，打 tag thesis-test-v2 并 push。任何一项不通过就停下，不打 tag。
+3. 在 tag 上按你的计划依次运行：查询规划 → v2 检索 → 相关性 judge → C1、C2、C3 → judge → 打分和统计。所有调用 API 的步骤都通过 run_with_model_check.py 运行。上限和停止条件按决策记录和你的计划。503 之类的 API 失败用相同输入补跑。
+4. 汇报：每一步的有效输出数、无效输出数、API 失败数、实际费用和用时；查询规划的无效数、退回 BM25 的题数和"点出选项"的计数；主要比较的结果；次要指标、检索指标、诊断和描述性统计，三种口径都要。只报告聚合结果，不列逐题对错。
+```
+
+**Confirmed.**
+- The eight points of "Proposed implementation (not decided by the author)"
+  are the author's decisions.
+- The four files added to `retrieval_v2.code` in step 3 (20:20 JST entry):
+  `src/experiment/guards.py`, `scripts/copy_selected_retrieval.py`,
+  `scripts/run_with_model_check.py`, `scripts/stats_exp2.py`.
+
+**State at the time of the confirmation.** The step 4 report had not yet been
+sent in full: the pilot reproduction check of step 2 was still running, and
+`configs/FROZEN_v2.json` had not been updated. Both are done before the tag
+and recorded below, followed by the run plan. If either does not pass, work
+stops before the tag.
