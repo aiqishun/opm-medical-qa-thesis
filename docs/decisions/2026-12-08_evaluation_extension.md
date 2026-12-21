@@ -365,3 +365,74 @@ its $60 cap. New files: `calls/5334_…` to `calls/5344_…` and `fills/01.json`
 No existing file was changed, and the 11 failed records remain. In scoring, all
 5,333 judge inputs now have a valid judgment from `gpt-6.2-astra`, and no API
 failure remains. No score or statistic has been computed yet.
+
+## Statistics of the extension (2026-12-21)
+
+Recorded 2026-12-21 JST, after the statistics were computed and committed. The
+author approved them on 2026-12-21, after the outcome of the fill above was
+reported, and then approved the added sections of the combined report. This
+section records how the statistics were produced; it does not interpret them.
+No API call was made for them.
+
+**95 extension questions.** `scripts/stats_test.py` with C1, C2 and C3 from
+`experiments/runs/20261220T140134Z_{C1,C2,C3}_test_ext_b3fc9c12`, the judge run
+`experiments/judge/20261220T161738Z_judge_test_ext_30fd6c4b` (including the 11
+filled calls), 10,000 question-level bootstrap replicates and seed 20261129, as
+for the 28 questions. Output: `experiments/scores/test_ext_v1/` (`report.md`,
+`stats.json`, `judge_score.json`, `score_C1.json` to `score_C4.json`), in the
+format of `experiments/scores/test_v1/`.
+
+**All 123 questions.** `scripts/stats_combined.py` with the committed outputs
+of both splits (`test_v1` under `thesis-test-v1`, `test_ext_v1` under
+`thesis-test-v1.1`), 10,000 replicates and seed 20261129. Output:
+`experiments/scores/combined_v1/` (`report_combined.md`,
+`stats_combined.json`). The report gives the estimates by split and the McNemar
+tests, bootstrap intervals and paired differences over the 123 questions,
+resampled together (not stratified by split). Its answers-and-outputs, C3
+repair, judge and cost sections add up the counts of the two splits' committed
+outputs and are drawn by the same code as `report.md`. Before combining, the
+script recomputes each split's score files, judge scores and bootstrap counts
+from the runs and refuses to continue if a committed file differs.
+
+**Reference answers.** They were read only by the scoring code
+(`scripts/score_run.py`), when the statistics were computed. Claude Code did
+not open them. The written score files keep, per question, only the system's
+own answer letter (`answers_redacted: true`), as for the 28 questions. The
+reports contain aggregate results only and no question identifiers.
+
+**Checks.**
+
+- Experiment 1 unchanged: `stats_test.py`, run again on the 28 questions with
+  the arguments recorded in `experiments/scores/test_v1/stats.json`, reproduced
+  the seven files it writes there byte for byte (Python 3.11.3).
+  `tests/test_frozen_replay.py` passed. No file in `experiments/scores/test_v1/`
+  was changed.
+- A test checks that combining either split on its own reproduces that
+  split's committed `report.md` byte for byte (28 and 95 questions).
+- Full test suite: 651 tests passed. `python scripts/freeze_config.py --check`:
+  `FROZEN.json: all hashes match`.
+
+**Commits** on `eval-ext-v0.3`, pushed; CI passed on both:
+
+- `b0490dd37a62a52aee8fb6aac1d75eb46e8dd5ad`: statistics of the 95 questions
+  and of all 123.
+- `f5d390f37b158cfc23774100960cfb2c76f303d3`: the combined report's
+  answers-and-outputs, C3 repair, judge and cost sections. It changes
+  `scripts/stats_combined.py` and its tests. Only these sections, the
+  introduction and the added counts (`pooled_counts` in `stats_combined.json`)
+  changed; every other number is as in `b0490dd3`. `stats_test.py` was not
+  changed.
+
+**Cost of the extension runs** (US dollars; system runs estimated from token
+usage, as in the reports), against the caps set on 2026-12-20:
+
+| run | cost | cap |
+|---|---:|---:|
+| C1 | 0.9780 | 2.50 |
+| C2 | 2.6772 | 5.00 |
+| C3 (C4 is part of it: 5.9367) | 13.6941 | 25.00 |
+| judge, including the fill ($0.0889 of its $2 cap) | 39.4827 | 60.00 |
+| total | 56.8320 | 92.50 |
+
+With the 28 original questions included, the 123 questions cost $73.8511 in
+total (judge $51.3326).
