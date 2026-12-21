@@ -457,3 +457,81 @@ split run at the same time, as in Experiment 1.
 - Invalid outputs are results and are not sent again: an invalid plan keeps
   BM25, an invalid relevance output counts as irrelevant, an invalid system or
   judge output is scored as in Experiment 1.
+
+### 2026-12-22 04:44 JST: Experiment 2 at thesis-test-v2: runs, judge and scoring done
+
+Carried out as the author asked (20:35 JST entry) and as planned (run plan
+entry).
+
+**Before the tag.** `exp2-integration` fast-forwarded into `main` on the
+remote (origin/main 29678426..37ce6e18). On 37ce6e18 with Python 3.11.3 the
+full test suite passed (882 passed, 1 skipped; the 77 tests that need torch
+passed in `.venv-retrieval`), and `freeze_config.py --check` and
+`freeze_config_v2.py --check` passed. Then the annotated tag `thesis-test-v2`
+on 37ce6e18, pushed.
+
+**Runs at the tag** (HEAD exactly at `thesis-test-v2`, no change to tracked
+files, no untracked file in a code directory; every API step through
+`scripts/run_with_model_check.py`). Times in UTC, 2026-12-21.
+
+| step | split | run | valid | invalid | API failures | cost (USD) | cap (USD) | time |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| query planning | test | `20261221T114137Z_plan_test_37ce6e18` | 28 | 0 | 0 | 0.0853 | 2 | 11:41:37–11:43:22 |
+| query planning | test_ext | `20261221T114409Z_plan_test_ext_37ce6e18` | 95 | 0 | 0 | 0.2905 | 1.9147 | 11:44:09–11:49:59 |
+| retrieval v2 | test | 12 variants (local), kc30-noorig-concept copied | — | — | — | 0 | — | 11:43:37–12:36:07 |
+| retrieval v2 | test_ext | 12 variants (local), kc30-noorig-concept copied | — | — | — | 0 | — | 12:36:22–15:07:28 |
+| relevance judge | test | `20261221T123656Z_relevance_test_37ce6e18` | 535 | 0 | 0 | 5.6460 | 30 | 12:36:56–13:00:46 |
+| relevance judge | test_ext | `20261221T150752Z_relevance_test_ext_37ce6e18` | 1840 | 0 | 0 | 19.1926 | 24.354 | 15:07:52–16:31:04 |
+| C1 | test | `20261221T130117Z_C1_test_37ce6e18` | 28 | 0 | 0 | 0.2927 | 3 | 13:01:17–13:03:39 |
+| C2 | test | `20261221T130117Z_C2_test_37ce6e18` | 28 | 0 | 0 | 0.8095 | 7 | 13:01:17–13:10:57 |
+| C3 (156 calls) | test | `20261221T130117Z_C3_test_37ce6e18` | 28 | 0 | 0 | 4.0684 | 30 | 13:01:17–13:48:42 |
+| C1 | test_ext | `20261221T163148Z_C1_test_ext_37ce6e18` | 95 | 0 | 0 | 0.9759 | 2.7072 | 16:31:48–16:39:21 |
+| C2 | test_ext | `20261221T163148Z_C2_test_ext_37ce6e18` | 95 | 0 | 0 | 2.7155 | 6.1904 | 16:31:48–17:02:56 |
+| C3 (553 calls) | test_ext | `20261221T163148Z_C3_test_ext_37ce6e18` | 95 (1 abstention) | 0 | 0 | 14.0394 | 25.9316 | 16:31:48–19:13:38 |
+
+The retrieval scored 61,794 (test) and 185,773 (test_ext) Cross-Encoder pairs
+in 52.5 and 151.1 minutes; both exited with 0, and both copies were accepted.
+The caps of `test_ext` are the step cap minus the actual cost of `test`
+(proposal 3), from the exact costs of the call records, rounded down to the
+4th decimal. Before each API step the prices on
+https://developers.openai.com/api/docs/pricing (standard, short context) were
+unchanged: gpt-6.2-sol 2.00 / 0.10 / 10.00 and gpt-6.2-astra 8.00 / 0.40 /
+40.00 USD per million input / cached input / output tokens.
+
+No stop condition occurred: every response named the expected model
+(gpt-6.2-sol for planning and C1–C3, gpt-6.2-astra for the relevance judge),
+no API failure (so no `--resume`), no refusal, no cap stop, every exit code 0.
+The outputs of these steps were committed after the last of them (e22481e3).
+
+**Judge** at e22481e3 (judge files unchanged since the tag), as in Experiment
+1: C1, C2, C4 = C3 round 0, C3 = C3 fewest; 12 workers; `--confirm-cost`.
+
+| split | run | calls | invalid | API failures | cost (USD) | cap (USD) | time (UTC) |
+|---|---|---:|---:|---:|---:|---:|---|
+| test (key findings v1) | `20261221T191438Z_judge_test_e22481e3` | 1792 | 0 | 0 | 13.9693 | 75 | 19:14:38–19:20:44 |
+| test_ext (key findings v1.1, `configs/judge_ext.json`) | `20261221T192122Z_judge_test_ext_e22481e3` | 6236 | 0 | 0 | 48.9989 | 61.0306 | 19:21:22–19:42:18 |
+
+Every response named gpt-6.2-astra; nothing to fill
+(`scripts/fill_judge_failures.py` not run). Committed in 8388e725.
+
+**Scoring** (this commit): `stats_test.py` for the v2 runs
+(`experiments/scores/exp2_v2_test`, `exp2_v2_test_ext`), `score_retrieval.py`
+for both relevance runs (`experiments/retrieval_scores/<run>/scores.json`),
+and `stats_exp2.py` (10,000 replicates, seed 20261129) into
+`experiments/scores/exp2_v1` (`stats_exp2.json`, `report_exp2.md`).
+
+Primary comparison (decision 2): C3, strict supported-element rate of the
+graph relations, 123 questions: BM25 27.7%, v2 52.3%, v2 − BM25 +24.6 pp
+[95% interval +18.7, +30.4]. The secondary metrics, retrieval metrics,
+diagnostic and descriptive statistics, in the three views, are in
+`report_exp2.md`; they are exploratory.
+
+Cost of Experiment 2: 111.0839 USD (C1–C3 22.9014, judge 62.9682, query
+planning 0.3758, relevance judge 24.8385).
+
+The console logs of these runs stay local
+(`../opm-medical-qa-thesis-local/exp2_logs/`, `exp2_retrieval/*.log`).
+
+**Heading times.** The heading of the run plan entry says 20:50 JST; it was
+committed at 20:40 JST (37ce6e18). Like the 20:35 heading (committed at 20:31,
+noted in the 20:40 entry), it is left as written.

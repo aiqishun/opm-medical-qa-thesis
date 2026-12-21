@@ -1,0 +1,227 @@
+{
+  "bootstrap": {
+    "as_in": "scripts/stats_test.py",
+    "interval": "95% percentile",
+    "paired_differences": "variant - bm25, same replicates",
+    "replicates": 10000,
+    "seed": 20261129,
+    "unit": "question"
+  },
+  "created_at": "2026-12-21T19:22:16.219426+00:00",
+  "definitions": {
+    "any_mechanism": "1 if the top 10 holds a mechanism passage, else 0 (the mean is the share of questions)",
+    "correct_option_evidence_at_10": "passages in the top 10 whose supports_options contains the correct option (a count, 0-10); diagnostic only",
+    "distractor_evidence_at_10": "passages in the top 10 whose supports_options is not empty and does not contain the correct option (a count, 0-10); diagnostic only",
+    "mechanism_at_10": "mechanism passages in the top 10 / 10",
+    "ndcg_at_10": "gains 2/1/0; DCG = sum gain_r / log2(r + 1); ideal DCG from the 10 highest gains among all judged passages of the question (2 retrievals); 0 if the ideal DCG is 0",
+    "precision_at_10": "mechanism or topical passages in the top 10 / 10"
+  },
+  "git": {
+    "branch": "exp2-integration",
+    "commit": "e22481e3d2d627c305a55583c2c15979a7599ffb",
+    "dirty": false,
+    "modified_tracked": [],
+    "short": "e22481e3",
+    "tag": null,
+    "untracked_code_files": []
+  },
+  "invalid_judgments": "count as irrelevant with no supported option",
+  "judge_run": {
+    "dir": "experiments/retrieval_relevance/20261221T150752Z_relevance_test_ext_37ce6e18",
+    "invalid_outputs": 0,
+    "manifest_sha256": "a3274571a339b2b8465ec9f603b12d260005bf6eb883e37ae3315e244e3f00b6",
+    "outputs_with_a_repeated_letter": 0,
+    "pairs": 1840,
+    "pairs_sha256": "1e9f720246974180e9ebfd5a3d4fd5f5c94861315d2ae6992b464df1c3590c88",
+    "run_id": "20261221T150752Z_relevance_test_ext_37ce6e18"
+  },
+  "paired_differences_from_bm25": {
+    "kc30-noorig-concept": {
+      "any_mechanism": {
+        "ci95": {
+          "high": 0.2210526315789474,
+          "low": 0.08421052631578951,
+          "replicates": 10000
+        },
+        "estimate": 0.1473684210526316
+      },
+      "correct_option_evidence_at_10": {
+        "ci95": {
+          "high": 1.1263157894736842,
+          "low": 0.5368421052631578,
+          "replicates": 10000
+        },
+        "estimate": 0.8210526315789475
+      },
+      "distractor_evidence_at_10": {
+        "ci95": {
+          "high": 0.2947368421052632,
+          "low": 0.03157894736842107,
+          "replicates": 10000
+        },
+        "estimate": 0.15789473684210525
+      },
+      "mechanism_at_10": {
+        "ci95": {
+          "high": 0.36947368421052634,
+          "low": 0.2526315789473684,
+          "replicates": 10000
+        },
+        "estimate": 0.31052631578947365
+      },
+      "ndcg_at_10": {
+        "ci95": {
+          "high": 0.3927443266121761,
+          "low": 0.27552451413505324,
+          "replicates": 10000
+        },
+        "estimate": 0.3337190950862473
+      },
+      "precision_at_10": {
+        "ci95": {
+          "high": 0.3505263157894738,
+          "low": 0.2347368421052638,
+          "replicates": 10000
+        },
+        "estimate": 0.29157894736842105
+      }
+    }
+  },
+  "purpose": "experiment 2: retrieval metrics of an evaluation split (docs/decisions/2026-12-21_experiment2.md)",
+  "questions": 95,
+  "reference_answers": {
+    "output": "aggregate numbers only: no answer letter and no per-question value",
+    "read_through": "scripts/score_run.py load_gold",
+    "split": "test_ext",
+    "used_for": [
+      "correct_option_evidence_at_10",
+      "distractor_evidence_at_10"
+    ]
+  },
+  "results": {
+    "bm25": {
+      "any_mechanism": {
+        "ci95": {
+          "high": 0.9157894736842105,
+          "low": 0.7789473684210526,
+          "replicates": 10000
+        },
+        "estimate": 0.8526315789473684,
+        "exact": "81/95"
+      },
+      "correct_option_evidence_at_10": {
+        "ci95": {
+          "high": 0.7894736842105263,
+          "low": 0.37894736842105264,
+          "replicates": 10000
+        },
+        "estimate": 0.5684210526315789,
+        "exact": "54/95"
+      },
+      "distractor_evidence_at_10": {
+        "ci95": {
+          "high": 0.16842105263157894,
+          "low": 0.010526315789473684,
+          "replicates": 10000
+        },
+        "estimate": 0.07368421052631578,
+        "exact": "7/95"
+      },
+      "mechanism_at_10": {
+        "ci95": {
+          "high": 0.3473684210526316,
+          "low": 0.2557894736842105,
+          "replicates": 10000
+        },
+        "estimate": 0.30105263157894735,
+        "exact": "143/475"
+      },
+      "ndcg_at_10": {
+        "ci95": {
+          "high": 0.5926201879928301,
+          "low": 0.49207758442187266,
+          "replicates": 10000
+        },
+        "estimate": 0.543355559061183,
+        "exact": null
+      },
+      "precision_at_10": {
+        "ci95": {
+          "high": 0.7526315789473681,
+          "low": 0.6326315789473681,
+          "replicates": 10000
+        },
+        "estimate": 0.6936842105263158,
+        "exact": "659/950"
+      }
+    },
+    "kc30-noorig-concept": {
+      "any_mechanism": {
+        "ci95": {
+          "high": 1.0,
+          "low": 1.0,
+          "replicates": 10000
+        },
+        "estimate": 1.0,
+        "exact": "1/1"
+      },
+      "correct_option_evidence_at_10": {
+        "ci95": {
+          "high": 1.7157894736842105,
+          "low": 1.0842105263157895,
+          "replicates": 10000
+        },
+        "estimate": 1.3894736842105264,
+        "exact": "132/95"
+      },
+      "distractor_evidence_at_10": {
+        "ci95": {
+          "high": 0.37894736842105264,
+          "low": 0.11578947368421053,
+          "replicates": 10000
+        },
+        "estimate": 0.23157894736842105,
+        "exact": "22/95"
+      },
+      "mechanism_at_10": {
+        "ci95": {
+          "high": 0.6557894736842105,
+          "low": 0.5673684210526317,
+          "replicates": 10000
+        },
+        "estimate": 0.611578947368421,
+        "exact": "581/950"
+      },
+      "ndcg_at_10": {
+        "ci95": {
+          "high": 0.8932049674002545,
+          "low": 0.8603239929435956,
+          "replicates": 10000
+        },
+        "estimate": 0.8770746541474304,
+        "exact": null
+      },
+      "precision_at_10": {
+        "ci95": {
+          "high": 0.9947368421052631,
+          "low": 0.9726315789473683,
+          "replicates": 10000
+        },
+        "estimate": 0.9852631578947368,
+        "exact": "468/475"
+      }
+    }
+  },
+  "retrievals": {
+    "bm25": {
+      "dir": "experiments/retrieval/medqa-textbooks-en-v1__bm25_k10__thesis-v0.3",
+      "records_sha256": "e85eb5333a79be0ab45197f2c47639123237b2d0beee20589c74b5a6ed416e3c"
+    },
+    "kc30-noorig-concept": {
+      "dir": "experiments/retrieval/medqa-textbooks-en-v1__hybrid-v2-kc30-noorig-concept_k10__test_ext",
+      "records_sha256": "6021aa10bd10674796d9a33bbd4bd689f8b6943dd9bccf2926a24a9a2edcd607"
+    }
+  },
+  "script_sha256": "596795db89fd3c509f1126d231974e1c64dadd558e5a391812104a861659f180",
+  "split": "test_ext"
+}
