@@ -1,18 +1,24 @@
 #!/usr/bin/env python3
-"""Retrieval v2: score the 13 retrievals of the pilot from the relevance judgments.
+"""Retrieval v2: score the retrievals of a split from the relevance judgments.
 
     python3 scripts/score_retrieval.py experiments/retrieval_relevance/<run_id>
 
 Decided in docs/decisions/2026-12-09_retrieval_v2_development.md ("Metrics",
-"Candidates and selection rule" and the entry of 2026-12-10 16:05 JST).
+"Candidates and selection rule" and the entry of 2026-12-10 16:05 JST). The
+split is that of the judge run:
+- pilot: the 13 retrievals (BM25 and the 12 variants), and the selection;
+- the evaluation splits ``test`` and ``test_ext`` (experiment 2,
+  docs/decisions/2026-12-21_experiment2.md, decision 4): the 2 retrievals,
+  BM25 and kc30-noorig-concept, with the paired difference v2 - BM25 and no
+  selection. The ideal DCG then uses the judged passages of these 2.
 
 Per question, over the top 10 of each retrieval:
 - mechanism@10: the mechanism passages, divided by 10;
 - P@10: the mechanism or topical passages, divided by 10;
 - nDCG@10: gains 2 / 1 / 0 for mechanism / topical / irrelevant,
   DCG = sum of gain_r / log2(r + 1). The ideal DCG uses the 10 highest gains
-  among all judged passages of the question (all 13 retrievals); nDCG is 0
-  when the ideal DCG is 0;
+  among all judged passages of the question (all retrievals of the judge run:
+  13 on the pilot, 2 on an evaluation split); nDCG is 0 when the ideal DCG is 0;
 - at least one mechanism passage (1 or 0);
 - secondary, a diagnostic only: correct-option evidence@10, the passages whose
   supports_options contains the correct option, and distractor evidence@10,
@@ -31,12 +37,13 @@ then the original channel kept before dropped, max before concept. The
 secondary metrics take no part. Ties are exact: mechanism@10 is compared as a
 fraction, nDCG@10 as computed (the same code, in the same order).
 
-The scorer refuses unless every pair in the top 10 of the 13 retrievals has a
+The scorer refuses unless every pair in the top 10 of the retrievals has a
 judgment and the retrieval files have the sha256 recorded by the judge run.
 
-The pilot reference answers are read only through score_run.load_gold, only
-for the two secondary metrics, and kept in memory. The output holds aggregate
-numbers only: no answer letter and no per-question value.
+The reference answers of the split are read only through score_run.load_gold,
+only for the two secondary metrics, and kept in memory. The output holds
+aggregate numbers only: no answer letter and no per-question value.
+scripts/stats_exp2.py uses ``question_table`` in process to pool the splits.
 
 Output (written once): experiments/retrieval_scores/<judge run_id>/scores.json
 """
@@ -66,7 +73,8 @@ from run_condition import rel  # noqa: E402
 from stats_test import interval  # noqa: E402
 
 OUT_ROOT = ROOT / "experiments/retrieval_scores"
-SPLIT = "pilot"
+SPLIT = "pilot"  # the development split; the evaluation splits are scored as decided for experiment 2
+SPLITS = ("pilot", "test", "test_ext")
 BOOT = 10_000
 SEED = 20261129
 GAINS = {"mechanism": 2, "topical": 1, "irrelevant": 0}
@@ -161,31 +169,38 @@ def resolve(path_text: str) -> Path:
     return path if path.is_absolute() else ROOT / path
 
 
+def expected_retrievals(split: str) -> list[str]:
+    """The retrievals a judge run of ``split`` covers, BM25 first."""
+    if data.is_held_out(split):
+        return [relevance.BASELINE, relevance.SELECTED_VARIANT]
+    return [relevance.BASELINE] + [v.name for v in hybrid.variants(hybrid.load_config(relevance.HYBRID_CONFIG))]
+
+
 def load_judged(judge_dir: Path, top_k: int) -> tuple[dict[str, Any], list[relevance.Retrieval], list[str],
                                                       dict[tuple[str, str], dict[str, Any]]]:
     """The judge run's inputs, checked again, and what each pair counts as."""
     manifest = json.loads((judge_dir / "manifest.json").read_text(encoding="utf-8"))
-    if manifest["split"] != SPLIT:
-        raise ValueError(f"{judge_dir.name} judged the {manifest['split']} split; only {SPLIT} is scored")
-    question_path = data.question_file(SPLIT)
+    split = manifest["split"]
+    if split not in SPLITS:
+        raise ValueError(f"{judge_dir.name} judged the {split} split; only {', '.join(SPLITS)} are scored")
+    question_path = data.question_file(split)
     if sha256_file(question_path) != manifest["inputs"]["questions"]["sha256"]:
         raise ValueError("the question file differs from the one the judge run used")
     question_ids = [q.id for q in data.load_questions(question_path)]
-    config = hybrid.load_config(relevance.HYBRID_CONFIG)
-    expected = [relevance.BASELINE] + [v.name for v in hybrid.variants(config)]
+    expected = expected_retrievals(split)
     recorded = manifest["inputs"]["retrievals"]
     if sorted(recorded) != sorted(expected):
         raise ValueError(f"the judge run covers other retrievals: {sorted(recorded)}")
     retrievals = []
     for name in expected:
-        retrieval = relevance.load_retrieval(name, resolve(recorded[name]["dir"]), SPLIT, question_ids, top_k)
+        retrieval = relevance.load_retrieval(name, resolve(recorded[name]["dir"]), split, question_ids, top_k)
         if retrieval.records_sha256 != recorded[name]["records_sha256"]:
             raise ValueError(f"{name}: the retrieval file differs from the one the judge run used")
         retrievals.append(retrieval)
     pairs = relevance.judge_pairs(retrievals)
     listed = json.loads((judge_dir / "pairs.json").read_text(encoding="utf-8"))["pairs"]
     if sorted((p["question_id"], p["passage_id"]) for p in listed) != pairs:
-        raise ValueError("the judge run's pairs differ from the top 10 of the 13 retrievals")
+        raise ValueError(f"the judge run's pairs differ from the top 10 of the {len(expected)} retrievals")
     judged = relevance.read_judgments(judge_dir)
     missing = [pair for pair in pairs if pair not in judged]
     if missing:
@@ -195,17 +210,21 @@ def load_judged(judge_dir: Path, top_k: int) -> tuple[dict[str, Any], list[relev
     return manifest, retrievals, question_ids, judged
 
 
-def score(judge_dir: Path, boot: int = BOOT, seed: int = SEED) -> dict[str, Any]:
+def question_table(judge_dir: Path) -> tuple[dict[str, Any], list[relevance.Retrieval], list[str],
+                                               dict[tuple[str, str], dict[str, Any]],
+                                               dict[str, dict[str, list[Fraction | float]]]]:
+    """Every metric of every question, per retrieval, in question order (kept in memory only)."""
     top_k = hybrid.load_config(relevance.HYBRID_CONFIG)["top_k"]
     manifest, retrievals, question_ids, judged = load_judged(judge_dir, top_k)
+    split = manifest["split"]
     counts = {pair: record["counted_as"] for pair, record in judged.items()}
     by_question: dict[str, dict[str, dict[str, Any]]] = {qid: {} for qid in question_ids}
     for (qid, pid), count in counts.items():
         by_question[qid][pid] = count
 
-    gold = score_run.load_gold(SPLIT, data.dataset_dir(SPLIT))  # in memory only; never written or printed
+    gold = score_run.load_gold(split, data.dataset_dir(split))  # in memory only; never written or printed
     if any(qid not in gold or gold[qid] not in data.OPTION_LABELS for qid in question_ids):
-        raise ValueError("the reference answers do not cover every pilot question with a letter A-D")
+        raise ValueError(f"the reference answers do not cover every {split} question with a letter A-D")
 
     values = {r.name: {m: [] for m in METRICS} for r in retrievals}
     for r in retrievals:
@@ -213,6 +232,12 @@ def score(judge_dir: Path, boot: int = BOOT, seed: int = SEED) -> dict[str, Any]
             for metric, value in question_values(r.top[qid], by_question[qid], gold[qid], top_k).items():
                 values[r.name][metric].append(value)
     del gold
+    return manifest, retrievals, question_ids, judged, values
+
+
+def score(judge_dir: Path, boot: int = BOOT, seed: int = SEED) -> dict[str, Any]:
+    manifest, retrievals, question_ids, judged, values = question_table(judge_dir)
+    split = manifest["split"]
     means = {name: {m: mean(column) for m, column in metrics.items()} for name, metrics in values.items()}
     floats = {name: {m: [float(v) for v in column] for m, column in metrics.items()}
               for name, metrics in values.items()}
@@ -224,9 +249,15 @@ def score(judge_dir: Path, boot: int = BOOT, seed: int = SEED) -> dict[str, Any]
 
     config = hybrid.load_config(relevance.HYBRID_CONFIG)
     records = list(judged.values())
+    held_out = data.is_held_out(split)
+    definitions = DEFINITIONS if not held_out else {
+        **DEFINITIONS, "ndcg_at_10": DEFINITIONS["ndcg_at_10"].replace("(13 retrievals)", "(2 retrievals)")}
     return {
-        "purpose": "retrieval v2: retrieval metrics of the pilot (docs/decisions/2026-12-09_retrieval_v2_development.md)",
-        "split": SPLIT,
+        "purpose": ("retrieval v2: retrieval metrics of the pilot "
+                    "(docs/decisions/2026-12-09_retrieval_v2_development.md)" if not held_out else
+                    "experiment 2: retrieval metrics of an evaluation split "
+                    "(docs/decisions/2026-12-21_experiment2.md)"),
+        "split": split,
         "questions": len(question_ids),
         "judge_run": {"run_id": manifest["run_id"], "dir": rel(judge_dir),
                       "manifest_sha256": sha256_file(judge_dir / "manifest.json"),
@@ -234,7 +265,7 @@ def score(judge_dir: Path, boot: int = BOOT, seed: int = SEED) -> dict[str, Any]
                       "invalid_outputs": sum(not r["valid"] for r in records),
                       "outputs_with_a_repeated_letter": sum(bool(r["repeated_letter"]) for r in records)},
         "retrievals": {r.name: {"dir": rel(r.directory), "records_sha256": r.records_sha256} for r in retrievals},
-        "definitions": DEFINITIONS,
+        "definitions": definitions,
         "invalid_judgments": "count as irrelevant with no supported option",
         "bootstrap": {"unit": "question", "replicates": boot, "seed": seed, "interval": "95% percentile",
                       "as_in": "scripts/stats_test.py", "paired_differences": "variant - bm25, same replicates"},
@@ -243,8 +274,8 @@ def score(judge_dir: Path, boot: int = BOOT, seed: int = SEED) -> dict[str, Any]
             name: {m: {"estimate": float(means[name][m]) - float(means[relevance.BASELINE][m]),
                        "ci95": diff_intervals[(name, m)]} for m in METRICS}
             for name in values if name != relevance.BASELINE},
-        "selection": select(means, hybrid.variants(config)),
-        "reference_answers": {"read_through": "scripts/score_run.py load_gold", "split": SPLIT,
+        **({"selection": select(means, hybrid.variants(config))} if not held_out else {}),
+        "reference_answers": {"read_through": "scripts/score_run.py load_gold", "split": split,
                               "used_for": list(SECONDARY),
                               "output": "aggregate numbers only: no answer letter and no per-question value"},
         "git": git_info(ROOT),
@@ -262,7 +293,8 @@ def print_summary(result: dict[str, Any]) -> None:
     for name in names:
         row = result["results"][name]
         print(" | ".join([name] + [f"{row[m]['estimate']:.3f}" for m in METRICS]))
-    print(f"selected: {result['selection']['selected']}")
+    if "selection" in result:
+        print(f"selected: {result['selection']['selected']}")
 
 
 def main(argv: list[str] | None = None) -> int:

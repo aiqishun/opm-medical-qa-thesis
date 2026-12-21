@@ -173,11 +173,16 @@ def test_option_mentions_and_singling_out():
 
 # --------------------------------------------------------------------------- runner: refusals
 
-def test_only_the_pilot_split_can_be_planned(pilot):
+def test_an_evaluation_split_needs_the_held_out_safeguards(pilot, capsys):
+    """Without --i-confirm-config-frozen (and a clean tree at a tag) nothing is read, called or written."""
+    for split in ("test", "test_ext"):
+        code = prq.main(["--split", split, "--max-cost-usd", "1", "--plans-dir", str(pilot / "retrieval_plans")],
+                        client_factory=_no_client)
+        assert code == 2 and "--i-confirm-config-frozen" in capsys.readouterr().err
+    assert not (pilot / "retrieval_plans").exists()
     with pytest.raises(SystemExit) as exc:
-        prq.main(["--split", "test", "--max-cost-usd", "1", "--plans-dir", str(pilot / "retrieval_plans")],
-                 client_factory=_no_client)
-    assert exc.value.code == 2 and not (pilot / "retrieval_plans").exists()
+        prq.main(["--split", "train", "--max-cost-usd", "1"], client_factory=_no_client)
+    assert exc.value.code == 2
 
 
 def test_estimate_makes_no_call_and_writes_nothing(pilot, capsys):

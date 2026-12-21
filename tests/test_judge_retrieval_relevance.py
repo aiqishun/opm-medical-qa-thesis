@@ -285,12 +285,16 @@ def test_resume_refuses_another_commit_or_changed_inputs(world, monkeypatch, cap
     assert code == 2 and client.requests == [] and "inputs differ" in capsys.readouterr().err
 
 
-def test_refuses_a_dirty_tree_and_any_split_but_the_pilot(world, monkeypatch):
+def test_refuses_a_dirty_tree_and_an_evaluation_split_without_the_safeguards(world, monkeypatch, capsys):
     monkeypatch.setattr(jrr, "git_info", world_lib.fake_git(dirty=True))
     code, client = _run(world)
     assert code == 2 and client.requests == [] and not world["out_root"].exists()
+    monkeypatch.setattr(jrr, "git_info", world_lib.fake_git())
+    capsys.readouterr()
+    assert jrr.main(world_lib.judge_args(world, "--split", "test"), client_factory=lambda: None) == 2
+    assert "--i-confirm-config-frozen" in capsys.readouterr().err and not world["out_root"].exists()
     with pytest.raises(SystemExit) as exc:
-        jrr.main(world_lib.judge_args(world, "--split", "test"), client_factory=lambda: None)
+        jrr.main(world_lib.judge_args(world, "--split", "train"), client_factory=lambda: None)
     assert exc.value.code == 2
 
 

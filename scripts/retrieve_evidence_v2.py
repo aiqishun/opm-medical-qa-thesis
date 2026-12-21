@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Retrieval v2, step 3: hybrid retrieval and Cross-Encoder reranking of the pilot questions.
+"""Retrieval v2, step 3: hybrid retrieval and Cross-Encoder reranking of the questions of a split.
 
     .venv-retrieval/bin/python scripts/retrieve_evidence_v2.py \\
         --plans-run experiments/retrieval_plans/20261209T133313Z_plan_pilot_7b9081a \\
@@ -7,7 +7,8 @@
 
 Decided in docs/decisions/2026-12-09_retrieval_v2_development.md (section 3
 and the step-3 entry); the method is in ``evidence.hybrid``. One run:
-1. checks its inputs: the pilot question file; the corpus; the v1 E_q; a
+1. checks its inputs: the question file of the split; the corpus; the v1 E_q
+   of the split (``--bm25-dir``, by default its BM25 directory); a
    complete, not superseded planning run of exactly these questions; and the
    corpus vectors, found only through the committed manifest of a verified
    encoding of the whole corpus (the sha256 of vectors and ids is checked
@@ -25,7 +26,16 @@ and the step-3 entry); the method is in ``evidence.hybrid``. One run:
 Each directory is first written as ``<name>.incomplete`` and renamed after
 all 12 are written; the run refuses to start if any of them exists. The
 outputs contain no textbook text. The score cache is local, next to the corpus
-vectors, and never committed. Only the pilot split is allowed.
+vectors, and never committed.
+
+Retrieval v2 was developed on the pilot split. Experiment 2
+(docs/decisions/2026-12-21_experiment2.md) retrieves for the evaluation
+splits ``test`` and ``test_ext`` with the same code, under the safeguards of
+scripts/run_condition.py (``--i-confirm-config-frozen``, a clean working tree,
+HEAD exactly at a git tag), checked before the question file is read. For an
+evaluation split ``--output-root`` must lie outside the repository: only the
+selected variant is committed, with scripts/copy_selected_retrieval.py; the
+other 11 stay outside and are not read.
 """
 
 from __future__ import annotations
@@ -53,9 +63,10 @@ from evidence.hybrid import (ORIGINAL_CHANNEL, Channel, QuestionChannels, ScoreC
 from evidence.medcpt import INCOMPLETE_SUFFIX, HFEncoder, model_spec  # noqa: E402
 from evidence.rerank import HFCrossEncoder  # noqa: E402
 from experiment import inputs as data  # noqa: E402
+from experiment.guards import CONFIRM_FLAG, held_out_problem  # noqa: E402
 from experiment.records import CODE_DIRS, git_info, sha256_file, sha256_text, write_once_json  # noqa: E402
 
-ALLOWED_SPLITS = ("pilot",)
+ALLOWED_SPLITS = ("pilot", "test", "test_ext")  # the evaluation splits only under the held-out safeguards
 HYBRID_CONFIG = hybrid.CONFIG_PATH
 MEDCPT_CONFIG = medcpt.CONFIG_PATH
 OUTPUT_ROOT = ROOT / "experiments/retrieval"
@@ -90,12 +101,28 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
                         help="experiments/medcpt_encodings/<run_id>/manifest.json of an encoding of all passages")
     parser.add_argument("--split", choices=ALLOWED_SPLITS, default="pilot")
     parser.add_argument("--passages", type=Path, default=data.CORPUS_PASSAGES)
-    parser.add_argument("--bm25-dir", type=Path, default=data.RETRIEVAL_DIR, help="the v1 E_q (BM25 top 10)")
-    parser.add_argument("--output-root", type=Path, default=OUTPUT_ROOT)
+    parser.add_argument("--bm25-dir", type=Path,
+                        help="the v1 E_q (BM25 top 10); default: the BM25 directory of the split")
+    parser.add_argument("--output-root", type=Path,
+                        help=f"default for the pilot: {rel(OUTPUT_ROOT)}; an evaluation split needs a directory "
+                             "outside the repository")
     parser.add_argument("--cache-dir", type=Path, help="default: medcpt/cross_scores/ next to the passage file")
     parser.add_argument("--allow-dirty", action="store_true",
                         help="allow running with uncommitted changes (development only)")
-    return parser.parse_args(argv)
+    parser.add_argument(CONFIRM_FLAG, action="store_true",
+                        help="required for the evaluation splits: the configuration is frozen and tagged in git")
+    args = parser.parse_args(argv)
+    if args.bm25_dir is None:
+        args.bm25_dir = data.retrieval_dir(args.split)
+    return args
+
+
+def inside(path: Path, root: Path) -> bool:
+    try:
+        path.resolve().relative_to(root.resolve())
+        return True
+    except ValueError:
+        return False
 
 
 def main(argv: list[str] | None = None,
@@ -114,6 +141,15 @@ def main(argv: list[str] | None = None,
         print(f"error: {message}", file=sys.stderr)
         return 2
 
+    if data.is_held_out(args.split):
+        problem = held_out_problem(args.split, git_info(root), args.i_confirm_config_frozen)
+        if problem:
+            return fail(problem)
+        if args.output_root is None or inside(args.output_root, root):
+            return fail(f"for the {args.split} split --output-root must lie outside the repository: only the "
+                        "selected variant is committed (scripts/copy_selected_retrieval.py)")
+    elif args.output_root is None:
+        args.output_root = OUTPUT_ROOT
     if query_encoder_factory is HFEncoder or cross_encoder_factory is HFCrossEncoder:
         problem = medcpt.offline_problem()  # before any work; the model loaders check again
         if problem:
@@ -162,7 +198,7 @@ def main(argv: list[str] | None = None,
         return fail(f"{v1_path} lacks some {args.split} questions")
 
     try:
-        plans, plan_info = load_plan_run(args.plans_run, question_ids, questions_sha)
+        plans, plan_info = load_plan_run(args.plans_run, question_ids, questions_sha, split=args.split)
         index, vector_info = load_vector_run(args.vectors_manifest, passage_ids, passages_sha,
                                              medcpt_config["article_encoder"]["revision"])
     except ValueError as error:
@@ -255,8 +291,10 @@ def main(argv: list[str] | None = None,
     timing["wall_clock_s"] = round(time.perf_counter() - began, 3)
     common = {
         "run_id": run_id,
-        "purpose": "retrieval v2, step 3: one of the 12 candidate variants of the hybrid retrieval "
-                   "(docs/decisions/2026-12-09_retrieval_v2_development.md)",
+        "purpose": ("retrieval v2, step 3: one of the 12 candidate variants of the hybrid retrieval "
+                    "(docs/decisions/2026-12-09_retrieval_v2_development.md)" if not data.is_held_out(args.split) else
+                    "experiment 2: one of the 12 variants of the hybrid retrieval of an evaluation split; only "
+                    "kc30-noorig-concept is used (docs/decisions/2026-12-21_experiment2.md)"),
         "dataset_version": question_path.parent.parent.name,
         "question_files": {args.split: {"path": rel(question_path), "sha256": questions_sha,
                                         "questions": len(questions)}},

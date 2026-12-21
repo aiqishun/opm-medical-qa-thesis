@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Retrieval v2, step 1: plan the search queries of each pilot question.
+"""Retrieval v2, step 1: plan the search queries of each question of a split.
 
     python3 scripts/plan_retrieval_queries.py --estimate
     python3 scripts/plan_retrieval_queries.py --max-cost-usd 1
+    python3 scripts/plan_retrieval_queries.py --split test --i-confirm-config-frozen --max-cost-usd 2
 
-Decided in docs/decisions/2026-12-09_retrieval_v2_development.md. Only the
-pilot split can be planned: no evaluation question is used while retrieval v2
-is developed. One call per question, with the settings of
+Decided in docs/decisions/2026-12-09_retrieval_v2_development.md. Retrieval v2
+was developed on the pilot split only. Experiment 2
+(docs/decisions/2026-12-21_experiment2.md) plans the evaluation splits
+``test`` and ``test_ext`` with the same code, under the safeguards of
+scripts/run_condition.py: ``--i-confirm-config-frozen``, a clean working tree
+and HEAD exactly at a git tag, checked before the question file is read (also
+for ``--estimate``). One call per question, with the settings of
 configs/retrieval_query_plan.json (the model and settings of C1-C3), the
 prompts in prompts/retrieval_query_plan/ and the schema
 schemas/retrieval_query_plan.json. Only ``id``, ``question`` and ``options``
@@ -62,12 +67,13 @@ for _path in (ROOT / "src", ROOT / "scripts"):
 from agents.base import call_record  # noqa: E402
 from evidence.query_plan import CONFIG_PATH, PlannerConfig, QueryPlanner, plan_diagnostics  # noqa: E402
 from experiment import inputs as data  # noqa: E402
+from experiment.guards import CONFIRM_FLAG, held_out_problem  # noqa: E402
 from experiment.records import CODE_DIRS, git_info, safe_component, sha256_file, write_once_json  # noqa: E402
 from llm.client import LLMClient, OpenAIResponsesClient  # noqa: E402
 from run_condition import PRICES_USD_PER_MILLION, call_cost, rel  # noqa: E402
 
 PLANS_DIR = ROOT / "experiments/retrieval_plans"
-ALLOWED_SPLITS = ("pilot",)  # development uses the pilot split only (decision record, "Scope")
+ALLOWED_SPLITS = ("pilot", "test", "test_ext")  # the evaluation splits only under the held-out safeguards
 RESERVE_INPUT_TOKENS = 10_000  # a planning prompt is about 1,000 tokens
 ESTIMATE_OUTPUT_TOKENS = (500, 1_000, 2_500)
 CHARS_PER_TOKEN = 4  # rough size of an English token, for --estimate only
@@ -82,6 +88,8 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--max-cost-usd", type=float, help="hard cost cap for the whole run (required)")
     parser.add_argument("--allow-dirty", action="store_true",
                         help="allow running with uncommitted changes (development only)")
+    parser.add_argument(CONFIRM_FLAG, action="store_true",
+                        help="required for the evaluation splits: the configuration is frozen and tagged in git")
     parser.add_argument("--plans-dir", type=Path, default=PLANS_DIR)
     parser.add_argument("--resume", type=Path, metavar="RUN_DIR",
                         help="plan only the questions of RUN_DIR without a plan (same commit and configuration)")
@@ -137,7 +145,12 @@ def check_resume(manifest: dict[str, Any], planner: QueryPlanner, git: dict[str,
 def main(argv: list[str] | None = None,
          client_factory: Callable[[], LLMClient] = OpenAIResponsesClient,
          root: Path = ROOT) -> int:
-    args = parse_args(argv)  # an argparse error (e.g. --split test) exits with status 2 before anything is read
+    args = parse_args(argv)  # an argparse error exits with status 2 before anything is read
+    if data.is_held_out(args.split):
+        problem = held_out_problem(args.split, git_info(root), args.i_confirm_config_frozen)
+        if problem:
+            print(f"error: {problem}", file=sys.stderr)
+            return 2
     config = PlannerConfig.load(CONFIG_PATH)
     planner = QueryPlanner.load(config)
     prices = PRICES_USD_PER_MILLION.get(config.model)
@@ -195,7 +208,10 @@ def main(argv: list[str] | None = None,
         run_dir.mkdir(parents=True, exist_ok=False)
         write_once_json(run_dir / "manifest.json", {
             "run_id": run_id,
-            "purpose": "retrieval v2, step 1: query planning (docs/decisions/2026-12-09_retrieval_v2_development.md)",
+            "purpose": ("retrieval v2, step 1: query planning (docs/decisions/2026-12-09_retrieval_v2_development.md)"
+                        if not data.is_held_out(args.split) else
+                        "experiment 2: query planning of an evaluation split "
+                        "(docs/decisions/2026-12-21_experiment2.md)"),
             "split": args.split,
             "started_at": started.isoformat(),
             "model_config": {"model": config.model, "reasoning_effort": config.reasoning_effort,

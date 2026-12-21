@@ -600,8 +600,12 @@ def test_refuses_copies_with_different_vectors_before_any_model_is_loaded(world_
     assert logs == {"query": [], "cross": []}
 
 
-def test_refuses_a_dirty_tree_and_any_split_but_pilot(world, monkeypatch, capsys):
+def test_refuses_a_dirty_tree_and_an_evaluation_split_without_the_safeguards(world, monkeypatch, capsys):
     monkeypatch.setattr(rev2, "git_info", _fake_git(dirty=True))
     assert _run(world)[0] == 2 and "uncommitted changes" in capsys.readouterr().err
+    monkeypatch.setattr(rev2, "git_info", _fake_git())
+    code, logs = _run(world, "out", "cache", "--split", "test")
+    assert code == 2 and "--i-confirm-config-frozen" in capsys.readouterr().err
+    assert logs == {"query": [], "cross": []} and not (world["tmp"] / "out").exists()
     with pytest.raises(SystemExit):
-        _run(world, "out", "cache", "--split", "test")
+        _run(world, "out", "cache", "--split", "train")

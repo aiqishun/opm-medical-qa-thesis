@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
-"""Retrieval v2, step 4: judge the relevance of the passages retrieved for the pilot.
+"""Retrieval v2, step 4: judge the relevance of the passages retrieved for a split.
 
     python3 scripts/judge_retrieval_relevance.py --estimate
     python3 scripts/judge_retrieval_relevance.py --max-cost-usd 15 [--limit N]
     python3 scripts/judge_retrieval_relevance.py --max-cost-usd 15 --resume experiments/retrieval_relevance/<run_id>
 
 Decided in docs/decisions/2026-12-09_retrieval_v2_development.md ("Relevance
-judge" and the entry of 2026-12-10 16:05 JST). Only the pilot split can be
-judged. One call per (question, passage) pair in the union of the top 10 of the
-13 retrievals (the BM25 E_q and the 12 v2 variants), in an order shuffled with
-the configuration's seed. Settings: configs/retrieval_relevance_judge.json (the
+judge" and the entry of 2026-12-10 16:05 JST). One call per (question, passage)
+pair in the union of the top 10 of the retrievals, in an order shuffled with
+the configuration's seed:
+- pilot: the 13 retrievals (the BM25 E_q and the 12 v2 variants);
+- the evaluation splits ``test`` and ``test_ext`` (experiment 2,
+  docs/decisions/2026-12-21_experiment2.md): 2 retrievals, the split's BM25
+  E_q and the selected variant kc30-noorig-concept as copied into the
+  repository by scripts/copy_selected_retrieval.py. Only under the safeguards
+  of scripts/run_condition.py (``--i-confirm-config-frozen``, a clean working
+  tree, HEAD exactly at a git tag), checked before the question file is read
+  (also for ``--estimate``). Settings: configs/retrieval_relevance_judge.json (the
 frozen judge's model, settings and prices); prompts in
 prompts/retrieval_relevance_judge/; schema schemas/retrieval_relevance_judge.json.
 The judge never sees an answer: only ``id``, ``question`` and ``options`` of a
@@ -73,12 +80,13 @@ from evidence import hybrid  # noqa: E402
 from evidence import relevance  # noqa: E402
 from evidence.relevance import CONFIG_PATH, JudgeConfig, RelevanceJudge  # noqa: E402
 from experiment import inputs as data  # noqa: E402
+from experiment.guards import CONFIRM_FLAG, held_out_problem  # noqa: E402
 from experiment.records import CODE_DIRS, git_info, sha256_file, sha256_text, write_once_json  # noqa: E402
 from llm.client import LLMClient, OpenAIResponsesClient  # noqa: E402
 from run_condition import call_cost, rel  # noqa: E402
 
 OUT_ROOT = ROOT / "experiments/retrieval_relevance"
-ALLOWED_SPLITS = ("pilot",)  # development uses the pilot split only (decision record, "Scope")
+ALLOWED_SPLITS = ("pilot", "test", "test_ext")  # the evaluation splits only under the held-out safeguards
 RESERVE_INPUT_TOKENS = 10_000  # a judge prompt is about 1,000 tokens
 TOKEN_INTERCEPT = 98.3  # step-1 calls: input tokens = 98.3 + characters / 4.444 (largest residual 46 tokens)
 CHARS_PER_TOKEN = 4.444
@@ -99,11 +107,16 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--note", default="", help="free-text note stored in the resume record")
     parser.add_argument("--passages", type=Path, default=data.CORPUS_PASSAGES)
     parser.add_argument("--retrieval-root", type=Path, default=relevance.RETRIEVAL_ROOT)
-    parser.add_argument("--bm25-dir", type=Path, default=data.RETRIEVAL_DIR)
+    parser.add_argument("--bm25-dir", type=Path, help="default: the BM25 directory of the split")
     parser.add_argument("--out-root", type=Path, default=OUT_ROOT)
     parser.add_argument("--raw-root", type=Path,
                         help="local, gitignored records (default: relevance_judge/ next to the passage file)")
-    return parser.parse_args(argv)
+    parser.add_argument(CONFIRM_FLAG, action="store_true",
+                        help="required for the evaluation splits: the configuration is frozen and tagged in git")
+    args = parser.parse_args(argv)
+    if args.bm25_dir is None:
+        args.bm25_dir = data.retrieval_dir(args.split)
+    return args
 
 
 def reserve_per_call(config: JudgeConfig) -> float:
@@ -116,12 +129,13 @@ def estimated_input_tokens(request: Any) -> float:
 
 
 def print_estimate(judge: RelevanceJudge, order: list[tuple[str, str]], questions: dict[str, data.Question],
-                   texts: dict[str, str], split: str) -> None:
+                   texts: dict[str, str], split: str, n_retrievals: int = 13) -> None:
     config, prices = judge.config, judge.config.prices_usd_per_million
     tokens = [estimated_input_tokens(judge.build_request(questions[qid], pid, texts[pid])) for qid, pid in order]
     per_question = Counter(qid for qid, _ in order)
     n = len(order)
-    print(f"{n} call(s), one per (question, passage) pair in the top 10 of the 13 retrievals of the {split} split "
+    print(f"{n} call(s), one per (question, passage) pair in the top 10 of the {n_retrievals} retrievals of the "
+          f"{split} split "
           f"({len(per_question)} questions; per question {min(per_question.values())}-"
           f"{max(per_question.values())}, median {statistics.median(per_question.values()):g}); "
           f"{config.model}, reasoning effort {config.reasoning_effort}; --estimate makes no call")
@@ -198,11 +212,17 @@ def redacted(full: dict[str, Any], local_path: Path, check: dict[str, Any]) -> d
 def main(argv: list[str] | None = None,
          client_factory: Callable[[], LLMClient] = OpenAIResponsesClient,
          root: Path = ROOT) -> int:
-    args = parse_args(argv)  # an argparse error (e.g. --split test) exits with status 2 before anything is read
+    args = parse_args(argv)  # an argparse error exits with status 2 before anything is read
 
     def fail(message: str) -> int:
         print(f"error: {message}", file=sys.stderr)
         return 2
+
+    held_out = data.is_held_out(args.split)
+    if held_out:
+        problem = held_out_problem(args.split, git_info(root), args.i_confirm_config_frozen)
+        if problem:
+            return fail(problem)
 
     config = JudgeConfig.load(CONFIG_PATH)
     judge = RelevanceJudge.load(config)
@@ -218,7 +238,9 @@ def main(argv: list[str] | None = None,
     if passages_sha != corpus_manifest["passages_sha256"]:
         return fail(f"{args.passages} does not match the sha256 in {corpus_manifest_path}")
     top_k = hybrid.load_config(relevance.HYBRID_CONFIG)["top_k"]
-    dirs = relevance.retrieval_dirs(corpus_manifest["corpus_version"], args.retrieval_root, args.bm25_dir)
+    dirs = (relevance.evaluation_retrieval_dirs(corpus_manifest["corpus_version"], args.split, args.retrieval_root,
+                                                 args.bm25_dir) if held_out else
+            relevance.retrieval_dirs(corpus_manifest["corpus_version"], args.retrieval_root, args.bm25_dir))
     try:
         retrievals = [relevance.load_retrieval(name, directory, args.split, question_ids, top_k)
                       for name, directory in dirs.items()]
@@ -232,7 +254,7 @@ def main(argv: list[str] | None = None,
     texts = data.load_passage_texts(args.passages, {pid for _, pid in order})
 
     if args.estimate:
-        print_estimate(judge, order, questions, texts, args.split)
+        print_estimate(judge, order, questions, texts, args.split, len(retrievals))
         return 0
     if args.max_cost_usd is None:
         return fail("--max-cost-usd is required")
@@ -281,13 +303,15 @@ def main(argv: list[str] | None = None,
         deferred = len(order) - len(todo)
         write_once_json(run_dir / "pairs.json", {
             "run_id": run_id, "seed": config.shuffle_seed,
-            "order": "the distinct (question id, passage id) pairs in the top 10 of the 13 retrievals, sorted, "
-                     "then random.Random(seed).shuffle",
+            "order": f"the distinct (question id, passage id) pairs in the top 10 of the {len(retrievals)} "
+                     "retrievals, sorted, then random.Random(seed).shuffle",
             "pairs": [{"order_index": i, "question_id": qid, "passage_id": pid} for i, (qid, pid) in enumerate(order)]})
         per_question = Counter(qid for qid, _ in order)
         write_once_json(run_dir / "manifest.json", {
             "run_id": run_id,
-            "purpose": "retrieval v2, step 4: relevance judge (docs/decisions/2026-12-09_retrieval_v2_development.md)",
+            "purpose": ("retrieval v2, step 4: relevance judge (docs/decisions/2026-12-09_retrieval_v2_development.md)"
+                        if not held_out else "experiment 2: relevance judge of an evaluation split "
+                                             "(docs/decisions/2026-12-21_experiment2.md)"),
             "split": args.split,
             "started_at": started.isoformat(),
             "model_config": {"model": config.model, "reasoning_effort": config.reasoning_effort,

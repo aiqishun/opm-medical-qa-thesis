@@ -12,7 +12,10 @@ C1-C3 receive them, and returns:
 
 The pairs are the union of the top 10 of the 13 retrievals of the pilot (the
 BM25 ``E_q`` and the 12 v2 variants), sorted by (question id, passage id) and
-shuffled with the configuration's seed.
+shuffled with the configuration's seed. On an evaluation split (experiment 2,
+docs/decisions/2026-12-21_experiment2.md) they are the union of the top 10 of
+two retrievals: the split's BM25 ``E_q`` and the selected variant
+``kc30-noorig-concept`` (``evaluation_retrieval_dirs``).
 
 A judgment is valid if the call completed and its output is JSON that matches
 ``schemas/retrieval_relevance_judge.json``. An invalid output is neither
@@ -48,6 +51,7 @@ FROZEN_JUDGE_CONFIG = ROOT / "configs/judge.json"
 HYBRID_CONFIG = ROOT / "configs/retrieval_v2_hybrid.json"
 RETRIEVAL_ROOT = ROOT / "experiments/retrieval"
 BASELINE = "bm25"
+SELECTED_VARIANT = "kc30-noorig-concept"  # retrieval v2, step 5 (2026-12-10 17:40 JST); used in experiment 2
 LABELS = ("mechanism", "topical", "irrelevant")
 NO_JUDGMENT = {"label": "irrelevant", "supports_options": []}  # what an invalid output counts as
 SETTINGS_OF_THE_FROZEN_JUDGE = ("model", "reasoning_effort", "max_output_tokens", "prices_usd_per_million")
@@ -157,6 +161,19 @@ def retrieval_dirs(corpus_version: str, retrieval_root: Path = RETRIEVAL_ROOT,
     for variant in hybrid.variants(config):
         dirs[variant.name] = retrieval_root / f"{corpus_version}__hybrid-v2-{variant.name}_k{config['top_k']}"
     return dirs
+
+
+def selected_dir_name(corpus_version: str, split: str, top_k: int) -> str:
+    """The committed directory of the selected variant's E_q for an evaluation split (experiment 2)."""
+    return f"{corpus_version}__hybrid-v2-{SELECTED_VARIANT}_k{top_k}__{split}"
+
+
+def evaluation_retrieval_dirs(corpus_version: str, split: str, retrieval_root: Path = RETRIEVAL_ROOT,
+                              bm25_dir: Path | None = None, hybrid_config: Path = HYBRID_CONFIG) -> dict[str, Path]:
+    """The 2 retrievals of an evaluation split: its BM25 E_q, then the selected variant."""
+    top_k = hybrid.load_config(hybrid_config)["top_k"]
+    return {BASELINE: bm25_dir if bm25_dir is not None else data.retrieval_dir(split),
+            SELECTED_VARIANT: retrieval_root / selected_dir_name(corpus_version, split, top_k)}
 
 
 def load_retrieval(name: str, directory: Path, split: str, question_ids: list[str], top_k: int) -> Retrieval:

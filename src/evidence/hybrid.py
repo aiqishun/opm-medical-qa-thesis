@@ -362,9 +362,9 @@ class ScoreCache:
 
 # --------------------------------------------------------------------------- inputs
 
-def load_plan_run(run_dir: Path, question_ids: list[str], questions_sha256: str
+def load_plan_run(run_dir: Path, question_ids: list[str], questions_sha256: str, split: str = "pilot"
                   ) -> tuple[dict[str, Plan | None], dict[str, Any]]:
-    """The plans of a complete, not superseded planning run of exactly these questions.
+    """The plans of a complete, not superseded planning run of exactly these questions of ``split``.
 
     A question without a plan file (an API failure not filled by --resume) or
     with an invalid plan maps to None: it keeps the v1 E_q.
@@ -374,10 +374,10 @@ def load_plan_run(run_dir: Path, question_ids: list[str], questions_sha256: str
     if not (run_dir / "complete.json").exists():
         raise ValueError(f"{run_dir.name} has no complete.json")
     manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
-    if manifest["split"] != "pilot":
-        raise ValueError(f"{run_dir.name} planned the {manifest['split']!r} split, not 'pilot'")
+    if manifest["split"] != split:
+        raise ValueError(f"{run_dir.name} planned the {manifest['split']!r} split, not {split!r}")
     if manifest["question_ids"] != question_ids:
-        raise ValueError(f"{run_dir.name} planned other questions than the pilot file")
+        raise ValueError(f"{run_dir.name} planned other questions than the {split} file")
     if manifest["inputs"]["questions"]["sha256"] != questions_sha256:
         raise ValueError(f"{run_dir.name} was made from another version of the question file")
     plans: dict[str, Plan | None] = {}
