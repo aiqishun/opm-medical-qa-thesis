@@ -385,3 +385,75 @@ step 2:
 
 So the pilot results of retrieval v2 are unchanged by the code of step 2, and
 the update of `FROZEN_v2.json` (20:20 JST entry) can be made.
+
+### 2026-12-21 20:50 JST: the run plan (before the tag)
+
+Recorded before the tag `thesis-test-v2`. The author asked for the steps in
+this order, at the tag, every API step through `scripts/run_with_model_check.py`,
+with the caps and stop conditions of this record and of this plan, and API
+failures such as 503 sent again with the same inputs (20:35 JST entry).
+
+**Environment.** Python 3.11.3 and openai 2.34.0, as in Experiment 1; the
+retrieval in `.venv-retrieval` on MPS with `HF_HUB_OFFLINE=1`; the API key
+only from `OPENAI_API_KEY`. Before each API step the current prices of the
+model on https://developers.openai.com/api/docs/pricing (standard tier) are
+compared with the configured prices; if they differ, work stops.
+
+**Order.** Within each split: query planning → retrieval v2 → copy of
+kc30-noorig-concept → relevance judge → C1, C2, C3; `test` before
+`test_ext`. To save time, the retrieval of `test_ext` (MPS, no API) runs while
+the API steps of `test` run. No step of `test_ext` starts before its own
+inputs exist, and every capped run of `test_ext` starts after the run of
+`test` of the same step has finished (proposal 3). All these steps run at the
+tag with a clean tree; their outputs lie under `experiments/` (not a code
+directory) and are committed after the last of them. Then the judge, a
+commit, the scoring and statistics, a commit.
+
+| step | calls (estimate) | cost estimate (USD) | cap (USD) | time (estimate) |
+|---|---:|---:|---|---|
+| query planning (gpt-6.2-sol) | 28 + 95 | 0.40 (pilot: 0.0033 per call) | test 2; test_ext 2 − test | 3 + 9 min |
+| retrieval v2 (no API) | 0 (about 58,000 + 198,000 Cross-Encoder pairs) | 0 | — | 47 min + 2.7 h |
+| relevance judge (gpt-6.2-astra) | about 540 + 1,830 (union of the two top 10s; pilot overlap 0.7 per question) | about 25 (pilot: 0.0107 per call; 22–26 for an overlap of 0–3) | test 30; test_ext 30 − test | 30 min + 1.7 h (one call at a time) |
+| C1 (gpt-6.2-sol) | 123 | 1.3 | test 3; test_ext 3 − test | 4 + 7 min |
+| C2 | 123 | 3.4 | test 7; test_ext 7 − test | 11 + 29 min |
+| C3 | about 830 | 17.8 | test 30; test_ext 30 − test | 56 min + 2.3 h |
+| judge (gpt-6.2-astra, 12 workers) | about 6,900 | about 51 (Experiment 1: 51.24) | test 75; test_ext 75 − test | 10 + 20 min |
+
+Total estimate about 98 USD (caps 147 USD); about 6.5 h. C1, C2 and C3 of a
+split run at the same time, as in Experiment 1.
+
+**Commands** (`run_with_model_check.py` stands before every API script):
+- `plan_retrieval_queries.py --split S --i-confirm-config-frozen --max-cost-usd X`
+- `retrieve_evidence_v2.py --split S --i-confirm-config-frozen --plans-run <the planning run>
+  --vectors-manifest experiments/medcpt_encodings/20261209T135712Z_medcpt-article_all_a96a1d8/manifest.json
+  --output-root ../opm-medical-qa-thesis-local/exp2_retrieval/S` (the 12 variants stay there)
+- `copy_selected_retrieval.py --split S --from ../opm-medical-qa-thesis-local/exp2_retrieval/S`
+- `judge_retrieval_relevance.py --split S --i-confirm-config-frozen --max-cost-usd X`
+  (the reasons stay in the local `relevance_judge/` next to the passage file)
+- `run_condition.py --condition C --split S --i-confirm-config-frozen --max-cost-usd X
+  --retrieval-dir experiments/retrieval/medqa-textbooks-en-v1__hybrid-v2-kc30-noorig-concept_k10__S`
+- `run_judge.py --run C1=… --run C2=… --run C4=<C3 run>:round0 --run C3=<C3 run>:fewest
+  --key-findings <v1 for test, v1.1 for test_ext> --config configs/judge.json
+  --i-confirm-judge-frozen --confirm-cost --workers 12 --max-cost-usd X`, as in
+  Experiment 1 (`--confirm-cost` because the script's deliberately high
+  estimate exceeds the cap, as it did in Experiment 1)
+- scoring: `stats_test.py` for the v2 runs of each split
+  (`experiments/scores/exp2_v2_test`, `exp2_v2_test_ext`), `score_retrieval.py`
+  for both relevance runs, then `stats_exp2.py` into `experiments/scores/exp2_v1`.
+
+**Stop conditions.**
+- A response names another model: the wrapper sends nothing more and exits
+  with 4; work stops for the author.
+- An API failure (for example 503): the run goes on to its end; the failed
+  questions or pairs are then sent again with the same inputs, in the same
+  run and under the same cap: `--resume` of the planning, relevance and
+  condition runs (before anything is committed, so still at the tag), and for
+  the judge `scripts/fill_judge_failures.py` with the rules of the Experiment 1
+  fill (its own model check: the model of the run's valid records). What still
+  fails after that stops the work.
+- Any other API error, a refusal of a script, an exit code other than 0, or a
+  run that stops at its cap: work stops for the author.
+- The retrieval fails or the copy is refused: work stops.
+- Invalid outputs are results and are not sent again: an invalid plan keeps
+  BM25, an invalid relevance output counts as irrelevant, an invalid system or
+  judge output is scored as in Experiment 1.
