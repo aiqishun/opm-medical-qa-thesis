@@ -1553,6 +1553,83 @@ time in its heading is three minutes late. The heading is left as written.
 - `~/Downloads` and `~/Desktop` hold no file newer than 2 December.
 - Nothing in the patch is checked yet. The author is asked where the file is.
 
+### 2026-12-22 16:24 JST: the manual check of the relevance judge: the labels are complete; the comparison script
+
+Recorded before the author's labels are compared with the judge's.
+
+**The labels.**
+- The author has labelled all 60 rows. Date of completion: 2026-12-22, the
+  day on which the sheet was last saved (16:07 JST).
+- The sheet's sha256 is now
+  `201191d221291b67d8fce820acae5e6d07586bde3eae882319ed7d94a8f6cc7b`. The key
+  holds the sha256 of the blank original,
+  `d43fa729626520c45c33c2adbba06ae3ace365ed726d1f3bb7f141d6db8bcb75`.
+- How the author labelled (verbatim):
+
+  ```text
+  我独立标注，借助 DeepL 翻译阅读英文，标签由我自己判断。
+  ```
+
+  In English: the author labelled independently and read the English text with
+  the help of DeepL translations. The labels are the author's own judgment.
+
+**The check of the sheet** (`--check-only` of the script below): passed. The
+sheet was only read.
+- It has 60 rows, with the row ids and the order of the key.
+- The question, the options and the passage of every row are those of the
+  key's pair. This was checked without the question file and the passage file:
+  rendered into the judge's user prompt, the three cells of a row give the
+  sha256 recorded in the judgment of that pair.
+- Every row has one of the three labels. Every `supports_options` cell can be
+  read by the rules of 2026-12-10 17:40 JST.
+- Only this has been seen of the answers so far:
+  - 6 of the author's 60 `supports_options` cells are not empty;
+  - in none of the three kappa comparisons does the author or the judge use a
+    single category throughout.
+
+**The comparison script.**
+- `scripts/compare_relevance_check.py`, sha256
+  `e0fb659a4283831c00b487be2d6bcdbf6aef6ca0ef245970c90f00f67d3bc28c`. Its
+  tests use invented data: `tests/test_compare_relevance_check.py`.
+- It applies the measures and the reading rules of 17:40 JST and the threshold
+  of 18:00 JST (2026-12-10). No rule is changed.
+- It reads the sheet, the committed key, the committed judge run and the
+  judge's user prompt. It makes no API call and reads no reference answer.
+- Kappa:
+  - The author's request words one test as "一方全用同一个类别时 κ 报告为未定义":
+    undefined when one side uses a single category throughout.
+  - The rule of 17:40 JST is narrower: undefined only when the expected
+    agreement is 1, that is, when both sides use the same category throughout.
+  - The script keeps the recorded rule, because the author asks for no change
+    of the rules. If only one side uses a single category, the formula gives
+    0, and the script adds a note. Both cases are tested.
+  - The difference does not matter here, since neither side uses a single
+    category.
+- The author also asks for the direction of the disagreements: which side
+  gives the higher label, and which side lists more letters. The script
+  reports it as a description, not as a measure of agreement.
+
+**The run.** From a clean working tree at the commit of this entry:
+
+  ```text
+  python3 scripts/compare_relevance_check.py
+      experiments/retrieval_relevance/20261210T072842Z_relevance_pilot_9e36ec8
+      --sheet-sha256 201191d221291b67d8fce820acae5e6d07586bde3eae882319ed7d94a8f6cc7b
+  ```
+
+**What is committed**, in
+`experiments/retrieval_relevance_check/20261210T072842Z_relevance_pilot_9e36ec8/`:
+- `agreement.json` and `agreement.md`: the aggregate results. The `.md` also
+  lists the rows in which the two sides differ.
+- `pairs.json`: the 60 pairs one by one, with the row, the question id, the
+  passage id, and the label and `supports_options` of the author and of the
+  judge.
+- None of them holds a question stem, an option text, a passage, a reason of
+  the judge or a note. The notes column is neither compared nor committed. The
+  sheet stays outside the repository.
+
+This work is on the branch `relevance-check`, which is not merged into `main`.
+
 ## Commitments
 
 - No evaluation question is used for query planning, retrieval, judging or
