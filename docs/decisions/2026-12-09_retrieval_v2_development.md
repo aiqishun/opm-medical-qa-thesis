@@ -1630,6 +1630,37 @@ sheet was only read.
 
 This work is on the branch `relevance-check`, which is not merged into `main`.
 
+### 2026-12-22 16:25 JST: the outcome of the manual check; too little ground to validate `supports_options`
+
+Run once at c9e18f28, with a clean working tree, as recorded in the entry
+above. The results are in
+`experiments/retrieval_relevance_check/20261210T072842Z_relevance_pilot_9e36ec8/`.
+
+| judgment | n | raw agreement | Cohen's κ |
+|---|---:|---:|---:|
+| `label`, three classes | 60 | 78.3% (47/60) | 0.671 |
+| `label`, mechanism against the other two | 60 | 85.0% (51/60) | 0.682 |
+| `supports_options`, identical sets | 60 | 96.7% (58/60) | – |
+| `supports_options`, one yes/no judgment per option | 240 | 99.2% (238/240) | 0.853 |
+
+- In 52 of the 58 pairs with identical sets, both sets are empty.
+- "Yes" judgments: the author 6, the judge 8, both 6, at least one side 8.
+- **Threshold (2026-12-10 18:00 JST):** 8 judgments are "yes" on at least one
+  side, fewer than 10. **The manual check gives too little ground to validate
+  this diagnostic.** The agreement on `supports_options`, and the two secondary
+  metrics built on it (correct-option and distractor evidence@10), are reported
+  as exploratory only.
+- Direction of the disagreements (a description):
+  - `label`: the judge gives the higher label in all 13 pairs that differ. In 9
+    it says mechanism and the author topical; in 4 it says topical and the
+    author irrelevant.
+  - `supports_options`: in both pairs that differ, the judge lists one letter
+    and the author none.
+- Every number was computed a second time with separate code, from the sheet's
+  XML and the judge's own fields; the results are the same.
+
+No committed result, frozen file or tag was changed, and no API was called.
+
 ## Commitments
 
 - No evaluation question is used for query planning, retrieval, judging or
