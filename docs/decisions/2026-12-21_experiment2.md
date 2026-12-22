@@ -535,3 +535,46 @@ The console logs of these runs stay local
 **Heading times.** The heading of the run plan entry says 20:50 JST; it was
 committed at 20:40 JST (37ce6e18). Like the 20:35 heading (committed at 20:31,
 noted in the 20:40 entry), it is left as written.
+
+### 2026-12-22 16:26 JST: decision 4: the manual check of 60 pairs; correct-option and distractor evidence@10 are exploratory only
+
+This settles the open point of "Status of the manual check of 60 pairs" above.
+The author has labelled the sheet, and the labels have been compared with the
+relevance judge's by the rules of 2026-12-10 17:40 and 18:00 JST, which did not
+change. How the sheet was labelled and checked, and the outcome, are in
+`docs/decisions/2026-12-09_retrieval_v2_development.md` (two entries of
+2026-12-22).
+
+**The result** (60 pairs of the pilot;
+`experiments/retrieval_relevance_check/20261210T072842Z_relevance_pilot_9e36ec8/`).
+The judge of Experiment 2 is the same: the prompts, the schema and the
+configuration of its two relevance runs have the same sha256.
+
+| judgment | n | raw agreement | Cohen's κ |
+|---|---:|---:|---:|
+| `label`, three classes | 60 | 78.3% (47/60) | 0.671 |
+| `label`, mechanism against the other two | 60 | 85.0% (51/60) | 0.682 |
+| `supports_options`, identical sets | 60 | 96.7% (58/60) | – |
+| `supports_options`, one yes/no judgment per option | 240 | 99.2% (238/240) | 0.853 |
+
+- "Yes" judgments on `supports_options`: the author 6, the judge 8, at least
+  one side 8.
+- In all 13 pairs whose `label` differs, the judge gives the higher label:
+  mechanism where the author says topical (9), topical where the author says
+  irrelevant (4).
+
+**The threshold.** 8 judgments are "yes" on at least one side, fewer than 10.
+The manual check therefore gives too little ground to validate
+`supports_options`.
+
+**What this means for decision 4.**
+- Correct-option evidence@10 and distractor evidence@10 are exploratory only,
+  in all three views (123, 28 and 95 questions). The thesis states that the
+  manual check gives too little ground to validate them.
+- Their values in `experiments/scores/exp2_v1/` and
+  `experiments/retrieval_scores/` stand. No committed result changes. The
+  report calls the two metrics diagnostics; this entry adds their status.
+- The rule covers only `supports_options`. mechanism@10, P@10, nDCG@10 and the
+  number of questions with a mechanism passage are built on `label`. No
+  threshold was set for `label`, so its agreement is only reported, and the
+  status of these metrics does not change.
