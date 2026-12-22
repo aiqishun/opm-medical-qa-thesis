@@ -578,3 +578,55 @@ The manual check therefore gives too little ground to validate
   number of questions with a mechanism passage are built on `label`. No
   threshold was set for `label`, so its agreement is only reported, and the
   status of these metrics does not change.
+
+### 2026-12-22 16:57 JST: the conditions on the v2 side over all 123 questions: a post hoc, exploratory summary
+
+Recorded before the summary is computed.
+
+**Status.** The author's words:
+
+```text
+这是事后补充的探索性汇总，只用实验 1 合并时的方法把两个分区已提交的结果合起来，不是事先登记的比较。
+```
+
+- This is an exploratory summary, added after the fact. It was not registered
+  in advance: the decisions above compare v2 with BM25 within each condition,
+  not the conditions with each other.
+- The author asked for it on 2026-12-22, for the thesis. The results of both
+  splits were known by then: `experiments/scores/exp2_v2_test/report.md` and
+  `experiments/scores/exp2_v2_test_ext/report.md` (committed in b3736344) hold
+  the same comparisons for each split.
+- It only combines the committed results of the two splits, with the method
+  that combined them in Experiment 1. Nothing is run or judged again, and no
+  API is called.
+- No correction for multiple comparisons is made. The primary comparison
+  (decision 2) does not change.
+
+**What it gives.** On the v2 side, over the 123 questions:
+- the paired differences C2 − C1, C4 − C2 and C3 − C4;
+- the exact McNemar tests of the same three pairs;
+- the C3 repair.
+
+**Method.** `scripts/stats_combined.py` with its default settings, as in
+Experiment 1 (`docs/decisions/2026-12-08_evaluation_extension.md`, "All 123
+questions"):
+- 10,000 question-level bootstrap replicates, seed 20261129. The 123 questions
+  are resampled together, not stratified by split.
+- No script is changed. `stats_combined.py`, `stats_test.py`, `score_run.py`
+  and `score_judge.py` are the same as at the combination of Experiment 1
+  (f5d390f3) and at the tag `thesis-test-v2`.
+- Before combining, the script recomputes each split's score files, judge
+  scores and bootstrap counts from the runs, and stops if a committed file
+  differs. Only its scoring code reads the reference answers, in process. The
+  output is aggregate.
+
+  ```text
+  python3 scripts/stats_combined.py
+      --test-stats experiments/scores/exp2_v2_test
+      --ext-stats experiments/scores/exp2_v2_test_ext
+      --out-dir experiments/scores/exp2_v2_combined
+  ```
+
+**Output.** `experiments/scores/exp2_v2_combined/` (`report_combined.md` and
+`stats_combined.json`), on the branch `exp2-combined`, which is not merged into
+`main`.
