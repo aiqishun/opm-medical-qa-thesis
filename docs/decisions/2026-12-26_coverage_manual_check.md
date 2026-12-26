@@ -108,3 +108,19 @@ labelling starts; a change is recorded here.
 
 No API is called. No frozen file, committed result or tag changes. The branch is
 not merged into `main` without the author's approval.
+
+## Progress
+
+### 2026-12-26 15:47 JST: the 60 pairs are drawn; the sheet waits for the author
+
+- Drawn once, at a5dcf483, with a clean working tree. The 60 pairs come from 49
+  questions and hold 59 different key findings: one finding occurs with two
+  different outputs.
+- The sheet is `coverage_check_v1.xlsx` in the directory named above, sha256 of
+  the blank original
+  `6f1d343daea50dcc853b1cae5dbab26329e2b6d4f93f8e8149fbcfcaf736f36a`. The
+  explanations have 13,833 words in total.
+- Checked with separate code: the draw is reproduced from the four judge runs;
+  all 60 blocks give the recorded judge input; every label and notes cell is
+  empty; the sheet holds no question id, judge run or retrieval.
+- No label of the judge has been read for these pairs.
